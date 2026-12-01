@@ -18,9 +18,11 @@ Que la versión bajo prueba de D2 sea **la misma copia local de D1** (`999.0.0-S
 5. Registrar en `results/version-bajo-prueba.md` (de D2): URL `https://github.com/keycloak/keycloak/tree/d22c7c587818ecf3517c349e9efa199b24623bbe`, versión, cita a la huella de D1, imagen construida, y versiones fijadas de todas las imágenes auxiliares (PostgreSQL, Mailpit, Toxiproxy, Playwright/navegador) con su digest.
 
 ## Criterios de aceptación
-- [ ] Existe la imagen local de Keycloak construida desde la copia de `../../keycloak`, con su ID/digest registrado.
-- [ ] Un arranque de prueba (sin tests aún) contra PostgreSQL efímero llega a *ready* y responde el endpoint de organizaciones; log en `results/`.
-- [ ] Ninguna imagen usa `latest`; todas tienen tag fijo y digest registrado.
-- [ ] Si se activó el plan B, el motivo está documentado con el error real y la versión bajo prueba sigue siendo la misma imagen.
+- [x] Existe la imagen local de Keycloak construida desde la copia de `../../keycloak`, con su ID/digest registrado.
+- [x] Un arranque de prueba (sin tests aún) contra PostgreSQL efímero llega a *ready* y responde el endpoint de organizaciones; log en `results/`.
+- [x] Ninguna imagen usa `latest`; todas tienen tag fijo y digest registrado.
+- [x] Si se activó el plan B, el motivo está documentado con el error real y la versión bajo prueba sigue siendo la misma imagen.
 
 ## Bitácora
+
+- **2026-11-30** — Hecho. `bash scripts/req00-build-dist.sh --fresh`: build en 2 min 37 s; un primer intento de 5 min 16 s falló por CRLF. Imagen construida y verificada con `docker compose run --rm it mvn -B test -Dgroups=req00` → PASS en 2 corridas (`results/req-00/imagen-y-arranque*.log`, `results/imagen-keycloak.txt`, `results/version-bajo-prueba.md`). Hallazgos de entorno: la copia del equipo no trae los 7 scripts `bin/` de upstream (se restauraron en la copia de build, verificados por hash); el Dockerfile oficial usa `ubi9`/`ubi9-micro` sin tag (se fijaron en memoria). Plan B no activado. Detalle: `../bitacora/2026-11-30-req00-req01.md`.
