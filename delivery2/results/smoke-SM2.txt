@@ -1,0 +1,8 @@
+2026-12-01T03:06:33.803515594Z cliente en red aa27a6f79c10 -> postgres:5432 (alias) salida=INSERT 0 1
+2026-12-01T03:06:33.865912772Z test -> host.docker.internal:64015 leyó fila: desde-red-interna:172.24.0.3/32
+2026-12-01T03:07:37.612081910Z cliente en red 40ae18b7ceb9 -> postgres:5432 (alias) salida=INSERT 0 1
+2026-12-01T03:07:37.672579882Z test -> host.docker.internal:50073 leyó fila: desde-red-interna:172.24.0.3/32
+2026-12-01T03:08:07.384167600Z cliente en red aec93142e7ae -> postgres:5432 (alias) salida=INSERT 0 1
+2026-12-01T03:08:07.449945060Z test -> host.docker.internal:50112 leyó fila: desde-red-interna:172.24.0.3/32
+2026-12-01T03:11:12.677353523Z cliente en red f11f05f9a7be -> postgres:5432 (alias) salida=INSERT 0 1
+2026-12-01T03:11:12.734325722Z test -> host.docker.internal:54031 leyó fila: desde-red-interna:172.24.0.3/32

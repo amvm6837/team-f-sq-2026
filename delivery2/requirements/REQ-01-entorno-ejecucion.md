@@ -30,9 +30,11 @@ Se activa solo con el motivo documentado en REQ-00 §4. Mismo arnés, mismo Comp
 - Los resultados se traen a `delivery2/results/` con la indicación de que se generaron en AWS.
 
 ## Criterios de aceptación
-- [ ] SM-1…SM-4 en verde, salidas en `results/smoke-*.txt`.
-- [ ] `docker compose run --rm it <comando>` funciona en la máquina del equipo sin instalar JDK en Windows.
-- [ ] Ninguna dirección/puerto del host escrito en código o configuración de tests (búsqueda documentada).
-- [ ] Versiones de todas las herramientas e imágenes registradas con tag fijo y digest.
+- [x] SM-1…SM-4 en verde, salidas en `results/smoke-*.txt`.
+- [x] `docker compose run --rm it <comando>` funciona en la máquina del equipo sin instalar JDK en Windows.
+- [x] Ninguna dirección/puerto del host escrito en código o configuración de tests (búsqueda documentada).
+- [x] Versiones de todas las herramientas e imágenes registradas con tag fijo y digest.
 
 ## Bitácora
+
+- **2026-11-30** — Hecho hasta SM-1…SM-4 (alcance de la sesión). Comando: `bash scripts/smoke.sh` → exit 0 en 3 corridas (`results/smoke-20261130-*.txt`), con puertos mapeados distintos entre arranques y entre corridas. Controles negativos: con `TESTCONTAINERS_HOST_OVERRIDE=localhost` el smoke falla (`results/req-01/control-negativo-host-localhost.log`); si se mata el runner a mitad de corrida, Ryuk limpia en unos 14 s (`results/req-01/control-interrupcion-ryuk.txt`). Ajustes: `libatomic1` en la imagen `it` (el Node del driver de Playwright-Java no arrancaba) y `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`. Toxiproxy declarado en el pom, pero su imagen se fija en REQ-05. Plan B AWS no activado. Detalle: `../bitacora/2026-11-30-req00-req01.md`.

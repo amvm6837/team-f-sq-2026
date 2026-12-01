@@ -1,0 +1,88 @@
+ Image team-f-delivery2/it:maven-3.9.11-temurin-21-pw-1.65.1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 713B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.89kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#5 resolve docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 0.0s done
+#5 ...
+
+#6 [internal] load build context
+#6 transferring context: 1.74kB done
+#6 DONE 0.1s
+
+#5 [1/6] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#5 DONE 0.4s
+
+#5 [1/6] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#5 extracting sha256:20043066d3d5c78b45520c5707319835ac7d1f3d7f0dded0138ea0897d6a3188
+#5 extracting sha256:20043066d3d5c78b45520c5707319835ac7d1f3d7f0dded0138ea0897d6a3188 0.6s done
+#5 DONE 0.9s
+
+#5 [1/6] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#5 extracting sha256:b7f312f519fbac7fa8ab5e034ea3afc3f2f0e15c1b4f93c20f0ef6bdf5e3ba72
+#5 extracting sha256:b7f312f519fbac7fa8ab5e034ea3afc3f2f0e15c1b4f93c20f0ef6bdf5e3ba72 0.5s done
+#5 extracting sha256:388658fb69f54e5682104e6b0cf9b8753587e33278a43c2254254fb595999c52
+#5 extracting sha256:388658fb69f54e5682104e6b0cf9b8753587e33278a43c2254254fb595999c52 1.0s done
+#5 extracting sha256:54b92ed1102d0a97c89567511b8a3e40e6283e43958991cc108b411f7eec78e4
+#5 extracting sha256:54b92ed1102d0a97c89567511b8a3e40e6283e43958991cc108b411f7eec78e4 0.0s done
+#5 extracting sha256:919c22d58535d0a293684e9385c199a76f0a3c4cdfdb02257191974dc2dabfa1 0.0s done
+#5 extracting sha256:8349365ad94cf3ebc9ff663af386f8e662102fd7528d7d5638df47ab9d044df7
+#5 extracting sha256:8349365ad94cf3ebc9ff663af386f8e662102fd7528d7d5638df47ab9d044df7 0.5s done
+#5 DONE 3.0s
+
+#5 [1/6] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#5 extracting sha256:8583823b44413993005cb4de17065cb25a621db74ca76da9e356a8cbe97a6ff9 0.1s done
+#5 extracting sha256:8167b4f972e8721f72bf03a1fdc669b803dfc262b27a60d62ee7486548e1c565 0.0s done
+#5 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0.0s done
+#5 DONE 3.1s
+
+#5 [1/6] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#5 extracting sha256:583816d0be0cf3bcb3dfd452a52a7616ed7d9f22fe7f9c7be06c6d39baf0dd92 0.0s done
+#5 DONE 3.1s
+
+#7 [2/6] COPY pw-deps/pom.xml /tmp/pw-deps/pom.xml
+#7 DONE 0.2s
+
+#8 [3/6] RUN mvn -B -q -f /tmp/pw-deps/pom.xml -Dmaven.repo.local=/tmp/pw-m2         org.codehaus.mojo:exec-maven-plugin:3.5.1:java         -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install-deps chromium"  && rm -rf /tmp/pw-deps /tmp/pw-m2 /var/lib/apt/lists/*
+#8 22.24 /tmp/playwright-java-11591808354122844887/node: error while loading shared libraries: libatomic.so.1: cannot open shared object file: No such file or directory
+#8 ERROR: process "/bin/sh -c mvn -B -q -f /tmp/pw-deps/pom.xml -Dmaven.repo.local=/tmp/pw-m2         org.codehaus.mojo:exec-maven-plugin:3.5.1:java         -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args=\"install-deps chromium\"  && rm -rf /tmp/pw-deps /tmp/pw-m2 /var/lib/apt/lists/*" did not complete successfully: exit code: 127
+------
+ > [3/6] RUN mvn -B -q -f /tmp/pw-deps/pom.xml -Dmaven.repo.local=/tmp/pw-m2         org.codehaus.mojo:exec-maven-plugin:3.5.1:java         -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install-deps chromium"  && rm -rf /tmp/pw-deps /tmp/pw-m2 /var/lib/apt/lists/*:
+22.24 /tmp/playwright-java-11591808354122844887/node: error while loading shared libraries: libatomic.so.1: cannot open shared object file: No such file or directory
+------
+Dockerfile:14
+
+--------------------
+
+  13 |     COPY pw-deps/pom.xml /tmp/pw-deps/pom.xml
+
+  14 | >>> RUN mvn -B -q -f /tmp/pw-deps/pom.xml -Dmaven.repo.local=/tmp/pw-m2 \
+
+  15 | >>>         org.codehaus.mojo:exec-maven-plugin:3.5.1:java \
+
+  16 | >>>         -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install-deps chromium" \
+
+  17 | >>>  && rm -rf /tmp/pw-deps /tmp/pw-m2 /var/lib/apt/lists/*
+
+  18 |     
+
+--------------------
+
+failed to solve: process "/bin/sh -c mvn -B -q -f /tmp/pw-deps/pom.xml -Dmaven.repo.local=/tmp/pw-m2         org.codehaus.mojo:exec-maven-plugin:3.5.1:java         -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args=\"install-deps chromium\"  && rm -rf /tmp/pw-deps /tmp/pw-m2 /var/lib/apt/lists/*" did not complete successfully: exit code: 127
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/wxo7yhuczuz9knbhu73v3tk59
+

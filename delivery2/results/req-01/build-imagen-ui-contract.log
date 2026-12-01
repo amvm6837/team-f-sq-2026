@@ -1,0 +1,41 @@
+ Image team-f-delivery2/ui-contract:node-24.22.2-pnpm-11.1.1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 758B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 563B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24.22.2-bookworm-slim
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/node:24.22.2-bookworm-slim@sha256:01d566e8d94d8c619591d78652babfccd3c6992a3dffa9ed5ab39e11cf6c70e9
+#5 resolve docker.io/library/node:24.22.2-bookworm-slim@sha256:01d566e8d94d8c619591d78652babfccd3c6992a3dffa9ed5ab39e11cf6c70e9 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] RUN apt-get update  && apt-get install -y --no-install-recommends libssl3 libicu72 ca-certificates  && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/3] RUN corepack enable && corepack prepare "pnpm@11.1.1" --activate
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:70239fc458016dd192a524109a3673ca446105e20f85746547b9f70ecd39cc6c 0.0s done
+#8 exporting config sha256:0e25cc6450d748fc36e2a474dd85b545f05b593b24a7a1d8a68a487fad8c5f82
+#8 exporting config sha256:0e25cc6450d748fc36e2a474dd85b545f05b593b24a7a1d8a68a487fad8c5f82 0.0s done
+#8 exporting attestation manifest sha256:a873bdf47d901d558c8cb0bb409e8b3d40eb7b3b49e864de00ba361152e3b06a 0.0s done
+#8 exporting manifest list sha256:4fca36925eeff97b7ea2a0ee864cb83304560b2da8b50d4738cff6137efcb172 0.0s done
+#8 naming to docker.io/team-f-delivery2/ui-contract:node-24.22.2-pnpm-11.1.1 done
+#8 unpacking to docker.io/team-f-delivery2/ui-contract:node-24.22.2-pnpm-11.1.1
+#8 unpacking to docker.io/team-f-delivery2/ui-contract:node-24.22.2-pnpm-11.1.1 0.0s done
+#8 DONE 0.2s
+
+#9 resolving provenance for metadata file
+#9 DONE 0.0s
+ Image team-f-delivery2/ui-contract:node-24.22.2-pnpm-11.1.1 Built 
