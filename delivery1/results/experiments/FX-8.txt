@@ -1,0 +1,36 @@
+=== FX-8 · 2026-11-30T21:37:07-05:00
+Componente:    DetailOrganization
+Cambio:        Se quita el try/catch de save() (lineas 56-62)
+Deben fallar:  EX-6.2
+Tier/runner:   ui
+
+--- APLICACIÓN
+parche aplicado: 1 reemplazo(s) en D:/PERSONAL/UN/Diplomado Arquitectura/Calidad de Software/Entregable/team-f-sq-2026/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+--- a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
++++ b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+@@ -55,9 +55,5 @@ export default function DetailOrganization() {
+   const save = async (org: OrganizationFormType) => {
+-    try {
+-      const organization = convertToOrg(org);
+-      await adminClient.organizations.updateById({ id }, organization);
+-      addAlert(t("organizationSaveSuccess"));
+-    } catch (error) {
+-      addError("organizationSaveError", error);
+-    }
++    const organization = convertToOrg(org);
++    await adminClient.organizations.updateById({ id }, organization);
++    addAlert(t("organizationSaveSuccess"));
+   };
+
+--- EJECUCIÓN: runner nuevo · pwsh run-tests.ps1 -Tier ui
+=== Tier ui : FAIL  (11 PASS, 1 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito
+=== RESUMEN GLOBAL: FAIL - 12 veredictos: 11 PASS, 1 FAIL, 0 ERROR - tiers: ui=FAIL - exit 1
+# exit code del runner: 1  (17 s) · corrida: 20261130-213708
+
+--- VEREDICTO
+Rojo observado (FAIL o ERROR): EX-6.2
+VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+
+--- REVERSIÓN (2026-11-30T21:37:24-05:00)
+producción: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx idéntico a HEAD

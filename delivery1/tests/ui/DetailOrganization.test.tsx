@@ -1,157 +1,315 @@
 /**
- * UI-component test: DetailOrganization
- * Component: DetailOrganization (React view for organization details)
- * Technique: Rendered in DOM with stubbed API module (vitest + React Testing Library)
+ * @vitest-environment jsdom
  *
- * Test cases:
- * - EP-6.1: Valid organization data loaded -> form populated, tabs rendered
- * - EP-6.2: Organization not found (404) -> error alert shown
- * - EP-6.3: Save with valid form -> PUT request sent, success alert
- * - EP-6.4: Save with network failure -> error alert
- * - EX-6.1: Organization not found (404) -> error alert
- * - EX-6.2: Save with network failure -> error alert
+ * REQ-05 · Componente de UI: DetailOrganization (Equipo F, SQ 2026-II).
+ *
+ * Unidad: DetailOrganization con su cabecera (DetailOrganizationHeader), OrganizationForm,
+ * RoutableTabs y los componentes compartidos reales (useFetch, FormSubmitButton, TextControl,
+ * ErrorBoundary). El DOM es jsdom.
+ *
+ * Dobles (cada uno con la suposición que hace sobre la dependencia real):
+ *  - Cliente admin, inyectado por AdminClientContext (el mismo contexto que usa la app):
+ *    organizations.findOne / updateById son vi.fn. Suposición: findOne resuelve la org o
+ *    undefined si no existe; updateById resuelve o rechaza.
+ *  - useAlerts (mock parcial de @keycloak/keycloak-ui-shared): addAlert / addError espiables.
+ *    useEnvironment se reemplaza (solo lo usa ErrorRenderer para el botón de logout).
+ *    Todo lo demás del paquete es real.
+ *  - RealmContext, AccessContext, ServerInfoContext: valores fijos por caso (realm, si los
+ *    eventos de admin están habilitados, permisos concedidos, sin pestañas dinámicas).
+ *  - react-i18next: t devuelve la clave, para que el oráculo sea estable.
+ *  - Router: MemoryRouter real con la ruta de edición real (/:realm/organizations/:id/:tab/*).
+ *  - Hijos pesados (DomainsTab, IdentityProviders, MembersSection, GroupsSection, AdminEvents):
+ *    stubs que solo renderizan un marcador, porque no son la unidad.
+ * Oráculo: consultas por rol, etiqueta o texto (Testing Library) y argumentos de las llamadas.
  */
-
-import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import React from "react";
-
-// Mock the admin client module
-vi.mock("../admin-client", () => ({
-  useAdminClient: vi.fn(),
-}));
-
-// Mock the fetch hook
-vi.mock("../useFetch", () => ({
-  useFetch: vi.fn(),
-}));
-
-import { useAdminClient } from "../admin-client";
-import { useFetch } from "../useFetch";
+import "@testing-library/jest-dom/vitest";
+import {
+  ErrorBoundaryFallback,
+  ErrorBoundaryProvider,
+  Help,
+} from "@keycloak/keycloak-ui-shared";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { AdminClientContext } from "../admin-client";
+import { ErrorRenderer } from "../components/error/ErrorRenderer";
+import { AccessContext } from "../context/access/Access";
+import { RealmContext } from "../context/realm-context/RealmContext";
+import { ServerInfoContext } from "../context/server-info/ServerInfoProvider";
 import DetailOrganization from "./DetailOrganization";
 
-const mockAdminClient = useAdminClient as unknown as ReturnType<typeof vi.fn>;
-const mockUseFetch = useFetch as unknown as ReturnType<typeof vi.fn>;
+const alerts = vi.hoisted(() => ({ addAlert: vi.fn(), addError: vi.fn() }));
+
+vi.mock("@keycloak/keycloak-ui-shared", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@keycloak/keycloak-ui-shared")>()),
+  useAlerts: () => alerts,
+  useEnvironment: () => ({ keycloak: { logout: vi.fn() } }),
+}));
+
+vi.mock("react-i18next", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react-i18next")>()),
+  useTranslation: () => ({
+    t: (key: string) => key,
+    i18n: { language: "en", changeLanguage: vi.fn(), exists: () => false },
+  }),
+}));
+
+vi.mock("./DomainsTab", () => ({ DomainsTab: () => <div>stub-DomainsTab</div> }));
+vi.mock("./IdentityProviders", () => ({
+  IdentityProviders: () => <div>stub-IdentityProviders</div>,
+}));
+vi.mock("./MembersSection", () => ({
+  MembersSection: () => <div>stub-MembersSection</div>,
+}));
+vi.mock("../groups/GroupsSection", () => ({
+  default: () => <div>stub-GroupsSection</div>,
+}));
+vi.mock("../events/AdminEvents", () => ({
+  AdminEvents: () => <div>stub-AdminEvents</div>,
+}));
+
+const ORG_ID = "org-42";
+const ROUTE = `/acme-realm/organizations/${ORG_ID}/settings`;
+
+const LOADED_ORG = {
+  id: ORG_ID,
+  name: "Acme",
+  alias: "acme",
+  enabled: true,
+  description: "Org de prueba",
+  redirectUrl: "https://acme.example/home",
+  domains: [{ name: "acme.com", verified: true }],
+  attributes: { dept: ["eng"] },
+};
+
+type Setup = {
+  findOne?: ReturnType<typeof vi.fn>;
+  updateById?: ReturnType<typeof vi.fn>;
+  adminEventsEnabled?: boolean;
+  granted?: string[];
+};
+
+function renderDetail({
+  findOne = vi.fn().mockResolvedValue(structuredClone(LOADED_ORG)),
+  updateById = vi.fn().mockResolvedValue(undefined),
+  adminEventsEnabled = true,
+  granted = ["view-events"],
+}: Setup = {}) {
+  const adminClient = { organizations: { findOne, updateById } };
+  const hasAccess = vi.fn((...types: string[]) =>
+    types.every((type) => type === "anyone" || granted.includes(type)),
+  );
+  render(
+    <MemoryRouter initialEntries={[ROUTE]}>
+      <ErrorBoundaryProvider>
+        <ErrorBoundaryFallback fallback={ErrorRenderer}>
+          <Help>
+            <AdminClientContext.Provider value={{ adminClient } as any}>
+              <ServerInfoContext.Provider
+                value={{ componentTypes: {}, features: [] } as any}
+              >
+                <RealmContext.Provider
+                  value={
+                    {
+                      realm: "acme-realm",
+                      realmRepresentation: { adminEventsEnabled },
+                      refresh: vi.fn(),
+                    } as any
+                  }
+                >
+                  <AccessContext.Provider
+                    value={{ hasAccess, hasSomeAccess: hasAccess } as any}
+                  >
+                    <Routes>
+                      <Route
+                        path="/:realm/organizations/:id/:tab/*"
+                        element={<DetailOrganization />}
+                      />
+                    </Routes>
+                  </AccessContext.Provider>
+                </RealmContext.Provider>
+              </ServerInfoContext.Provider>
+            </AdminClientContext.Provider>
+          </Help>
+        </ErrorBoundaryFallback>
+      </ErrorBoundaryProvider>
+    </MemoryRouter>,
+  );
+  return { findOne, updateById, hasAccess };
+}
+
+const nameField = () => screen.getByRole("textbox", { name: /^name/ });
+const descriptionField = () =>
+  screen.getByRole("textbox", { name: /^description/ });
+
+/** Espera a que el formulario muestre la org cargada. */
+const loaded = () => waitFor(() => expect(nameField()).toHaveValue("Acme"));
+
+const tabNames = () =>
+  screen.getAllByRole("tab").map((tab) => tab.textContent?.trim());
 
 describe("DetailOrganization", () => {
-  beforeEach(() => {
+  afterEach(() => {
+    cleanup();
     vi.clearAllMocks();
   });
 
-  afterEach(() => {
-    vi.resetAllMocks();
+  it("EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos", async () => {
+    const { findOne } = renderDetail();
+
+    await loaded();
+    expect(findOne).toHaveBeenCalledTimes(1);
+    expect(findOne).toHaveBeenCalledWith({ id: ORG_ID });
+    expect(screen.getByRole("textbox", { name: /^alias/ })).toHaveValue("acme");
+    expect(descriptionField()).toHaveValue("Org de prueba");
+    expect(screen.getByRole("heading", { name: "Acme" })).toBeInTheDocument();
   });
 
-  it("EP-6.1: renders organization form with tabs when data loads", async () => {
-    const mockOrg = {
-      id: "org-001",
-      name: "Test Org",
-      alias: "test-org",
-      enabled: true,
-    };
-
-    mockAdminClient.mockReturnValue({
-      organizations: {
-        findOne: vi.fn().mockResolvedValue(mockOrg),
-      },
+  it("EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario", async () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { updateById } = renderDetail({
+      findOne: vi.fn().mockResolvedValue(undefined),
     });
 
-    mockUseFetch.mockImplementation((fetcher) => {
-      fetcher().then((org) => {
-        // Simulate form reset with data
-      });
-    });
+    expect(await screen.findByText("notFound")).toBeInTheDocument();
+    expect(screen.queryByRole("textbox", { name: /^name/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "reload" })).toBeInTheDocument();
+    expect(updateById).not.toHaveBeenCalled();
+    consoleError.mockRestore();
+  });
 
-    render(
-      <DetailOrganization />,
+  it("EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito", async () => {
+    const { updateById } = renderDetail();
+    await loaded();
+
+    fireEvent.change(descriptionField(), {
+      target: { value: "Nueva descripción" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "save" }));
+
+    await waitFor(() => expect(updateById).toHaveBeenCalledTimes(1));
+    expect(updateById).toHaveBeenCalledWith(
+      { id: ORG_ID },
       {
-        // Route params would normally come from useParams; mocked via wrapper if needed
-      }
+        ...LOADED_ORG,
+        description: "Nueva descripción",
+        domains: [{ name: "acme.com", verified: true }],
+        attributes: { dept: ["eng"] },
+      },
     );
-
-    // Wait for async data loading
-    await waitFor(() => {
-      expect(screen.getByText("Test Org")).toBeInTheDocument();
-    });
+    await waitFor(() =>
+      expect(alerts.addAlert).toHaveBeenCalledWith("organizationSaveSuccess"),
+    );
+    expect(alerts.addError).not.toHaveBeenCalled();
   });
 
-  it("EP-6.2 / EX-6.1: shows error when organization not found (404)", async () => {
-    mockAdminClient.mockReturnValue({
-      organizations: {
-        findOne: vi.fn().mockResolvedValue(undefined),
-      },
+  it("EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito", async () => {
+    const failure = new Error("HTTP 409");
+    const { updateById } = renderDetail({
+      updateById: vi.fn().mockRejectedValue(failure),
     });
+    await loaded();
 
-    render(<DetailOrganization />);
+    fireEvent.change(descriptionField(), { target: { value: "Otra" } });
+    fireEvent.click(screen.getByRole("button", { name: "save" }));
 
-    await waitFor(() => {
-      expect(screen.getByText(/not found/i)).toBeInTheDocument();
-    });
+    await waitFor(() =>
+      expect(alerts.addError).toHaveBeenCalledWith(
+        "organizationSaveError",
+        failure,
+      ),
+    );
+    expect(updateById).toHaveBeenCalledTimes(1);
+    expect(alerts.addAlert).not.toHaveBeenCalled();
   });
 
-  it("EP-6.3: sends PUT request and shows success alert on valid save", async () => {
-    const mockOrg = {
-      id: "org-001",
-      name: "Test Org",
-      alias: "test-org",
-      enabled: true,
-    };
-    const updateById = vi.fn().mockResolvedValue(undefined);
+  it("ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original)", async () => {
+    renderDetail();
+    await loaded();
 
-    mockAdminClient.mockReturnValue({
-      organizations: {
-        findOne: vi.fn().mockResolvedValue(mockOrg),
-        updateById,
-      },
-    });
+    fireEvent.change(nameField(), { target: { value: "Acme editada" } });
+    fireEvent.change(descriptionField(), { target: { value: "cambiada" } });
+    expect(nameField()).toHaveValue("Acme editada");
+    expect(screen.getByRole("button", { name: "save" })).toBeEnabled();
 
-    mockUseFetch.mockImplementation((fetcher) => {
-      fetcher().then(() => {});
-    });
+    fireEvent.click(screen.getByRole("button", { name: "reset" }));
 
-    render(<DetailOrganization />);
-
-    await waitFor(() => {
-      expect(screen.getByTestId("save")).toBeInTheDocument();
-    });
-
-    fireEvent.click(screen.getByTestId("save"));
-
-    await waitFor(() => {
-      expect(updateById).toHaveBeenCalled();
-    });
+    await waitFor(() => expect(nameField()).toHaveValue("Acme"));
+    expect(descriptionField()).toHaveValue("Org de prueba");
+    expect(screen.getByRole("button", { name: "save" })).toBeDisabled();
   });
 
-  it("EP-6.4 / EX-6.2: shows error alert when save fails due to network", async () => {
-    const mockOrg = {
-      id: "org-001",
-      name: "Test Org",
-      alias: "test-org",
-      enabled: true,
-    };
-    const updateById = vi.fn().mockRejectedValue(new Error("Network error"));
+  it("ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar", async () => {
+    const { updateById } = renderDetail();
+    await loaded();
 
-    mockAdminClient.mockReturnValue({
-      organizations: {
-        findOne: vi.fn().mockResolvedValue(mockOrg),
-        updateById,
-      },
-    });
-
-    mockUseFetch.mockImplementation((fetcher) => {
-      fetcher().then(() => {});
-    });
-
-    render(<DetailOrganization />);
-
-    await waitFor(() => {
-      expect(screen.getByTestId("save")).toBeInTheDocument();
-    });
-
-    fireEvent.click(screen.getByTestId("save"));
-
-    await waitFor(() => {
-      expect(screen.getByText(/organizationSaveError/i)).toBeInTheDocument();
-    });
+    const save = screen.getByRole("button", { name: "save" });
+    expect(save).toBeDisabled();
+    fireEvent.click(save);
+    expect(updateById).not.toHaveBeenCalled();
   });
+
+  it("ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -> deshabilitada)", async () => {
+    const { updateById } = renderDetail();
+    await loaded();
+
+    const toggle = screen.getByRole("checkbox", { name: "enabled" });
+    expect(toggle).toBeChecked();
+    fireEvent.click(toggle);
+    fireEvent.click(await screen.findByRole("button", { name: "disable" }));
+
+    await waitFor(() => expect(updateById).toHaveBeenCalledTimes(1));
+    expect(updateById).toHaveBeenCalledWith(
+      { id: ORG_ID },
+      expect.objectContaining({ id: ORG_ID, name: "Acme", enabled: false }),
+    );
+    await waitFor(() =>
+      expect(alerts.addAlert).toHaveBeenCalledWith("organizationSaveSuccess"),
+    );
+  });
+
+  it("ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada", async () => {
+    const { updateById } = renderDetail();
+    await loaded();
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "enabled" }));
+    fireEvent.click(await screen.findByRole("button", { name: "cancel" }));
+
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: "disable" })).toBeNull(),
+    );
+    expect(updateById).not.toHaveBeenCalled();
+    expect(screen.getByRole("checkbox", { name: "enabled" })).toBeChecked();
+  });
+
+  // Tabla de decisión: la pestaña de eventos se muestra solo si
+  // realmRepresentation.adminEventsEnabled && hasAccess("view-events"). Las demás, siempre.
+  const ALWAYS = [
+    "settings",
+    "domains",
+    "attributes",
+    "members",
+    "groups",
+    "identityProviders",
+  ];
+  it.each([
+    ["DT-6.1", true, ["view-events"], [...ALWAYS, "adminEvents"]],
+    ["DT-6.2", true, [], ALWAYS],
+    ["DT-6.3", false, ["view-events"], ALWAYS],
+    ["DT-6.4", false, [], ALWAYS],
+  ])(
+    "%s eventos de admin habilitados=%s y permisos=%j: pestañas visibles %j",
+    async (_id, adminEventsEnabled, granted, expectedTabs) => {
+      renderDetail({ adminEventsEnabled, granted });
+      await loaded();
+
+      expect(tabNames()).toEqual(expectedTabs);
+    },
+  );
 });

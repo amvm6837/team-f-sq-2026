@@ -1,0 +1,28 @@
+=== FX-11 · 2026-11-30T21:25:24-05:00
+Componente:    OrganizationMemberValidator
+Cambio:        Todo miembro se trata como gestionado: 'else if (organization.isManaged(user))' -> 'else if (true)' (linea 108)
+Deben fallar:  DT-3.4
+Tier/runner:   logica
+
+--- APLICACIÓN
+parche aplicado: 1 reemplazo(s) en D:/PERSONAL/UN/Diplomado Arquitectura/Calidad de Software/Entregable/team-f-sq-2026/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+--- a/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+@@ -107,3 +107,3 @@ public class OrganizationMemberValidator extends AbstractSimpleValidator impleme
+             }
+-        } else if (organization.isManaged(user)) {
++        } else if (true) {
+             Set<String> expectedDomains = resolveExpectedDomainsForManagedUser(organization, context, user);
+
+--- EJECUCIÓN: runner nuevo · pwsh run-tests.ps1 -Tier logica
+=== Tier logica : FAIL  (24 PASS, 1 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL DT-3.4 miembro no gestionado (unmanaged): 0 errores y no se buscan sus IdP home
+=== RESUMEN GLOBAL: FAIL - 25 veredictos: 24 PASS, 1 FAIL, 0 ERROR - tiers: logica=FAIL - exit 1
+# exit code del runner: 1  (83 s) · corrida: 20261130-212524
+
+--- VEREDICTO
+Rojo observado (FAIL o ERROR): DT-3.4
+VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+
+--- REVERSIÓN (2026-11-30T21:26:47-05:00)
+producción: keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java idéntico a HEAD

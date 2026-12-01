@@ -1,0 +1,79 @@
+# Delivery 1 - Equipo F - corrida 20261130-194609 - tiers: datos, logica, api, ui
+
+=== Tier datos : ERROR  (0 PASS, 0 FAIL, 2 ERROR; exit del servicio = 1)
+ERROR SIN-ID suite: psql: error: could not translate host name "kc-db" to address: Try again
+ERROR SIN-ID suite: psql: error: could not translate host name "kc-db" to address: Try again
+
+=== Tier logica : PASS  (24 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+PASS BV-3.1 email vacío "" (longitud 0): exactamente 1 error 'Email not set'
+PASS BV-3.2 email de solo espacios "   ": exactamente 1 error 'Email not set'
+PASS BV-3.3 lista de valores vacía (List.of()): 0 errores, doValidate no se ejecuta [caracterización]
+PASS DT-3.1 org no resuelta: 0 errores y el validador de email no se invoca
+PASS DT-3.2 usuario no miembro y contexto distinto de IDP_REVIEW: 0 errores
+PASS DT-3.3 inputHint distinto de 'email': 0 errores aunque el valor sea un email de otro dominio
+PASS DT-3.4 miembro no gestionado (unmanaged): 0 errores y no se buscan sus IdP home
+PASS DT-3.5 miembro gestionado sin IdP home: 0 errores
+PASS DT-3.6 gestionado, dominio del email vinculado a su IdP home: 0 errores
+PASS DT-3.7 gestionado, dominio de la org pero de OTRO IdP: exactamente 1 error de dominio
+PASS DT-3.8 IDP_REVIEW sin contexto de broker en la sesión: 0 errores
+PASS DT-3.9 IDP_REVIEW con un IdP no vinculado a la org: 0 errores
+PASS DT-3.10 IDP_REVIEW, IdP vinculado y dominio coincide: 0 errores
+PASS DT-3.11 IDP_REVIEW, IdP vinculado y dominio no coincide (usuario aún no miembro): 1 error de dominio
+PASS DT-3.12 gestionado, dominio ajeno a la org: exactamente 1 error de dominio
+PASS DT-3.13 gestionado, IdP home sin dominios vinculados: 0 errores (sin dominios no hay restricción)
+PASS DT-3.14 IDP_REVIEW, IdP vinculado pero sin dominios para ese IdP: 0 errores
+PASS DT-3.15 usuario null (registro), org resuelta, dominio ajeno: 0 errores (no se valida dominio)
+PASS DT-3.16 gestionado, email en un dominio de la org SIN IdP: 1 error de dominio [caracterización; ver hallazgo]
+PASS EP-3.1 email null: exactamente 1 error 'Email not set'
+PASS EP-3.2 feature ORGANIZATION deshabilitada: isSupported es false
+PASS EP-3.3 feature ORGANIZATION habilitada: isSupported es true
+PASS EP-3.4 usuario null (registro), org resuelta, email en blanco: 1 error 'Email not set'
+PASS EX-3.1 formato inválido: 0 errores del validador de organización; solo el del validador de email
+
+=== Tier api : PASS  (32 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+PASS BV-5.1 get(orgId) con orgId en blanco [null]: 400 'Id cannot be null.'
+PASS BV-5.2 get(orgId) con orgId en blanco []: 400 'Id cannot be null.'
+PASS BV-5.3 get(orgId) con orgId en blanco [   ]: 400 'Id cannot be null.'
+PASS BV-5.4 create con redirectUrl válida u omitida [null]: 201
+PASS BV-5.5 create con redirectUrl válida u omitida []: 201
+PASS BV-5.6 create con redirectUrl válida u omitida [http://acme.example]: 201
+PASS BV-5.7 create con redirectUrl válida u omitida [https://acme.example/home?x=1]: 201
+PASS BV-5.8 create con redirectUrl inválida [ftp://acme.example]: 400 'Organization redirect URL is not valid.'
+PASS BV-5.9 create con redirectUrl inválida [acme.example/home]: 400 'Organization redirect URL is not valid.'
+PASS BV-5.10 create con redirectUrl inválida [http://acme example]: 400 'Organization redirect URL is not valid.'
+PASS DT-4.1 get() devuelve la representación completa de la org y NO evalúa permisos [precondición: OrganizationsResource.get]
+PASS DT-4.2 delete() sin permiso de administrar: 403, no se elimina y no hay evento
+PASS DT-4.3 delete() con permiso y el proveedor elimina: 204, remove una vez y evento DELETE
+PASS DT-4.4 delete() con permiso y el proveedor NO elimina: 400 'organization couldn't be deleted' y sin evento
+PASS DT-4.5 update() sin permiso de administrar: 403, no consulta duplicados, no modifica y sin evento
+PASS DT-4.6 update() renombra a un nombre que ya existe: 409 'A organization with the same name already exists.' sin modificar
+PASS DT-4.7 update() renombra a un nombre libre: consulta duplicado exacto, 204 y evento UPDATE
+PASS DT-4.8 update() sin cambiar el nombre: no consulta duplicados, 204 y evento UPDATE
+PASS DT-5.1 get(orgId) inexistente y el llamador puede consultar: 404 'Organization not found.'
+PASS DT-5.2 get(orgId) inexistente y el llamador NO puede consultar: 403 (no revela si existe)
+PASS DT-5.3 get(orgId) existente sin permiso de ver: 403 y la org no se fija en el contexto
+PASS DT-5.4 get(orgId) existente con permiso de ver: fija la org en el contexto y devuelve el recurso de ESA org
+PASS DT-5.5 create sin permiso de administrar: 403, no se crea nada y no hay evento
+PASS DT-5.6 create con nombre o alias duplicado (ModelDuplicateException): 409 con el mensaje del proveedor
+PASS DT-5.7 create válido: 201, Location termina en el id nuevo, la rep recibe el id y evento CREATE
+PASS EX-4.1 update() con redirectUrl inválida: 400 'Organization redirect URL is not valid.' sin modificar ni evento
+PASS EX-4.2 update() con datos que el modelo rechaza (ModelValidationException): 400 con el mensaje y sin evento
+PASS EX-4.3 update(null) lanza NullPointerException, no un 400 [caracterización; hallazgo: create() sí valida null]
+PASS EX-5.1 get(orgId) con organizaciones deshabilitadas y permiso de consulta: 404 'Organizations not enabled for this realm.'
+PASS EX-5.2 get(orgId) con organizaciones deshabilitadas y sin permiso de consulta: 403
+PASS EX-5.3 create con representación null: 400 'Organization cannot be null.'
+PASS EX-5.4 create con datos que el modelo rechaza (ModelValidationException): 400 con el mensaje del modelo
+
+=== Tier ui : PASS  (10 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+PASS DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"]
+PASS DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"]
+PASS DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"]
+PASS DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"]
+PASS EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos
+PASS EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito
+PASS EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario
+PASS EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito
+PASS ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original)
+PASS ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar
+
+=== RESUMEN GLOBAL: ERROR - 68 veredictos: 66 PASS, 0 FAIL, 2 ERROR - tiers: datos=ERROR, logica=PASS, api=PASS, ui=PASS - exit 2

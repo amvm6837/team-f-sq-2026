@@ -1,0 +1,31 @@
+=== FX-5 · 2026-11-30T21:17:52-05:00
+Componente:    OrganizationMemberValidator
+Cambio:        Se cambia el mensaje 'Email not set' por 'Email is not set' (linea 90)
+Deben fallar:  EP-3.1 BV-3.1 BV-3.2 EP-3.4
+Tier/runner:   logica
+
+--- APLICACIÓN
+parche aplicado: 1 reemplazo(s) en D:/PERSONAL/UN/Diplomado Arquitectura/Calidad de Software/Entregable/team-f-sq-2026/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+--- a/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+@@ -89,3 +89,3 @@ public class OrganizationMemberValidator extends AbstractSimpleValidator impleme
+         if (StringUtil.isBlank(email)) {
+-            context.addError(new ValidationError(ID, inputHint, "Email not set"));
++            context.addError(new ValidationError(ID, inputHint, "Email is not set"));
+             return;
+
+--- EJECUCIÓN: runner nuevo · pwsh run-tests.ps1 -Tier logica
+=== Tier logica : FAIL  (21 PASS, 4 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL BV-3.1 email vacío "" (longitud 0): exactamente 1 error 'Email not set'
+FAIL BV-3.2 email de solo espacios "   ": exactamente 1 error 'Email not set'
+FAIL EP-3.1 email null: exactamente 1 error 'Email not set'
+FAIL EP-3.4 usuario null (registro), org resuelta, email en blanco: 1 error 'Email not set'
+=== RESUMEN GLOBAL: FAIL - 25 veredictos: 21 PASS, 4 FAIL, 0 ERROR - tiers: logica=FAIL - exit 1
+# exit code del runner: 1  (84 s) · corrida: 20261130-211752
+
+--- VEREDICTO
+Rojo observado (FAIL o ERROR): BV-3.1 BV-3.2 EP-3.1 EP-3.4
+VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+
+--- REVERSIÓN (2026-11-30T21:19:16-05:00)
+producción: keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java idéntico a HEAD

@@ -1,0 +1,99 @@
+ Container team-f-delivery1-java-tests-run-40923a11e0ea Creating 
+ Container team-f-delivery1-java-tests-run-40923a11e0ea Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.keycloak:keycloak-services >-------------------
+[INFO] Building Keycloak REST Services 999.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-services ---
+[INFO] Copying 112 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-services ---
+[INFO] Compiling 2 source files with javac [debug release 17] to target/classes
+[WARNING] The following options were not recognized by any processor: '[generatedTranslationFilesPath]'
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java: /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java uses or overrides a deprecated API.
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-services ---
+[INFO] Copying 20 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-services ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-services ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.keycloak.organization.admin.resource.OrganizationResourceTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.8/byte-buddy-agent-1.18.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[ERROR] Tests run: 12, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 5.415 s <<< FAILURE! -- in org.keycloak.organization.admin.resource.OrganizationResourceTest
+[ERROR] org.keycloak.organization.admin.resource.OrganizationResourceTest.deleteSuccess -- Time elapsed: 0.126 s <<< FAILURE!
+Wanted but not invoked:
+organizationPermissionEvaluator.requireManage(
+    Mock for OrganizationModel, hashCode: 1076580225
+);
+-> at org.keycloak.organization.admin.resource.OrganizationResourceTest.deleteSuccess(OrganizationResourceTest.java:92)
+Actually, there were zero interactions with this mock.
+
+	at org.keycloak.organization.admin.resource.OrganizationResourceTest.deleteSuccess(OrganizationResourceTest.java:92)
+
+[ERROR] org.keycloak.organization.admin.resource.OrganizationResourceTest.deleteWithoutManagePermission -- Time elapsed: 0.022 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <jakarta.ws.rs.ForbiddenException> but was: <org.keycloak.services.ErrorResponseException>
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3234)
+	at org.keycloak.organization.admin.resource.OrganizationResourceTestSupport.assertForbidden(OrganizationResourceTestSupport.java:115)
+	at org.keycloak.organization.admin.resource.OrganizationResourceTest.deleteWithoutManagePermission(OrganizationResourceTest.java:79)
+Caused by: org.keycloak.services.ErrorResponseException
+	at org.keycloak.services.ErrorResponse.error(ErrorResponse.java:50)
+	at org.keycloak.services.ErrorResponse.error(ErrorResponse.java:43)
+	at org.keycloak.organization.admin.resource.OrganizationResource.delete(OrganizationResource.java:105)
+	at org.keycloak.organization.admin.resource.OrganizationResourceTest.lambda$deleteWithoutManagePermission$3(OrganizationResourceTest.java:79)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:54)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	... 3 more
+
+[INFO] Running org.keycloak.organization.admin.resource.OrganizationsResourceTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.295 s -- in org.keycloak.organization.admin.resource.OrganizationsResourceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   OrganizationResourceTest.deleteSuccess:92 
+Wanted but not invoked:
+organizationPermissionEvaluator.requireManage(
+    Mock for OrganizationModel, hashCode: 1076580225
+);
+-> at org.keycloak.organization.admin.resource.OrganizationResourceTest.deleteSuccess(OrganizationResourceTest.java:92)
+Actually, there were zero interactions with this mock.
+
+[ERROR]   OrganizationResourceTest.deleteWithoutManagePermission:79->OrganizationResourceTestSupport.assertForbidden:115 Unexpected exception type thrown, expected: <jakarta.ws.rs.ForbiddenException> but was: <org.keycloak.services.ErrorResponseException>
+[INFO] 
+[ERROR] Tests run: 35, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:24 min
+[INFO] Finished at: 2026-12-01T01:47:26Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project keycloak-services: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/keycloak/services/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[java-tests] 'test' terminó con código 1 en 85 s
+

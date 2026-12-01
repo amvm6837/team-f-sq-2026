@@ -1,0 +1,33 @@
+=== FX-4 · 2026-11-30T21:35:44-05:00
+Componente:    OrganizationMemberValidator
+Cambio:        Se invierte el resultado de la comparacion de dominio en validateEmailDomainMatch (linea 126)
+Deben fallar:  DT-3.6 DT-3.7 DT-3.10 DT-3.11
+Tier/runner:   logica
+
+--- APLICACIÓN
+parche aplicado: 1 reemplazo(s) en D:/PERSONAL/UN/Diplomado Arquitectura/Calidad de Software/Entregable/team-f-sq-2026/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+--- a/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+@@ -125,3 +125,3 @@ public class OrganizationMemberValidator extends AbstractSimpleValidator impleme
+ 
+-            if (expectedDomain.equals(domain)) {
++            if (!expectedDomain.equals(domain)) {
+                 return true;
+
+--- EJECUCIÓN: runner nuevo · pwsh run-tests.ps1 -Tier logica
+=== Tier logica : FAIL  (19 PASS, 6 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL DT-3.6 gestionado, dominio del email vinculado a su IdP home: 0 errores
+FAIL DT-3.7 gestionado, dominio de la org pero de OTRO IdP: exactamente 1 error de dominio
+FAIL DT-3.10 IDP_REVIEW, IdP vinculado y dominio coincide: 0 errores
+FAIL DT-3.11 IDP_REVIEW, IdP vinculado y dominio no coincide (usuario aún no miembro): 1 error de dominio
+FAIL DT-3.12 gestionado, dominio ajeno a la org: exactamente 1 error de dominio
+FAIL DT-3.16 gestionado, email en un dominio de la org SIN IdP: 1 error de dominio [caracterización; ver hallazgo]
+=== RESUMEN GLOBAL: FAIL - 25 veredictos: 19 PASS, 6 FAIL, 0 ERROR - tiers: logica=FAIL - exit 1
+# exit code del runner: 1  (82 s) · corrida: 20261130-213545
+
+--- VEREDICTO
+Rojo observado (FAIL o ERROR): DT-3.10 DT-3.11 DT-3.12 DT-3.16 DT-3.6 DT-3.7
+VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+
+--- REVERSIÓN (2026-11-30T21:37:07-05:00)
+producción: keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java idéntico a HEAD

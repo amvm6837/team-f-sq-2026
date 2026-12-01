@@ -1,0 +1,28 @@
+=== FX-10 · 2026-11-30T21:24:00-05:00
+Componente:    OrganizationMemberValidator
+Cambio:        Se quita la guarda 'organization == null ||' (linea 67): con la org sin resolver ya no se omite la validacion
+Deben fallar:  DT-3.1
+Tier/runner:   logica
+
+--- APLICACIÓN
+parche aplicado: 1 reemplazo(s) en D:/PERSONAL/UN/Diplomado Arquitectura/Calidad de Software/Entregable/team-f-sq-2026/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+--- a/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+@@ -66,3 +66,3 @@ public class OrganizationMemberValidator extends AbstractSimpleValidator impleme
+         // skip validation if we are not able to resolve org, or if user is not a member and the context is not IDP_REVIEW.
+-        if (organization == null || (user != null && !UserProfileContext.IDP_REVIEW.equals(attributeContext.getContext()) && !organization.isMember(user))) {
++        if ((user != null && !UserProfileContext.IDP_REVIEW.equals(attributeContext.getContext()) && !organization.isMember(user))) {
+             return;
+
+--- EJECUCIÓN: runner nuevo · pwsh run-tests.ps1 -Tier logica
+=== Tier logica : ERROR  (24 PASS, 0 FAIL, 1 ERROR; exit del servicio = 1)
+ERROR DT-3.1 org no resuelta: 0 errores y el validador de email no se invoca
+=== RESUMEN GLOBAL: ERROR - 25 veredictos: 24 PASS, 0 FAIL, 1 ERROR - tiers: logica=ERROR - exit 2
+# exit code del runner: 2  (82 s) · corrida: 20261130-212401
+
+--- VEREDICTO
+Rojo observado (FAIL o ERROR): DT-3.1
+VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+
+--- REVERSIÓN (2026-11-30T21:25:23-05:00)
+producción: keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java idéntico a HEAD

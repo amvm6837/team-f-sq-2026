@@ -1,0 +1,72 @@
+# REQ-07 · JaCoCo (después) · docker compose run --rm java-tests test 'OrganizationMemberValidatorTest,OrganizationsResourceTest,OrganizationResourceTest' -Psq-adecuacion  (2026-11-30T20:10:59-05:00)
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.keycloak:keycloak-services >-------------------
+[INFO] Building Keycloak REST Services 999.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (sq-jacoco-agent) @ keycloak-services ---
+[INFO] sqJacocoArgLine set to -javaagent:/root/.m2/repository/org/jacoco/org.jacoco.agent/0.8.16/org.jacoco.agent-0.8.16-runtime.jar=destfile=/workspace/keycloak/services/target/jacoco.exec,includes=org/keycloak/organization/validator/OrganizationMemberValidator*:org/keycloak/organization/admin/resource/OrganizationResource*:org/keycloak/organization/admin/resource/OrganizationsResource*
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-services ---
+[INFO] Copying 112 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-services ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-services ---
+[INFO] Copying 20 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-services ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 149 source files with javac [debug release 17] to target/test-classes
+[WARNING] The following options were not recognized by any processor: '[generatedTranslationFilesPath]'
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/TestAuthenticatedClientSessionModel.java:[26,17] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/TestAuthenticatedClientSessionModel.java:[21,16] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/docker/mapper/TestAuthenticatedClientSessionModel.java:[26,17] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/docker/mapper/TestAuthenticatedClientSessionModel.java:[21,16] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/oidc/OIDCProviderConfigTest.java:[86,45] OIDCProviderConfig(org.keycloak.Config.Scope) in org.keycloak.protocol.oidc.OIDCProviderConfig has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/saml/SamlEncryptionTest.java:[123,27] encryptionKeySize(int) in org.keycloak.saml.BaseSAML2BindingBuilder has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/saml/SamlProtocolTest.java:[1593,21] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/saml/SamlProtocolTest.java:[1588,20] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[INFO] /workspace/keycloak/services/src/test/java/org/keycloak/connections/httpclient/ProxyMappingsTest.java: Some input files use or override a deprecated API.
+[INFO] /workspace/keycloak/services/src/test/java/org/keycloak/connections/httpclient/ProxyMappingsTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /workspace/keycloak/services/src/test/java/org/keycloak/email/freemarker/FreeMarkerEmailTemplateProviderBackgroundDeliveryTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /workspace/keycloak/services/src/test/java/org/keycloak/email/freemarker/FreeMarkerEmailTemplateProviderBackgroundDeliveryTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-services ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.keycloak.organization.admin.resource.OrganizationResourceTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.8/byte-buddy-agent-1.18.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.141 s -- in org.keycloak.organization.admin.resource.OrganizationResourceTest
+[INFO] Running org.keycloak.organization.admin.resource.OrganizationsResourceTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.328 s -- in org.keycloak.organization.admin.resource.OrganizationsResourceTest
+[INFO] Running org.keycloak.organization.validator.OrganizationMemberValidatorTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.476 s -- in org.keycloak.organization.validator.OrganizationMemberValidatorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 60, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (sq-jacoco-report) @ keycloak-services ---
+[INFO] Loading execution data file /workspace/keycloak/services/target/jacoco.exec
+[INFO] Analyzed bundle 'Keycloak REST Services' with 3 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:33 min
+[INFO] Finished at: 2026-12-01T01:13:35Z
+[INFO] ------------------------------------------------------------------------
+[java-tests] 'test' terminó con código 0 en 155 s
+# exit code: 0

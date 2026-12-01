@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="12" failures="1" errors="0" time="2.277453152">
+    <testsuite name="src/organizations/DetailOrganization.test.tsx" timestamp="2026-12-01T02:22:30.357Z" hostname="7d54bd7bb731" tests="12" failures="1" errors="0" skipped="0" time="2.277453152">
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos" time="0.232679568">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; EX-6.1 la org no existe: el usuario ve el error &apos;notFound&apos; en lugar del formulario" time="0.04827012">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito" time="0.152102317">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; EX-6.2 guardar falla: addError(&apos;organizationSaveError&apos;, error) y ninguna alerta de éxito" time="1.105293683">
+            <failure message="expected &quot;vi.fn()&quot; to be called with arguments: [ &apos;organizationSaveError&apos;, …(1) ][90m
+
+Number of calls: [1m0[22m
+[39m
+
+Ignored nodes: comments, script, style
+[36m&lt;html&gt;[39m
+  [36m&lt;head /&gt;[39m
+  [36m&lt;body&gt;[39m
+    [36m&lt;div&gt;[39m
+      [36m&lt;section[39m
+        [33mclass[39m=[32m&quot;pf-v5-c-page__main-section pf-m-light pf-v5-u-p-0&quot;[39m
+      [36m&gt;[39m
+        [36m&lt;section[39m
+          [33mclass[39m=[32m&quot;pf-v5-c-page__main-section pf-m-light&quot;[39m
+        [36m&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;pf-v5-l-level pf-m-gutter&quot;[39m
+          [36m&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;div[39m
+                [33mclass[39m=[32m&quot;pf-v5-l-level&quot;[39m
+              [36m&gt;[39m
+                [36m&lt;div&gt;[39m
+                  [36m&lt;div[39m
+                    [33mclass[39m=[32m&quot;pf-v5-c-content pf-v5-u-mr-sm&quot;[39m
+                  [36m&gt;[39m
+                    [36m&lt;h1[39m
+                      [33mclass[39m=[32m&quot;&quot;[39m
+                      [33mdata-ouia-component-id[39m=[32m&quot;OUIA-Generated-Text-7&quot;[39m
+                      [33mdata-ouia-component-type[39m=[32m&quot;PF5/Text&quot;[39m
+                      [33mdata-ouia-safe[39m=[32m&quot;true&quot;[39m
+                      [33mdata-pf-content[39m=[32m&quot;true&quot;[39m
+                      [33mdata-testid[39m=[32m&quot;view-header&quot;[39m
+                    [36m&gt;[39m
+                      [0mAcme[0m
+                    [36m&lt;/h1&gt;[39m
+                  [36m&lt;/div&gt;[39m
+                [36m&lt;/div&gt;[39m
+              [36m&lt;/div&gt;[39m
+            [36m&lt;/div&gt;[39m
+            [36m&lt;div&gt;[39m
+              [36m&lt;div[39m
+                [33mclass[39m=[32m&quot;pf-v5-c-toolbar pf-v5-u-p-0&quot;[39m
+                [33mdata-ouia-component-id[39m=[32m&quot;OUIA-Generated-Toolbar-4&quot;[39m
+                [33mdata-ouia-component-type[39m=[32m&quot;PF5/Toolbar&quot;[39m
+                [33mdata-ouia-safe[39m=[32m&quot;true&quot;[39m
+                [33mid[39m=[32m&quot;pf-random-id-15&quot;[39m
+              [36m&gt;[39m
+                [36m&lt;div[39m
+                  [33mclass[39m=[32m&quot;pf-v5-c-toolbar__content&quot;[39m
+                [36m&gt;[39m
+                  [36m&lt;div[39m
+                    [33mclass[39m=[32m&quot;pf-v5-c-toolbar__content-section&quot;[39m
+                  [36m&gt;[39m
+                    [36m&lt;div[39m
+                      [33mclass[39m=[32m&quot;pf-v5-c-toolbar__item pf-m-align-self-center&quot;[39m
+                    [36m&gt;[39m
+                      [36m&lt;label[39m
+                        [33mclass[39m=[32m&quot;pf-v5-c-switch pf-v5-u-mr-lg&quot;[39m
+                        [33mdata-ouia-component-id[39m=[32m&quot;OUIA-Generated-Switch-4&quot;[39m
+                        [33mdata-ouia-component-type[39m=[32m&quot;PF5/Switch&quot;[39m
+                        [33mdata-ouia-safe[39m=[32m&quot;true&quot;[39m
+                        [33mfor[39m=[32m&quot;-switch&quot;[39m
+                      [36m&gt;[39m
+                        [36m&lt;input[39m
+                          [33maria-label[39m=[32m&quot;enabled&quot;[39m
+                          [33mchecked[39m=[32m&quot;&quot;[39m
+                          [33mclass[39m=[32m&quot;pf-v5-c-switch__input&quot;[39m
+                          [33mdata-testid[39m=[32m&quot;Acme-switch&quot;[39m
+                          [33mid[39m=[32m&quot;-switch&quot;[39m
+                          [33mtype[39m=[32m&quot;checkbox&quot;[39m
+                        [36m/&gt;[39m
+                        [36m&lt;span[39m
+                          [33mclass[39m=[32m&quot;pf-v5-c-switch__toggle&quot;[39m
+                        [36m/&gt;[39m
+                        [36m&lt;span[39m
+                          [33maria-hidden[39m=[32m&quot;true&quot;[39m
+                          [33mclass[39m=[32m&quot;pf-v5-c-switch__label pf-m-on&quot;[39m
+                        [36m&gt;[39m
+                          [0menabled[0m
+                        [36m&lt;/span&gt;[39m
+                        [36m&lt;span[39m
+                          [33maria-hidden[39m=[32m&quot;true&quot;[39m
+                          [33mclass[39m=[32m&quot;pf-v5-c-switch__label pf-m-off&quot;[39m
+                        [36m&gt;[39m
+                          [0mdisabled[0m
+                        [36m&lt;/span&gt;[39m
+                      [36m&lt;/label&gt;[39m
+                    [36m&lt;/div&gt;[39m
+                    [36m&lt;div[39m
+                      [33mclass[39m=[32m&quot;pf-v5-c-toolbar__item&quot;[39m
+                    [36m&gt;[39m
+                      [36m&lt;button[39m
+                        [33maria-expanded[39m=[32m&quot;false&quot;[39m
+                        [33mclass[39m=[32m&quot;pf-v5-c-menu-toggle&quot;[39m
+                        [33mdata-ouia-component-id[39m=[32m&quot;OUIA-Generated-MenuToggle-4&quot;[39m
+                        [33mdata-ouia-component-type[39m=[32m&quot;PF5/MenuToggle&quot;[39m
+                        [33mdata-ouia-safe[39m=[32m&quot;true&quot;[39m
+                        [33mdata-testid[39m=[32m&quot;action-dropdown&quot;[39m
+                        [33mtype[39m=[32m&quot;button&quot;[39m
+                      [36m&gt;[39m
+                        [36m&lt;span[39m
+                          [33mclass[39m=[32m&quot;pf-v5-c-menu-toggle__text&quot;[39m
+                        [36m&gt;[39m
+                          [0maction[0m
+                        [36m&lt;/span&gt;[39m
+                        [36m&lt;span[39m
+                          [33mclass[39m=[32m&quot;pf-v5-c-menu-toggle__controls&quot;[39m
+                        [36m&gt;[39m
+                          [36m&lt;span[39m
+                            [33mclass[39m=[32m&quot;pf-v5-c-menu-toggle__toggle-icon&quot;[39m
+                          [36m&gt;[39m
+                            [36m&lt;svg[39m
+                              [33maria-hidden[39m=[32m&quot;true&quot;[39m
+                              [33mclass[39m=[32m&quot;pf-v5-svg&quot;[39m
+                              [33mfill[39m=[32m&quot;currentColor&quot;[39m
+                              [33mheight[39m=[32m&quot;1em&quot;[39m
+                              [33mrole[39m=[32m&quot;img&quot;[39m
+                              [33mviewBox[39m=[32m&quot;0 0 320 512&quot;[39m
+                              [33mwidth[39m=[32m&quot;1em&quot;[39m
+                            [36m&gt;[39m
+                              [36m&lt;path[39m
+                                [33md[39m=[32m&quot;M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z&quot;[39m
+                              [36m/&gt;[39m
+                            [36m&lt;/svg&gt;[39m
+                          [36m&lt;/span&gt;[39m
+                        [36m&lt;/span&gt;[39m
+                      [36m&lt;/button&gt;[39m
+                    [36m&lt;/div&gt;[39m
+                  [36m&lt;/div&gt;[39m
+                [36m&lt;/div&gt;[39m
+                [36m&lt;div[39m
+                  [33mclass[39m=[32m&quot;pf-v5-c-toolbar__content pf-m-hidden&quot;[39m
+                  [33mhidden[39m=[32m&quot;&quot;[39m
+                [36m&gt;[39m
+                  [36m&lt;div[39m
+                    [33mclass[39m=[32m&quot;pf-v5-c-toolbar__group&quot;[39m
+                  [36m/&gt;[39m
+                [36m&lt;/div&gt;[39m
+              [36m&lt;/div&gt;[39m
+            [36m&lt;/div&gt;[39m
+          [36m&lt;/div&gt;[39m
+          [36m&lt;div[39m
+            [33mclass[39m=[32m&quot;pf-v5-c-content&quot;[39m
+    ..." type="AssertionError">
+AssertionError: expected &quot;vi.fn()&quot; to be called with arguments: [ &apos;organizationSaveError&apos;, …(1) ]
+
+Number of calls: 0
+
+
+Ignored nodes: comments, script, style
+&lt;html&gt;
+  &lt;head /&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;section
+        class=&quot;pf-v5-c-page__main-section pf-m-light pf-v5-u-p-0&quot;
+      &gt;
+        &lt;section
+          class=&quot;pf-v5-c-page__main-section pf-m-light&quot;
+        &gt;
+          &lt;div
+            class=&quot;pf-v5-l-level pf-m-gutter&quot;
+          &gt;
+            &lt;div&gt;
+              &lt;div
+                class=&quot;pf-v5-l-level&quot;
+              &gt;
+                &lt;div&gt;
+                  &lt;div
+                    class=&quot;pf-v5-c-content pf-v5-u-mr-sm&quot;
+                  &gt;
+                    &lt;h1
+                      class=&quot;&quot;
+                      data-ouia-component-id=&quot;OUIA-Generated-Text-7&quot;
+                      data-ouia-component-type=&quot;PF5/Text&quot;
+                      data-ouia-safe=&quot;true&quot;
+                      data-pf-content=&quot;true&quot;
+                      data-testid=&quot;view-header&quot;
+                    &gt;
+                      Acme
+                    &lt;/h1&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;div
+                class=&quot;pf-v5-c-toolbar pf-v5-u-p-0&quot;
+                data-ouia-component-id=&quot;OUIA-Generated-Toolbar-4&quot;
+                data-ouia-component-type=&quot;PF5/Toolbar&quot;
+                data-ouia-safe=&quot;true&quot;
+                id=&quot;pf-random-id-15&quot;
+              &gt;
+                &lt;div
+                  class=&quot;pf-v5-c-toolbar__content&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;pf-v5-c-toolbar__content-section&quot;
+                  &gt;
+                    &lt;div
+                      class=&quot;pf-v5-c-toolbar__item pf-m-align-self-center&quot;
+                    &gt;
+                      &lt;label
+                        class=&quot;pf-v5-c-switch pf-v5-u-mr-lg&quot;
+                        data-ouia-component-id=&quot;OUIA-Generated-Switch-4&quot;
+                        data-ouia-component-type=&quot;PF5/Switch&quot;
+                        data-ouia-safe=&quot;true&quot;
+                        for=&quot;-switch&quot;
+                      &gt;
+                        &lt;input
+                          aria-label=&quot;enabled&quot;
+                          checked=&quot;&quot;
+                          class=&quot;pf-v5-c-switch__input&quot;
+                          data-testid=&quot;Acme-switch&quot;
+                          id=&quot;-switch&quot;
+                          type=&quot;checkbox&quot;
+                        /&gt;
+                        &lt;span
+                          class=&quot;pf-v5-c-switch__toggle&quot;
+                        /&gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                          class=&quot;pf-v5-c-switch__label pf-m-on&quot;
+                        &gt;
+                          enabled
+                        &lt;/span&gt;
+                        &lt;span
+                          aria-hidden=&quot;true&quot;
+                          class=&quot;pf-v5-c-switch__label pf-m-off&quot;
+                        &gt;
+                          disabled
+                        &lt;/span&gt;
+                      &lt;/label&gt;
+                    &lt;/div&gt;
+                    &lt;div
+                      class=&quot;pf-v5-c-toolbar__item&quot;
+                    &gt;
+                      &lt;button
+                        aria-expanded=&quot;false&quot;
+                        class=&quot;pf-v5-c-menu-toggle&quot;
+                        data-ouia-component-id=&quot;OUIA-Generated-MenuToggle-4&quot;
+                        data-ouia-component-type=&quot;PF5/MenuToggle&quot;
+                        data-ouia-safe=&quot;true&quot;
+                        data-testid=&quot;action-dropdown&quot;
+                        type=&quot;button&quot;
+                      &gt;
+                        &lt;span
+                          class=&quot;pf-v5-c-menu-toggle__text&quot;
+                        &gt;
+                          action
+                        &lt;/span&gt;
+                        &lt;span
+                          class=&quot;pf-v5-c-menu-toggle__controls&quot;
+                        &gt;
+                          &lt;span
+                            class=&quot;pf-v5-c-menu-toggle__toggle-icon&quot;
+                          &gt;
+                            &lt;svg
+                              aria-hidden=&quot;true&quot;
+                              class=&quot;pf-v5-svg&quot;
+                              fill=&quot;currentColor&quot;
+                              height=&quot;1em&quot;
+                              role=&quot;img&quot;
+                              viewBox=&quot;0 0 320 512&quot;
+                              width=&quot;1em&quot;
+                            &gt;
+                              &lt;path
+                                d=&quot;M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z&quot;
+                              /&gt;
+                            &lt;/svg&gt;
+                          &lt;/span&gt;
+                        &lt;/span&gt;
+                      &lt;/button&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div
+                  class=&quot;pf-v5-c-toolbar__content pf-m-hidden&quot;
+                  hidden=&quot;&quot;
+                &gt;
+                  &lt;div
+                    class=&quot;pf-v5-c-toolbar__group&quot;
+                  /&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div
+            class=&quot;pf-v5-c-content&quot;
+    ...
+ ❯ src/organizations/DetailOrganization.test.tsx:223:31
+ ❯ runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+            </failure>
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -&gt; original)" time="0.161046361">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar" time="0.069149181">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -&gt; deshabilitada)" time="0.101749114">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada" time="0.114904845">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; DT-6.1 eventos de admin habilitados=true y permisos=[&quot;view-events&quot;]: pestañas visibles [&quot;settings&quot;,&quot;domains&quot;,&quot;attributes&quot;,&quot;members&quot;,&quot;groups&quot;,&quot;identityProviders&quot;,&quot;adminEvents&quot;]" time="0.084311717">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles [&quot;settings&quot;,&quot;domains&quot;,&quot;attributes&quot;,&quot;members&quot;,&quot;groups&quot;,&quot;identityProviders&quot;]" time="0.070754444">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; DT-6.3 eventos de admin habilitados=false y permisos=[&quot;view-events&quot;]: pestañas visibles [&quot;settings&quot;,&quot;domains&quot;,&quot;attributes&quot;,&quot;members&quot;,&quot;groups&quot;,&quot;identityProviders&quot;]" time="0.067863573">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles [&quot;settings&quot;,&quot;domains&quot;,&quot;attributes&quot;,&quot;members&quot;,&quot;groups&quot;,&quot;identityProviders&quot;]" time="0.067633043">
+        </testcase>
+    </testsuite>
+</testsuites>

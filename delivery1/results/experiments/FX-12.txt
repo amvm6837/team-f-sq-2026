@@ -1,0 +1,37 @@
+=== FX-12 · 2026-11-30T21:26:47-05:00
+Componente:    OrganizationMemberValidator
+Cambio:        Se quita 'expectedDomains.isEmpty() ||' en las dos ramas (lineas 105 y 110): sin dominios esperados ahora hay error
+Deben fallar:  DT-3.5 DT-3.13 DT-3.14 DT-3.8 DT-3.9
+Tier/runner:   logica
+
+--- APLICACIÓN
+parche aplicado: 2 reemplazo(s) en D:/PERSONAL/UN/Diplomado Arquitectura/Calidad de Software/Entregable/team-f-sq-2026/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+--- a/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+@@ -104,3 +104,3 @@ public class OrganizationMemberValidator extends AbstractSimpleValidator impleme
+             Set<String> expectedDomains = resolveExpectedDomainsWhenReviewingFederatedUserProfile(organization, attributeContext);
+-            if (expectedDomains.isEmpty() || validateEmailDomainMatch(emailDomain, organization, expectedDomains)) {
++            if (validateEmailDomainMatch(emailDomain, organization, expectedDomains)) {
+                 return;
+@@ -109,3 +109,3 @@ public class OrganizationMemberValidator extends AbstractSimpleValidator impleme
+             Set<String> expectedDomains = resolveExpectedDomainsForManagedUser(organization, context, user);
+-            if (expectedDomains.isEmpty() || validateEmailDomainMatch(emailDomain, organization, expectedDomains)) {
++            if (validateEmailDomainMatch(emailDomain, organization, expectedDomains)) {
+                 return;
+
+--- EJECUCIÓN: runner nuevo · pwsh run-tests.ps1 -Tier logica
+=== Tier logica : FAIL  (20 PASS, 5 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL DT-3.5 miembro gestionado sin IdP home: 0 errores
+FAIL DT-3.8 IDP_REVIEW sin contexto de broker en la sesión: 0 errores
+FAIL DT-3.9 IDP_REVIEW con un IdP no vinculado a la org: 0 errores
+FAIL DT-3.13 gestionado, IdP home sin dominios vinculados: 0 errores (sin dominios no hay restricción)
+FAIL DT-3.14 IDP_REVIEW, IdP vinculado pero sin dominios para ese IdP: 0 errores
+=== RESUMEN GLOBAL: FAIL - 25 veredictos: 20 PASS, 5 FAIL, 0 ERROR - tiers: logica=FAIL - exit 1
+# exit code del runner: 1  (82 s) · corrida: 20261130-212647
+
+--- VEREDICTO
+Rojo observado (FAIL o ERROR): DT-3.13 DT-3.14 DT-3.5 DT-3.8 DT-3.9
+VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+
+--- REVERSIÓN (2026-11-30T21:28:10-05:00)
+producción: keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java idéntico a HEAD

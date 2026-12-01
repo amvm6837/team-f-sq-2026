@@ -256,6 +256,21 @@
             <artifactId>hamcrest</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- Equipo F (SQ 2026-II, REQ-01): cambio de build, NO de producción. Mockito para dobles de prueba
+             (incl. mockStatic, soportado por el mock maker inline por defecto de Mockito 5). Versión fijada igual
+             a la que gestiona el BOM de Quarkus de esta copia (mockito 5.21.0 / byte-buddy 1.18.8). -->
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>5.21.0</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <version>5.21.0</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>com.icegreen</groupId>
             <artifactId>greenmail</artifactId>
@@ -336,7 +351,13 @@
                     <systemPropertyVariables>
                         <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
                     </systemPropertyVariables>
-                </configuration>
+                    <!-- Equipo F (SQ 2026-II, REQ-03/04): configuración de reportes de test, NO de producción.
+                         Los reportes XML usan el @DisplayName (que empieza con el ID del caso) en vez
+                         del nombre del método, para tener un veredicto por caso trazable al diseño. -->
+                    <statelessTestsetReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5Xml30StatelessReporter">
+                        <usePhrasedTestCaseClassName>true</usePhrasedTestCaseClassName>
+                        <usePhrasedTestCaseMethodName>true</usePhrasedTestCaseMethodName>
+                    </statelessTestsetReporter>                </configuration>
             </plugin>
         </plugins>
     </build>
@@ -520,6 +541,107 @@
                                 </configuration>
                             </execution>
                         </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- Equipo F (SQ 2026-II, REQ-07): adecuación MEDIDA de los componentes bajo prueba.
+             Solo herramientas de TEST; no cambia código de producción. Inactivo salvo con -Psq-adecuacion.
+               Cobertura: mvn -pl services -Psq-adecuacion test -Dtest=<tests>          -> target/site/jacoco/
+               Mutación:  mvn -pl services -Psq-adecuacion test-compile
+                              org.pitest:pitest-maven:mutationCoverage                  -> target/pit-reports/
+             El argLine del surefire padre no incluye @{argLine}; por eso aquí se antepone el agente de JaCoCo. -->
+        <profile>
+            <id>sq-adecuacion</id>
+            <properties>
+                <sq.jacoco.version>0.8.16</sq.jacoco.version>
+                <sq.pitest.version>1.30.2</sq.pitest.version>
+                <sq.pitest.junit5.version>1.2.3</sq.pitest.junit5.version>
+                <sq.junit.platform.version>6.1.3</sq.junit.platform.version>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.jacoco</groupId>
+                        <artifactId>jacoco-maven-plugin</artifactId>
+                        <version>${sq.jacoco.version}</version>
+                        <configuration>
+                            <includes>
+                                <include>org/keycloak/organization/validator/OrganizationMemberValidator*</include>
+                                <include>org/keycloak/organization/admin/resource/OrganizationResource*</include>
+                                <include>org/keycloak/organization/admin/resource/OrganizationsResource*</include>
+                            </includes>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>sq-jacoco-agent</id>
+                                <goals>
+                                    <goal>prepare-agent</goal>
+                                </goals>
+                                <configuration>
+                                    <propertyName>sqJacocoArgLine</propertyName>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>sq-jacoco-report</id>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>report</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <argLine>@{sqJacocoArgLine} -Djava.awt.headless=true ${surefire.memory.settings} ${surefire.system.args} -Duser.language=en -Duser.region=US -XX:+ExitOnOutOfMemoryError -XX:+HeapDumpOnOutOfMemoryError</argLine>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-maven</artifactId>
+                        <version>${sq.pitest.version}</version>
+                        <dependencies>
+                            <dependency>
+                                <groupId>org.pitest</groupId>
+                                <artifactId>pitest-junit5-plugin</artifactId>
+                                <version>${sq.pitest.junit5.version}</version>
+                            </dependency>
+                            <dependency>
+                                <groupId>org.junit.platform</groupId>
+                                <artifactId>junit-platform-launcher</artifactId>
+                                <version>${sq.junit.platform.version}</version>
+                            </dependency>
+                        </dependencies>
+                        <configuration>
+                            <targetClasses>
+                                <param>org.keycloak.organization.validator.OrganizationMemberValidator</param>
+                                <param>org.keycloak.organization.admin.resource.OrganizationResource</param>
+                                <param>org.keycloak.organization.admin.resource.OrganizationsResource</param>
+                            </targetClasses>
+                            <targetTests>
+                                <param>org.keycloak.organization.validator.OrganizationMemberValidatorTest</param>
+                                <param>org.keycloak.organization.admin.resource.OrganizationResourceTest</param>
+                                <param>org.keycloak.organization.admin.resource.OrganizationsResourceTest</param>
+                            </targetTests>
+                            <mutators>
+                                <mutator>DEFAULTS</mutator>
+                            </mutators>
+                            <outputFormats>
+                                <param>HTML</param>
+                                <param>XML</param>
+                            </outputFormats>
+                            <timestampedReports>false</timestampedReports>
+                            <threads>4</threads>
+                            <timeoutConstant>8000</timeoutConstant>
+                            <jvmArgs>
+                                <value>--add-opens=java.base/java.lang=ALL-UNNAMED</value>
+                                <value>--add-opens=java.base/java.util=ALL-UNNAMED</value>
+                                <value>-XX:+EnableDynamicAgentLoading</value>
+                                <value>-Djava.util.logging.manager=org.jboss.logmanager.LogManager</value>
+                            </jvmArgs>
+                        </configuration>
                     </plugin>
                 </plugins>
             </build>

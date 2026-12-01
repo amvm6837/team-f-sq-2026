@@ -1,0 +1,30 @@
+# docker compose run --rm java-tests compile   (2a corrida con caché: ~/.m2 y target/ al día)
+# inicio: 2026-11-30T18:04:50-05:00
+ Container team-f-delivery1-java-tests-run-91c661bd4af6 Creating 
+ Container team-f-delivery1-java-tests-run-91c661bd4af6 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.keycloak:keycloak-services >-------------------
+[INFO] Building Keycloak REST Services 999.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-services ---
+[INFO] Copying 112 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-services ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-services ---
+[INFO] Copying 20 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-services ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:25 min
+[INFO] Finished at: 2026-11-30T23:06:17Z
+[INFO] ------------------------------------------------------------------------
+[java-tests] 'compile' terminó con código 0 en 86 s
+# fin: 2026-11-30T18:06:17-05:00  exit code: 0  duración_total_s: 87

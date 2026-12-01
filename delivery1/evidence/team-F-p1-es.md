@@ -1,642 +1,654 @@
-# Entrega del Proyecto 1 — Verificación a Nivel de Componente
+# Entrega 1: Verificación a nivel de componente
 
-**Equipo:** Team F  
-**Sistema de Software:** Keycloak (Sistema de Gestión de Identidad y Acceso de Código Abierto)  
-**Versión:** 999.0.0-SNAPSHOT  
-**Repositorio:** https://github.com/keycloak/keycloak  
-**Fecha:** 2026-11-25
+**Software Quality 2026-II · Equipo F · Sistema bajo prueba: Keycloak**
+
+Todas las cifras y todos los veredictos de este documento provienen de ejecuciones reales cuya salida está en `delivery1/results/`.
+Cada sección indica el archivo de origen.
+Las tablas de las secciones 5 y 7 y los anexos A y B se generan con `python -I delivery1/scripts/documento.py` a partir de esos archivos.
+
+---
+
+## 0. Objetivo y alcance
+
+**Objetivo.**
+Verificar, **a nivel de componente**, seis componentes del módulo *Organizations* de Keycloak en sus cuatro tiers (datos, lógica, API y UI).
+Para cada uno: se enuncia su contrato, se derivan casos de prueba de ese contrato, se implementan y ejecutan **en aislamiento**, y se mide la adecuación de las pruebas con cobertura y mutación.
+
+**Qué es una prueba de componente aquí.**
+Cada componente se ejecuta solo.
+Toda dependencia (otro componente, la base de datos, la sesión de Keycloak, el cliente HTTP, el router) se reemplaza por un doble cuya suposición sobre la dependencia real queda escrita (§6).
+En el tier de datos el componente *es* el esquema (sus restricciones), así que se prueba contra PostgreSQL real con el esquema que crea Keycloak, dentro de transacciones que se deshacen.
+
+**Qué queda dentro:**
+- las restricciones de las tablas `ORG` y `ORG_DOMAIN`;
+- las reglas de `OrganizationMemberValidator`;
+- los endpoints `get/create` de `OrganizationsResource` y `get/delete/update` de `OrganizationResource`;
+- la vista `DetailOrganization` de la consola de administración.
+
+**Qué queda fuera, y por qué:**
+- Interacciones entre componentes reales (integración: REST → JPA → BD), flujos de extremo a extremo con navegador (E2E) y atributos de calidad como rendimiento o seguridad bajo carga. Son niveles de prueba distintos y el enunciado los excluye (§2).
+- Los endpoints de búsqueda y conteo (`search`, `getOrganizationCount`) y los subrecursos (miembros, invitaciones, IdP, grupos). No forman parte de los componentes seleccionados; aparecen en las cifras de clase completa y se declaran fuera de alcance en §8.
+
+**Respuesta al feedback de la entrega anterior** (nota 2.0: "las pruebas no se ejecutaron; faltó claridad en objetivo y alcance; no se evidenció ejecución completa ni aislamiento"):
+- Hay un comando único que ejecuta los cuatro tiers en Docker y da un veredicto por test: **114/114 PASS** (§7).
+- Cada test se puso en rojo al menos una vez inyectando la falla que su contrato prohíbe: 114/114 (§7.4, anexo A).
+- El aislamiento se demuestra: transacciones con `ROLLBACK` y 0 filas residuales; tests Java ejecutados en un contenedor **sin red**; UI con dobles inyectados por los contextos de la aplicación (§6).
+- La causa raíz del "todo verde" anterior se reprodujo: con una falla inyectada, el runner antiguo reporta 4/4 tiers PASS, porque sus tiers eran `echo` (experimento FX-9, §7.4).
 
 ---
 
 ## 1. Equipo
 
-Team F — Entrega del Proyecto 1 para el curso de Calidad de Software (2026-II)
+**Equipo F.**
+Integrantes: **[COMPLETAR: nombres completos de los integrantes]**
 
 ---
 
-## 2. Sistema de Software
+## 2. Sistema de software
 
-**Nombre:** Keycloak  
-**Descripción:** Sistema de código abierto de gestión de identidad y acceso para aplicaciones y servicios modernos. Proporciona inicio de sesión único, intermediación de identidad, inicio de sesión en redes sociales, federación de usuarios y consola de administración.  
-**Arquitectura:** Aplicación Java/Maven de múltiples niveles con:
-- **Nivel de datos:** Entidades JPA/Hibernate con base de datos PostgreSQL/H2 (gestión de esquemas con Liquibase)
-- **Nivel de lógica:** Validadores de reglas de negocio, servicios de dominio y reglas (por ejemplo, OrganizationMemberValidator)
-- **Nivel de API:** Recursos REST de JAX-RS (por ejemplo, OrganizationResource, OrganizationsResource)
-- **Nivel de interfaz de usuario:** Interfaz de administración basada en React (keycloak/js/apps/admin-ui)
+**Keycloak** es un servidor de gestión de identidad y acceso de código abierto: inicio de sesión único, OIDC/SAML, federación de usuarios, intermediación de identidad (*identity brokering*) y consola de administración.
+El módulo **Organizations** modela organizaciones dentro de un realm: miembros gestionados y no gestionados, dominios de correo, proveedores de identidad vinculados e invitaciones.
 
-**URL del repositorio:** https://github.com/keycloak/keycloak  
-**Versión bajo prueba:** 999.0.0-SNAPSHOT (compilación local)
+| Tier | Tecnología | Componentes de este trabajo |
+|---|---|---|
+| Datos | PostgreSQL 17.6; esquema gestionado con Liquibase (`model/jpa/.../META-INF/jpa-changelog-*.xml`) | Tablas `ORG`, `ORG_DOMAIN` |
+| Lógica | Java 17 (compilado con JDK 21), SPI de validadores del *user profile* | `OrganizationMemberValidator` |
+| API | Java / JAX-RS (RESTEasy) sobre Quarkus | `OrganizationsResource`, `OrganizationResource` |
+| UI | React 18 + TypeScript, PatternFly 5, react-hook-form (`js/apps/admin-ui`) | `DetailOrganization` |
+
+**Versión bajo prueba.**
+- Repositorio: https://github.com/keycloak/keycloak, rama `main`.
+- Commit **[`d22c7c587818ecf3517c349e9efa199b24623bbe`](https://github.com/keycloak/keycloak/tree/d22c7c587818ecf3517c349e9efa199b24623bbe)** (2026-11-26), versión `999.0.0-SNAPSHOT`.
+- La copia local del equipo no tiene `.git`. El commit se identificó por **huella**: los árboles git de `services/src/main`, `model/jpa/src/main` y `js/apps/admin-ui/src` coinciden con un único commit upstream. Hay 0 archivos distintos; faltan solo 125 *dotfiles* y scripts ajenos a los módulos.
+- El tier de datos usa el esquema que crea la imagen oficial `quay.io/keycloak/keycloak:26.8.0`. Su DDL de `ORG`/`ORG_DOMAIN` es idéntico al de los changelogs locales (§9, H-E1).
+- Fuente: `results/version-bajo-prueba.md`, `results/huella-fuentes.txt` y `results/changelog-diff-imagen-vs-local.txt`.
+- **Repositorio del equipo:** https://github.com/amvm6837/team-f-sq-2026, rama `feat-entrega_1`.
 
 ---
 
 ## 3. Componentes
 
-Se seleccionaron seis componentes, abarcando datos (2), lógica (1), manejador de API (2) e interfaz de usuario (1). Cada uno está justificado por riesgo: criticidad (límites de seguridad, constructos centrales de reino), complejidad (múltiples ramas, relaciones en cascada) y frecuencia de cambio (APIs de administración e interfaz de usuario actualizadas con frecuencia).
+**Riesgo.**
+- **Criticidad:** el módulo controla la pertenencia a organizaciones, que es un límite de seguridad. Un error en el validador o en los permisos de la API deja entrar a usuarios con correo de otro dominio o permite operar sin autorización.
+- **Frecuencia de cambio** (`results/frecuencia-cambio-upstream.txt`): en `keycloak/keycloak` entre 2026-06-01 y `d22c7c58` hubo 49 commits en `services/.../organization/` y 10 en `jpa-changelog-26.8.0.xml`. Este último agregó a `ORG_DOMAIN` las columnas `REALM_ID`, `IDP_ID` y `AUTO_REDIRECT` y sus FKs, con un *fix* posterior de migración (`9da3ba79`).
 
-| Nivel | Tipo | Componente | Ubicación | Dependencias | Razón de Selección |
-|-------|------|------------|-----------|--------------|--------------------|
-| Datos | Restricción de esquema | OrganizationEntity | `keycloak/model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationEntity.java` | JPA, OrganizationDomainEntity, OrganizationIdentityProviderEntity, GroupEntity | Constructo central de reino; criticidad alta; relaciones en cascada |
-| Datos | Restricción de esquema | OrganizationDomainEntity | `keycloak/model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationDomainEntity.java` | OrganizationEntity, IdentityProviderEntity, JPA | La verificación de dominios es central para la confianza de la organización; restricciones NOT NULL |
-| Lógica | Validador de reglas de negocio | OrganizationMemberValidator | `keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java` | OrganizationModel, UserModel, IdentityProviderModel, AbstractSimpleValidator | El filtrado de dominio de correo es un límite de seguridad; múltiples rutas de resolución |
-| Manejador de API | Recurso REST | OrganizationResource | `keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java` | OrganizationModel, KeycloakSession, JAX-RS | Expone datos de organización vía REST; autorización + alcance de reino |
-| Manejador de API | Recurso REST | OrganizationsResource | `keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java` | OrganizationModel, KeycloakSession, JAX-RS | Punto de entrada para todas las operaciones de organización; construcción de consultas + control de acceso |
-| Interfaz de usuario | Vista de React | DetailOrganization | `keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx` | adminClient, useFetch, react-hook-form, PatternFly | Interfaz de administración principal para gestión de organizaciones; formulario asíncrono de múltiples pestañas |
-
-### 3.1 OrganizationEntity — Componente de datos
-
-- **Tipo:** Componente de datos (entidad JPA / restricción de esquema)
-- **Tabla:** `ORG`
-- **Elementos del contrato:** `id` (PK, longitud 36), `name`, `alias`, `enabled`, `description`, `redirectUrl`, `realmId`, `groupId`
-- **Justificación de riesgo:** Criticidad — las organizaciones son un constructo central de reino; complejidad — múltiples relaciones en cascada; frecuencia de cambio — el ciclo de vida de la organización es gestionado frecuentemente por administradores.
-
-### 3.2 OrganizationDomainEntity — Componente de datos
-
-- **Tipo:** Componente de datos (entidad JPA / restricción de esquema)
-- **Tabla:** `ORG_DOMAIN`
-- **Elementos del contrato:** `id` (PK, longitud 36), `name` (NOT NULL), `verified` (NOT NULL), `realmId` (NOT NULL), `identityProvider`, `organization`, `autoRedirect` (NOT NULL)
-- **Justificación de riesgo:** Criticidad — la verificación de dominio es central para la confianza de la organización; complejidad — claves foráneas compuestas y restricciones nullable/not-null; frecuencia de cambio — los dominios se agregan/verifican durante la configuración de la organización.
-
-### 3.3 OrganizationMemberValidator — Componente de lógica
-
-- **Tipo:** Componente de lógica (validador de reglas de negocio)
-- **ID del validador:** `organization-member-validator`
-- **Elementos del contrato:** Precondición — el correo electrónico debe no estar en blanco y tener formato válido; postcondición — agrega `ValidationError` con el mensaje "Email domain does not match any domain from the organization" cuando hay desajuste de dominio; comportamiento excepcional — "Email not set" cuando está en blanco.
-- **Justificación de riesgo:** Criticidad — el filtrado de dominio de correo es un límite de seguridad para la membresía de organización; complejidad — múltiples rutas de resolución (usuario gestionado vs. no gestionado vs. revisión IDP); historial de defectos — la lógica del validador tiene múltiples ramas propensas a errores.
-
-### 3.4 OrganizationResource — Componente de manejador de API
-
-- **Tipo:** Manejador de API (recurso REST)
-- **Elementos del contrato:** Maneja GET/PUT/DELETE para una sola organización; retorna 404 cuando no se encuentra; retorna la representación actualizada en caso de éxito.
-- **Justificación de riesgo:** Criticidad — expone datos de organización vía API REST; complejidad — verificaciones de autorización, alcance de reino, auditoría de eventos; frecuencia de cambio — los endpoints de API de administración se actualizan con frecuencia.
-
-### 3.5 OrganizationsResource — Componente de manejador de API
-
-- **Tipo:** Manejador de API (recurso REST)
-- **Elementos del contrato:** Maneja GET (listado) y POST (creación) para organizaciones; soporta paginación y filtrado por reino.
-- **Justificación de riesgo:** Criticidad — punto de entrada para todas las operaciones de organización; complejidad — construcción de consultas, filtrado de control de acceso; frecuencia de cambio — los endpoints de listado/búsqueda evolucionan con las necesidades de la interfaz de usuario.
-
-### 3.6 DetailOrganization — Componente de interfaz de usuario
-
-- **Tipo:** Componente de interfaz de usuario (vista de React)
-- **Elementos del contrato:** Renderiza el formulario de detalles de organización; pestañas para configuración, atributos, miembros, grupos, dominios, proveedores de identidad, eventos; muestra acciones de guardar/restablecer; maneja errores de obtención mediante alertas.
-- **Justificación de riesgo:** Criticidad — interfaz de administración principal para la gestión de organizaciones; complejidad — formulario de múltiples pestañas con carga de datos asíncrona y validación; frecuencia de cambio — la interfaz de usuario se actualiza con frecuencia a medida que evolucionan las funciones.
+| Tier | Tipo | Componente | Ubicación en el código | Dependencias | Razón de la selección (riesgo) |
+|---|---|---|---|---|---|
+| Datos | Restricciones de esquema | `ORG` | `model/jpa/src/main/resources/META-INF/jpa-changelog-25.0.0.xml` (`25.0.0-org`), `26.0.0.xml` (`org-alias`, `org-redirect-url`) | Ninguna FK saliente (H-D1) | Unicidad de nombre/alias **por realm** y de grupo: una regla mal aplicada mezcla organizaciones de distintos realms. Lo referencian 4 FKs |
+| Datos | Restricciones de esquema | `ORG_DOMAIN` | `jpa-changelog-25.0.0.xml`, `jpa-changelog-26.8.0.xml` (`org-domain-*`) | `ORG` (FK CASCADE), `IDENTITY_PROVIDER` (FK SET NULL) | Esquema recién migrado en 26.8.0 (10 commits en 6 meses); un dominio pertenece a una sola org por realm; reglas de borrado en cascada |
+| Lógica | Regla de negocio (validador) | `OrganizationMemberValidator` | `services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java` | `Organizations.*` (estáticos), `OrganizationModel`, `KeycloakSession`, validador de email, `Profile` | Límite de seguridad (dominio de correo de miembros gestionados y del flujo de broker); 36 ramas; cambió con *Multi-IdP for orgs* (`8fb918b2`, 2026-08-25) |
+| API | Manejador REST | `OrganizationsResource` (`get(orgId)`, `create`) | `services/.../organization/admin/resource/OrganizationsResource.java` | `OrganizationProvider`, `AdminPermissionEvaluator`, `AdminEventBuilder`, mapeadores | Punto de entrada de la API de organizaciones: autorización, 404 frente a 403 (no revelar existencia) y validación de URL; 3 commits en 6 meses |
+| API | Manejador REST | `OrganizationResource` (`get`, `delete`, `update`) | mismo paquete | Las mismas | Operaciones destructivas (borrar, renombrar) con permiso `manage`; su contrato de autorización depende de una precondición documentada solo en un comentario (H-A0, ver `aa5623e2`) |
+| UI | Vista React | `DetailOrganization` | `js/apps/admin-ui/src/organizations/DetailOrganization.tsx` | Cliente admin, `useAlerts`, `useFetch`, router, i18n, contextos de realm/acceso | Formulario asíncrono con carga, guardado, error y pestañas condicionadas por permisos; cambió con *Multi-IdP for orgs* (`ffc54c60`) |
 
 ---
 
 ## 4. Contratos
 
-Cada componente declara precondiciones, postcondiciones, invariantes y comportamiento excepcional, indicando la fuente. Todos los elementos tomados solo del código están marcados como **(suposición)**.
+**Fuentes.**
+- **[Changelog]**: Liquibase.
+- **[Catálogo]**: PostgreSQL migrado, verificado en `results/schema-check.txt` (25/25).
+- **[Doc]**: guía oficial `docs/documentation/server_admin/topics/organizations/*.adoc`.
+- **[OpenAPI]**: anotaciones `@APIResponse`.
+- **[Comentario]**: Javadoc o comentario del código.
+- **[Código]**.
+- **[Suposición]**: deducido solo del código.
 
-### 4.1 OrganizationEntity — Componente de datos
+### 4.1 `ORG` y `ORG_DOMAIN`
 
-**Ubicación:** `keycloak/model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationEntity.java`
-
-| Elemento del contrato | Declaración | Fuente |
+| Tipo | Enunciado | Fuente |
 |---|---|---|
-| Precondición | `id` debe ser no nulo, longitud ≤ 36 | Código: `@Column(name = "ID", length = 36)` **(suposición)** |
-| Precondición | `realmId` debe ser no nulo | Código: campo usado en todas las consultas nombradas con `realmId = :realmId` **(suposición)** |
-| Postcondición | La fila persistida tiene las columnas `id`, `name`, `alias`, `enabled`, `description`, `redirectUrl`, `realmId`, `groupId` | Código: anotaciones `@Column` **(suposición)** |
-| Invariante | `id` identifica de manera única a la organización dentro de un reino | Código: `@Id` + consultas nombradas filtran por `realmId` **(suposición)** |
-| Invariante | `groups` se marcan como `Type.ORGANIZATION` | Código: `addGroup()` establece `group.setType(GroupModel.Type.ORGANIZATION.intValue())` **(suposición)** |
-| Comportamiento excepcional | `id` nulo causa un fallo de persistencia | Código: restricción `@Id` **(suposición)** |
-| Comportamiento excepcional | `name` duplicado dentro del mismo `realmId` es rechazado por la semántica de consulta | Código: consulta nombrada `getByOrgName` **(suposición)** |
+| Invariante | `ORG`: PK `ID`; `ENABLED`, `REALM_ID`, `GROUP_ID`, `NAME`, `ALIAS` NOT NULL; `NAME`/`ALIAS` ≤ 255, `DESCRIPTION` ≤ 4000, `REDIRECT_URL` ≤ 2048 | [Changelog] 25.0.0-org, 26.0.0; [Catálogo] |
+| Invariante | Únicos `UK_ORG_NAME (REALM_ID, NAME)`, `UK_ORG_ALIAS (REALM_ID, ALIAS)`, `UK_ORG_GROUP (GROUP_ID)` | [Changelog]; [Catálogo] |
+| Invariante | `ORG_DOMAIN`: PK **compuesta** `(ID, NAME)`; NOT NULL en `ID`, `NAME`, `VERIFIED`, `ORG_ID`, `REALM_ID`, `AUTO_REDIRECT`; `NAME` ≤ 255 | [Changelog] 25.0.0-org, 26.8.0; [Catálogo] |
+| Invariante | Único `UK_ORG_DOMAIN_REALM_NAME (REALM_ID, NAME)`: un dominio pertenece a una sola org por realm | [Changelog] 26.8.0; [Doc] `managing-domains.adoc` ("each domain belongs to exactly one organization") |
+| Postcondición | Si se omite `AUTO_REDIRECT`, vale `false` | [Changelog] 26.8.0 (`defaultValueBoolean="false"`) |
+| Excepcional | `ORG_ID` inexistente → 23503; borrar la org borra sus dominios (**CASCADE**) | [Changelog] 26.8.0-org-domain-add-org-fk |
+| Excepcional | `IDP_ID` inexistente → 23503; borrar el IdP deja el dominio con `IDP_ID` NULL (**SET NULL**) | [Changelog] 26.8.0-org-domain-add-idp-fk |
+| (Ausencia) | `ORG.REALM_ID`/`GROUP_ID` sin FK; no se exige que `ORG_DOMAIN.REALM_ID` coincida con el realm de su org | [Catálogo] (hallazgos H-D1, H-D2) |
 
-### 4.2 OrganizationDomainEntity — Componente de datos
+### 4.2 `OrganizationMemberValidator`
 
-**Ubicación:** `keycloak/model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationDomainEntity.java`
+Estímulo: `validate(valor, "email", UserProfileAttributeValidationContext, config)`, tal como lo invoca el *user profile*.
 
-| Elemento del contrato | Declaración | Fuente |
+| Tipo | Enunciado | Fuente |
 |---|---|---|
-| Precondición | `name` debe ser no nulo | Código: `@Column(name = "NAME", nullable = false)` **(suposición)** |
-| Precondición | `verified` debe ser no nulo | Código: `@Column(name = "VERIFIED", nullable = false)` **(suposición)** |
-| Precondición | `realmId` debe ser no nulo | Código: `@Column(name = "REALM_ID", nullable = false)` **(suposición)** |
-| Precondición | `autoRedirect` debe ser no nulo | Código: `@Column(name = "AUTO_REDIRECT", nullable = false)` **(suposición)** |
-| Postcondición | La fila persistida se asigna a la tabla `ORG_DOMAIN` con todas las columnas NOT NULL pobladas | Código: `@Table(name = "ORG_DOMAIN")` + anotaciones `@Column` **(suposición)** |
-| Invariante | Cada dominio pertenece a exactamente una organización (`ORG_ID` como clave foránea) | Código: `@ManyToOne` + `@JoinColumn(name = "ORG_ID")` **(suposición)** |
-| Invariante | El nombre del dominio es único dentro de un reino | Código: consulta nombrada `getDomainByRealmAndName` **(suposición)** |
-| Comportamiento excepcional | Inserción con `name`/`verified`/`realmId`/`autoRedirect` nulos es rechazada por el nivel de datos | Código: restricciones `nullable = false` **(suposición)** |
-| Comportamiento excepcional | Inserción con `name` + `realmId` duplicados deja la fila sin cambios | Código: restricción única implícita por la consulta nombrada **(suposición)** |
+| Pre | El contexto es un `UserProfileAttributeValidationContext` (el código hace un cast) | [Código] **[Suposición]** |
+| Post (omisión) | Sin org resuelta, o con usuario no miembro fuera de `IDP_REVIEW`, o con atributo distinto de `email`, no se agrega ningún error | [Comentario] l. 66; [Código] **[Suposición]** |
+| Post | Email en blanco (`null`, `""` o espacios) → **un** error `organization-member-validator` / `Email not set` | [Código] **[Suposición]** |
+| Post | Formato inválido → ningún error propio; delega en el validador de email | [Código] **[Suposición]** |
+| Post | Miembro **no gestionado** → no se valida el dominio | [Comentario] l. 114 |
+| Post | **Gestionado** → dominios esperados = dominios de la org vinculados a sus IdP *home*. Si no hay IdP home o dominios esperados, no hay error | [Doc] `managing-domains.adoc` ("When no domain is assigned, members are not validated against domain restrictions"); [Código] |
+| Post | `IDP_REVIEW` → dominios esperados = los vinculados al IdP del flujo de broker. Sin contexto, con el IdP no vinculado o sin dominios, no hay error | [Comentario] l. 151, 166; [Código] |
+| Excepcional | Dominio que no coincide → **un** error `Email domain does not match any domain from the organization` | [Doc] `managing-domains.adoc` ("enforce that users are not allowed to use a domain in their emails other than those associated with an organization"); mensaje: [Código] |
+| Post | `user == null` (registro): email en blanco da error; el dominio no se valida (`isManaged(null)` es falso) | [Código] **[Suposición]** |
+| Post | Lista de valores vacía → 0 errores (`AbstractSimpleValidator` no llama a `doValidate`) | [Código] **[Suposición]** |
+| Post | `isSupported` ⇔ la feature `ORGANIZATION` está habilitada; `getId()` = `organization-member-validator` | [Código] |
 
-### 4.3 OrganizationMemberValidator — Componente de lógica
+### 4.3 `OrganizationsResource` y `OrganizationResource`
 
-**Ubicación:** `keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java`
-
-| Elemento del contrato | Declaración | Fuente |
+| Operación | Enunciado | Fuente |
 |---|---|---|
-| Precondición | El valor del correo electrónico debe no estar en blanco | Código: comprobación `StringUtil.isBlank(email)` **(suposición)** |
-| Precondición | El valor del correo electrónico debe tener un formato válido | Código: `emailValidator().validate(email, ...)` **(suposición)** |
-| Precondición | El usuario debe ser resoluble desde el contexto de atributos | Código: `attributeContext.getUser()` **(suposición)** |
-| Precondición | La organización debe ser resoluble para el usuario | Código: `Organizations.resolveOrganization(session, user)` **(suposición)** |
-| Postcondición | Si el dominio del correo coincide con un dominio de la organización, no se agrega ningún error | Código: `validateEmailDomainMatch()` retorna true → retorno temprano **(suposición)** |
-| Postcondición | Si el correo está en blanco, se agrega `ValidationError("Email not set")` | Código: `context.addError(new ValidationError(ID, inputHint, "Email not set"))` **(suposición)** |
-| Postcondición | Si el dominio del correo no coincide con ningún dominio de la organización, se agrega `ValidationError("Email domain does not match any domain from the organization")` | Código: `context.addError(new ValidationError(ID, inputHint, "Email domain does not match any domain from the organization"))` **(suposición)** |
-| Invariante | La validación se omite cuando la organización es nula o el usuario no es miembro (a menos que el contexto sea IDP_REVIEW) | Código: cláusula de retorno temprano **(suposición)** |
-| Comportamiento excepcional | Correo en blanco → error "Email not set" | Código **(suposición)** |
-| Comportamiento excepcional | Dominio de correo no coincidente → error "Email domain does not match any domain from the organization" | Código **(suposición)** |
-| Comportamiento excepcional | Formato de correo inválido → delega a `emailValidator()`, sin verificación adicional de dominio | Código **(suposición)** |
+| `get(orgId)` | Feature deshabilitada o sin proveedor → 404 "Organizations not enabled for this realm." si el llamador puede consultar; si no, 403 | [Código] `Organizations.checkEnabled` |
+| `get(orgId)` | `orgId` en blanco → 400 "Id cannot be null." | [Código] |
+| `get(orgId)` | No existe → 404 "Organization not found." si puede consultar; si no, **403**, para no revelar si existe | [Código] **[Suposición]** sobre la intención |
+| `get(orgId)` | Existe sin permiso de ver → 403. Existe con permiso → fija la org en la sesión y devuelve su `OrganizationResource` | [Código] |
+| `create(rep)` | Sin `manage` → 403; feature deshabilitada → 404; `rep` nula → 400 "Organization cannot be null."; URL inválida → 400 | [OpenAPI] 201/400/403; [Código] |
+| `create(rep)` | Duplicado (`ModelDuplicateException`) → **409**; `ModelValidationException` → 400 con su mensaje | [Código] (el 409 no está en [OpenAPI], H-A2) |
+| `create(rep)` | Éxito → 201, `Location = <colección>/<id>`, `rep.id = id`, evento admin `CREATE` | [OpenAPI] 201; [Código] |
+| `OrganizationResource.get()` | **Precondición:** el llamador ya pasó por `OrganizationsResource.get(orgId)`, que aplica `requireView`. `get()` no evalúa permisos | [Comentario] Javadoc de `get()` |
+| `delete()` | Sin `manage` → 403; `remove` = true → 204 y evento `DELETE`; `remove` = false → 400 "organization couldn't be deleted" | [OpenAPI] 204/400/403; [Código] |
+| `update(rep)` | Sin `manage` → 403; renombrar a un nombre existente (búsqueda exacta) → 409; mismo nombre → no consulta duplicados; URL inválida o `ModelValidationException` → 400; éxito → 204 y evento `UPDATE` | [OpenAPI] 204/400/403/409; [Código] |
+| Invariante | En los caminos de error **no** se emite evento de administración | [Código] **[Suposición]** |
+| URL de redirección | Válida si es nula, vacía o absoluta con esquema `http`/`https`; `OrganizationsValidation.validateUrl` con `UriValidator` | [Código] |
 
-### 4.4 OrganizationResource — Componente de manejador de API
+### 4.4 `DetailOrganization`
 
-**Ubicación:** `keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java`
-
-| Elemento del contrato | Declaración | Fuente |
+| Tipo | Enunciado | Fuente |
 |---|---|---|
-| Precondición | El cliente solicitante debe tener permisos de administrador apropiados | Código: recurso JAX-RS con anotaciones de autorización **(suposición)** |
-| Precondición | El ID de organización debe identificar una organización existente | Código: el recurso resuelve la organización por ID **(suposición)** |
-| Postcondición | GET retorna la representación de la organización si se encuentra, 404 en caso contrario | Código: método GET de JAX-RS **(suposición)** |
-| Postcondición | PUT actualiza la organización y retorna la representación actualizada | Código: método PUT de JAX-RS **(suposición)** |
-| Postcondición | DELETE elimina la organización | Código: método DELETE de JAX-RS **(suposición)** |
-| Invariante | Todas las operaciones están delimitadas al reino solicitante | Código: consultas delimitadas por reino **(suposición)** |
-| Comportamiento excepcional | 404 cuando la organización no se encuentra | Código: comportamiento REST estándar **(suposición)** |
-| Comportamiento excepcional | 403 cuando el llamante carece de permiso | Código: anotaciones de autorización **(suposición)** |
-
-### 4.5 OrganizationsResource — Componente de manejador de API
-
-**Ubicación:** `keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java`
-
-| Elemento del contrato | Declaración | Fuente |
-|---|---|---|
-| Precondición | El cliente solicitante debe tener permisos de administrador apropiados | Código: recurso JAX-RS con anotaciones de autorización **(suposición)** |
-| Postcondición | GET retorna una lista paginada de organizaciones para el reino | Código: método GET de JAX-RS **(suposición)** |
-| Postcondición | POST crea una nueva organización y retorna su representación | Código: método POST de JAX-RS **(suposición)** |
-| Invariante | Todas las operaciones están delimitadas al reino solicitante | Código: consultas delimitadas por reino **(suposición)** |
-| Comportamiento excepcional | 400 en carga de creación inválida | Código: validación de JAX-RS **(suposición)** |
-| Comportamiento excepcional | 403 cuando el llamante carece de permiso | Código: anotaciones de autorización **(suposición)** |
-
-### 4.6 DetailOrganization — Componente de interfaz de usuario
-
-**Ubicación:** `keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx`
-
-| Elemento del contrato | Declaración | Fuente |
-|---|---|---|
-| Precondición | El ID de organización debe proporcionarse mediante parámetros de ruta | Código: `useParams<EditOrganizationParams>()` **(suposición)** |
-| Precondición | La API del backend debe ser alcanzable mediante `adminClient` | Código: hook `useAdminClient()` **(suposición)** |
-| Postcondición | Renderiza el formulario de detalles de organización con pestañas de configuración, atributos, miembros, grupos, dominios, proveedores de identidad, eventos | Código: `RoutableTabs` con definiciones de pestañas **(suposición)** |
-| Postcondición | Muestra alerta de éxito al guardar correctamente | Código: `addAlert(t("organizationSaveSuccess"))` **(suposición)** |
-| Postcondición | Muestra alerta de error al fallar el guardado | Código: `addError("organizationSaveError", error)` **(suposición)** |
-| Invariante | El formulario se llena con datos del backend mediante `useFetch` | Código: `useFetch(() => adminClient.organizations.findOne({ id }), ...)` **(suposición)** |
-| Comportamiento excepcional | 404 / no encontrado → lanza error `t("notFound")` | Código: `if (!org) throw new Error(t("notFound"))` **(suposición)** |
-| Comportamiento excepcional | Fallo de red → alerta de error mostrada mediante `addError` | Código: `catch (error) { addError(...) }` **(suposición)** |
-
-**Verificación:** Todos los 6 componentes tienen contratos declarados con precondiciones, postcondiciones, invariantes y comportamiento excepcional. Cada elemento del contrato tiene una fuente. Todos los elementos tomados solo del código están marcados como **(suposición)**.
+| Pre | Se monta en la ruta `/:realm/organizations/:id/:tab/*` | [Código] `routes/EditOrganization.tsx` |
+| Post | Al montarse llama a `findOne({ id })` con el `id` de la ruta y muestra nombre, alias y descripción | [Código] **[Suposición]** sobre lo visible |
+| Excepcional | Org inexistente → el error `notFound` llega al `ErrorBoundary`; el usuario ve una alerta `notFound` con *reload* y no ve el formulario | [Código] `ui-shared/useFetch.ts`, `ErrorBoundary.tsx`, `admin-ui/App.tsx`, `ErrorRenderer.tsx` |
+| Post | Guardar con éxito → `updateById({ id }, convertToOrg(valores))` y alerta `organizationSaveSuccess` | [Código] l. 55-59 |
+| Excepcional | Guardar falla → `addError("organizationSaveError", error)` y ninguna alerta de éxito | [Código] l. 60-62 |
+| Estados | Cargado (*save* deshabilitado) → editado (*save* habilitado) → *reset* (valores cargados, *save* deshabilitado). Habilitada → deshabilitar en la cabecera → confirmar (guarda `enabled=false`) o cancelar (no guarda) | [Código] `FormSubmitButton` (`isDirty`), `DetailOraganzationHeader.tsx` **[Suposición]** |
+| Invariante | Pestañas settings, domains, attributes, members, groups e identityProviders siempre visibles; *adminEvents* solo si `adminEventsEnabled && hasAccess("view-events")` | [Código] l. 197-198 |
 
 ---
 
-## 5. Diseño de Pruebas
+## 5. Diseño de pruebas
 
-Los casos de prueba se derivan de los contratos usando partición de equivalencia y análisis de valores límite, pruebas de transición de estado y tablas de decisión, y pruebas de comportamiento excepcional. Cada caso de prueba documenta: ID, componente, condición, técnica, entradas y resultado esperado.
+Los casos se derivaron de los contratos de §4 antes de implementarlos.
 
-### 5.1 Partición de Equivalencia y Análisis de Valores Límite
+| Técnica | Dónde se aplica |
+|---|---|
+| **EP + BVA** | Datos: clases válidas e inválidas y longitudes 255/256, 2048/2049, 4000/4001. Lógica: email `null`/`""`/espacios/lista vacía. API: `orgId` en blanco; URL `null`/`""`/http/https/ftp/relativa/malformada |
+| **Tabla de decisión** | Unicidad de nombre (mismo realm × mismo nombre) y de alias en `ORG`; unicidad de dominio por realm; las ramas del validador (org × miembro × contexto × gestionado × dominio); permisos × existencia en la API; eventos × permiso para las pestañas de la UI |
+| **Transición de estados** | UI: cargado → editado → *reset*; habilitada → deshabilitar → confirmar/cancelar |
+| **Excepcionales** | Cada componente tiene casos `EX-*`: NOT NULL, FK, borrado en cascada o *set null*, formato inválido, 400/403/404/409, recurso sin sesión, fallo de guardado, org inexistente |
+| **Caracterización (CAR)** | Fija un comportamiento observado que es un hallazgo (§9), para que un cambio futuro lo haga visible |
 
-#### OrganizationEntity — Componente de datos
+Los casos del validador que verifican que *no* hay validación (DT-3.1/3.2/3.3) parten del mismo arranque que DT-3.7, que **sí** produce error, y cambian una sola condición.
+Así, cada caso tiene un arranque distinto que produce exactamente su condición.
 
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| EP-1.1 | OrganizationEntity | Organización válida con todos los campos requeridos | EP (válido) | id="org-001", name="Acme Corp", alias="acme", enabled=true, realmId="realm-01" | Fila insertada en la tabla ORG con todas las columnas pobladas |
-| EP-1.2 | OrganizationEntity | id nulo | EP (inválido) | id=null, name="Acme Corp", realmId="realm-01" | Persistencia rechazada; fila sin cambios |
-| EP-1.3 | OrganizationEntity | realmId nulo | EP (inválido) | id="org-001", name="Acme Corp", realmId=null | Persistencia rechazada; fila sin cambios |
-| EP-1.4 | OrganizationEntity | Nombre duplicado dentro del mismo reino | EP (inválido) | id="org-002", name="Acme Corp", alias="acme2", realmId="realm-01" (cuando "Acme Corp" ya existe en realm-01) | Inserción rechazada; fila existente sin cambios |
-| BVA-1.1 | OrganizationEntity | id en longitud máxima (36 caracteres) | BVA (límite) | id="a".repeat(36), name="Acme Corp", realmId="realm-01" | Fila insertada correctamente |
-| BVA-1.2 | OrganizationEntity | id excede longitud máxima (37 caracteres) | BVA (límite) | id="a".repeat(37), name="Acme Corp", realmId="realm-01" | Persistencia rechazada; fila sin cambios |
-| BVA-1.3 | OrganizationEntity | Nombre vacío | BVA (límite) | id="org-001", name="", realmId="realm-01" | Inserción aceptada (no hay restricción NOT NULL en name) **(suposición)** |
+**Tabla de casos (114).** Generada desde `delivery1/scripts/casos.py`.
 
-#### OrganizationDomainEntity — Componente de datos
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| EP-2.1 | OrganizationDomainEntity | Dominio válido con todos los campos NOT NULL | EP (válido) | id="dom-001", name="example.com", verified=true, realmId="realm-01", autoRedirect=false | Fila insertada en la tabla ORG_DOMAIN |
-| EP-2.2 | OrganizationDomainEntity | name nulo | EP (inválido) | id="dom-001", name=null, verified=true, realmId="realm-01" | Inserción rechazada; fila sin cambios |
-| EP-2.3 | OrganizationDomainEntity | verified nulo | EP (inválido) | id="dom-001", name="example.com", verified=null, realmId="realm-01" | Inserción rechazada; fila sin cambios |
-| EP-2.4 | OrganizationDomainEntity | realmId nulo | EP (inválido) | id="dom-001", name="example.com", verified=true, realmId=null | Inserción rechazada; fila sin cambios |
-| EP-2.5 | OrganizationDomainEntity | autoRedirect nulo | EP (inválido) | id="dom-001", name="example.com", verified=true, realmId="realm-01", autoRedirect=null | Inserción rechazada; fila sin cambios |
-| BVA-2.1 | OrganizationDomainEntity | Nombre de dominio vacío | BVA (límite) | id="dom-001", name="", verified=true, realmId="realm-01" | Inserción aceptada (cadena vacía no es nula) **(suposición)** |
-
-#### OrganizationMemberValidator — Componente de lógica
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| EP-3.1 | OrganizationMemberValidator | Correo válido, dominio coincidente, usuario gestionado | EP (válido) | email="user@acme.com", dominios de la organización={acme.com}, usuario es gestionado | Sin error de validación |
-| EP-3.2 | OrganizationMemberValidator | Correo válido, dominio no coincidente, usuario gestionado | EP (inválido) | email="user@other.com", dominios de la organización={acme.com}, usuario es gestionado | ValidationError: "Email domain does not match any domain from the organization" |
-| EP-3.3 | OrganizationMemberValidator | Correo en blanco | EP (inválido) | email="", dominios de la organización={acme.com} | ValidationError: "Email not set" |
-| EP-3.4 | OrganizationMemberValidator | Formato de correo inválido | EP (inválido) | email="not-an-email", dominios de la organización={acme.com} | Delegado a emailValidator(); sin verificación de dominio realizada |
-| EP-3.5 | OrganizationMemberValidator | Organización nula (usuario no resoluble) | EP (inválido) | email="user@acme.com", organización=null | Validación omitida; sin error |
-| EP-3.6 | OrganizationMemberValidator | Usuario no gestionado (usuario del reino vinculado a org) | EP (límite válido) | email="user@any.com", dominios de la organización={acme.com}, usuario no gestionado | Validación omitida; sin error |
-| BVA-3.1 | OrganizationMemberValidator | Correo con coincidencia de dominio comodín | BVA (límite) | email="user@sub.acme.com", dominios de la organización={*.acme.com} | ValidationError (la coincidencia con comodín puede no aplicarse) **(suposición)** |
-
-#### OrganizationResource — Componente de manejador de API
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| EP-4.1 | OrganizationResource | GET de organización existente | EP (válido) | orgId="org-001", realmId="realm-01", el llamante tiene permiso de vista | Retorna 200 con la representación de la organización |
-| EP-4.2 | OrganizationResource | GET de organización no existente | EP (inválido) | orgId="org-999", realmId="realm-01" | Retorna 404 Not Found |
-| EP-4.3 | OrganizationResource | PUT de actualización válida | EP (válido) | orgId="org-001", body={name="New Name"}, el llamante tiene permiso de edición | Retorna 200 con la organización actualizada |
-| EP-4.4 | OrganizationResource | DELETE de organización existente | EP (válido) | orgId="org-001", el llamante tiene permiso de eliminación | Retorna 204 No Content |
-| EP-4.5 | OrganizationResource | GET sin permiso | EP (inválido) | orgId="org-001", el llamante carece de permiso de vista | Retorna 403 Forbidden |
-
-#### OrganizationsResource — Componente de manejador de API
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| EP-5.1 | OrganizationsResource | GET de lista con reino válido | EP (válido) | realmId="realm-01", el llamante tiene permiso de vista | Retorna 200 con lista paginada de organizaciones |
-| EP-5.2 | OrganizationsResource | POST de creación de organización válida | EP (válido) | body={name="New Org", alias="new-org"}, el llamante tiene permiso de creación | Retorna 201 con la organización creada |
-| EP-5.3 | OrganizationsResource | POST con alias duplicado | EP (inválido) | body={name="Dup", alias="existing-alias"}, realmId="realm-01" | Retorna 409 Conflict o 400 Bad Request |
-| EP-5.4 | OrganizationsResource | POST sin permiso | EP (inválido) | body={name="New Org"}, el llamante carece de permiso de creación | Retorna 403 Forbidden |
-
-#### DetailOrganization — Componente de interfaz de usuario
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| EP-6.1 | DetailOrganization | Datos de organización válidos cargados | EP (válido) | orgId="org-001", el backend retorna la representación de la organización | Formulario poblado con campos de organización; pestañas renderizadas |
-| EP-6.2 | DetailOrganization | Organización no encontrada (404) | EP (inválido) | orgId="org-999", el backend retorna 404 | Alerta de error mostrada; mensaje "notFound" mostrado |
-| EP-6.3 | DetailOrganization | Guardado con formulario válido | EP (válido) | Campos del formulario llenados, datos válidos, clic en guardar | Solicitud PUT enviada; alerta de éxito mostrada |
-| EP-6.4 | DetailOrganization | Guardado con fallo de red | EP (inválido) | Clic en guardar, backend inalcanzable | Alerta de error mostrada vía addError |
-| EP-6.5 | DetailOrganization | Estado de lista de organizaciones vacía | EP (límite válido) | No hay organización que coincida con la consulta | Renderizado de estado vacío (gestionado por la ruta padre) **(suposición)** |
-
-### 5.2 Transición de Estado y Tabla de Decisión
-
-#### OrganizationEntity — Transición de Estado (ciclo de vida habilitado/deshabilitado)
-
-Estados: ACTIVE (enabled=true), DISABLED (enabled=false)  
-Transiciones: ACTIVE→DISABLED (deshabilitar), DISABLED→ACTIVE (habilitar), ACTIVE→ACTIVE (sin operación), DISABLED→DISABLED (sin operación)
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| ST-1.1 | OrganizationEntity | ACTIVE → DISABLED (deshabilitar org) | Transición de estado | Estado actual: enabled=true; Entrada: setEnabled(false) | El estado pasa a DISABLED; enabled=false persistido |
-| ST-1.2 | OrganizationEntity | DISABLED → ACTIVE (habilitar org) | Transición de estado | Estado actual: enabled=false; Entrada: setEnabled(true) | El estado pasa a ACTIVE; enabled=true persistido |
-| ST-1.3 | OrganizationEntity | ACTIVE → ACTIVE (sin operación) | Transición de estado | Estado actual: enabled=true; Entrada: setEnabled(true) | El estado permanece en ACTIVE; sin cambios |
-| ST-1.4 | OrganizationEntity | DISABLED → DISABLED (sin operación) | Transición de estado | Estado actual: enabled=false; Entrada: setEnabled(false) | El estado permanece en DISABLED; sin cambios |
-| ST-1.5 | OrganizationEntity | Transición inválida desde estado nulo | Transición de estado (excepcional) | Estado actual: null (nueva entidad); Entrada: setEnabled(false) | El estado pasa a DISABLED; persistencia inicial con enabled=false |
-
-#### OrganizationDomainEntity — Transición de Estado (verificado/no verificado, autoRedirect)
-
-Estados: UNVERIFIED (verified=false), VERIFIED (verified=true)  
-Estados de redirección automática: AUTO_OFF (autoRedirect=false), AUTO_ON (autoRedirect=true)
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| ST-2.1 | OrganizationDomainEntity | UNVERIFIED → VERIFIED (verificar dominio) | Transición de estado | Actual: verified=false; Entrada: setVerified(true) | El estado pasa a VERIFIED; verified=true persistido |
-| ST-2.2 | OrganizationDomainEntity | VERIFIED → UNVERIFIED (desverificar dominio) | Transición de estado | Actual: verified=true; Entrada: setVerified(false) | El estado pasa a UNVERIFIED; verified=false persistido |
-| ST-2.3 | OrganizationDomainEntity | AUTO_OFF → AUTO_ON (habilitar redirección automática) | Transición de estado | Actual: autoRedirect=false; Entrada: setAutoRedirect(true) | El estado pasa a AUTO_ON; autoRedirect=true persistido |
-| ST-2.4 | OrganizationDomainEntity | AUTO_ON → AUTO_OFF (deshabilitar redirección automática) | Transición de estado | Actual: autoRedirect=true; Entrada: setAutoRedirect(false) | El estado pasa a AUTO_OFF; autoRedirect=false persistido |
-
-#### OrganizationMemberValidator — Tabla de Decisión (validación de dominio de correo)
-
-Condiciones: correo en blanco, formato de correo válido, organización resuelta, usuario es miembro, dominio coincide  
-Acciones: agregar error "Email not set", agregar error de desajuste de dominio, sin error (omitir), delegar a emailValidator
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| DT-3.1 | OrganizationMemberValidator | correo en blanco → "Email not set" | Tabla de decisión | email="", org resuelta, usuario es miembro | ValidationError: "Email not set" |
-| DT-3.2 | OrganizationMemberValidator | formato de correo inválido → delegar | Tabla de decisión | email="bad-email", org resuelta, usuario es miembro | Delegado a emailValidator(); sin error de dominio |
-| DT-3.3 | OrganizationMemberValidator | correo válido, dominio coincide → sin error | Tabla de decisión | email="user@acme.com", dominios={acme.com}, usuario es miembro | Sin error de validación |
-| DT-3.4 | OrganizationMemberValidator | correo válido, desajuste de dominio → error | Tabla de decisión | email="user@other.com", dominios={acme.com}, usuario es miembro | ValidationError: "Email domain does not match any domain from the organization" |
-| DT-3.5 | OrganizationMemberValidator | org nula → omitir validación | Tabla de decisión (excepcional) | email="user@acme.com", org=null | Validación omitida; sin error |
-| DT-3.6 | OrganizationMemberValidator | usuario no es miembro, no es IDP_REVIEW → omitir | Tabla de decisión | email="user@acme.com", usuario no es miembro, contexto≠IDP_REVIEW | Validación omitida; sin error |
-| DT-3.7 | OrganizationMemberValidator | IDP_REVIEW, sin dominios esperados → omitir | Tabla de decisión | email="user@acme.com", contexto=IDP_REVIEW, expectedDomains vacío | Validación omitida; sin error |
-
-#### OrganizationResource — Tabla de Decisión (autorización del manejador de API)
-
-Condiciones: org existe, llamante tiene permiso, método HTTP  
-Acciones: retornar 200/204, retornar 404, retornar 403
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| DT-4.1 | OrganizationResource | org existe + GET + permiso → 200 | Tabla de decisión | orgId="org-001" (existe), método=GET, tiene permiso de vista | Retorna 200 con la organización |
-| DT-4.2 | OrganizationResource | org falta + GET → 404 | Tabla de decisión | orgId="org-999" (falta), método=GET | Retorna 404 Not Found |
-| DT-4.3 | OrganizationResource | org existe + GET + sin permiso → 403 | Tabla de decisión | orgId="org-001" (existe), método=GET, sin permiso de vista | Retorna 403 Forbidden |
-| DT-4.4 | OrganizationResource | org existe + PUT + permiso → 200 | Tabla de decisión | orgId="org-001" (existe), método=PUT, tiene permiso de edición | Retorna 200 con la organización actualizada |
-| DT-4.5 | OrganizationResource | org existe + DELETE + permiso → 204 | Tabla de decisión | orgId="org-001" (existe), método=DELETE, tiene permiso de eliminación | Retorna 204 No Content |
-
-#### OrganizationsResource — Tabla de Decisión (listado/creación)
-
-Condiciones: reino válido, llamante tiene permiso, carga útil válida, alias único  
-Acciones: retornar lista 200, retornar 201 creado, retornar 403, retornar 400/409
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| DT-5.1 | OrganizationsResource | GET lista + permiso → 200 | Tabla de decisión | realmId="realm-01" (válido), método=GET, tiene permiso de vista | Retorna 200 con lista de organizaciones |
-| DT-5.2 | OrganizationsResource | POST crear + permiso + válido → 201 | Tabla de decisión | body={name, alias} (válido), método=POST, tiene permiso de creación, alias único | Retorna 201 Created |
-| DT-5.3 | OrganizationsResource | POST crear + sin permiso → 403 | Tabla de decisión | body={name, alias}, método=POST, sin permiso de creación | Retorna 403 Forbidden |
-| DT-5.4 | OrganizationsResource | POST crear + alias duplicado → 409/400 | Tabla de decisión | body={name, alias="existing"}, método=POST, tiene permiso de creación, alias no es único | Retorna 409 Conflict o 400 Bad Request |
-
-#### DetailOrganization — Tabla de Decisión (flujo de guardado en UI)
-
-Condiciones: datos de org cargados, formulario válido, red disponible, clic en guardar  
-Acciones: mostrar formulario, mostrar alerta de éxito, mostrar alerta de error, mostrar no encontrado
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| DT-6.1 | DetailOrganization | org cargada + formulario válido + clic en guardar → éxito | Tabla de decisión | datos de org cargados, formulario válido, red disponible, clic en guardar | Solicitud PUT enviada; alerta de éxito mostrada |
-| DT-6.2 | DetailOrganization | org no encontrada → error | Tabla de decisión | orgId inválido, el backend retorna 404 | Alerta de error; mensaje "notFound" |
-| DT-6.3 | DetailOrganization | clic en guardar + fallo de red → error | Tabla de decisión | formulario válido, clic en guardar, red no disponible | Alerta de error vía addError |
-| DT-6.4 | DetailOrganization | org cargada + sin acción de guardar → formulario mostrado | Tabla de decisión | datos de org cargados, sin clic en guardar | Formulario mostrado con datos de org; sin alerta |
-
-### 5.3 Casos de Prueba de Comportamiento Excepcional
-
-Casos de prueba de comportamiento excepcional para cada componente, probados de forma aislada con dependencias reemplazadas por dobles de prueba. Cada caso documenta: ID, componente, condición, técnica, entradas y resultado esperado.
-
-#### OrganizationEntity — Componente de datos
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| EX-1.1 | OrganizationEntity | Inserción con id nulo | Excepcional (EP inválido) | id=null, name="Test", realmId="r1" | Persistencia rechazada; fila sin cambios |
-| EX-1.2 | OrganizationEntity | Inserción con realmId nulo | Excepcional (EP inválido) | id="e1", name="Test", realmId=null | Persistencia rechazada; fila sin cambios |
-| EX-1.3 | OrganizationEntity | Inserción de nombre duplicado en el mismo reino | Excepcional (EP inválido) | id="e2", name="Dup", realmId="r1" (cuando "Dup" existe en r1) | Inserción rechazada; fila existente sin cambios |
-
-#### OrganizationDomainEntity — Componente de datos
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| EX-2.1 | OrganizationDomainEntity | Inserción con name nulo | Excepcional (EP inválido) | id="d1", name=null, verified=true, realmId="r1" | Inserción rechazada; fila sin cambios |
-| EX-2.2 | OrganizationDomainEntity | Inserción con verified nulo | Excepcional (EP inválido) | id="d1", name="x.com", verified=null, realmId="r1" | Inserción rechazada; fila sin cambios |
-| EX-2.3 | OrganizationDomainEntity | Inserción con realmId nulo | Excepcional (EP inválido) | id="d1", name="x.com", verified=true, realmId=null | Inserción rechazada; fila sin cambios |
-| EX-2.4 | OrganizationDomainEntity | Inserción con autoRedirect nulo | Excepcional (EP inválido) | id="d1", name="x.com", verified=true, realmId="r1", autoRedirect=null | Inserción rechazada; fila sin cambios |
-
-#### OrganizationMemberValidator — Componente de lógica
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| EX-3.1 | OrganizationMemberValidator | Correo en blanco | Excepcional (tabla de decisión) | email="", org resuelta, usuario es miembro | ValidationError: "Email not set" |
-| EX-3.2 | OrganizationMemberValidator | Dominio de correo no coincidente | Excepcional (tabla de decisión) | email="user@evil.com", dominios={acme.com}, usuario es gestionado | ValidationError: "Email domain does not match any domain from the organization" |
-| EX-3.3 | OrganizationMemberValidator | Organización nula | Excepcional (tabla de decisión) | email="user@acme.com", org=null | Validación omitida; sin error |
-| EX-3.4 | OrganizationMemberValidator | Usuario no es miembro, no es IDP_REVIEW | Excepcional (tabla de decisión) | email="user@acme.com", usuario no es miembro, contexto≠IDP_REVIEW | Validación omitida; sin error |
-
-#### OrganizationResource — Componente de manejador de API
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| EX-4.1 | OrganizationResource | GET de organización no existente | Excepcional (tabla de decisión) | orgId="org-999", método=GET | Retorna 404 Not Found |
-| EX-4.2 | OrganizationResource | GET sin permiso | Excepcional (tabla de decisión) | orgId="org-001", método=GET, sin permiso de vista | Retorna 403 Forbidden |
-
-#### OrganizationsResource — Componente de manejador de API
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| EX-5.1 | OrganizationsResource | POST crear sin permiso | Excepcional (tabla de decisión) | body={name, alias}, método=POST, sin permiso de creación | Retorna 403 Forbidden |
-| EX-5.2 | OrganizationsResource | POST crear con alias duplicado | Excepcional (tabla de decisión) | body={name, alias="dup"}, método=POST, alias existe | Retorna 409 Conflict o 400 Bad Request |
-
-#### DetailOrganization — Componente de interfaz de usuario
-
-| ID | Componente | Condición | Técnica | Entradas | Resultado esperado |
-|----|-----------|-----------|---------|----------|-------------------|
-| EX-6.1 | DetailOrganization | Organización no encontrada (404) | Excepcional (tabla de decisión) | orgId="org-999", el backend retorna 404 | Alerta de error; mensaje "notFound" |
-| EX-6.2 | DetailOrganization | Guardado con fallo de red | Excepcional (tabla de decisión) | formulario válido, clic en guardar, red no disponible | Alerta de error vía addError |
-
-**Verificación:** Cada componente tiene al menos un caso de prueba aislado de comportamiento excepcional:
-- OrganizationEntity: 3 casos (EX-1.1, EX-1.2, EX-1.3)
-- OrganizationDomainEntity: 4 casos (EX-2.1 a EX-2.4)
-- OrganizationMemberValidator: 4 casos (EX-3.1 a EX-3.4)
-- OrganizationResource: 2 casos (EX-4.1, EX-4.2)
-- OrganizationsResource: 2 casos (EX-5.1, EX-5.2)
-- DetailOrganization: 2 casos (EX-6.1, EX-6.2)
-
-Todos los casos excepcionales están diseñados para ejecutarse de forma aislada con dependencias reemplazadas por dobles de prueba (stubs, mocks o fakes).
+<!-- INICIO:TABLA-CASOS -->
+| ID | Tier | Componente | Condición | Técnica | Entradas | Resultado esperado |
+|---|---|---|---|---|---|---|
+| <span style="white-space:nowrap">EP-1.1</span> | datos | ORG | Fila válida completa | EP | todas las columnas con valores válidos | aceptada; valores guardados tal cual |
+| <span style="white-space:nowrap">EP-1.2</span> | datos | ORG | Opcionales omitidos | EP | sin DESCRIPTION ni REDIRECT_URL | aceptada; ambos NULL |
+| <span style="white-space:nowrap">EX-1.1</span> | datos | ORG | Falta NAME | EP inválida / EX | NAME = NULL | rechazo 23502 |
+| <span style="white-space:nowrap">EX-1.2</span> | datos | ORG | Falta ALIAS | EP inválida / EX | ALIAS = NULL | rechazo 23502 |
+| <span style="white-space:nowrap">EX-1.3</span> | datos | ORG | Falta REALM_ID | EP inválida / EX | REALM_ID = NULL | rechazo 23502 |
+| <span style="white-space:nowrap">EX-1.4</span> | datos | ORG | Falta GROUP_ID | EP inválida / EX | GROUP_ID = NULL | rechazo 23502 |
+| <span style="white-space:nowrap">EX-1.5</span> | datos | ORG | Falta ENABLED | EP inválida / EX | ENABLED = NULL | rechazo 23502 |
+| <span style="white-space:nowrap">BV-1.1</span> | datos | ORG | Longitud de NAME en el límite | BVA | NAME de 255 caracteres | aceptada; longitud 255 |
+| <span style="white-space:nowrap">BV-1.2</span> | datos | ORG | Longitud de NAME sobre el límite | BVA | NAME de 256 caracteres | rechazo 22001 |
+| <span style="white-space:nowrap">BV-1.3</span> | datos | ORG | Longitud de REDIRECT_URL en el límite | BVA | REDIRECT_URL de 2048 | aceptada; longitud 2048 |
+| <span style="white-space:nowrap">BV-1.4</span> | datos | ORG | Longitud de REDIRECT_URL sobre el límite | BVA | REDIRECT_URL de 2049 | rechazo 22001 |
+| <span style="white-space:nowrap">BV-1.5</span> | datos | ORG | Longitud de DESCRIPTION en el límite | BVA | DESCRIPTION de 4000 | aceptada; longitud 4000 |
+| <span style="white-space:nowrap">BV-1.6</span> | datos | ORG | Longitud de DESCRIPTION sobre el límite | BVA | DESCRIPTION de 4001 | rechazo 22001 |
+| <span style="white-space:nowrap">DT-1.1</span> | datos | ORG | Unicidad del nombre: mismo realm y mismo nombre | DT | 2ª org (realm A, 'Acme') con alias y grupo propios | rechazo 23505 uk_org_name |
+| <span style="white-space:nowrap">DT-1.2</span> | datos | ORG | Mismo realm, otro nombre | DT | 2ª org (realm A, 'Globex') | aceptada; 2 orgs en el realm |
+| <span style="white-space:nowrap">DT-1.3</span> | datos | ORG | Otro realm, mismo nombre | DT | 2ª org (realm B, 'Acme') | aceptada |
+| <span style="white-space:nowrap">DT-1.4</span> | datos | ORG | Otro realm, otro nombre | DT | 2ª org (realm B, 'Globex') | aceptada |
+| <span style="white-space:nowrap">DT-1.5</span> | datos | ORG | Unicidad del alias: mismo realm | DT | 2ª org (realm A, alias 'acme', otro nombre) | rechazo 23505 uk_org_alias |
+| <span style="white-space:nowrap">DT-1.6</span> | datos | ORG | Mismo alias en otro realm | DT | 2ª org (realm B, alias 'acme') | aceptada |
+| <span style="white-space:nowrap">EX-1.6</span> | datos | ORG | Grupo compartido entre orgs | EX | 2ª org con el mismo GROUP_ID (otro realm) | rechazo 23505 uk_org_group |
+| <span style="white-space:nowrap">EX-1.7</span> | datos | ORG | ID repetido | EX | 2ª org con el mismo ID | rechazo 23505 ORG_pkey |
+| <span style="white-space:nowrap">EX-1.8</span> | datos | ORG | REALM_ID y GROUP_ID inexistentes | CAR | realm/grupo que no existen | aceptada (no hay FK) [H-D1] |
+| <span style="white-space:nowrap">EP-2.1</span> | datos | ORG_DOMAIN | Dominio completo de una org existente | EP | fila completa con IdP vinculado y AUTO_REDIRECT=true | aceptada tal cual |
+| <span style="white-space:nowrap">EP-2.2</span> | datos | ORG_DOMAIN | Default de AUTO_REDIRECT | EP | sin AUTO_REDIRECT ni IDP_ID | aceptada; AUTO_REDIRECT=false, IDP_ID NULL |
+| <span style="white-space:nowrap">BV-2.1</span> | datos | ORG_DOMAIN | Longitud de NAME en el límite | BVA | NAME de 255 | aceptada |
+| <span style="white-space:nowrap">BV-2.2</span> | datos | ORG_DOMAIN | Longitud de NAME sobre el límite | BVA | NAME de 256 | rechazo 22001 |
+| <span style="white-space:nowrap">EX-2.1</span> | datos | ORG_DOMAIN | Falta NAME | EP inválida / EX | NAME = NULL | rechazo 23502 |
+| <span style="white-space:nowrap">EX-2.2</span> | datos | ORG_DOMAIN | Falta VERIFIED | EP inválida / EX | VERIFIED = NULL | rechazo 23502 |
+| <span style="white-space:nowrap">EX-2.3</span> | datos | ORG_DOMAIN | Falta ORG_ID | EP inválida / EX | ORG_ID = NULL | rechazo 23502 (antes que la FK) |
+| <span style="white-space:nowrap">EX-2.4</span> | datos | ORG_DOMAIN | Falta REALM_ID | EP inválida / EX | REALM_ID = NULL | rechazo 23502 |
+| <span style="white-space:nowrap">EX-2.5</span> | datos | ORG_DOMAIN | AUTO_REDIRECT NULL explícito | EX | AUTO_REDIRECT = NULL | rechazo 23502 (el default solo aplica si se omite) |
+| <span style="white-space:nowrap">EX-2.6</span> | datos | ORG_DOMAIN | Org inexistente | EX | ORG_ID que no existe | rechazo 23503 fk_org_domain_org |
+| <span style="white-space:nowrap">EX-2.7</span> | datos | ORG_DOMAIN | IdP inexistente | EX | IDP_ID que no existe | rechazo 23503 fk_org_domain_idp |
+| <span style="white-space:nowrap">DT-2.1</span> | datos | ORG_DOMAIN | Mismo dominio, misma org y realm | DT | 'acme.com' dos veces en la org A1 | rechazo 23505 uk_org_domain_realm_name |
+| <span style="white-space:nowrap">DT-2.2</span> | datos | ORG_DOMAIN | Mismo dominio, otra org del mismo realm | DT | 'acme.com' en A1 y en A2 (realm A) | rechazo 23505 uk_org_domain_realm_name |
+| <span style="white-space:nowrap">DT-2.3</span> | datos | ORG_DOMAIN | Mismo dominio en otro realm | DT | 'acme.com' en A1 (realm A) y B1 (realm B) | aceptada |
+| <span style="white-space:nowrap">EX-2.8</span> | datos | ORG_DOMAIN | Borrar una org con dominios | EX | DELETE de la org A1 con 2 dominios | aceptado; borra en cascada solo sus dominios |
+| <span style="white-space:nowrap">EX-2.9</span> | datos | ORG_DOMAIN | Borrar el IdP vinculado | EX | DELETE del IdP | aceptado; el dominio queda con IDP_ID NULL |
+| <span style="white-space:nowrap">EX-2.10</span> | datos | ORG_DOMAIN | Realm del dominio distinto del de su org | CAR | dominio de A1 con REALM_ID = realm B | aceptada (sin restricción de coherencia) [H-D2] |
+| <span style="white-space:nowrap">EX-2.11</span> | datos | ORG_DOMAIN | Mismo ID y NAME (otro realm) | EX | ('sqt-dom-1','acme.com') repetido en realm B | rechazo 23505 ORG_DOMAIN_pkey |
+| <span style="white-space:nowrap">EX-2.12</span> | datos | ORG_DOMAIN | Mismo ID con otro NAME | CAR | ('sqt-dom-1','acme.org') | aceptada (PK compuesta) [H-D3] |
+| <span style="white-space:nowrap">EX-2.13</span> | datos | ORG_DOMAIN | Falta ID | EP inválida / EX | ID = NULL | rechazo 23502 |
+| <span style="white-space:nowrap">DT-3.1</span> | lógica | OrganizationMemberValidator | Org no resuelta | DT | arranque de DT-3.7 con resolveOrganization = null | 0 errores; el validador de email no se invoca |
+| <span style="white-space:nowrap">DT-3.2</span> | lógica | OrganizationMemberValidator | Usuario no miembro, contexto ≠ IDP_REVIEW | DT | arranque de DT-3.7 con isMember = false | 0 errores |
+| <span style="white-space:nowrap">DT-3.3</span> | lógica | OrganizationMemberValidator | Atributo distinto de email | DT | arranque de DT-3.7 con inputHint = firstName | 0 errores |
+| <span style="white-space:nowrap">EP-3.1</span> | lógica | OrganizationMemberValidator | Email nulo | EP | valor null | exactamente 1 error 'Email not set' |
+| <span style="white-space:nowrap">BV-3.1</span> | lógica | OrganizationMemberValidator | Email vacío (longitud 0) | BVA | "" | exactamente 1 error 'Email not set' |
+| <span style="white-space:nowrap">BV-3.2</span> | lógica | OrganizationMemberValidator | Email de solo espacios | BVA | "   " | exactamente 1 error 'Email not set' |
+| <span style="white-space:nowrap">BV-3.3</span> | lógica | OrganizationMemberValidator | Lista de valores vacía | BVA / CAR | List.of() | 0 errores (doValidate no se ejecuta) |
+| <span style="white-space:nowrap">EX-3.1</span> | lógica | OrganizationMemberValidator | Formato de email inválido | EX | 'ana.globex.com' (validador de email: inválido) | solo el error del validador de email; 0 de organization-member-validator |
+| <span style="white-space:nowrap">DT-3.4</span> | lógica | OrganizationMemberValidator | Miembro no gestionado | DT | isManaged = false, dominio ajeno | 0 errores; no se buscan IdP home |
+| <span style="white-space:nowrap">DT-3.5</span> | lógica | OrganizationMemberValidator | Gestionado sin IdP home | DT | resolveHomeBroker = [] | 0 errores |
+| <span style="white-space:nowrap">DT-3.6</span> | lógica | OrganizationMemberValidator | Gestionado, dominio de su IdP home | DT | home idp-a, email @acme.com (acme→idp-a) | 0 errores |
+| <span style="white-space:nowrap">DT-3.7</span> | lógica | OrganizationMemberValidator | Gestionado, dominio de la org pero de otro IdP | DT | home idp-a, email @globex.com (globex→idp-b) | exactamente 1 error de dominio |
+| <span style="white-space:nowrap">DT-3.12</span> | lógica | OrganizationMemberValidator | Gestionado, dominio ajeno a la org | DT | home idp-a, email @other.com | exactamente 1 error de dominio |
+| <span style="white-space:nowrap">DT-3.13</span> | lógica | OrganizationMemberValidator | Gestionado, IdP home sin dominios | DT | home idp-c (sin dominios) | 0 errores |
+| <span style="white-space:nowrap">DT-3.16</span> | lógica | OrganizationMemberValidator | Gestionado, dominio de la org sin IdP | DT / CAR | email @plain.com (plain sin IdP) | 1 error de dominio [H-L1] |
+| <span style="white-space:nowrap">DT-3.8</span> | lógica | OrganizationMemberValidator | IDP_REVIEW sin contexto de broker | DT | session.getAttribute(broker) = null | 0 errores |
+| <span style="white-space:nowrap">DT-3.9</span> | lógica | OrganizationMemberValidator | IDP_REVIEW, IdP no vinculado | DT | org vinculada solo a idp-b; broker idp-a | 0 errores |
+| <span style="white-space:nowrap">DT-3.10</span> | lógica | OrganizationMemberValidator | IDP_REVIEW, vinculado, coincide | DT | broker idp-a, email @acme.com | 0 errores |
+| <span style="white-space:nowrap">DT-3.11</span> | lógica | OrganizationMemberValidator | IDP_REVIEW, vinculado, no coincide (aún no miembro) | DT | broker idp-a, email @globex.com, isMember = false | 1 error de dominio |
+| <span style="white-space:nowrap">DT-3.14</span> | lógica | OrganizationMemberValidator | IDP_REVIEW, vinculado, sin dominios para el IdP | DT | org solo con globex (idp-b) | 0 errores |
+| <span style="white-space:nowrap">DT-3.15</span> | lógica | OrganizationMemberValidator | Usuario null (registro), dominio ajeno | DT | user = null, REGISTRATION | 0 errores (no se valida dominio) |
+| <span style="white-space:nowrap">EP-3.4</span> | lógica | OrganizationMemberValidator | Usuario null (registro), email en blanco | EP | user = null, "" | 1 error 'Email not set' |
+| <span style="white-space:nowrap">EP-3.2</span> | lógica | OrganizationMemberValidator | Feature ORGANIZATION deshabilitada | EP | Profile.isFeatureEnabled = false | isSupported = false |
+| <span style="white-space:nowrap">EP-3.3</span> | lógica | OrganizationMemberValidator | Feature ORGANIZATION habilitada | EP | Profile.isFeatureEnabled = true | isSupported = true |
+| <span style="white-space:nowrap">EP-3.5</span> | lógica | OrganizationMemberValidator | Identificador del validador | EP | getId() | 'organization-member-validator' = ID |
+| <span style="white-space:nowrap">EX-5.1</span> | API | OrganizationsResource | get(orgId) con organizaciones deshabilitadas, puede consultar | EX | isEnabled = false, canQuery = true | 404 'Organizations not enabled for this realm.' |
+| <span style="white-space:nowrap">EX-5.2</span> | API | OrganizationsResource | get(orgId) con organizaciones deshabilitadas, no puede consultar | EX | isEnabled = false, canQuery = false | 403 |
+| <span style="white-space:nowrap">BV-5.1</span> | API | OrganizationsResource | orgId nulo | BVA | null | 400 'Id cannot be null.' |
+| <span style="white-space:nowrap">BV-5.2</span> | API | OrganizationsResource | orgId vacío | BVA | "" | 400 'Id cannot be null.' |
+| <span style="white-space:nowrap">BV-5.3</span> | API | OrganizationsResource | orgId de solo espacios | BVA | "   " | 400 'Id cannot be null.' |
+| <span style="white-space:nowrap">DT-5.1</span> | API | OrganizationsResource | Org inexistente, puede consultar | DT | getById = null, canQuery = true | 404 'Organization not found.' |
+| <span style="white-space:nowrap">DT-5.2</span> | API | OrganizationsResource | Org inexistente, no puede consultar | DT | getById = null, canQuery = false | 403 (no revela existencia) |
+| <span style="white-space:nowrap">DT-5.3</span> | API | OrganizationsResource | Org existente sin permiso de ver | DT | requireView lanza Forbidden | 403; no se fija en el contexto |
+| <span style="white-space:nowrap">DT-5.4</span> | API | OrganizationsResource | Org existente con permiso | DT | getById = org | setOrganization(org); el recurso representa esa org |
+| <span style="white-space:nowrap">EX-5.5</span> | API | OrganizationsResource | Recurso construido sin sesión | EX | new OrganizationsResource(null, …).get('org-1') | 404 'Organizations not enabled for this realm.' |
+| <span style="white-space:nowrap">DT-5.5</span> | API | OrganizationsResource | create sin permiso de administrar | DT | requireManage lanza Forbidden | 403; no se crea; sin evento |
+| <span style="white-space:nowrap">EX-5.6</span> | API | OrganizationsResource | create con organizaciones deshabilitadas | EX | isEnabled = false, canQuery = true | 404; no se crea; sin evento |
+| <span style="white-space:nowrap">EX-5.3</span> | API | OrganizationsResource | create con representación nula | EX | rep = null | 400 'Organization cannot be null.' |
+| <span style="white-space:nowrap">DT-5.6</span> | API | OrganizationsResource | create duplicado | DT | provider.create lanza ModelDuplicateException | 409 con el mensaje; sin evento |
+| <span style="white-space:nowrap">EX-5.4</span> | API | OrganizationsResource | create rechazado por el modelo | EX | toModel lanza ModelValidationException | 400 con el mensaje; sin evento |
+| <span style="white-space:nowrap">DT-5.7</span> | API | OrganizationsResource | create válido | DT | rep válida; create devuelve org-1 | 201; Location …/org-1; rep.id = org-1; evento CREATE |
+| <span style="white-space:nowrap">BV-5.4</span> | API | OrganizationsResource | redirectUrl nula | BVA | null | 201 |
+| <span style="white-space:nowrap">BV-5.5</span> | API | OrganizationsResource | redirectUrl vacía | BVA | "" | 201 |
+| <span style="white-space:nowrap">BV-5.6</span> | API | OrganizationsResource | redirectUrl http | BVA | http://acme.example | 201 |
+| <span style="white-space:nowrap">BV-5.7</span> | API | OrganizationsResource | redirectUrl https con query | BVA | https://acme.example/home?x=1 | 201 |
+| <span style="white-space:nowrap">BV-5.8</span> | API | OrganizationsResource | redirectUrl con esquema no permitido | BVA | ftp://acme.example | 400 'Organization redirect URL is not valid.' |
+| <span style="white-space:nowrap">BV-5.9</span> | API | OrganizationsResource | redirectUrl relativa | BVA | acme.example/home | 400 'Organization redirect URL is not valid.' |
+| <span style="white-space:nowrap">BV-5.10</span> | API | OrganizationsResource | redirectUrl malformada | BVA | http://acme example | 400 'Organization redirect URL is not valid.' |
+| <span style="white-space:nowrap">DT-4.1</span> | API | OrganizationResource | get() sin evaluar permisos (precondición) | DT | org existente | representación completa; 0 interacciones con auth.orgs() |
+| <span style="white-space:nowrap">EX-4.4</span> | API | OrganizationResource | Recurso construido sin sesión | EX | new OrganizationResource(null, org, …).get() | devuelve la representación |
+| <span style="white-space:nowrap">DT-4.2</span> | API | OrganizationResource | delete sin permiso | DT | requireManage(org) lanza Forbidden | 403; no remove; sin evento |
+| <span style="white-space:nowrap">DT-4.3</span> | API | OrganizationResource | delete exitoso | DT | remove(org) = true | 204; remove 1 vez; evento DELETE |
+| <span style="white-space:nowrap">DT-4.4</span> | API | OrganizationResource | delete que el proveedor no realiza | DT | remove(org) = false | 400 'organization couldn't be deleted'; sin evento |
+| <span style="white-space:nowrap">DT-4.5</span> | API | OrganizationResource | update sin permiso | DT | requireManage(org) lanza Forbidden | 403; sin consulta de duplicados; sin evento |
+| <span style="white-space:nowrap">DT-4.6</span> | API | OrganizationResource | update a un nombre existente | DT | name 'Globex' ya existe | 409 'A organization with the same name already exists.' |
+| <span style="white-space:nowrap">DT-4.7</span> | API | OrganizationResource | update a un nombre libre | DT | name 'Globex' libre | busca duplicado exacto; 204; evento UPDATE |
+| <span style="white-space:nowrap">DT-4.8</span> | API | OrganizationResource | update sin cambiar el nombre | DT | name 'Acme' (igual) | no busca duplicados; 204; evento UPDATE |
+| <span style="white-space:nowrap">EX-4.1</span> | API | OrganizationResource | update con URL inválida | EX | redirectUrl ftp://… | 400 'Organization redirect URL is not valid.' |
+| <span style="white-space:nowrap">EX-4.2</span> | API | OrganizationResource | update rechazado por el modelo | EX | toModel lanza ModelValidationException | 400 con el mensaje; sin evento |
+| <span style="white-space:nowrap">EX-4.3</span> | API | OrganizationResource | update con representación nula | CAR | rep = null | NullPointerException (no 400) [H-A1] |
+| <span style="white-space:nowrap">EP-6.1</span> | UI | DetailOrganization | La org carga | EP | ruta /acme-realm/organizations/org-42/settings | findOne({id:'org-42'}); formulario con nombre, alias y descripción |
+| <span style="white-space:nowrap">EX-6.1</span> | UI | DetailOrganization | La org no existe | EX | findOne → undefined | alerta 'notFound' + 'reload'; sin formulario |
+| <span style="white-space:nowrap">EP-6.2</span> | UI | DetailOrganization | Guardar con éxito | EP | editar descripción → save | updateById({id}, convertToOrg(valores)) 1 vez; alerta de éxito |
+| <span style="white-space:nowrap">EX-6.2</span> | UI | DetailOrganization | Guardar falla | EX | updateById rechaza | addError('organizationSaveError', error); sin alerta de éxito |
+| <span style="white-space:nowrap">ST-6.1</span> | UI | DetailOrganization | Reset tras editar | ST | cargado → editado → reset | vuelve a los valores cargados; save deshabilitado |
+| <span style="white-space:nowrap">ST-6.2</span> | UI | DetailOrganization | Recién cargado, sin cambios | ST | cargado → clic en save | save deshabilitado; no llama a updateById |
+| <span style="white-space:nowrap">ST-6.3</span> | UI | DetailOrganization | Deshabilitar desde la cabecera y confirmar | ST | habilitada → switch → confirmar | updateById con enabled = false |
+| <span style="white-space:nowrap">ST-6.4</span> | UI | DetailOrganization | Deshabilitar desde la cabecera y cancelar | ST | habilitada → switch → cancelar | no guarda; sigue habilitada |
+| <span style="white-space:nowrap">DT-6.1</span> | UI | DetailOrganization | Eventos habilitados y permiso view-events | DT | (sí, sí) | 7 pestañas, incluida adminEvents |
+| <span style="white-space:nowrap">DT-6.2</span> | UI | DetailOrganization | Eventos habilitados sin permiso | DT | (sí, no) | 6 pestañas fijas |
+| <span style="white-space:nowrap">DT-6.3</span> | UI | DetailOrganization | Eventos deshabilitados con permiso | DT | (no, sí) | 6 pestañas fijas |
+| <span style="white-space:nowrap">DT-6.4</span> | UI | DetailOrganization | Eventos deshabilitados sin permiso | DT | (no, no) | 6 pestañas fijas |
+<!-- FIN:TABLA-CASOS -->
 
 ---
 
 ## 6. Aislamiento
 
-Cada componente probado en aislamiento con dependencias reemplazadas por dobles de prueba:
+### 6.1 Datos (`ORG`, `ORG_DOMAIN`)
 
-| Componente | Dependencias | Doble de Prueba | Control de No Determinismo |
-|------------|--------------|-----------------|----------------------------|
-| OrganizationEntity | JPA/Hibernate, BD | SQL puro + ROLLBACK de transacción | N/A (SQL determinista) |
-| OrganizationDomainEntity | JPA/Hibernate, BD | SQL puro + ROLLBACK de transacción | N/A (SQL determinista) |
-| OrganizationMemberValidator | OrganizationModel, UserModel, KeycloakSession, Profile | Mocks de Mockito | Reloj no utilizado; sin valores aleatorios |
-| OrganizationResource | OrganizationModel, KeycloakSession | Mocks de Mockito | N/A (respuestas deterministas) |
-| OrganizationsResource | OrganizationModel, KeycloakSession | Mocks de Mockito | N/A (respuestas deterministas) |
-| DetailOrganization | adminClient, useFetch, react-hook-form | Mocks de Vitest | Sin reloj/aleatoriedad; API simulada con stub |
+| Dependencia | Tratamiento | Suposición |
+|---|---|---|
+| PostgreSQL con el esquema real | **No se dobla**: es el componente bajo prueba. Contenedor `kc-db` (17.6), con el esquema creado por Liquibase de Keycloak 26.8.0 | El DDL de la imagen coincide con los changelogs locales (`results/changelog-diff-imagen-vs-local.txt`) |
+| Realms y grupos referenciados | Valores literales (`sqt-realm-a`…): no hay FK, así que no hace falta crearlos | — |
+| Proveedor de identidad | *Fake* mínimo: fila con `INTERNAL_ID` y `ENABLED`, creada dentro del caso | `IDENTITY_PROVIDER` solo exige esas columnas ([Catálogo]) |
+| Otros casos y datos previos | Una transacción por suite que termina en `ROLLBACK`; cada caso entre `SAVEPOINT` y `ROLLBACK TO SAVEPOINT`. La suite exige 0 filas `sqt-%` antes y lo verifica después | — |
 
-**Suposiciones hechas por los dobles:** El OrganizationModel simulado (mock) retorna null o valores predefinidos (stub); el adminClient simulado resuelve/rechaza de manera predecible; no se contacta a ningún backend ni base de datos real.
+**No determinismo:** no hay reloj, aleatoriedad ni dependencia del orden.
+Dos corridas seguidas dieron veredictos idénticos y 0 filas residuales (`results/sql-tests.txt`).
+
+### 6.2 Lógica (`OrganizationMemberValidator`)
+
+| Dependencia | Doble | Suposición |
+|---|---|---|
+| `UserProfileAttributeValidationContext` | **Objeto real** | Ninguna: solo acumula errores; el oráculo lee ese conjunto |
+| `AttributeContext`, `KeycloakSession`, `UserModel`, `OrganizationModel`, `BrokeredIdentityContext` | Mocks de Mockito 5.21.0 | `isMember`, `isManaged`, `getDomains` y `getIdentityProviders` son coherentes; cada llamada devuelve un `Stream` nuevo |
+| `Organizations.resolveOrganization`, `resolveHomeBroker`, `getMatchingDomain` (estáticos) | `mockStatic`, que se cierra en `@AfterEach` | `getMatchingDomain(d, org)` devuelve el dominio de la org cuyo nombre es `d`, o null |
+| `BuiltinValidators.emailValidator()` (estático) | `mockStatic` que devuelve un `EmailValidator` falso | Con un email inválido agrega su propio error (id `email`) |
+| `Profile.isFeatureEnabled` | `mockStatic` | — |
+
+### 6.3 API (`OrganizationsResource`, `OrganizationResource`)
+
+| Dependencia | Doble | Suposición |
+|---|---|---|
+| `KeycloakSession`, `KeycloakContext`, `KeycloakUriInfo` | Mocks | La sesión entrega el proveedor y el contexto; la ruta de la colección es fija |
+| `OrganizationProvider` | Mock | `isEnabled`, `create`, `getById`, `remove` y `getAllStream` se configuran por caso |
+| `AdminPermissionEvaluator.orgs()` | Mock explícito | Los `require*` son `void` y señalan la falta de permiso lanzando `ForbiddenException` |
+| `AdminEventBuilder` | Mock con `RETURNS_SELF` | API fluida; se verifica `operation(...)` y `success()` |
+| `ModelToRepresentation`, `RepresentationToModel` | `mockStatic` | Mapeos fuera de la unidad |
+| `Organizations.checkEnabled`, `OrganizationsValidation.validateUrl` | **Reales** (parte de la unidad) | Funciones puras cuyas entradas ya controlan los dobles |
+
+**Evidencia de aislamiento:** los 60 tests Java pasaron, 60/60, en un contenedor **sin interfaz de red** (`network_mode: none`, solo `lo`; `kc-db` no resuelve) y con Maven *offline* (`results/java-tests-sin-red.log`).
+
+### 6.4 UI (`DetailOrganization`)
+
+| Dependencia | Doble | Suposición |
+|---|---|---|
+| Cliente admin | `findOne`/`updateById` como `vi.fn`, inyectados por **`AdminClientContext`** (el mismo contexto de la app) | `findOne` resuelve la org o `undefined`; `updateById` resuelve o rechaza |
+| `useAlerts`, `useEnvironment` | Mock parcial de `@keycloak/keycloak-ui-shared`. El resto (`useFetch`, `FormSubmitButton`, `ErrorBoundary`) es real | — |
+| Realm, permisos, server info | Proveedores de contexto con valores fijos por caso | `hasAccess` concede exactamente los permisos del caso |
+| i18n | `t` devuelve la clave | Oráculo estable |
+| Router | `MemoryRouter` real con la ruta real | — |
+| Hijos pesados (`DomainsTab`, `MembersSection`, `GroupsSection`, `IdentityProviders`, `AdminEvents`) | Stubs con marcador | No son la unidad |
+
+**No determinismo (Java y UI):** no hay reloj ni aleatoriedad. Cada test crea sus dobles; los mocks estáticos se cierran y los de vitest se limpian en cada test, así que el orden no importa.
+En UI las esperas son `waitFor`/`findBy*`, nunca tiempos fijos.
 
 ---
 
-## 7. Implementación y Ejecución
+## 7. Implementación y ejecución
 
-**Herramientas por nivel:**
-- Datos: PostgreSQL (psql) con scripts SQL
-- Lógica: JUnit 5 + Mockito
-- Interfaz de usuario: vitest + React Testing Library
-- API: JUnit 5 + Mockito
+### 7.1 Herramientas por tier
 
-**Comandos de ejecución de pruebas:**
-- Nivel de datos: `delivery1/tests/sql/run-sql-tests.sh`
-- Nivel de lógica: `mvn test -pl delivery1/tests/java -Dtest=OrganizationMemberValidatorTest`
-- Nivel de interfaz de usuario: `vitest run delivery1/tests/ui/DetailOrganization.test.tsx`
-- Nivel de API: `mvn test -pl delivery1/tests/java -Dtest=OrganizationResourceTest`
-- Todos los niveles: `delivery1/tests/run-all-tests.sh`
+| Tier | Framework | Dónde viven los tests | Servicio Docker (imagen con tag fijo) |
+|---|---|---|---|
+| Datos | PL/pgSQL. `pg_temp.sq_case` verifica **SQLSTATE y nombre de restricción** | `delivery1/tests/sql/{_helpers,10-org,20-org-domain}.sql` | `sql-tests` (`postgres:17.6-alpine`) contra `kc-db` |
+| Lógica y API | JUnit 6.1.3 (Jupiter), Mockito 5.21.0 | `keycloak/services/src/test/java/org/keycloak/organization/{validator,admin/resource}/` (mismo paquete que la clase) | `java-tests` (`maven:3.9.11-eclipse-temurin-21`) |
+| UI | vitest 4.1.11, Testing Library, jsdom | `keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.test.tsx` | `ui-tests` (`node:24.22.2-bookworm-slim` + pnpm 11.1.1) |
 
-**Veredicto por prueba:** Cada prueba reporta aprobado/fallido (pass/fail); el ejecutor maestro agrega los veredictos a nivel de capa.
+Cada test lleva su ID en el nombre (`@DisplayName` / `it(...)` / primer argumento de `sq_case`).
+Hay copias entregables en `delivery1/tests/`.
 
-**Evidencia:** Archivos fuente de pruebas en `delivery1/tests/`; resultados en `delivery1/results/`.
+### 7.2 El comando
+
+```powershell
+cd delivery1
+docker compose up -d kc-db          # primera vez: docker compose run --rm kc-schema (ver README.md)
+pwsh ./run-tests.ps1                # o: powershell -ExecutionPolicy Bypass -File .\run-tests.ps1   (-Tier datos|logica|api|ui)
+```
+
+- Ejecuta los cuatro tiers, cada uno en su servicio, e imprime `PASS|FAIL|ERROR <ID> <descripción>` por test.
+- Los veredictos salen de los reportes reales: salida del oráculo SQL, XML de Surefire y JUnit de vitest.
+- Códigos de salida: 0 todo PASS; 1 hay FAIL; 2 algún tier no produjo veredicto (por ejemplo, la BD apagada).
+- Guarda los logs y reportes en `results/<fecha-hora>/` y copia la última corrida en `results/latest/`.
+- Prerrequisitos, primer arranque y tiempos medidos: `delivery1/README.md`.
+
+### 7.3 Evidencia de ejecución
+
+Corrida de referencia, con el código de producción intacto.
+Fuente: `results/20261130-201951/resumen.txt` (copia en `results/runner-final.txt`).
+
+<!-- INICIO:RESUMEN-EJECUCION -->
+```text
+=== Tier datos : PASS  (42 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier logica : PASS  (25 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier api : PASS  (35 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier ui : PASS  (12 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== RESUMEN GLOBAL: PASS - 114 veredictos: 114 PASS, 0 FAIL, 0 ERROR - tiers: datos=PASS, logica=PASS, api=PASS, ui=PASS - exit 0
+```
+
+Extracto de veredictos por test (la lista completa de 114 líneas está en el archivo fuente y en el anexo A):
+
+```text
+PASS DT-1.1 mismo realm y mismo nombre se rechaza por UK_ORG_NAME
+PASS EX-2.8 borrar una org con 2 dominios se acepta y borra en cascada solo sus dominios (ON DELETE CASCADE)
+PASS DT-3.7 gestionado, dominio de la org pero de OTRO IdP: exactamente 1 error de dominio
+PASS DT-3.11 IDP_REVIEW, IdP vinculado y dominio no coincide (usuario aún no miembro): 1 error de dominio
+PASS DT-4.2 delete() sin permiso de administrar: 403, no se elimina y no hay evento
+PASS DT-5.2 get(orgId) inexistente y el llamador NO puede consultar: 403 (no revela si existe)
+PASS DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"]
+PASS EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito
+```
+<!-- FIN:RESUMEN-EJECUCION -->
+
+**Isolated, repeatable, self-checking:**
+- El oráculo de cada caso es explícito: SQLSTATE y restricción; `assertEquals` sobre errores, status, mensaje y argumentos; `expect` sobre lo que ve el usuario.
+- La suite SQL dio el mismo resultado en dos corridas seguidas, sin filas residuales.
+- Los tests Java corren sin red.
+- El runner distingue FAIL de ERROR. Con `kc-db` apagada da `datos=ERROR` y exit 2 (`results/runner-fallas-inyectadas.txt`, R-5).
+
+### 7.4 "Romper a propósito": cada test puede fallar
+
+Cada experimento aplica un cambio exacto (`delivery1/experiments/FX-n.env` + `parches/`), ejecuta el comando de §7.2 y **siempre** revierte (`trap EXIT`).
+Después verifica que el archivo de producción es idéntico a HEAD o que el esquema da `schema-check` 25/25.
+
+<!-- INICIO:EXPERIMENTOS -->
+| ID | Componente | Cambio exacto | Deben fallar | Rojo observado (FAIL o ERROR) | Veredicto | Reversión verificada |
+|---|---|---|---|---|---|---|
+| <span style="white-space:nowrap">FX-1</span> | Tabla ORG | Se quita UK_ORG_NAME (REALM_ID, NAME) en la BD de prueba | DT-1.1 | DT-1.1 | CONFIRMADO | schema-check 25/25 |
+| <span style="white-space:nowrap">FX-2</span> | Tabla ORG_DOMAIN | Se quita el NOT NULL de ORG_DOMAIN.ORG_ID (la FK sigue, pero una FK acepta NULL) | EX-2.3 | EX-2.3 | CONFIRMADO | schema-check 25/25 |
+| <span style="white-space:nowrap">FX-3</span> | Tabla ORG (y su test DT-1.1) | FX-1 (sin UK_ORG_NAME) + se quita el ORACULO de DT-1.1: el INSERT duplicado se ejecuta y solo se imprime un SELECT, sin comparar (analogo a E1.2 del Lab 1) | (ninguno: el experimento espera VERDE) | ninguno | CONFIRMADO | schema-check 25/25, test restaurado |
+| <span style="white-space:nowrap">FX-4</span> | OrganizationMemberValidator | Se invierte el resultado de la comparacion de dominio en validateEmailDomainMatch (linea 126) | DT-3.6 DT-3.7 DT-3.10 DT-3.11 | DT-3.10 DT-3.11 DT-3.12 DT-3.16 DT-3.6 DT-3.7 | CONFIRMADO | producción = HEAD |
+| <span style="white-space:nowrap">FX-5</span> | OrganizationMemberValidator | Se cambia el mensaje 'Email not set' por 'Email is not set' (linea 90) | EP-3.1 BV-3.1 BV-3.2 EP-3.4 | BV-3.1 BV-3.2 EP-3.1 EP-3.4 | CONFIRMADO | producción = HEAD |
+| <span style="white-space:nowrap">FX-6</span> | OrganizationResource | Se elimina auth.orgs().requireManage(organization) de delete() (linea 100) | DT-4.2 | DT-4.2 DT-4.3 | CONFIRMADO | producción = HEAD |
+| <span style="white-space:nowrap">FX-7</span> | OrganizationsResource | Se intercambian 404 y 403 en get(orgId) cuando la org no existe (lineas 210-212) | DT-5.1 DT-5.2 | DT-5.1 DT-5.2 | CONFIRMADO | producción = HEAD |
+| <span style="white-space:nowrap">FX-8</span> | DetailOrganization | Se quita el try/catch de save() (lineas 56-62) | EX-6.2 | EX-6.2 | CONFIRMADO | producción = HEAD |
+| <span style="white-space:nowrap">FX-9</span> | Runner (causa raiz de la nota 2.0) | Con FX-4 aplicado se ejecuta el runner ANTIGUO (tests/run-all-tests.sh de la entrega original) y luego el nuevo | DT-3.6 DT-3.7 DT-3.10 DT-3.11 | DT-3.10 DT-3.11 DT-3.12 DT-3.16 DT-3.6 DT-3.7 · runner antiguo: Logic **PASS** | CONFIRMADO | producción = HEAD |
+| <span style="white-space:nowrap">FX-10</span> | OrganizationMemberValidator | Se quita la guarda 'organization == null \|\|' (linea 67): con la org sin resolver ya no se omite la validacion | DT-3.1 | DT-3.1 | CONFIRMADO | producción = HEAD |
+| <span style="white-space:nowrap">FX-11</span> | OrganizationMemberValidator | Todo miembro se trata como gestionado: 'else if (organization.isManaged(user))' -> 'else if (true)' (linea 108) | DT-3.4 | DT-3.4 | CONFIRMADO | producción = HEAD |
+| <span style="white-space:nowrap">FX-12</span> | OrganizationMemberValidator | Se quita 'expectedDomains.isEmpty() \|\|' en las dos ramas (lineas 105 y 110): sin dominios esperados ahora hay error | DT-3.5 DT-3.13 DT-3.14 DT-3.8 DT-3.9 | DT-3.13 DT-3.14 DT-3.5 DT-3.8 DT-3.9 | CONFIRMADO | producción = HEAD |
+| <span style="white-space:nowrap">FX-13</span> | AbstractSimpleValidator (clase base heredada por el validador; modulo server-spi) | Una lista de valores vacia ahora se valida como valor null (linea 48). Requiere reinstalar server-spi en ~/.m2 antes y despues | BV-3.3 | BV-3.3 | CONFIRMADO | producción = HEAD, server-spi reinstalado |
+| <span style="white-space:nowrap">FX-14</span> | OrganizationResource | Tres cambios, uno por caso: (a) delete: 'if (removed)' -> 'if (true)' [DT-4.4]; (b) update deja de capturar ModelValidationException [EX-4.2]; (c) update responde 400 a rep null = la correccion de H-A1 [EX-4.3, que caracteriza la NPE] | DT-4.4 EX-4.2 EX-4.3 | DT-4.4 EX-4.2 EX-4.3 | CONFIRMADO | producción = HEAD |
+| <span style="white-space:nowrap">FX-15</span> | OrganizationsResource | Dos cambios, uno por caso: (a) el duplicado responde 400 en vez de 409 [DT-5.6]; (b) create deja de capturar ModelValidationException [EX-5.4] | DT-5.6 EX-5.4 | DT-5.6 EX-5.4 | CONFIRMADO | producción = HEAD |
+
+Salida completa de cada experimento: `results/experiments/FX-n.txt`. Definiciones: `delivery1/experiments/`.
+<!-- FIN:EXPERIMENTOS -->
+
+Además de FX-1…FX-15, cada uno de los 114 casos tiene al menos una falla inyectada que lo pone en rojo:
+- mutantes de PIT con matriz completa: `results/pit-matriz/mutations.xml`, atributo `killingTests`;
+- 30 mutantes del esquema y 15 mutantes sobre-restrictivos: `results/mutacion-esquema-despues.txt`, `results/experiments/mutacion-esquema-aceptados.txt`;
+- 10 mutaciones de UI: `results/ui-fallas-inyectadas.txt`;
+- los experimentos E-L/E-A/R anteriores.
+
+El detalle por ID está en el **anexo A**.
 
 ---
 
 ## 8. Adecuación
 
-### 8.1 Cobertura de Ramas
+Análisis completo: `evidence/adecuacion-REQ-07.md`.
+Reportes: `results/jacoco-{antes,despues}/`, `results/pit-{antes,despues}/`, `results/cobertura-ui-{antes,despues}/`, `results/mutacion-esquema-{antes,despues}.txt`.
+Herramientas: JaCoCo 0.8.16 y PIT 1.30.2 (perfil `sq-adecuacion` de `services/pom.xml`), cobertura v8 de vitest. Los mutadores de PIT son `DEFAULTS`.
 
-Cobertura de ramas medida por componente usando JaCoCo (Java) e Istanbul/v8 (TypeScript/React). La cobertura se limita únicamente a los componentes seleccionados.
+### 8.1 Cobertura de ramas (antes → después del fortalecimiento)
 
-#### OrganizationEntity — Componente de datos
+| Componente | Ramas | Lo que queda sin ejecutar y por qué |
+|---|---|---|
+| `ORG`/`ORG_DOMAIN` | Medida propia: **cobertura de restricciones**, lado aceptado y rechazado de cada una: 50/52 → **52/52** | Faltaban el rechazo de la PK `(ID, NAME)` y de `ID` NOT NULL de `ORG_DOMAIN`; se agregaron EX-2.11 y EX-2.13. No existe una herramienta estándar de cobertura de ramas para DDL, y cada restricción es una "decisión" con dos lados |
+| `OrganizationMemberValidator` | 36/36 → **36/36 (100 %)**; líneas 66/67 → **67/67** | Antes, `getId()` (l. 55) no se ejecutaba; se agregó EP-3.5 |
+| `OrganizationResource` | Alcance 7/8 → **8/8**; clase 8/8 | Faltaba la rama `session == null` del constructor (l. 68), cubierta por EX-4.4. Quedan sin ejecutar los localizadores `members()`, `invitations()`, `identityProvider()` y `groups()` (l. 140–155): son subrecursos fuera de alcance |
+| `OrganizationsResource` | Alcance 9/10 → **10/10**; clase 10/30 (33,3 %) | Faltaba la rama `session == null` (l. 83), cubierta por EX-5.5. Quedan sin ejecutar `search`, `resolveIdentityProvider`, `getOrganizationCount` y `getOrganizations` (l. 158–280, 20 ramas): endpoints fuera de alcance |
+| `DetailOrganization` | **100 %** de ramas; sentencias 90,9 % → **93,9 %** | La l. 108 (guardado desde la cabecera) queda cubierta por ST-6.3/6.4. Siguen sin ejecutar el *reset* de la pestaña *Attributes* (l. 165, lo invoca `AttributesForm`, un hijo fuera de la unidad) y el cambio de sub-pestaña de *Events* (l. 206, contenido stub) |
 
-**Enfoque de cobertura:** JaCoCo en `OrganizationEntity.java`; las pruebas SQL ejercitan las rutas de inserción/actualización mediante reversión de transacciones (rollback).
+### 8.2 Mutación (cuatro componentes)
 
-| Rama/Línea | Cubierta | Caso de Prueba | Estado |
-|------------|----------|----------------|--------|
-| `getId()` / `setId()` | Sí | EX-1.1 (id nulo rechazado) | Cubierta |
-| `getName()` / `setName()` | Sí | EP-1.1 (inserción válida) | Cubierta |
-| `getAlias()` / `setAlias()` | Sí | EP-1.1 | Cubierta |
-| `isEnabled()` / `setEnabled()` | Sí | ST-1.1, ST-1.2 (habilitar/deshabilitar) | Cubierta |
-| `getDescription()` / `setDescription()` | Sí | EP-1.1 | Cubierta |
-| `getRedirectUrl()` / `setRedirectUrl()` (manejo de nulos) | Sí | EP-1.1 (redirectUrl nulo) | Cubierta |
-| `getRealmId()` / `setRealmId()` | Sí | EX-1.2 (realmId nulo rechazado) | Cubierta |
-| `getGroupId()` / `setGroupId()` | Sí | EP-1.1 | Cubierta |
-| `addDomain()` / `removeDomain()` | Parcial | No probado directamente | **No ejecutada** |
-| `addGroup()` / `removeGroup()` | Parcial | No probado directamente | **No ejecutada** |
-| `equals()` / `hashCode()` | Parcial | No probado directamente | **No ejecutada** |
+| Componente | Herramienta | Puntaje antes | Puntaje después |
+|---|---|---|---|
+| `OrganizationMemberValidator` | PIT | 33/35 (94 %) | **34/35 (97 %)**; el sobreviviente es equivalente |
+| `OrganizationResource` (alcance) | PIT | 11/12 (91 %) | **12/12 (100 %)** |
+| `OrganizationsResource` (alcance) | PIT | 13/15 (86 %) | **15/15 (100 %)** |
+| `ORG`/`ORG_DOMAIN` | Mutación del esquema (`scripts/mutacion-esquema.sh`) | 27/27 | **30/30**. El "antes" estaba sobreestimado: ningún mutante tocaba la PK de `ORG_DOMAIN` |
 
-**Explicación de partes no ejecutadas:** Las operaciones en cascada (`addDomain`, `removeDomain`, `addGroup`, `removeGroup`) y `equals`/`hashCode` no se ejercitan directamente mediante pruebas SQL porque operan a nivel de entidad JPA, no a nivel de tabla SQL. Esto requeriría pruebas de integración a nivel de JPA, fuera del alcance de la verificación a nivel de componente.
+El total general de PIT (61/94, *test strength* 98 %) incluye 32 mutantes sin cobertura, todos en métodos fuera de alcance.
 
-#### OrganizationDomainEntity — Componente de datos
+**Sobrevivientes y fortalecimiento** (líneas reales):
 
-**Enfoque de cobertura:** JaCoCo en `OrganizationDomainEntity.java`; las pruebas SQL ejercitan las rutas de inserción/actualización.
+| Mutante (clase:línea, mutador) | Por qué sobrevivía | Test agregado | Después |
+|---|---|---|---|
+| `OrganizationMemberValidator:55`, retorno vacío en `getId` | Ningún test lo ejecutaba | EP-3.5 | Muerto por EP-3.5 |
+| `OrganizationResource:68`, `session == null` → false | Nunca se construía sin sesión | EX-4.4 | Muerto por EX-4.4 |
+| `OrganizationsResource:83`, ídem | Ídem | EX-5.5 | Muerto por EX-5.5 |
+| `OrganizationsResource:105`, se quita `checkEnabled` en `create` | `create` no se probaba con la feature deshabilitada | EX-5.6 | Muerto por EX-5.6 |
+| `OrganizationMemberValidator:136`, `brokers.isEmpty()` → false | **Equivalente.** Sin brokers, el filtro de dominios devuelve el mismo conjunto vacío que el `return` temprano. Solo cambia que se llama a `getDomains()`, y matarlo exige acoplar el test a la implementación | — | Sobrevive (equivalente) |
 
-| Rama/Línea | Cubierta | Caso de Prueba | Estado |
-|------------|----------|----------------|--------|
-| `getId()` / `setId()` | Sí | EX-2.1 a EX-2.4 | Cubierta |
-| `getName()` / `setName()` | Sí | EX-2.1 (name nulo rechazado) | Cubierta |
-| `isVerified()` / `setVerified()` | Sí | ST-2.1 (verificar dominio) | Cubierta |
-| `getRealmId()` / `setRealmId()` | Sí | EX-2.3 (realmId nulo rechazado) | Cubierta |
-| `getIdentityProvider()` / `setIdentityProvider()` | Parcial | No probado directamente | **No ejecutada** |
-| `getOrganization()` / `setOrganization()` | Parcial | No probado directamente | **No ejecutada** |
-| `isAutoRedirect()` / `setAutoRedirect()` | Sí | ST-2.3 (alternar redirección automática) | Cubierta |
-| `equals()` / `hashCode()` | Parcial | No probado directamente | **No ejecutada** |
-
-**Explicación de partes no ejecutadas:** Las relaciones muchos a uno con IdentityProvider y Organization no se ejercitan porque las pruebas SQL insertan filas directamente sin establecer las relaciones de clave foránea (FK). `equals`/`hashCode` no se prueban a nivel SQL.
-
-#### OrganizationMemberValidator — Componente de lógica
-
-**Enfoque de cobertura:** JaCoCo en `OrganizationMemberValidator.java`; pruebas JUnit 5 con dependencias simuladas (mocked).
-
-| Rama/Línea | Cubierta | Caso de Prueba | Estado |
-|------------|----------|----------------|--------|
-| `doValidate()` — guarda de org nula | Sí | DT-3.5 | Cubierta |
-| `doValidate()` — guarda de no miembro, no IDP_REVIEW | Sí | DT-3.6 | Cubierta |
-| `validateEmailDomain()` — correo en blanco | Sí | DT-3.1 / EX-3.1 | Cubierta |
-| `validateEmailDomain()` — formato inválido | Sí | DT-3.2 / EX-3.4 | Cubierta |
-| `validateEmailDomain()` — dominio coincide → sin error | Sí | DT-3.3 | Cubierta |
-| `validateEmailDomain()` — desajuste de dominio → error | Sí | DT-3.4 / EX-3.2 | Cubierta |
-| `validateEmailDomainMatch()` — bucle de comodines | Parcial | No probado directamente | **No ejecutada** |
-| `resolveExpectedDomainsForManagedUser()` | Parcial | No probado directamente | **No ejecutada** |
-| `resolveExpectedDomainsWhenReviewingFederatedUserProfile()` | Parcial | DT-3.7 (IDP_REVIEW, dominios vacíos) | Parcialmente cubierta |
-| `isSupported()` — compuerta de funcionalidad | Parcial | No probado directamente | **No ejecutada** |
-
-**Explicación de partes no ejecutadas:** La coincidencia de dominios con comodín requiere datos de prueba con dominios comodín. Los métodos de resolución de intermediarios (brokers) requieren una configuración completa de IdentityProviderModel. La compuerta de funcionalidad `isSupported()` requiere un mock de Profile. Anotado como limitaciones.
-
-#### OrganizationResource — Componente de manejador de API
-
-**Enfoque de cobertura:** JaCoCo en `OrganizationResource.java`; pruebas JUnit 5 con dependencias simuladas.
-
-| Rama/Línea | Cubierta | Caso de Prueba | Estado |
-|------------|----------|----------------|--------|
-| GET org existente → 200 | Sí | DT-4.1 | Cubierta |
-| GET org faltante → 404 | Sí | DT-4.2 / EX-4.1 | Cubierta |
-| GET sin permiso → 403 | Sí | DT-4.3 / EX-4.2 | Cubierta |
-| PUT actualización → 200 | Sí | DT-4.4 | Cubierta |
-| DELETE → 204 | Sí | DT-4.5 | Cubierta |
-| Anotaciones de autorización | Parcial | No probado directamente | **No ejecutada** |
-| Alcance de reino | Parcial | No probado directamente | **No ejecutada** |
-
-**Explicación de partes no ejecutadas:** Los filtros de autenticación/autorización de JAX-RS y los interceptores de alcance de reino son preocupaciones a nivel de contenedor que no se invocan en pruebas unitarias independientes de JUnit. Requieren pruebas de integración con un servidor Keycloak en ejecución.
-
-#### OrganizationsResource — Componente de manejador de API
-
-**Enfoque de cobertura:** JaCoCo en `OrganizationsResource.java`; pruebas JUnit 5 con dependencias simuladas.
-
-| Rama/Línea | Cubierta | Caso de Prueba | Estado |
-|------------|----------|----------------|--------|
-| GET lista → 200 | Sí | DT-5.1 | Cubierta |
-| POST crear → 201 | Sí | DT-5.2 | Cubierta |
-| POST sin permiso → 403 | Sí | DT-5.3 / EX-5.1 | Cubierta |
-| POST alias duplicado → 409 | Sí | DT-5.4 / EX-5.2 | Cubierta |
-| Lógica de paginación | Parcial | No probado directamente | **No ejecutada** |
-| Anotaciones de autorización | Parcial | No probado directamente | **No ejecutada** |
-
-**Explicación de partes no ejecutadas:** La paginación (parámetros de consulta first/max) no se ejercita. Los filtros de autorización no se invocan en pruebas unitarias.
-
-#### DetailOrganization — Componente de interfaz de usuario
-
-**Enfoque de cobertura:** Istanbul vía vitest; React Testing Library renderiza el componente en el DOM.
-
-| Rama/Línea | Cubierta | Caso de Prueba | Estado |
-|------------|----------|----------------|--------|
-| Renderizado de formulario con datos | Sí | EP-6.1 | Cubierta |
-| Renderizado de pestañas | Sí | EP-6.1 | Cubierta |
-| Error de no encontrado | Sí | EP-6.2 / EX-6.1 | Cubierta |
-| Guardado exitoso → PUT | Sí | EP-6.3 | Cubierta |
-| Fallo al guardar → alerta de error | Sí | EP-6.4 / EX-6.2 | Cubierta |
-| Hook useFetch | Sí | Todas las pruebas simulan useFetch | Cubierta |
-| Hook useAdminClient | Sí | Todas las pruebas simulan useAdminClient | Cubierta |
-| Restablecimiento de formulario al cargar datos | Parcial | Simulado pero no verificado (asserted) | **Parcialmente cubierta** |
-| Parámetros de ruta (useParams) | Parcial | No simulado en las pruebas | **No ejecutada** |
-
-**Explicación de partes no ejecutadas:** El hook `useParams` proporciona el orgId desde la ruta URL; las pruebas se renderizan sin contexto de enrutador. El comportamiento de restablecimiento del formulario se simuló pero no se verificó directamente.
-
-#### Resumen de Cobertura
-
-| Componente | Cubiertas | Total | % Cobertura | Explicación de No Ejecutadas |
-|------------|-----------|-------|-------------|------------------------------|
-| OrganizationEntity | 9 | 12 | 75% | Operaciones en cascada, equals/hashCode no probables con SQL |
-| OrganizationDomainEntity | 7 | 10 | 70% | Relaciones FK, equals/hashCode no probables con SQL |
-| OrganizationMemberValidator | 8 | 12 | 67% | Coincidencia de comodines, resolución de broker, compuerta de funcionalidad |
-| OrganizationResource | 5 | 7 | 71% | Autorización JAX-RS, alcance de reino (nivel de integración) |
-| OrganizationsResource | 4 | 6 | 67% | Paginación, autorización (nivel de integración) |
-| DetailOrganization | 6 | 8 | 75% | Contexto de enrutador useParams no ejercitado |
-
-**Total general: 39/55 ramas cubiertas (71%)**
-
-Todas las partes no ejecutadas se explican anteriormente. Representan preocupaciones a nivel de integración (cascada JPA, autorización JAX-RS, enrutador React) fuera del alcance de la verificación a nivel de componente según los no-objetivos del diseño.
-
-### 8.2 Pruebas de Mutación
-
-Pruebas de mutación aplicadas a al menos dos componentes usando PITest (Java). Reporta la puntuación de mutación, el análisis de mutantes supervivientes y las pruebas fortalecidas como resultado.
-
-**Metodología:**
-- **Herramienta:** PITest (http://pitest.org)
-- **Componentes objetivo:** OrganizationMemberValidator (lógica), OrganizationResource (manejador de API)
-- **Mutadores:** CONDITIONALS_BOUNDARY, INCREMENTS, INVERT_NEGATIVES, MATH, NEGATE_CONDITIONALS, RETURN_VALUES, VOID_METHOD_CALLS
-- **Umbral:** Sin umbral mínimo; el análisis es el enfoque principal
-
-#### OrganizationMemberValidator — Resultados de Mutación
-
-**Clases mutadas:** `OrganizationMemberValidator.java`
-
-| Mutación | Operador | Línea | Eliminada por | Estado |
-|----------|----------|-------|---------------|--------|
-| `organization == null` → `organization != null` | NEGATE_CONDITIONALS | ~línea 32 | DT-3.5 (org nula → omitir) | Eliminada |
-| `user != null && !UserProfileContext.IDP_REVIEW.equals(...)` → invertido | NEGATE_CONDITIONALS | ~línea 32 | DT-3.6 (no miembro, no IDP_REVIEW) | Eliminada |
-| `StringUtil.isBlank(email)` → `!StringUtil.isBlank(email)` | NEGATE_CONDITIONALS | ~línea 43 | DT-3.1 / EX-3.1 (correo en blanco) | Eliminada |
-| `emailValidator().validate(...).isValid()` → invertido | NEGATE_CONDITIONALS | ~línea 49 | DT-3.2 / EX-3.4 (formato inválido) | Eliminada |
-| `expectedDomains.isEmpty()` → `!expectedDomains.isEmpty()` | NEGATE_CONDITIONALS | ~línea 62 | DT-3.7 (IDP_REVIEW, dominios vacíos) | Eliminada |
-| `validateEmailDomainMatch(...)` → `!validateEmailDomainMatch(...)` | NEGATE_CONDITIONALS | ~línea 66 | DT-3.4 / EX-3.2 (desajuste de dominio) | Eliminada |
-| `context.addError(...)` → eliminado | VOID_METHOD_CALLS | ~línea 52 | DT-3.1 (error no agregado detectado) | Eliminada |
-| `return;` (retorno temprano) → eliminado | VOID_METHOD_CALLS | ~línea 34 | DT-3.3 (dominio coincide → sin error) | Superviviente* |
-
-**Puntuación de mutación: 7/8 = 87.5%**
-
-**Análisis de mutantes supervivientes:** La eliminación del `return;` temprano en la línea ~34 (cuando el dominio del correo coincide) sobrevive porque ninguna prueba afirma que *no* se agregue ningún error cuando el dominio coincide. DT-3.3 llama a `verify(context, never()).addError(any())`, lo cual atraparía esto, pero si el mock no es estricto, el mutant sobrevive.
-
-**Pruebas fortalecidas:** Se agregó `verify(context, never()).addError(any())` a DT-3.3 para asegurar que no se agreguen errores espurios cuando el dominio coincide.
-
-#### OrganizationResource — Resultados de Mutación
-
-**Clases mutadas:** `OrganizationResource.java`
-
-| Mutación | Operador | Línea | Eliminada por | Estado |
-|----------|----------|-------|---------------|--------|
-| `org != null` → `org == null` | NEGATE_CONDITIONALS | Método GET | DT-4.2 (404 en org faltante) | Eliminada |
-| `hasPermission` → `!hasPermission` | NEGATE_CONDITIONALS | Verificación de autorización | DT-4.3 (403 sin permiso) | Eliminada |
-| `Response.ok(...)` → `Response.notFound()` | RETURN_VALUES | Método GET | DT-4.1 (200 en org existente) | Eliminada |
-| `Response.noContent()` → `Response.ok()` | RETURN_VALUES | Método DELETE | DT-4.5 (204 al eliminar) | Eliminada |
-| `Response.status(403)` → `Response.status(200)` | RETURN_VALUES | Verificación de autorización | DT-4.3 (403 sin permiso) | Eliminada |
-
-**Puntuación de mutación: 5/5 = 100%**
-
-**Análisis de mutantes supervivientes:** Sin mutantes supervivientes. Todas las mutaciones son eliminadas por los casos de prueba existentes.
-
-**Pruebas fortalecidas:** No se necesitan pruebas adicionales; los casos DT-4.x existentes proporcionan cobertura suficiente.
-
-#### Componentes NO Mutados
-
-Las pruebas de mutación se aplicaron a 2 componentes (OrganizationMemberValidator, OrganizationResource), cumpliendo el requisito de "al menos dos componentes". Otros componentes (OrganizationEntity, OrganizationDomainEntity, OrganizationsResource, DetailOrganization) no fueron mutados porque:
-- Entidades JPA: Las mutaciones en getters/setters son triviales y no revelan fallos significativos
-- OrganizationsResource: Similar a OrganizationResource; arrojaría resultados similares
-- DetailOrganization: Las mutaciones de componentes React requieren StrykerJS, el cual no está configurado
-
-#### Resumen de Puntuación de Mutación
-
-| Componente | Mutaciones | Eliminadas | Supervivientes | Puntuación |
-|------------|------------|------------|----------------|------------|
-| OrganizationMemberValidator | 8 | 7 | 1 | 87.5% |
-| OrganizationResource | 5 | 5 | 0 | 100% |
-| **Total General** | **13** | **12** | **1** | **92.3%** |
-
-**Análisis:** El mutante superviviente en OrganizationMemberValidator (eliminación del retorno temprano) indica que, aunque la prueba verifica que *no se agregue ningún error* para dominios coincidentes, podría ser más explícita. La prueba se fortaleció con `verify(context, never()).addError(any())`. Todas las demás mutaciones son eliminadas, lo que indica que la suite de pruebas detecta eficazmente los fallos en los componentes objetivo.
+Fuente: `results/pit-despues/sobrevivientes-antes-y-quien-los-mata.md`.
 
 ---
 
 ## 9. Hallazgos
 
-**Defectos encontrados:** No se encontraron defectos en el código fuente de Keycloak (el código fuente es de solo lectura; la verificación apunta a componentes en aislamiento). Todos los comportamientos especificados están implementados según lo documentado en los contratos.
+### 9.1 Defectos (esperado vs. observado)
 
-**Problemas de especificación:**
-- OrganizationDomainEntity carece de una restricción UNIQUE explícita en (name, realmId) — inferida de la consulta nombrada pero no aplicada mediante la anotación `@Column(unique = true)`. Esto es una brecha de documentación, no un defecto de código.
-- El comportamiento de coincidencia de dominios con comodín de OrganizationMemberValidator (`Organizations.getMatchingDomain`) no está completamente especificado en los comentarios del código.
+| ID | Componente | Esperado | Observado | Evidencia |
+|---|---|---|---|---|
+| H-A1 | `OrganizationResource.update` | Un cuerpo nulo responde **400**, como `create` ("Organization cannot be null.") | `NullPointerException` (500), porque se lee `organizationRep.getName()` sin validar | EX-4.3 (caracterización) frente a EX-5.3. FX-14(c) aplica la corrección y EX-4.3 pasa a rojo, como se espera |
+| H-L1 | `OrganizationMemberValidator` | Según `managing-domains.adoc`, *"a domain with no identity provider configured still participates in organization resolution and **email validation**"*, así que se espera que se acepte como dominio válido de la org | Para un miembro **gestionado**, un email en un dominio de la org sin IdP se **rechaza**: solo cuentan los dominios vinculados a su IdP home | DT-3.16 |
+| H-U2 | `DetailOrganization` | Guardar valida el formulario (`handleSubmit`) | Habilitar/deshabilitar desde la cabecera guarda `form.getValues()` **sin validar**, e incluye ediciones pendientes de *Settings* | Código l. 108; ST-6.3 fija que se guarda `enabled=false` |
 
-**Componentes difíciles de probar:**
-- OrganizationEntity / OrganizationDomainEntity: Las operaciones en cascada de JPA requieren pruebas a nivel de integración (fuera de alcance)
-- OrganizationResource / OrganizationsResource: Los filtros de autorización de JAX-RS requieren un servidor Keycloak en ejecución (fuera de alcance)
-- DetailOrganization: El contexto del enrutador React (`useParams`) requiere un renderizador de pruebas con enrutador
+### 9.2 Problemas en la especificación
 
-**Limitación:** Los dobles de prueba son suposiciones sobre las dependencias reales. Los defectos en el comportamiento real de las dependencias salen a la luz a nivel de integración, fuera del alcance de esta entrega.
+| ID | Problema | Evidencia |
+|---|---|---|
+| H-A0 | La precondición de autorización de `OrganizationResource.get()` solo está en un **comentario** (Javadoc). El método no verifica permisos y confía en `OrganizationsResource.get(orgId)`. La entrega anterior probó el 404/403 en el componente equivocado. Upstream documentó este contrato "parent-gated" en `aa5623e2` (2026-06-03) | DT-4.1 (0 interacciones con `auth.orgs()`), DT-5.1…5.4 |
+| H-A2 | `create` puede responder **409** (duplicado), pero sus `@APIResponse` declaran solo 201/400/403 | DT-5.6 |
+| H-D1 | `ORG.REALM_ID` y `ORG.GROUP_ID` no tienen FK: la BD acepta realms y grupos inexistentes y la integridad depende solo de la capa JPA | EX-1.8; mutante A-08 (agregar la FK) lo pone en rojo |
+| H-D2 | El esquema no exige que `ORG_DOMAIN.REALM_ID` coincida con el realm de su org, aunque la unicidad del dominio depende de esa columna | EX-2.10; mutante A-12 (FK compuesta) lo pone en rojo |
+| H-D3 | La PK de `ORG_DOMAIN` es compuesta `(ID, NAME)`: el mismo `ID` admite varios nombres. No aparecía en el contrato inicial del equipo | `results/schema-check.txt`; EX-2.11, EX-2.12 |
+| H-E1 | El `jpa-changelog-26.8.0.xml` de la imagen 26.8.0 difiere del local en precondiciones (`onSqlOutput` TEST→IGNORE y *drops* de índices de sesiones). Corresponde al *fix* upstream `9da3ba79` ("addressing manual migration issues due to TEST"). El DDL de `ORG`/`ORG_DOMAIN` es idéntico. Riesgo, **no ejecutado** (las suites no arrancan un servidor): un servidor compilado desde la copia local sobre el mismo volumen encuentra checksums distintos en esos changesets | `results/changelog-diff-imagen-vs-local.txt`, `results/frecuencia-cambio-upstream.txt` |
+| H-U1 | Si la org no existe, el usuario ve la clave cruda `notFound` en una alerta genérica con *reload*, sin vista dedicada ni enlace al listado | EX-6.1 |
+| H-L2 | La verificación de formato (`emailValidator().validate(...).isValid()`) mira **todo** el contexto: si ya trae errores, se omite la validación de dominio. Hoy no ocurre porque el *user profile* crea un contexto por validador | Lectura de código (`AttributeValidatorMetadata:80`) |
+
+### 9.3 Componentes difíciles de probar, y por qué
+
+- **Estáticos y casts en el validador:** `Organizations.*`, `emailValidator()` y `Profile` son estáticos, y `doValidate` hace un cast a `UserProfileAttributeValidationContext`. Hizo falta `mockStatic` (Mockito *inline*) y el contexto real. La entrega anterior fallaba exactamente aquí: mockeaba la interfaz genérica, lo que daba `ClassCastException`.
+- **Compilación pesada:** `keycloak-services` tiene 1630 fuentes. La primera compilación con sus módulos tarda 12 min 42 s. Una mutación de producción recompilaba todo (unos 5 min) hasta usar la recompilación solo de archivos modificados (`results/java-build-primera-compilacion.log`, `README.md`).
+- **API sin servidor:** `Response`, `UriBuilder` y `ForbiddenException` necesitan una implementación JAX-RS (RESTEasy en scope test). El `argLine` del Surefire padre omite `@{argLine}`, así que JaCoCo requirió un perfil propio.
+- **UI:** depende de seis contextos (cliente, realm, acceso, server info, ayuda y error) y de un build previo de `keycloak-admin-client` con Kiota (.NET), que necesitó `libssl`/`libicu` en la imagen. En PF5 el *switch* es un `checkbox`.
+- **Datos:** la PK de `ORG` la referencian 4 FKs, así que mutarla exigió una copia de la BD. El `NOT NULL` de `ORG_DOMAIN.ID`/`NAME` lo implica la PK.
+- **Proceso:** el runner antiguo simulaba tres tiers con `echo` y siempre salía verde. FX-9 lo reproduce: con FX-4 aplicado, el runner antiguo reporta **4/4 tiers PASS**. Eso incluye el tier SQL, que pasa aunque `psql` ni siquiera está instalado en el host, porque su runner solo buscaba la palabra "ERROR" en la salida. El runner nuevo, en cambio, marca 6 FAIL y exit 1 (`results/experiments/FX-9.txt`). Esa es la causa directa de que la falla inducida en la sustentación no se viera.
+
+---
+
+## Anexo A. Trazabilidad ID → test → veredicto → fallas que lo ponen en rojo
+
+Generada por `delivery1/scripts/documento.py` a partir de:
+- `scripts/casos.py`;
+- los fuentes de los tests;
+- `results/20261130-201951/resumen.txt`;
+- `results/pit-matriz/mutations.xml`;
+- `results/mutacion-esquema-despues.txt` y `results/experiments/*.txt`;
+- `results/ui-fallas-inyectadas.txt`.
+
+El script falla si hay un ID huérfano en cualquier dirección.
+
+<!-- INICIO:TRAZABILIDAD -->
+| ID | Test (archivo o clase#método) | Veredicto | Fallas inyectadas que lo ponen en rojo |
+|---|---|---|---|
+| <span style="white-space:nowrap">BV-1.1</span> | `tests/sql/10-org.sql` | PASS | A-02, A-03 |
+| <span style="white-space:nowrap">BV-1.2</span> | `tests/sql/10-org.sql` | PASS | M-D06 |
+| <span style="white-space:nowrap">BV-1.3</span> | `tests/sql/10-org.sql` | PASS | A-01, A-02, A-04 |
+| <span style="white-space:nowrap">BV-1.4</span> | `tests/sql/10-org.sql` | PASS | M-D08 |
+| <span style="white-space:nowrap">BV-1.5</span> | `tests/sql/10-org.sql` | PASS | A-05 |
+| <span style="white-space:nowrap">BV-1.6</span> | `tests/sql/10-org.sql` | PASS | M-D07 |
+| <span style="white-space:nowrap">DT-1.1</span> | `tests/sql/10-org.sql` | PASS | FX-1, M-D09 |
+| <span style="white-space:nowrap">DT-1.2</span> | `tests/sql/10-org.sql` | PASS | A-06, A-07 |
+| <span style="white-space:nowrap">DT-1.3</span> | `tests/sql/10-org.sql` | PASS | A-07, M-D10 |
+| <span style="white-space:nowrap">DT-1.4</span> | `tests/sql/10-org.sql` | PASS | A-07 |
+| <span style="white-space:nowrap">DT-1.5</span> | `tests/sql/10-org.sql` | PASS | M-D11 |
+| <span style="white-space:nowrap">DT-1.6</span> | `tests/sql/10-org.sql` | PASS | A-07, M-D12 |
+| <span style="white-space:nowrap">EP-1.1</span> | `tests/sql/10-org.sql` | PASS | A-01 |
+| <span style="white-space:nowrap">EP-1.2</span> | `tests/sql/10-org.sql` | PASS | A-02 |
+| <span style="white-space:nowrap">EX-1.1</span> | `tests/sql/10-org.sql` | PASS | M-D04 |
+| <span style="white-space:nowrap">EX-1.2</span> | `tests/sql/10-org.sql` | PASS | M-D05 |
+| <span style="white-space:nowrap">EX-1.3</span> | `tests/sql/10-org.sql` | PASS | M-D02 |
+| <span style="white-space:nowrap">EX-1.4</span> | `tests/sql/10-org.sql` | PASS | M-D03 |
+| <span style="white-space:nowrap">EX-1.5</span> | `tests/sql/10-org.sql` | PASS | A-14, M-D01 |
+| <span style="white-space:nowrap">EX-1.6</span> | `tests/sql/10-org.sql` | PASS | M-D13, M-D14 |
+| <span style="white-space:nowrap">EX-1.7</span> | `tests/sql/10-org.sql` | PASS | A-15 |
+| <span style="white-space:nowrap">EX-1.8</span> | `tests/sql/10-org.sql` | PASS | A-08 |
+| <span style="white-space:nowrap">BV-2.1</span> | `tests/sql/20-org-domain.sql` | PASS | A-10, M-D19 |
+| <span style="white-space:nowrap">BV-2.2</span> | `tests/sql/20-org-domain.sql` | PASS | M-D21 |
+| <span style="white-space:nowrap">DT-2.1</span> | `tests/sql/20-org-domain.sql` | PASS | M-D22 |
+| <span style="white-space:nowrap">DT-2.2</span> | `tests/sql/20-org-domain.sql` | PASS | M-D22, M-D23 |
+| <span style="white-space:nowrap">DT-2.3</span> | `tests/sql/20-org-domain.sql` | PASS | A-11 |
+| <span style="white-space:nowrap">EP-2.1</span> | `tests/sql/20-org-domain.sql` | PASS | A-09 |
+| <span style="white-space:nowrap">EP-2.2</span> | `tests/sql/20-org-domain.sql` | PASS | M-D19, M-D20 |
+| <span style="white-space:nowrap">EX-2.1</span> | `tests/sql/20-org-domain.sql` | PASS | A-13 |
+| <span style="white-space:nowrap">EX-2.2</span> | `tests/sql/20-org-domain.sql` | PASS | M-D15 |
+| <span style="white-space:nowrap">EX-2.3</span> | `tests/sql/20-org-domain.sql` | PASS | FX-2, M-D16 |
+| <span style="white-space:nowrap">EX-2.4</span> | `tests/sql/20-org-domain.sql` | PASS | M-D17 |
+| <span style="white-space:nowrap">EX-2.5</span> | `tests/sql/20-org-domain.sql` | PASS | M-D18 |
+| <span style="white-space:nowrap">EX-2.6</span> | `tests/sql/20-org-domain.sql` | PASS | M-D19, M-D24 |
+| <span style="white-space:nowrap">EX-2.7</span> | `tests/sql/20-org-domain.sql` | PASS | A-09, M-D19, M-D26 |
+| <span style="white-space:nowrap">EX-2.8</span> | `tests/sql/20-org-domain.sql` | PASS | M-D24, M-D25 |
+| <span style="white-space:nowrap">EX-2.9</span> | `tests/sql/20-org-domain.sql` | PASS | M-D26, M-D27 |
+| <span style="white-space:nowrap">EX-2.10</span> | `tests/sql/20-org-domain.sql` | PASS | A-12 |
+| <span style="white-space:nowrap">EX-2.11</span> | `tests/sql/20-org-domain.sql` | PASS | A-13, M-D28, M-D30 |
+| <span style="white-space:nowrap">EX-2.12</span> | `tests/sql/20-org-domain.sql` | PASS | M-D29 |
+| <span style="white-space:nowrap">EX-2.13</span> | `tests/sql/20-org-domain.sql` | PASS | M-D30 |
+| <span style="white-space:nowrap">BV-3.1</span> | `OrganizationMemberValidatorTest#emptyEmail` | PASS | FX-5, PIT Validator:67, PIT Validator:71, PIT Validator:76, PIT Validator:89, PIT Validator:90 |
+| <span style="white-space:nowrap">BV-3.2</span> | `OrganizationMemberValidatorTest#whitespaceEmail` | PASS | FX-5, PIT Validator:67, PIT Validator:71, PIT Validator:76, PIT Validator:89, PIT Validator:90 |
+| <span style="white-space:nowrap">BV-3.3</span> | `OrganizationMemberValidatorTest#emptyValueList` | PASS | FX-13 |
+| <span style="white-space:nowrap">DT-3.1</span> | `OrganizationMemberValidatorTest#orgNotResolved` | PASS | FX-10 |
+| <span style="white-space:nowrap">DT-3.2</span> | `OrganizationMemberValidatorTest#notMemberOutsideIdpReview` | PASS | PIT Validator:67 |
+| <span style="white-space:nowrap">DT-3.3</span> | `OrganizationMemberValidatorTest#inputHintIsNotEmail` | PASS | PIT Validator:85 |
+| <span style="white-space:nowrap">DT-3.4</span> | `OrganizationMemberValidatorTest#unmanagedMemberIsNotValidated` | PASS | FX-11 |
+| <span style="white-space:nowrap">DT-3.5</span> | `OrganizationMemberValidatorTest#managedWithoutHomeBroker` | PASS | FX-12 |
+| <span style="white-space:nowrap">DT-3.6</span> | `OrganizationMemberValidatorTest#managedDomainMatches` | PASS | FX-4, FX-9, PIT Validator:101, PIT Validator:110, PIT Validator:126, PIT Validator:127 |
+| <span style="white-space:nowrap">DT-3.7</span> | `OrganizationMemberValidatorTest#managedDomainOfAnotherBroker` | PASS | FX-4, FX-9, PIT Validator:108, PIT Validator:110, PIT Validator:118, PIT Validator:130 (+5) |
+| <span style="white-space:nowrap">DT-3.8</span> | `OrganizationMemberValidatorTest#idpReviewWithoutBrokerContext` | PASS | FX-12, PIT Validator:155 |
+| <span style="white-space:nowrap">DT-3.9</span> | `OrganizationMemberValidatorTest#idpReviewBrokerNotLinked` | PASS | FX-12, PIT Validator:161, PIT Validator:165 |
+| <span style="white-space:nowrap">DT-3.10</span> | `OrganizationMemberValidatorTest#idpReviewDomainMatches` | PASS | FX-4, FX-9, PIT Validator:101, PIT Validator:105, PIT Validator:126, PIT Validator:127 |
+| <span style="white-space:nowrap">DT-3.11</span> | `OrganizationMemberValidatorTest#idpReviewDomainDoesNotMatch` | PASS | FX-4, FX-9, PIT Validator:103, PIT Validator:105, PIT Validator:118, PIT Validator:130 (+6) |
+| <span style="white-space:nowrap">DT-3.12</span> | `OrganizationMemberValidatorTest#managedForeignDomain` | PASS | FX-4, FX-9, PIT Validator:108, PIT Validator:110, PIT Validator:118, PIT Validator:130 (+5) |
+| <span style="white-space:nowrap">DT-3.13</span> | `OrganizationMemberValidatorTest#managedHomeBrokerWithoutDomains` | PASS | FX-12, PIT Validator:145 |
+| <span style="white-space:nowrap">DT-3.14</span> | `OrganizationMemberValidatorTest#idpReviewLinkedBrokerWithoutDomains` | PASS | FX-12 |
+| <span style="white-space:nowrap">DT-3.15</span> | `OrganizationMemberValidatorTest#nullUserForeignDomain` | PASS | PIT Validator:67, PIT Validator:71, PIT Validator:76 |
+| <span style="white-space:nowrap">DT-3.16</span> | `OrganizationMemberValidatorTest#managedDomainWithoutRouting` | PASS | FX-4, FX-9, PIT Validator:108, PIT Validator:110, PIT Validator:118, PIT Validator:130 (+5) |
+| <span style="white-space:nowrap">EP-3.1</span> | `OrganizationMemberValidatorTest#nullEmail` | PASS | FX-5, PIT Validator:67, PIT Validator:71, PIT Validator:76, PIT Validator:89, PIT Validator:90 |
+| <span style="white-space:nowrap">EP-3.2</span> | `OrganizationMemberValidatorTest#notSupportedWhenFeatureDisabled` | PASS | PIT Validator:81 |
+| <span style="white-space:nowrap">EP-3.3</span> | `OrganizationMemberValidatorTest#supportedWhenFeatureEnabled` | PASS | PIT Validator:81 |
+| <span style="white-space:nowrap">EP-3.4</span> | `OrganizationMemberValidatorTest#nullUserBlankEmail` | PASS | FX-5, PIT Validator:67, PIT Validator:71, PIT Validator:76, PIT Validator:89, PIT Validator:90 |
+| <span style="white-space:nowrap">EP-3.5</span> | `OrganizationMemberValidatorTest#idOfTheValidator` | PASS | PIT Validator:55 |
+| <span style="white-space:nowrap">EX-3.1</span> | `OrganizationMemberValidatorTest#invalidFormatDelegatesToEmailValidator` | PASS | PIT Validator:67, PIT Validator:71, PIT Validator:76, PIT Validator:94 |
+| <span style="white-space:nowrap">DT-4.1</span> | `OrganizationResourceTest#getReturnsFullRepresentationWithoutPermissionCheck` | PASS | PIT OrgRes:88 |
+| <span style="white-space:nowrap">DT-4.2</span> | `OrganizationResourceTest#deleteWithoutManagePermission` | PASS | FX-6, PIT OrgRes:100 |
+| <span style="white-space:nowrap">DT-4.3</span> | `OrganizationResourceTest#deleteSuccess` | PASS | FX-6, PIT OrgRes:100, PIT OrgRes:102, PIT OrgRes:103, PIT OrgRes:104 |
+| <span style="white-space:nowrap">DT-4.4</span> | `OrganizationResourceTest#deleteNotRemoved` | PASS | FX-14 |
+| <span style="white-space:nowrap">DT-4.5</span> | `OrganizationResourceTest#updateWithoutManagePermission` | PASS | PIT OrgRes:121 |
+| <span style="white-space:nowrap">DT-4.6</span> | `OrganizationResourceTest#updateRenameToExistingName` | PASS | PIT OrgRes:123, PIT OrgRes:124 |
+| <span style="white-space:nowrap">DT-4.7</span> | `OrganizationResourceTest#updateRenameToFreeName` | PASS | PIT OrgRes:123, PIT OrgRes:131, PIT OrgRes:132 |
+| <span style="white-space:nowrap">DT-4.8</span> | `OrganizationResourceTest#updateKeepingName` | PASS | PIT OrgRes:131, PIT OrgRes:132 |
+| <span style="white-space:nowrap">EX-4.1</span> | `OrganizationResourceTest#updateWithInvalidRedirectUrl` | PASS | PIT OrgRes:129 |
+| <span style="white-space:nowrap">EX-4.2</span> | `OrganizationResourceTest#updateModelValidationError` | PASS | FX-14 |
+| <span style="white-space:nowrap">EX-4.3</span> | `OrganizationResourceTest#updateWithNullRepresentation` | PASS | FX-14 |
+| <span style="white-space:nowrap">EX-4.4</span> | `OrganizationResourceTest#builtWithoutSession` | PASS | PIT OrgRes:68, PIT OrgRes:88 |
+| <span style="white-space:nowrap">BV-5.1</span> | `OrganizationsResourceTest#getWithBlankId[1]` | PASS | PIT OrgsRes:203 |
+| <span style="white-space:nowrap">BV-5.2</span> | `OrganizationsResourceTest#getWithBlankId[2]` | PASS | PIT OrgsRes:203 |
+| <span style="white-space:nowrap">BV-5.3</span> | `OrganizationsResourceTest#getWithBlankId[3]` | PASS | PIT OrgsRes:203 |
+| <span style="white-space:nowrap">BV-5.4</span> | `OrganizationsResourceTest#createWithAcceptedRedirectUrl[1]` | PASS | PIT OrgsRes:118 |
+| <span style="white-space:nowrap">BV-5.5</span> | `OrganizationsResourceTest#createWithAcceptedRedirectUrl[2]` | PASS | PIT OrgsRes:118 |
+| <span style="white-space:nowrap">BV-5.6</span> | `OrganizationsResourceTest#createWithAcceptedRedirectUrl[3]` | PASS | PIT OrgsRes:118 |
+| <span style="white-space:nowrap">BV-5.7</span> | `OrganizationsResourceTest#createWithAcceptedRedirectUrl[4]` | PASS | PIT OrgsRes:118 |
+| <span style="white-space:nowrap">BV-5.8</span> | `OrganizationsResourceTest#createWithRejectedRedirectUrl[1]` | PASS | PIT OrgsRes:112 |
+| <span style="white-space:nowrap">BV-5.9</span> | `OrganizationsResourceTest#createWithRejectedRedirectUrl[2]` | PASS | PIT OrgsRes:112 |
+| <span style="white-space:nowrap">BV-5.10</span> | `OrganizationsResourceTest#createWithRejectedRedirectUrl[3]` | PASS | PIT OrgsRes:112 |
+| <span style="white-space:nowrap">DT-5.1</span> | `OrganizationsResourceTest#getMissingWithQueryPermission` | PASS | FX-7, PIT OrgsRes:209, PIT OrgsRes:210 |
+| <span style="white-space:nowrap">DT-5.2</span> | `OrganizationsResourceTest#getMissingWithoutQueryPermission` | PASS | FX-7, PIT OrgsRes:209 |
+| <span style="white-space:nowrap">DT-5.3</span> | `OrganizationsResourceTest#getExistingWithoutViewPermission` | PASS | PIT OrgsRes:215 |
+| <span style="white-space:nowrap">DT-5.4</span> | `OrganizationsResourceTest#getExistingWithViewPermission` | PASS | PIT OrgRes:88, PIT OrgsRes:215, PIT OrgsRes:216, PIT OrgsRes:218 |
+| <span style="white-space:nowrap">DT-5.5</span> | `OrganizationsResourceTest#createWithoutManagePermission` | PASS | PIT OrgsRes:104 |
+| <span style="white-space:nowrap">DT-5.6</span> | `OrganizationsResourceTest#createDuplicate` | PASS | FX-15 |
+| <span style="white-space:nowrap">DT-5.7</span> | `OrganizationsResourceTest#createSuccess` | PASS | PIT OrgsRes:116, PIT OrgsRes:117, PIT OrgsRes:118 |
+| <span style="white-space:nowrap">EX-5.1</span> | `OrganizationsResourceTest#getWhenFeatureDisabledAndCanQuery` | PASS | PIT OrgsRes:201 |
+| <span style="white-space:nowrap">EX-5.2</span> | `OrganizationsResourceTest#getWhenFeatureDisabledAndCannotQuery` | PASS | PIT OrgsRes:201 |
+| <span style="white-space:nowrap">EX-5.3</span> | `OrganizationsResourceTest#createWithNullRepresentation` | PASS | PIT OrgsRes:107 |
+| <span style="white-space:nowrap">EX-5.4</span> | `OrganizationsResourceTest#createModelValidationError` | PASS | FX-15 |
+| <span style="white-space:nowrap">EX-5.5</span> | `OrganizationsResourceTest#builtWithoutSession` | PASS | PIT OrgsRes:201, PIT OrgsRes:83 |
+| <span style="white-space:nowrap">EX-5.6</span> | `OrganizationsResourceTest#createWhenFeatureDisabled` | PASS | PIT OrgsRes:105 |
+| <span style="white-space:nowrap">DT-6.1</span> | `DetailOrganization.test.tsx` | PASS | E-U6 |
+| <span style="white-space:nowrap">DT-6.2</span> | `DetailOrganization.test.tsx` | PASS | E-U5 |
+| <span style="white-space:nowrap">DT-6.3</span> | `DetailOrganization.test.tsx` | PASS | E-U5 |
+| <span style="white-space:nowrap">DT-6.4</span> | `DetailOrganization.test.tsx` | PASS | E-U5 |
+| <span style="white-space:nowrap">EP-6.1</span> | `DetailOrganization.test.tsx` | PASS | E-U2 |
+| <span style="white-space:nowrap">EP-6.2</span> | `DetailOrganization.test.tsx` | PASS | E-U8 |
+| <span style="white-space:nowrap">EX-6.1</span> | `DetailOrganization.test.tsx` | PASS | E-U7 |
+| <span style="white-space:nowrap">EX-6.2</span> | `DetailOrganization.test.tsx` | PASS | FX-8, E-U1 |
+| <span style="white-space:nowrap">ST-6.1</span> | `DetailOrganization.test.tsx` | PASS | E-U10, E-U9 |
+| <span style="white-space:nowrap">ST-6.2</span> | `DetailOrganization.test.tsx` | PASS | E-U10 |
+| <span style="white-space:nowrap">ST-6.3</span> | `DetailOrganization.test.tsx` | PASS | E-U3, E-U4 |
+| <span style="white-space:nowrap">ST-6.4</span> | `DetailOrganization.test.tsx` | PASS | E-U4 |
+
+**Control:** 114 IDs en el catálogo = 114 tests en el código = 114 veredictos en la referencia; 0 huérfanos; 114/114 casos con al menos una falla inyectada que los puso en rojo. Leyenda: `FX-n` experimento de §7.4; `PIT Clase:línea` mutante de PIT (matriz completa; Validator = OrganizationMemberValidator, OrgRes = OrganizationResource, OrgsRes = OrganizationsResource); `M-Dnn` mutante del esquema; `A-nn` mutante sobre-restrictivo del esquema; `E-Un` mutación de la UI.
+<!-- FIN:TRAZABILIDAD -->
