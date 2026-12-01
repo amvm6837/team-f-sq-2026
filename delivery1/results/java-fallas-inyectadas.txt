@@ -1,0 +1,146 @@
+# REQ-03/REQ-04 · experimentos de falla inyectada en código de producción (se revierten)
+=== Experimento E-L1: 2026-11-30T18:38:22-05:00
+archivo: keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+tests:   OrganizationMemberValidatorTest
+--- mutación aplicada (git diff):
+diff --git a/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java b/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+index aa5432cd..3062bc88 100644
+--- a/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+@@ -125,3 +125,3 @@ public class OrganizationMemberValidator extends AbstractSimpleValidator impleme
+ 
+-            if (expectedDomain.equals(domain)) {
++            if (!expectedDomain.equals(domain)) {
+                 return true;
+--- ejecución:
+[ERROR] Tests run: 24, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 4.291 s <<< FAILURE! -- in org.keycloak.organization.validator.OrganizationMemberValidatorTest
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.idpReviewDomainDoesNotMatch -- Time elapsed: 3.950 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.idpReviewDomainMatches -- Time elapsed: 0.013 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[]> but was: <[organization-member-validator|email|Email domain does not match any domain from the organization]>
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainMatches -- Time elapsed: 0.010 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[]> but was: <[organization-member-validator|email|Email domain does not match any domain from the organization]>
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedForeignDomain -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainOfAnotherBroker -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainWithoutRouting -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR]   OrganizationMemberValidatorTest.idpReviewDomainDoesNotMatch:328->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR]   OrganizationMemberValidatorTest.idpReviewDomainMatches:318->assertErrors:456 errores del contexto de validación ==> expected: <[]> but was: <[organization-member-validator|email|Email domain does not match any domain from the organization]>
+[ERROR]   OrganizationMemberValidatorTest.managedDomainMatches:240->assertErrors:456 errores del contexto de validación ==> expected: <[]> but was: <[organization-member-validator|email|Email domain does not match any domain from the organization]>
+[ERROR]   OrganizationMemberValidatorTest.managedDomainOfAnotherBroker:250->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR]   OrganizationMemberValidatorTest.managedDomainWithoutRouting:284->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR]   OrganizationMemberValidatorTest.managedForeignDomain:260->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR] Tests run: 24, Failures: 6, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[java-tests] 'test' terminó con código 1 en 283 s
+# exit code de java-tests con la mutación: 1
+--- revertido: keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java idéntico a HEAD
+
+=== Experimento E-L2: 2026-11-30T18:43:07-05:00
+archivo: keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+tests:   OrganizationMemberValidatorTest
+--- mutación aplicada (git diff):
+diff --git a/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java b/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+index aa5432cd..9a7376f3 100644
+--- a/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+@@ -89,3 +89,3 @@ public class OrganizationMemberValidator extends AbstractSimpleValidator impleme
+         if (StringUtil.isBlank(email)) {
+-            context.addError(new ValidationError(ID, inputHint, "Email not set"));
++            context.addError(new ValidationError(ID, inputHint, "Email is not set"));
+             return;
+@@ -117,3 +117,3 @@ public class OrganizationMemberValidator extends AbstractSimpleValidator impleme
+ 
+-        context.addError(new ValidationError(ID, inputHint, "Email domain does not match any domain from the organization"));
++        context.addError(new ValidationError(ID, inputHint, "Email domain does not match the organization"));
+     }
+--- ejecución:
+[ERROR] Tests run: 24, Failures: 8, Errors: 0, Skipped: 0, Time elapsed: 4.111 s <<< FAILURE! -- in org.keycloak.organization.validator.OrganizationMemberValidatorTest
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.idpReviewDomainDoesNotMatch -- Time elapsed: 3.745 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[organization-member-validator|email|Email domain does not match the organization]>
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.whitespaceEmail -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email not set]> but was: <[organization-member-validator|email|Email is not set]>
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.emptyEmail -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email not set]> but was: <[organization-member-validator|email|Email is not set]>
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedForeignDomain -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[organization-member-validator|email|Email domain does not match the organization]>
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.nullUserBlankEmail -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email not set]> but was: <[organization-member-validator|email|Email is not set]>
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.nullEmail -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email not set]> but was: <[organization-member-validator|email|Email is not set]>
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainOfAnotherBroker -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[organization-member-validator|email|Email domain does not match the organization]>
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainWithoutRouting -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[organization-member-validator|email|Email domain does not match the organization]>
+[ERROR]   OrganizationMemberValidatorTest.emptyEmail:175->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email not set]> but was: <[organization-member-validator|email|Email is not set]>
+[ERROR]   OrganizationMemberValidatorTest.idpReviewDomainDoesNotMatch:328->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[organization-member-validator|email|Email domain does not match the organization]>
+[ERROR]   OrganizationMemberValidatorTest.managedDomainOfAnotherBroker:250->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[organization-member-validator|email|Email domain does not match the organization]>
+[ERROR]   OrganizationMemberValidatorTest.managedDomainWithoutRouting:284->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[organization-member-validator|email|Email domain does not match the organization]>
+[ERROR]   OrganizationMemberValidatorTest.managedForeignDomain:260->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[organization-member-validator|email|Email domain does not match the organization]>
+[ERROR]   OrganizationMemberValidatorTest.nullEmail:166->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email not set]> but was: <[organization-member-validator|email|Email is not set]>
+[ERROR]   OrganizationMemberValidatorTest.nullUserBlankEmail:362->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email not set]> but was: <[organization-member-validator|email|Email is not set]>
+[ERROR]   OrganizationMemberValidatorTest.whitespaceEmail:183->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email not set]> but was: <[organization-member-validator|email|Email is not set]>
+[ERROR] Tests run: 24, Failures: 8, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[java-tests] 'test' terminó con código 1 en 285 s
+# exit code de java-tests con la mutación: 1
+--- revertido: keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java idéntico a HEAD
+
+=== Experimento E-A1: 2026-11-30T18:47:54-05:00
+archivo: keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java
+tests:   OrganizationResourceTest
+--- mutación aplicada (git diff):
+diff --git a/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java b/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java
+index ac240ac4..63640811 100644
+--- a/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java
+@@ -99,3 +99,2 @@ public class OrganizationResource {
+     public Response delete() {
+-        auth.orgs().requireManage(organization);
+         boolean removed = provider.remove(organization);
+--- ejecución:
+[ERROR] Tests run: 11, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 4.731 s <<< FAILURE! -- in org.keycloak.organization.admin.resource.OrganizationResourceTest
+[ERROR] org.keycloak.organization.admin.resource.OrganizationResourceTest.deleteSuccess -- Time elapsed: 0.106 s <<< FAILURE!
+[ERROR] org.keycloak.organization.admin.resource.OrganizationResourceTest.deleteWithoutManagePermission -- Time elapsed: 0.020 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <jakarta.ws.rs.ForbiddenException> but was: <org.keycloak.services.ErrorResponseException>
+[ERROR]   OrganizationResourceTest.deleteSuccess:81 
+[ERROR]   OrganizationResourceTest.deleteWithoutManagePermission:68->OrganizationResourceTestSupport.assertForbidden:115 Unexpected exception type thrown, expected: <jakarta.ws.rs.ForbiddenException> but was: <org.keycloak.services.ErrorResponseException>
+[ERROR] Tests run: 11, Failures: 2, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[java-tests] 'test' terminó con código 1 en 286 s
+# exit code de java-tests con la mutación: 1
+--- revertido: keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java idéntico a HEAD
+
+=== Experimento E-A2: 2026-11-30T18:52:42-05:00
+archivo: keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java
+tests:   OrganizationsResourceTest
+--- mutación aplicada (git diff):
+diff --git a/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java b/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java
+index 0a8934e9..a1f93edb 100644
+--- a/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java
+@@ -210,4 +210,4 @@ public class OrganizationsResource {
+             throw (auth.orgs().canQuery()) ?
+-                    ErrorResponse.error("Organization not found.", Response.Status.NOT_FOUND) :
+-                    new ForbiddenException();
++                    new ForbiddenException() :
++                    ErrorResponse.error("Organization not found.", Response.Status.NOT_FOUND);
+         }
+--- ejecución:
+[ERROR] Tests run: 21, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 5.242 s <<< FAILURE! -- in org.keycloak.organization.admin.resource.OrganizationsResourceTest
+[ERROR] org.keycloak.organization.admin.resource.OrganizationsResourceTest.getMissingWithoutQueryPermission -- Time elapsed: 0.024 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <jakarta.ws.rs.ForbiddenException> but was: <org.keycloak.services.ErrorResponseException>
+[ERROR] org.keycloak.organization.admin.resource.OrganizationsResourceTest.getMissingWithQueryPermission -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <org.keycloak.services.ErrorResponseException> but was: <jakarta.ws.rs.ForbiddenException>
+[ERROR]   OrganizationsResourceTest.getMissingWithQueryPermission:86->OrganizationResourceTestSupport.assertErrorResponse:107 Unexpected exception type thrown, expected: <org.keycloak.services.ErrorResponseException> but was: <jakarta.ws.rs.ForbiddenException>
+[ERROR]   OrganizationsResourceTest.getMissingWithoutQueryPermission:96->OrganizationResourceTestSupport.assertForbidden:115 Unexpected exception type thrown, expected: <jakarta.ws.rs.ForbiddenException> but was: <org.keycloak.services.ErrorResponseException>
+[ERROR] Tests run: 21, Failures: 2, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[java-tests] 'test' terminó con código 1 en 290 s
+# exit code de java-tests con la mutación: 1
+--- revertido: keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java idéntico a HEAD
+
+=== Estado final del código de producción (git status de services/src/main):
+(vacío = sin cambios)

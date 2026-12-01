@@ -1,0 +1,32 @@
+=== FX-3 · 2026-11-30T21:16:18-05:00
+Componente:    Tabla ORG (y su test DT-1.1)
+Cambio:        FX-1 (sin UK_ORG_NAME) + se quita el ORACULO de DT-1.1: el INSERT duplicado se ejecuta y solo se imprime un SELECT, sin comparar (analogo a E1.2 del Lab 1)
+Deben fallar:  (ninguno: el experimento espera VERDE)
+Tier/runner:   datos
+
+--- APLICACIÓN
+parche aplicado: 1 reemplazo(s) en D:/PERSONAL/UN/Diplomado Arquitectura/Calidad de Software/Entregable/team-f-sq-2026/delivery1/tests/sql/10-org.sql
+@@ -113,5 +113,4 @@
+ SELECT pg_temp.sq_new_org('sqt-org-base', 'sqt-realm-a', 'sqt-group-base', 'Acme', 'acme') \g /dev/null
+-SELECT pg_temp.sq_case('DT-1.1', 'mismo realm y mismo nombre se rechaza por UK_ORG_NAME',
+-  $q$INSERT INTO org (id, enabled, realm_id, group_id, name, alias) VALUES ('sqt-org-2', true, 'sqt-realm-a', 'sqt-group-2', 'Acme', 'acme-2')$q$,
+-  '23505', 'uk_org_name');
++INSERT INTO org (id, enabled, realm_id, group_id, name, alias) VALUES ('sqt-org-2', true, 'sqt-realm-a', 'sqt-group-2', 'Acme', 'acme-2');
++SELECT 'DT-1.1 (SIN ORACULO) orgs llamadas Acme en sqt-realm-a: ' || count(*) FROM org WHERE realm_id = 'sqt-realm-a' AND name = 'Acme';
+ ROLLBACK TO SAVEPOINT caso;
+SQL: ALTER TABLE org DROP CONSTRAINT uk_org_name
+
+--- EJECUCIÓN: runner nuevo · pwsh run-tests.ps1 -Tier datos
+=== Tier datos : PASS  (41 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== RESUMEN GLOBAL: PASS - 41 veredictos: 41 PASS, 0 FAIL, 0 ERROR - tiers: datos=PASS - exit 0
+# exit code del runner: 0  (1 s) · corrida: 20261130-211619
+
+--- VEREDICTO
+Rojo observado (FAIL o ERROR): ninguno
+Esperado: el runner termina en VERDE (exit 0) aunque la restricción no existe
+VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+
+--- REVERSIÓN (2026-11-30T21:16:20-05:00)
+test: tests/sql/10-org.sql restaurado byte a byte
+SQL: ALTER TABLE org ADD CONSTRAINT uk_org_name UNIQUE (realm_id, name)
+NOTICE:  SCHEMA-CHECK PASS: 25 de 25 expectativas se cumplen

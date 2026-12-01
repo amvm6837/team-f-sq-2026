@@ -1,0 +1,12 @@
+# Experimento: ¿schema-check puede fallar? (2026-11-30T17:44:22-05:00)
+## 1. Inyectar falla: ALTER TABLE org DROP CONSTRAINT uk_org_alias
+ALTER TABLE
+## 2. docker compose run --rm schema-check
+ FAIL      | ORG: UK_ORG_ALIAS (REALM_ID, ALIAS)
+psql:/scripts/schema-check.sql:97: ERROR:  SCHEMA-CHECK FAIL: 1 de 25 expectativas no se cumplen
+# exit code: 3
+## 3. Revertir: ALTER TABLE org ADD CONSTRAINT uk_org_alias UNIQUE (realm_id, alias)
+ALTER TABLE
+## 4. docker compose run --rm schema-check (tras revertir)
+psql:/scripts/schema-check.sql:97: NOTICE:  SCHEMA-CHECK PASS: 25 de 25 expectativas se cumplen
+# exit code: 0

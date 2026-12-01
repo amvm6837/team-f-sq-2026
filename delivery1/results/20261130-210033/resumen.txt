@@ -1,0 +1,6 @@
+# Delivery 1 - Equipo F - corrida 20261130-210033 - tiers: logica
+
+=== Tier logica : ERROR  (0 PASS, 0 FAIL, 1 ERROR; exit del servicio = 137)
+ERROR SIN-ID OrganizationMemberValidatorTest - no hay reporte Surefire de esta corrida (no compilo o no se ejecuto)
+
+=== RESUMEN GLOBAL: ERROR - 1 veredictos: 0 PASS, 0 FAIL, 1 ERROR - tiers: logica=ERROR - exit 2

@@ -1,0 +1,11 @@
+fecha_calculo: 2026-11-30T17:41:05-05:00
+repo_equipo_commit: 77003a8b68b0f6fd8d05f5aa090f33aa31d72d7a
+version_pom_raiz: 999.0.0-SNAPSHOT
+cambios_sin_commit_en_modulos: 0
+tree services/src/main        9789be45346fe131d68c7304235871f1dcbccffd
+tree model/jpa/src/main       eaef96b942bcea0be47c64d235ba492a7a049abb
+tree js/apps/admin-ui/src     65d992b2e63f40ff00bb79603b5f7ed1649d4cc2
+tree (keycloak/ completo)     309a577743e8a9a2f1bf53ba86973d2154b6221b
+huella_agregada_sha256: bb37ff478ad2709970b7800ac739e1c545aba231711b1336f4b6094cb89cbac8
+buscando commit upstream equivalente en: C:/Users/ADMIN/AppData/Local/Temp/claude/5cfe94e11fcf03f6/444a2659-1585-4d5c-bd44-0267953ee68d/scratchpad/kc-upstream
+commit_upstream_equivalente: d22c7c587818ecf3517c349e9efa199b24623bbe 2026-11-26 11:05:57 -0300 rmartinc | Only allow email parameter in UpdateEmail.requiredActionChallenge is forced Closes #55530

@@ -1,0 +1,285 @@
+# Mutación del esquema ORG / ORG_DOMAIN · 2026-11-30T20:18:44-05:00 · 30 mutantes
+# Comando por mutante: docker compose run --rm --no-deps sql-tests
+
+===== M-D01 ORG.ENABLED sin NOT NULL
+mutar:    ALTER TABLE org ALTER COLUMN enabled DROP NOT NULL
+  FAIL EX-1.5 ENABLED NULL se rechaza por NOT NULL: esperado 23502, obtenido 00000
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+  RESUMEN ORG_DOMAIN: 20 PASS, 0 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-1.5
+revertir: ALTER TABLE org ALTER COLUMN enabled SET NOT NULL
+
+===== M-D02 ORG.REALM_ID sin NOT NULL
+mutar:    ALTER TABLE org ALTER COLUMN realm_id DROP NOT NULL
+  FAIL EX-1.3 REALM_ID NULL se rechaza por NOT NULL: esperado 23502, obtenido 00000
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+  RESUMEN ORG_DOMAIN: 20 PASS, 0 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-1.3
+revertir: ALTER TABLE org ALTER COLUMN realm_id SET NOT NULL
+
+===== M-D03 ORG.GROUP_ID sin NOT NULL
+mutar:    ALTER TABLE org ALTER COLUMN group_id DROP NOT NULL
+  FAIL EX-1.4 GROUP_ID NULL se rechaza por NOT NULL: esperado 23502, obtenido 00000
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+  RESUMEN ORG_DOMAIN: 20 PASS, 0 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-1.4
+revertir: ALTER TABLE org ALTER COLUMN group_id SET NOT NULL
+
+===== M-D04 ORG.NAME sin NOT NULL
+mutar:    ALTER TABLE org ALTER COLUMN name DROP NOT NULL
+  FAIL EX-1.1 NAME NULL se rechaza por NOT NULL: esperado 23502, obtenido 00000
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+  RESUMEN ORG_DOMAIN: 20 PASS, 0 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-1.1
+revertir: ALTER TABLE org ALTER COLUMN name SET NOT NULL
+
+===== M-D05 ORG.ALIAS sin NOT NULL
+mutar:    ALTER TABLE org ALTER COLUMN alias DROP NOT NULL
+  FAIL EX-1.2 ALIAS NULL se rechaza por NOT NULL: esperado 23502, obtenido 00000
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+  RESUMEN ORG_DOMAIN: 20 PASS, 0 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-1.2
+revertir: ALTER TABLE org ALTER COLUMN alias SET NOT NULL
+
+===== M-D06 ORG.NAME VARCHAR(255)->VARCHAR(256)
+mutar:    ALTER TABLE org ALTER COLUMN name TYPE varchar(256)
+  FAIL BV-1.2 NAME de 256 caracteres (límite+1) se rechaza: esperado 22001, obtenido 00000
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+  RESUMEN ORG_DOMAIN: 20 PASS, 0 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: BV-1.2
+revertir: ALTER TABLE org ALTER COLUMN name TYPE varchar(255)
+
+===== M-D07 ORG.DESCRIPTION VARCHAR(4000)->VARCHAR(4001)
+mutar:    ALTER TABLE org ALTER COLUMN description TYPE varchar(4001)
+  FAIL BV-1.6 DESCRIPTION de 4001 caracteres (límite+1) se rechaza: esperado 22001, obtenido 00000
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+  RESUMEN ORG_DOMAIN: 20 PASS, 0 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: BV-1.6
+revertir: ALTER TABLE org ALTER COLUMN description TYPE varchar(4000)
+
+===== M-D08 ORG.REDIRECT_URL VARCHAR(2048)->VARCHAR(2049)
+mutar:    ALTER TABLE org ALTER COLUMN redirect_url TYPE varchar(2049)
+  FAIL BV-1.4 REDIRECT_URL de 2049 caracteres (límite+1) se rechaza: esperado 22001, obtenido 00000
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+  RESUMEN ORG_DOMAIN: 20 PASS, 0 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: BV-1.4
+revertir: ALTER TABLE org ALTER COLUMN redirect_url TYPE varchar(2048)
+
+===== M-D09 sin UK_ORG_NAME
+mutar:    ALTER TABLE org DROP CONSTRAINT uk_org_name
+  FAIL DT-1.1 mismo realm y mismo nombre se rechaza por UK_ORG_NAME: esperado 23505 uk_org_name, obtenido 00000
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+  RESUMEN ORG_DOMAIN: 20 PASS, 0 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: DT-1.1
+revertir: ALTER TABLE org ADD CONSTRAINT uk_org_name UNIQUE (realm_id, name)
+
+===== M-D10 UK_ORG_NAME global (NAME) en vez de por realm
+mutar:    ALTER TABLE org DROP CONSTRAINT uk_org_name; ALTER TABLE org ADD CONSTRAINT uk_org_name UNIQUE (name)
+  FAIL DT-1.3 otro realm y mismo nombre se acepta (la unicidad es por realm): esperado 00000, obtenido 23505 uk_org_name — duplicate key value violates unique constraint "uk_org_name"
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: DT-1.3
+revertir: ALTER TABLE org DROP CONSTRAINT uk_org_name; ALTER TABLE org ADD CONSTRAINT uk_org_name UNIQUE (realm_id, name)
+
+===== M-D11 sin UK_ORG_ALIAS
+mutar:    ALTER TABLE org DROP CONSTRAINT uk_org_alias
+  FAIL DT-1.5 mismo realm y mismo alias (otro nombre) se rechaza por UK_ORG_ALIAS: esperado 23505 uk_org_alias, obtenido 00000
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+  RESUMEN ORG_DOMAIN: 20 PASS, 0 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: DT-1.5
+revertir: ALTER TABLE org ADD CONSTRAINT uk_org_alias UNIQUE (realm_id, alias)
+
+===== M-D12 UK_ORG_ALIAS global (ALIAS) en vez de por realm
+mutar:    ALTER TABLE org DROP CONSTRAINT uk_org_alias; ALTER TABLE org ADD CONSTRAINT uk_org_alias UNIQUE (alias)
+  FAIL DT-1.6 otro realm y mismo alias se acepta: esperado 00000, obtenido 23505 uk_org_alias — duplicate key value violates unique constraint "uk_org_alias"
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: DT-1.6
+revertir: ALTER TABLE org DROP CONSTRAINT uk_org_alias; ALTER TABLE org ADD CONSTRAINT uk_org_alias UNIQUE (realm_id, alias)
+
+===== M-D13 sin UK_ORG_GROUP
+mutar:    ALTER TABLE org DROP CONSTRAINT uk_org_group
+  FAIL EX-1.6 dos orgs con el mismo GROUP_ID (aun en otro realm) se rechaza por UK_ORG_GROUP: esperado 23505 uk_org_group, obtenido 00000
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+  RESUMEN ORG_DOMAIN: 20 PASS, 0 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-1.6
+revertir: ALTER TABLE org ADD CONSTRAINT uk_org_group UNIQUE (group_id)
+
+===== M-D14 UK_ORG_GROUP por realm (REALM_ID, GROUP_ID)
+mutar:    ALTER TABLE org DROP CONSTRAINT uk_org_group; ALTER TABLE org ADD CONSTRAINT uk_org_group UNIQUE (realm_id, group_id)
+  FAIL EX-1.6 dos orgs con el mismo GROUP_ID (aun en otro realm) se rechaza por UK_ORG_GROUP: esperado 23505 uk_org_group, obtenido 00000
+  psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+  RESUMEN ORG_DOMAIN: 20 PASS, 0 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-1.6
+revertir: ALTER TABLE org DROP CONSTRAINT uk_org_group; ALTER TABLE org ADD CONSTRAINT uk_org_group UNIQUE (group_id)
+
+===== M-D15 ORG_DOMAIN.VERIFIED sin NOT NULL
+mutar:    ALTER TABLE org_domain ALTER COLUMN verified DROP NOT NULL
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EX-2.2 VERIFIED NULL se rechaza por NOT NULL: esperado 23502, obtenido 00000
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 19 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-2.2
+revertir: ALTER TABLE org_domain ALTER COLUMN verified SET NOT NULL
+
+===== M-D16 ORG_DOMAIN.ORG_ID sin NOT NULL
+mutar:    ALTER TABLE org_domain ALTER COLUMN org_id DROP NOT NULL
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EX-2.3 ORG_ID NULL se rechaza por NOT NULL (antes que por la FK): esperado 23502, obtenido 00000
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 19 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-2.3
+revertir: ALTER TABLE org_domain ALTER COLUMN org_id SET NOT NULL
+
+===== M-D17 ORG_DOMAIN.REALM_ID sin NOT NULL
+mutar:    ALTER TABLE org_domain ALTER COLUMN realm_id DROP NOT NULL
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EX-2.4 REALM_ID NULL se rechaza por NOT NULL: esperado 23502, obtenido 00000
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 19 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-2.4
+revertir: ALTER TABLE org_domain ALTER COLUMN realm_id SET NOT NULL
+
+===== M-D18 ORG_DOMAIN.AUTO_REDIRECT sin NOT NULL
+mutar:    ALTER TABLE org_domain ALTER COLUMN auto_redirect DROP NOT NULL
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EX-2.5 AUTO_REDIRECT NULL explícito se rechaza (el default solo aplica si se omite): esperado 23502, obtenido 00000
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 19 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-2.5
+revertir: ALTER TABLE org_domain ALTER COLUMN auto_redirect SET NOT NULL
+
+===== M-D19 ORG_DOMAIN.AUTO_REDIRECT sin DEFAULT
+mutar:    ALTER TABLE org_domain ALTER COLUMN auto_redirect DROP DEFAULT
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EP-2.2 sin AUTO_REDIRECT ni IDP_ID se acepta; AUTO_REDIRECT toma el default false: esperado 00000, obtenido 23502 — null value in column "auto_redirect" of relation "org_domain" violates not-null constraint
+  FAIL BV-2.1 NAME de 255 caracteres (límite) se acepta completo: esperado 00000, obtenido 23502 — null value in column "auto_redirect" of relation "org_domain" violates not-null constraint
+  FAIL EX-2.6 ORG_ID de una org inexistente se rechaza por FK_ORG_DOMAIN_ORG: esperado 23503 fk_org_domain_org, obtenido 23502 — null value in column "auto_redirect" of relation "org_domain" violates not-null constraint
+  FAIL EX-2.7 IDP_ID de un IdP inexistente se rechaza por FK_ORG_DOMAIN_IDP: esperado 23503 fk_org_domain_idp, obtenido 23502 — null value in column "auto_redirect" of relation "org_domain" violates not-null constraint
+resultado: MUERTO (exit 1) · casos en FAIL: EP-2.2,BV-2.1,EX-2.6,EX-2.7
+revertir: ALTER TABLE org_domain ALTER COLUMN auto_redirect SET DEFAULT false
+
+===== M-D20 ORG_DOMAIN.AUTO_REDIRECT DEFAULT true
+mutar:    ALTER TABLE org_domain ALTER COLUMN auto_redirect SET DEFAULT true
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EP-2.2 sin AUTO_REDIRECT ni IDP_ID se acepta; AUTO_REDIRECT toma el default false: esperado 00000, obtenido 00000; verificación: esperado false|NULL, obtenido true|NULL
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 19 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EP-2.2
+revertir: ALTER TABLE org_domain ALTER COLUMN auto_redirect SET DEFAULT false
+
+===== M-D21 ORG_DOMAIN.NAME VARCHAR(255)->VARCHAR(256)
+mutar:    ALTER TABLE org_domain ALTER COLUMN name TYPE varchar(256)
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL BV-2.2 NAME de 256 caracteres (límite+1) se rechaza: esperado 22001, obtenido 00000
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 19 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: BV-2.2
+revertir: ALTER TABLE org_domain ALTER COLUMN name TYPE varchar(255)
+
+===== M-D22 sin UK_ORG_DOMAIN_REALM_NAME
+mutar:    ALTER TABLE org_domain DROP CONSTRAINT uk_org_domain_realm_name
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL DT-2.1 mismo dominio, misma org y mismo realm se rechaza por UK_ORG_DOMAIN_REALM_NAME: esperado 23505 uk_org_domain_realm_name, obtenido 00000
+  FAIL DT-2.2 mismo dominio en otra org del mismo realm se rechaza por UK_ORG_DOMAIN_REALM_NAME: esperado 23505 uk_org_domain_realm_name, obtenido 00000
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 18 PASS, 2 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: DT-2.1,DT-2.2
+revertir: ALTER TABLE org_domain ADD CONSTRAINT uk_org_domain_realm_name UNIQUE (realm_id, name)
+
+===== M-D23 UK_ORG_DOMAIN_REALM_NAME por org (ORG_ID, NAME) en vez de por realm
+mutar:    ALTER TABLE org_domain DROP CONSTRAINT uk_org_domain_realm_name; ALTER TABLE org_domain ADD CONSTRAINT uk_org_domain_realm_name UNIQUE (org_id, name)
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL DT-2.2 mismo dominio en otra org del mismo realm se rechaza por UK_ORG_DOMAIN_REALM_NAME: esperado 23505 uk_org_domain_realm_name, obtenido 00000
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 19 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: DT-2.2
+revertir: ALTER TABLE org_domain DROP CONSTRAINT uk_org_domain_realm_name; ALTER TABLE org_domain ADD CONSTRAINT uk_org_domain_realm_name UNIQUE (realm_id, name)
+
+===== M-D24 sin FK_ORG_DOMAIN_ORG
+mutar:    ALTER TABLE org_domain DROP CONSTRAINT fk_org_domain_org
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EX-2.6 ORG_ID de una org inexistente se rechaza por FK_ORG_DOMAIN_ORG: esperado 23503 fk_org_domain_org, obtenido 00000
+  FAIL EX-2.8 borrar una org con 2 dominios se acepta y borra en cascada solo sus dominios (ON DELETE CASCADE): esperado 00000, obtenido 00000; verificación: esperado sqt-dom-3, obtenido sqt-dom-1,sqt-dom-2,sqt-dom-3
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 18 PASS, 2 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-2.6,EX-2.8
+revertir: ALTER TABLE org_domain ADD CONSTRAINT fk_org_domain_org FOREIGN KEY (org_id) REFERENCES org(id) ON DELETE CASCADE
+
+===== M-D25 FK_ORG_DOMAIN_ORG ON DELETE CASCADE->NO ACTION
+mutar:    ALTER TABLE org_domain DROP CONSTRAINT fk_org_domain_org; ALTER TABLE org_domain ADD CONSTRAINT fk_org_domain_org FOREIGN KEY (org_id) REFERENCES org(id)
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EX-2.8 borrar una org con 2 dominios se acepta y borra en cascada solo sus dominios (ON DELETE CASCADE): esperado 00000, obtenido 23503 fk_org_domain_org — update or delete on table "org" violates foreign key constraint "fk_org_domain_org" on table "org_domain"
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 19 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-2.8
+revertir: ALTER TABLE org_domain DROP CONSTRAINT fk_org_domain_org; ALTER TABLE org_domain ADD CONSTRAINT fk_org_domain_org FOREIGN KEY (org_id) REFERENCES org(id) ON DELETE CASCADE
+
+===== M-D26 sin FK_ORG_DOMAIN_IDP
+mutar:    ALTER TABLE org_domain DROP CONSTRAINT fk_org_domain_idp
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EX-2.7 IDP_ID de un IdP inexistente se rechaza por FK_ORG_DOMAIN_IDP: esperado 23503 fk_org_domain_idp, obtenido 00000
+  FAIL EX-2.9 borrar el IdP vinculado se acepta; el dominio se conserva con IDP_ID NULL (ON DELETE SET NULL): esperado 00000, obtenido 00000; verificación: esperado 1|0, obtenido 1|1
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 18 PASS, 2 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-2.7,EX-2.9
+revertir: ALTER TABLE org_domain ADD CONSTRAINT fk_org_domain_idp FOREIGN KEY (idp_id) REFERENCES identity_provider(internal_id) ON DELETE SET NULL
+
+===== M-D27 FK_ORG_DOMAIN_IDP ON DELETE SET NULL->CASCADE
+mutar:    ALTER TABLE org_domain DROP CONSTRAINT fk_org_domain_idp; ALTER TABLE org_domain ADD CONSTRAINT fk_org_domain_idp FOREIGN KEY (idp_id) REFERENCES identity_provider(internal_id) ON DELETE CASCADE
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EX-2.9 borrar el IdP vinculado se acepta; el dominio se conserva con IDP_ID NULL (ON DELETE SET NULL): esperado 00000, obtenido 00000; verificación: esperado 1|0, obtenido 0|0
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 19 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-2.9
+revertir: ALTER TABLE org_domain DROP CONSTRAINT fk_org_domain_idp; ALTER TABLE org_domain ADD CONSTRAINT fk_org_domain_idp FOREIGN KEY (idp_id) REFERENCES identity_provider(internal_id) ON DELETE SET NULL
+
+===== M-D28 sin PK (ID, NAME) de ORG_DOMAIN
+mutar:    ALTER TABLE org_domain DROP CONSTRAINT "ORG_DOMAIN_pkey"
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EX-2.11 mismo ID y mismo NAME (en otro realm) se rechaza por la PK (ID, NAME): esperado 23505 ORG_DOMAIN_pkey, obtenido 00000
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 19 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-2.11
+revertir: ALTER TABLE org_domain ADD CONSTRAINT "ORG_DOMAIN_pkey" PRIMARY KEY (id, name)
+
+===== M-D29 PK de ORG_DOMAIN solo (ID) en vez de (ID, NAME)
+mutar:    ALTER TABLE org_domain DROP CONSTRAINT "ORG_DOMAIN_pkey"; ALTER TABLE org_domain ADD CONSTRAINT "ORG_DOMAIN_pkey" PRIMARY KEY (id)
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EX-2.12 mismo ID con otro NAME se acepta (la PK es compuesta, no solo ID) [caracterización]: esperado 00000, obtenido 23505 ORG_DOMAIN_pkey — duplicate key value violates unique constraint "ORG_DOMAIN_pkey"
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 19 PASS, 1 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-2.12
+revertir: ALTER TABLE org_domain DROP CONSTRAINT "ORG_DOMAIN_pkey"; ALTER TABLE org_domain ADD CONSTRAINT "ORG_DOMAIN_pkey" PRIMARY KEY (id, name)
+
+===== M-D30 ORG_DOMAIN.ID sin NOT NULL (exige quitar la PK, que lo implica)
+mutar:    ALTER TABLE org_domain DROP CONSTRAINT "ORG_DOMAIN_pkey"; ALTER TABLE org_domain ALTER COLUMN id DROP NOT NULL
+  RESUMEN ORG: 22 PASS, 0 FAIL
+  FAIL EX-2.11 mismo ID y mismo NAME (en otro realm) se rechaza por la PK (ID, NAME): esperado 23505 ORG_DOMAIN_pkey, obtenido 00000
+  FAIL EX-2.13 ID NULL se rechaza por NOT NULL: esperado 23502, obtenido 00000
+  psql:/tests/20-org-domain.sql:196: ERROR:  RESUMEN ORG_DOMAIN: 18 PASS, 2 FAIL
+resultado: MUERTO (exit 1) · casos en FAIL: EX-2.11,EX-2.13
+revertir: ALTER TABLE org_domain ALTER COLUMN id SET NOT NULL; ALTER TABLE org_domain ADD CONSTRAINT "ORG_DOMAIN_pkey" PRIMARY KEY (id, name)
+
+===== Tabla
+| Mutante | Cambio en el esquema | Resultado | Casos que lo matan |
+|---|---|---|---|
+| M-D01 | ORG.ENABLED sin NOT NULL | MUERTO | EX-1.5 |
+| M-D02 | ORG.REALM_ID sin NOT NULL | MUERTO | EX-1.3 |
+| M-D03 | ORG.GROUP_ID sin NOT NULL | MUERTO | EX-1.4 |
+| M-D04 | ORG.NAME sin NOT NULL | MUERTO | EX-1.1 |
+| M-D05 | ORG.ALIAS sin NOT NULL | MUERTO | EX-1.2 |
+| M-D06 | ORG.NAME VARCHAR(255)->VARCHAR(256) | MUERTO | BV-1.2 |
+| M-D07 | ORG.DESCRIPTION VARCHAR(4000)->VARCHAR(4001) | MUERTO | BV-1.6 |
+| M-D08 | ORG.REDIRECT_URL VARCHAR(2048)->VARCHAR(2049) | MUERTO | BV-1.4 |
+| M-D09 | sin UK_ORG_NAME | MUERTO | DT-1.1 |
+| M-D10 | UK_ORG_NAME global (NAME) en vez de por realm | MUERTO | DT-1.3 |
+| M-D11 | sin UK_ORG_ALIAS | MUERTO | DT-1.5 |
+| M-D12 | UK_ORG_ALIAS global (ALIAS) en vez de por realm | MUERTO | DT-1.6 |
+| M-D13 | sin UK_ORG_GROUP | MUERTO | EX-1.6 |
+| M-D14 | UK_ORG_GROUP por realm (REALM_ID, GROUP_ID) | MUERTO | EX-1.6 |
+| M-D15 | ORG_DOMAIN.VERIFIED sin NOT NULL | MUERTO | EX-2.2 |
+| M-D16 | ORG_DOMAIN.ORG_ID sin NOT NULL | MUERTO | EX-2.3 |
+| M-D17 | ORG_DOMAIN.REALM_ID sin NOT NULL | MUERTO | EX-2.4 |
+| M-D18 | ORG_DOMAIN.AUTO_REDIRECT sin NOT NULL | MUERTO | EX-2.5 |
+| M-D19 | ORG_DOMAIN.AUTO_REDIRECT sin DEFAULT | MUERTO | EP-2.2,BV-2.1,EX-2.6,EX-2.7 |
+| M-D20 | ORG_DOMAIN.AUTO_REDIRECT DEFAULT true | MUERTO | EP-2.2 |
+| M-D21 | ORG_DOMAIN.NAME VARCHAR(255)->VARCHAR(256) | MUERTO | BV-2.2 |
+| M-D22 | sin UK_ORG_DOMAIN_REALM_NAME | MUERTO | DT-2.1,DT-2.2 |
+| M-D23 | UK_ORG_DOMAIN_REALM_NAME por org (ORG_ID, NAME) en vez de por realm | MUERTO | DT-2.2 |
+| M-D24 | sin FK_ORG_DOMAIN_ORG | MUERTO | EX-2.6,EX-2.8 |
+| M-D25 | FK_ORG_DOMAIN_ORG ON DELETE CASCADE->NO ACTION | MUERTO | EX-2.8 |
+| M-D26 | sin FK_ORG_DOMAIN_IDP | MUERTO | EX-2.7,EX-2.9 |
+| M-D27 | FK_ORG_DOMAIN_IDP ON DELETE SET NULL->CASCADE | MUERTO | EX-2.9 |
+| M-D28 | sin PK (ID, NAME) de ORG_DOMAIN | MUERTO | EX-2.11 |
+| M-D29 | PK de ORG_DOMAIN solo (ID) en vez de (ID, NAME) | MUERTO | EX-2.12 |
+| M-D30 | ORG_DOMAIN.ID sin NOT NULL (exige quitar la PK, que lo implica) | MUERTO | EX-2.11,EX-2.13 |
+
+MUTATION SCORE (esquema): 30 muertos de 30 = 100% · sobreviven: 0
+
+===== Esquema restaurado (schema-check):
+psql:/scripts/schema-check.sql:97: NOTICE:  SCHEMA-CHECK PASS: 25 de 25 expectativas se cumplen

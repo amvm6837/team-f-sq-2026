@@ -1,0 +1,41 @@
+# REQ-02 · experimentos de falla · 2026-11-30T18:20:01-05:00
+
+## E-SQL-1. Quitar la restricción del componente: ALTER TABLE org DROP CONSTRAINT uk_org_name
+ALTER TABLE
+FAIL DT-1.1 mismo realm y mismo nombre se rechaza por UK_ORG_NAME: esperado 23505 uk_org_name, obtenido 00000
+PASS DT-1.2 mismo realm y otro nombre se acepta [esperado 00000, obtenido 00000; verificación: esperado 2, obtenido 2]
+PASS DT-1.3 otro realm y mismo nombre se acepta (la unicidad es por realm) [esperado 00000, obtenido 00000; verificación: esperado 2, obtenido 2]
+PASS DT-1.4 otro realm y otro nombre se acepta [esperado 00000, obtenido 00000; verificación: esperado 2, obtenido 2]
+PASS DT-1.5 mismo realm y mismo alias (otro nombre) se rechaza por UK_ORG_ALIAS [esperado 23505 uk_org_alias, obtenido 23505 uk_org_alias]
+PASS DT-1.6 otro realm y mismo alias se acepta [esperado 00000, obtenido 00000; verificación: esperado 2, obtenido 2]
+psql:/tests/10-org.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+SUITE FAIL /tests/10-org.sql
+sql-tests: 0 archivo(s) PASS, 1 archivo(s) FAIL
+# exit code: 1
+## Revertir: ALTER TABLE org ADD CONSTRAINT uk_org_name UNIQUE (realm_id, name)
+ALTER TABLE
+RESUMEN ORG: 22 PASS, 0 FAIL
+sql-tests: 1 archivo(s) PASS, 0 archivo(s) FAIL
+# exit code: 0
+
+## E-SQL-2. Oráculo que distingue el motivo: copia de 10-org.sql en la que EX-1.1 (NAME NULL) espera 23505 en vez de 23502
+38c38
+<   '23502');
+---
+>   '23505');
+FAIL EX-1.1 NAME NULL se rechaza por NOT NULL: esperado 23505, obtenido 23502 — null value in column "name" of relation "org" violates not-null constraint
+psql:/tests/zz-mutante-sqlstate.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+sql-tests: 0 archivo(s) PASS, 1 archivo(s) FAIL
+# exit code: 1
+
+## E-SQL-3. Misma idea con la restricción: copia en la que DT-1.5 (alias duplicado) espera uk_org_name en vez de uk_org_alias
+148c148
+<   '23505', 'uk_org_alias');
+---
+>   '23505', 'uk_org_name');
+FAIL DT-1.5 mismo realm y mismo alias (otro nombre) se rechaza por UK_ORG_ALIAS: esperado 23505 uk_org_name, obtenido 23505 uk_org_alias — duplicate key value violates unique constraint "uk_org_alias"
+psql:/tests/zz-mutante-sqlstate.sql:186: ERROR:  RESUMEN ORG: 21 PASS, 1 FAIL
+sql-tests: 0 archivo(s) PASS, 1 archivo(s) FAIL
+# exit code: 1
+## Copia mutante eliminada; schema-check tras los experimentos:
+psql:/scripts/schema-check.sql:97: NOTICE:  SCHEMA-CHECK PASS: 25 de 25 expectativas se cumplen

@@ -1,0 +1,367 @@
+# REQ-05 · experimentos de falla inyectada en DetailOrganization.tsx (se revierten)
+=== Experimento E-U1 (ui): 2026-11-30T19:22:47-05:00
+archivo: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+tests:   src/organizations/DetailOrganization.test.tsx
+--- mutación aplicada (git diff):
+diff --git a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+index 4054502d..d27481b1 100644
+--- a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
++++ b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+@@ -55,9 +55,5 @@ export default function DetailOrganization() {
+   const save = async (org: OrganizationFormType) => {
+-    try {
+-      const organization = convertToOrg(org);
+-      await adminClient.organizations.updateById({ id }, organization);
+-      addAlert(t("organizationSaveSuccess"));
+-    } catch (error) {
+-      addError("organizationSaveError", error);
+-    }
++    const organization = convertToOrg(org);
++    await adminClient.organizations.updateById({ id }, organization);
++    addAlert(t("organizationSaveSuccess"));
+   };
+--- ejecución:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos 236ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario 47ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito 157ms
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito 1111ms
+   → expected "vi.fn()" to be called with arguments: [ 'organizationSaveError', …(1) ]
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original) 156ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar 78ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"] 80ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 77ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 68ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 65ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'organizationSaveError', …(1) ]
+      Tests  1 failed | 9 passed (10)
+[ui-tests] 'test' terminó con código 1 en 16 s
+# exit code de los tests con la mutación: 1
+--- revertido: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx idéntico a HEAD
+
+=== Experimento E-U2 (ui): 2026-11-30T19:23:03-05:00
+archivo: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+tests:   src/organizations/DetailOrganization.test.tsx
+--- mutación aplicada (git diff):
+diff --git a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+index 4054502d..72bd5874 100644
+--- a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
++++ b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+@@ -66,3 +66,3 @@ export default function DetailOrganization() {
+     () =>
+-      adminClient.organizations.findOne({ id }) as Promise<
++      adminClient.organizations.findOne({ id: "fixed-id" }) as Promise<
+         | Awaited<ReturnType<typeof adminClient.organizations.findOne>>
+--- ejecución:
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos 207ms
+   → expected "vi.fn()" to be called with arguments: [ { id: 'org-42' } ]
+Received:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario 47ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito 151ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito 132ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original) 167ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar 74ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"] 78ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 76ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 73ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 71ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "vi.fn()" to be called with arguments: [ { id: 'org-42' } ]
+Received:
+      Tests  1 failed | 9 passed (10)
+[ui-tests] 'test' terminó con código 1 en 15 s
+# exit code de los tests con la mutación: 1
+--- revertido: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx idéntico a HEAD
+
+=== Experimento E-U3 (ui): 2026-11-30T20:09:06-05:00
+archivo: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+tests:   src/organizations/DetailOrganization.test.tsx
+--- mutación aplicada (git diff):
+diff --git a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+index 4054502d..bb6f9b53 100644
+--- a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
++++ b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+@@ -107,3 +107,3 @@ export default function DetailOrganization() {
+       <FormProvider {...form}>
+-        <DetailOrganizationHeader save={() => save(form.getValues())} />
++        <DetailOrganizationHeader save={() => {}} />
+         <RoutableTabs
+--- ejecución:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos 244ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario 48ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito 159ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito 134ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original) 168ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar 70ms
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -> deshabilitada) 1107ms
+   → expected "vi.fn()" to be called 1 times, but got 0 times
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada 105ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"] 77ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 70ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 71ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 68ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+      Tests  1 failed | 11 passed (12)
+[ui-tests] 'test' terminó con código 1 en 16 s
+# exit code de los tests con la mutación: 1
+--- revertido: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx idéntico a HEAD
+
+=== Experimento E-U4 (ui): 2026-11-30T20:09:32-05:00
+archivo: keycloak/js/apps/admin-ui/src/organizations/DetailOraganzationHeader.tsx
+tests:   src/organizations/DetailOrganization.test.tsx
+--- mutación aplicada (git diff):
+diff --git a/keycloak/js/apps/admin-ui/src/organizations/DetailOraganzationHeader.tsx b/keycloak/js/apps/admin-ui/src/organizations/DetailOraganzationHeader.tsx
+index 6f5fbe7b..fe2c875c 100644
+--- a/keycloak/js/apps/admin-ui/src/organizations/DetailOraganzationHeader.tsx
++++ b/keycloak/js/apps/admin-ui/src/organizations/DetailOraganzationHeader.tsx
+@@ -79,2 +79,4 @@ export const DetailOrganizationHeader = ({
+                 toggleDisableDialog();
++                setValue("enabled", false);
++                save();
+               } else {
+--- ejecución:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos 237ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario 46ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito 169ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito 133ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original) 167ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar 73ms
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -> deshabilitada) 1108ms
+   → expected "vi.fn()" to be called 1 times, but got 2 times
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada 109ms
+   → expected "vi.fn()" to not be called at all, but actually been called 1 times
+Received:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"] 84ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 85ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 70ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 66ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+Received:
+      Tests  2 failed | 10 passed (12)
+[ui-tests] 'test' terminó con código 1 en 16 s
+# exit code de los tests con la mutación: 1
+--- revertido: keycloak/js/apps/admin-ui/src/organizations/DetailOraganzationHeader.tsx idéntico a HEAD
+
+=== Experimento E-U5 (ui): 2026-11-30T20:36:28-05:00
+archivo: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+tests:   src/organizations/DetailOrganization.test.tsx
+--- mutación aplicada (git diff):
+diff --git a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+index 4054502d..42a2f072 100644
+--- a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
++++ b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+@@ -196,4 +196,3 @@ export default function DetailOrganization() {
+           </Tab>
+-          {realmRepresentation.adminEventsEnabled &&
+-            hasAccess("view-events") && (
++          {true && (
+               <Tab
+--- ejecución:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos 254ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario 45ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito 149ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito 124ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original) 161ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar 71ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -> deshabilitada) 103ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada 102ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"] 76ms
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 76ms
+   → expected [ 'settings', 'domains', …(5) ] to deeply equal [ 'settings', 'domains', …(4) ]
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 71ms
+   → expected [ 'settings', 'domains', …(5) ] to deeply equal [ 'settings', 'domains', …(4) ]
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 75ms
+   → expected [ 'settings', 'domains', …(5) ] to deeply equal [ 'settings', 'domains', …(4) ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 'settings', 'domains', …(5) ] to deeply equal [ 'settings', 'domains', …(4) ]
+- Expected
++ Received
+    312|       expect(tabNames()).toEqual(expectedTabs);
+AssertionError: expected [ 'settings', 'domains', …(5) ] to deeply equal [ 'settings', 'domains', …(4) ]
+- Expected
++ Received
+    312|       expect(tabNames()).toEqual(expectedTabs);
+      Tests  3 failed | 9 passed (12)
+[ui-tests] 'test' terminó con código 1 en 19 s
+# exit code de los tests con la mutación: 1
+--- revertido: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx idéntico a HEAD
+
+=== Experimento E-U6 (ui): 2026-11-30T20:36:47-05:00
+archivo: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+tests:   src/organizations/DetailOrganization.test.tsx
+--- mutación aplicada (git diff):
+diff --git a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+index 4054502d..61a0356d 100644
+--- a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
++++ b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+@@ -197,3 +197,3 @@ export default function DetailOrganization() {
+           {realmRepresentation.adminEventsEnabled &&
+-            hasAccess("view-events") && (
++            hasAccess("manage-events") && (
+               <Tab
+--- ejecución:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos 235ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario 45ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito 152ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito 124ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original) 148ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar 69ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -> deshabilitada) 100ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada 106ms
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"] 82ms
+   → expected [ 'settings', 'domains', …(4) ] to deeply equal [ 'settings', 'domains', …(5) ]
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 68ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 67ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 65ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 'settings', 'domains', …(4) ] to deeply equal [ 'settings', 'domains', …(5) ]
+- Expected
++ Received
+    312|       expect(tabNames()).toEqual(expectedTabs);
+      Tests  1 failed | 11 passed (12)
+[ui-tests] 'test' terminó con código 1 en 14 s
+# exit code de los tests con la mutación: 1
+--- revertido: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx idéntico a HEAD
+
+=== Experimento E-U7 (ui): 2026-11-30T20:37:03-05:00
+archivo: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+tests:   src/organizations/DetailOrganization.test.tsx
+--- mutación aplicada (git diff):
+diff --git a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+index 4054502d..8a00668e 100644
+--- a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
++++ b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+@@ -71,5 +71,2 @@ export default function DetailOrganization() {
+     (org) => {
+-      if (!org) {
+-        throw new Error(t("notFound"));
+-      }
+       form.reset({
+--- ejecución:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos 272ms
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario 1039ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito 191ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito 132ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original) 172ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar 75ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -> deshabilitada) 111ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada 109ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"] 78ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 74ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 68ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 66ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 11 passed (12)
+[ui-tests] 'test' terminó con código 1 en 17 s
+# exit code de los tests con la mutación: 1
+--- revertido: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx idéntico a HEAD
+
+=== Experimento E-U8 (ui): 2026-11-30T20:37:21-05:00
+archivo: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+tests:   src/organizations/DetailOrganization.test.tsx
+--- mutación aplicada (git diff):
+diff --git a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+index 4054502d..1f4ec7a6 100644
+--- a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
++++ b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+@@ -57,3 +57,3 @@ export default function DetailOrganization() {
+       const organization = convertToOrg(org);
+-      await adminClient.organizations.updateById({ id }, organization);
++      await adminClient.organizations.updateById({ id }, org);
+       addAlert(t("organizationSaveSuccess"));
+--- ejecución:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos 213ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario 54ms
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito 150ms
+   → expected "vi.fn()" to be called with arguments: [ { id: 'org-42' }, …(1) ]
+Received:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito 126ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original) 159ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar 70ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -> deshabilitada) 99ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada 100ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"] 73ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 67ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 65ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 64ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected "vi.fn()" to be called with arguments: [ { id: 'org-42' }, …(1) ]
+Received:
+      Tests  1 failed | 11 passed (12)
+[ui-tests] 'test' terminó con código 1 en 15 s
+# exit code de los tests con la mutación: 1
+--- revertido: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx idéntico a HEAD
+
+=== Experimento E-U9 (ui): 2026-11-30T20:37:37-05:00
+archivo: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+tests:   src/organizations/DetailOrganization.test.tsx
+--- mutación aplicada (git diff):
+diff --git a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+index 4054502d..777181b8 100644
+--- a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
++++ b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+@@ -135,3 +135,3 @@ export default function DetailOrganization() {
+                   <Button
+-                    onClick={() => form.reset()}
++                    onClick={() => {}}
+                     data-testid="reset"
+--- ejecución:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos 217ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario 46ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito 143ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito 117ms
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original) 1117ms
+Expected the element to have value:
+Received:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar 66ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -> deshabilitada) 100ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada 100ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"] 77ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 67ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 63ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 61ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Expected the element to have value:
+Received:
+      Tests  1 failed | 11 passed (12)
+[ui-tests] 'test' terminó con código 1 en 16 s
+# exit code de los tests con la mutación: 1
+--- revertido: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx idéntico a HEAD
+
+=== Experimento E-U10 (ui): 2026-11-30T20:37:54-05:00
+archivo: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+tests:   src/organizations/DetailOrganization.test.tsx
+--- mutación aplicada (git diff):
+diff --git a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+index 4054502d..5eab988a 100644
+--- a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
++++ b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+@@ -130,2 +130,3 @@ export default function DetailOrganization() {
+                     formState={form.formState}
++                    allowNonDirty
+                     data-testid="save"
+--- ejecución:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos 220ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario 48ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito 152ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito 118ms
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original) 145ms
+Received element is not disabled:
+ × src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar 68ms
+Received element is not disabled:
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -> deshabilitada) 103ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada 103ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"] 72ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 66ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 65ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 66ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Received element is not disabled:
+Received element is not disabled:
+      Tests  2 failed | 10 passed (12)
+[ui-tests] 'test' terminó con código 1 en 14 s
+# exit code de los tests con la mutación: 1
+--- revertido: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx idéntico a HEAD

@@ -1,0 +1,20 @@
+# REQ-08 · Demo de sustentación cronometrada, entorno caliente (2026-11-30T21:34:02-05:00)
+## Paso 1: pwsh ./run-tests.ps1
+exit: 0
+=== Tier datos : PASS  (42 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier logica : PASS  (25 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier api : PASS  (35 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier ui : PASS  (12 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== RESUMEN GLOBAL: PASS - 114 veredictos: 114 PASS, 0 FAIL, 0 ERROR - tiers: datos=PASS, logica=PASS, api=PASS, ui=PASS - exit 0
+duración paso 1: 102 s
+## Paso 2: bash delivery1/experiments/run-experiment.sh FX-4
+>> FX-4
+   VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+producción tras los experimentos: [] (vacío = intacto)
+duración paso 2: 83 s
+## Paso 3: bash delivery1/experiments/run-experiment.sh FX-8
+>> FX-8
+   VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+producción tras los experimentos: [] (vacío = intacto)
+duración paso 3: 17 s
+## DURACIÓN TOTAL DE LA DEMO: 202 s

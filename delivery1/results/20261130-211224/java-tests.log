@@ -1,0 +1,101 @@
+ Container team-f-delivery1-java-tests-run-1abc3aa1c884 Creating 
+ Container team-f-delivery1-java-tests-run-1abc3aa1c884 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.keycloak:keycloak-services >-------------------
+[INFO] Building Keycloak REST Services 999.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-services ---
+[INFO] Copying 112 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-services ---
+[INFO] Compiling 2 source files with javac [debug release 17] to target/classes
+[WARNING] The following options were not recognized by any processor: '[generatedTranslationFilesPath]'
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java: Some input files use or override a deprecated API.
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-services ---
+[INFO] Copying 20 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-services ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-services ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.keycloak.organization.admin.resource.OrganizationResourceTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.8/byte-buddy-agent-1.18.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[ERROR] Tests run: 12, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 4.915 s <<< FAILURE! -- in org.keycloak.organization.admin.resource.OrganizationResourceTest
+[ERROR] org.keycloak.organization.admin.resource.OrganizationResourceTest.updateModelValidationError -- Time elapsed: 0.041 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <org.keycloak.services.ErrorResponseException> but was: <org.keycloak.models.ModelValidationException>
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3234)
+	at org.keycloak.organization.admin.resource.OrganizationResourceTestSupport.assertErrorResponse(OrganizationResourceTestSupport.java:107)
+	at org.keycloak.organization.admin.resource.OrganizationResourceTest.updateModelValidationError(OrganizationResourceTest.java:171)
+Caused by: org.keycloak.models.ModelValidationException: Invalid domain
+	at org.keycloak.models.utils.RepresentationToModel.toModel(RepresentationToModel.java:1958)
+	at org.keycloak.organization.admin.resource.OrganizationResource.update(OrganizationResource.java:133)
+	at org.keycloak.organization.admin.resource.OrganizationResourceTest.lambda$updateModelValidationError$15(OrganizationResourceTest.java:171)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:54)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	... 3 more
+
+[ERROR] org.keycloak.organization.admin.resource.OrganizationResourceTest.deleteNotRemoved -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected org.keycloak.services.ErrorResponseException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3234)
+	at org.keycloak.organization.admin.resource.OrganizationResourceTestSupport.assertErrorResponse(OrganizationResourceTestSupport.java:107)
+	at org.keycloak.organization.admin.resource.OrganizationResourceTest.deleteNotRemoved(OrganizationResourceTest.java:103)
+
+[ERROR] org.keycloak.organization.admin.resource.OrganizationResourceTest.updateWithNullRepresentation -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.NullPointerException> but was: <org.keycloak.services.ErrorResponseException>
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3234)
+	at org.keycloak.organization.admin.resource.OrganizationResourceTest.updateWithNullRepresentation(OrganizationResourceTest.java:178)
+Caused by: org.keycloak.services.ErrorResponseException
+	at org.keycloak.services.ErrorResponse.error(ErrorResponse.java:50)
+	at org.keycloak.services.ErrorResponse.error(ErrorResponse.java:43)
+	at org.keycloak.organization.admin.resource.OrganizationResource.update(OrganizationResource.java:123)
+	at org.keycloak.organization.admin.resource.OrganizationResourceTest.lambda$updateWithNullRepresentation$16(OrganizationResourceTest.java:178)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:54)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	... 2 more
+
+[INFO] Running org.keycloak.organization.admin.resource.OrganizationsResourceTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.312 s -- in org.keycloak.organization.admin.resource.OrganizationsResourceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   OrganizationResourceTest.deleteNotRemoved:103->OrganizationResourceTestSupport.assertErrorResponse:107 Expected org.keycloak.services.ErrorResponseException to be thrown, but nothing was thrown.
+[ERROR]   OrganizationResourceTest.updateModelValidationError:171->OrganizationResourceTestSupport.assertErrorResponse:107 Unexpected exception type thrown, expected: <org.keycloak.services.ErrorResponseException> but was: <org.keycloak.models.ModelValidationException>
+[ERROR]   OrganizationResourceTest.updateWithNullRepresentation:178 Unexpected exception type thrown, expected: <java.lang.NullPointerException> but was: <org.keycloak.services.ErrorResponseException>
+[INFO] 
+[ERROR] Tests run: 35, Failures: 3, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:25 min
+[INFO] Finished at: 2026-12-01T02:13:50Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project keycloak-services: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/keycloak/services/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[java-tests] 'test' terminó con código 1 en 86 s
+

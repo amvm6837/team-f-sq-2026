@@ -1,0 +1,32 @@
+ Container team-f-delivery1-ui-tests-run-c12268df8465 Creating 
+ Container team-f-delivery1-ui-tests-run-c12268df8465 Created 
+[ui-tests] node v24.22.2, pnpm 11.1.1
+$ wireit -- --reporter=verbose --reporter=junit --outputFile.junit=/results/20261130-193538/ui-junit.xml src/organizations/DetailOrganization.test.tsx
+Analyzing
+  0% [0 / 5] [1 running] ../../libs/keycloak-admin-client:generate:openapi
+ 20% [1 / 5] [1 running] ../../libs/keycloak-admin-client:generate:doc-examples
+(node:68) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ 80% [4 / 5] [1 running] test
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/workspace/keycloak/js/apps/admin-ui[39m
+
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mEP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos[32m 229[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mEX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario[32m 45[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mEP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito[32m 152[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mEX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito[32m 123[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original)[32m 156[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar[32m 69[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mDT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"][32m 74[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mDT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"][32m 74[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mDT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"][32m 68[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mDT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"][32m 63[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 00:40:45
+[2m   Duration [22m 6.48s[2m (transform 4.29s, setup 0ms, import 5.12s, tests 1.05s, environment 223ms)[22m
+
+JUNIT report written to /results/20261130-193538/ui-junit.xml
+✅ Ran 3 scripts and skipped 2 in 12.9s.
+[ui-tests] 'test' terminó con código 0 en 14 s

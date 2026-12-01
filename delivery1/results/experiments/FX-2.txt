@@ -1,0 +1,22 @@
+=== FX-2 · 2026-11-30T21:16:15-05:00
+Componente:    Tabla ORG_DOMAIN
+Cambio:        Se quita el NOT NULL de ORG_DOMAIN.ORG_ID (la FK sigue, pero una FK acepta NULL)
+Deben fallar:  EX-2.3
+Tier/runner:   datos
+
+--- APLICACIÓN
+SQL: ALTER TABLE org_domain ALTER COLUMN org_id DROP NOT NULL
+
+--- EJECUCIÓN: runner nuevo · pwsh run-tests.ps1 -Tier datos
+=== Tier datos : FAIL  (41 PASS, 1 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL EX-2.3 ORG_ID NULL se rechaza por NOT NULL (antes que por la FK)
+=== RESUMEN GLOBAL: FAIL - 42 veredictos: 41 PASS, 1 FAIL, 0 ERROR - tiers: datos=FAIL - exit 1
+# exit code del runner: 1  (1 s) · corrida: 20261130-211615
+
+--- VEREDICTO
+Rojo observado (FAIL o ERROR): EX-2.3
+VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+
+--- REVERSIÓN (2026-11-30T21:16:17-05:00)
+SQL: ALTER TABLE org_domain ALTER COLUMN org_id SET NOT NULL
+NOTICE:  SCHEMA-CHECK PASS: 25 de 25 expectativas se cumplen
