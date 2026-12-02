@@ -1,0 +1,14 @@
+Veredicto de cada test (fila) en cada corrida (columna). Fuente: <carpeta>/veredictos.txt
+  intacta-1  results/flujos/20261201-182030
+  intacta-2  results/20261201-190519/flujos
+  E0.1       results/flujos/20261201-192602-E0.1
+  E1.7       results/flujos/20261201-192419-E1.7
+  E4.1       results/flujos/20261201-192251-E4.1
+  E5.1       results/flujos/20261201-182339-E5.1
+
+test intacta-1 intacta-2      E0.1      E1.7      E4.1      E5.1
+B1        FAIL      FAIL     ERROR      FAIL      FAIL      FAIL
+B2        PASS      PASS     ERROR      PASS      FAIL      PASS
+B3        PASS      PASS     ERROR      PASS      PASS      PASS
+B4        FAIL      FAIL     ERROR      FAIL      FAIL      FAIL
+B5        PASS      PASS     ERROR      FAIL      PASS      PASS

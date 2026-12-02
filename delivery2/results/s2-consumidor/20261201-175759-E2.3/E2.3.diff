@@ -1,0 +1,22 @@
+diff --git a/keycloak/js/libs/keycloak-admin-client/src/resources/organizations.ts b/keycloak/js/libs/keycloak-admin-client/src/resources/organizations.ts
+index 36780968..3ede5704 100644
+--- a/keycloak/js/libs/keycloak-admin-client/src/resources/organizations.ts
++++ b/keycloak/js/libs/keycloak-admin-client/src/resources/organizations.ts
+@@ -163,7 +163,7 @@ export class Organizations extends Resource<{ realm?: string }> {
+     urlParamKeys: ["orgId"],
+     queryParamKeys: ["clientId"],
+     keyTransform: {
+-      clientId: "client_id",
++      clientId: "clientId",
+     },
+   });
+ 
+@@ -176,7 +176,7 @@ export class Organizations extends Resource<{ realm?: string }> {
+     urlParamKeys: ["orgId"],
+     queryParamKeys: ["clientId"],
+     keyTransform: {
+-      clientId: "client_id",
++      clientId: "clientId",
+     },
+   });
+ 

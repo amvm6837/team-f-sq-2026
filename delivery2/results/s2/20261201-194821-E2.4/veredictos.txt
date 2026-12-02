@@ -1,0 +1,16 @@
+2026-12-02T00:48:56.131738654Z PASS  S2 proveedor C1 listar organizaciones de un realm sin organizaciones  (2387 ms)
+2026-12-02T00:48:57.412612221Z FAIL  S2 proveedor C1b listar organizaciones con datos  (1271 ms)  ← AssertionFailedError: Contrato C1b (listar organizaciones con datos): [$[0].domains[0]: tipo object, se esperaba string, $[0].domains[0]: "{"name":"acme.test","verified":false,"autoRedirect":false}" no cumple ^acme\.test$] ==> expected: <true> but was: <false>
+2026-12-02T00:48:58.573400717Z PASS  S2 proveedor C2 contar organizaciones  (1152 ms)
+2026-12-02T00:48:59.762870498Z PASS  S2 proveedor C3 crear organización: 201 y Location con el id  (1182 ms)
+2026-12-02T00:49:00.854632528Z FAIL  S2 proveedor C4 obtener una organización existente (tipos de los campos que usa la UI)  (1085 ms)  ← AssertionFailedError: Contrato C4 (obtener una organización existente (tipos de los campos que usa la UI)): [$.domains[0]: tipo object, se esperaba string] ==> expected: <true> but was: <false>
+2026-12-02T00:49:01.888315652Z PASS  S2 proveedor C4b obtener una organización inexistente: 404 y el cliente devuelve null  (1027 ms)
+2026-12-02T00:49:03.310182640Z PASS  S2 proveedor C5 invitar por email con FormData (multipart) y client_id en la query  (1415 ms)
+2026-12-02T00:49:04.393847666Z PASS  S2 proveedor C5b invitar a un usuario existente con FormData (id)  (1078 ms)
+2026-12-02T00:49:05.466387196Z PASS  S2 proveedor C6 listar invitaciones de una organización  (1066 ms)
+2026-12-02T00:49:06.466023701Z PASS  S2 proveedor C6b la ruta de invitaciones que cita la documentación (/orgs/…) no existe en el proveedor  (993 ms)
+2026-12-02T00:49:07.547676252Z PASS  S2 proveedor C7 actualizar una organización  (1075 ms)
+2026-12-02T00:49:08.548347187Z PASS  S2 proveedor C7b borrar una organización  (995 ms)
+2026-12-02T00:49:09.512881610Z PASS  S2 proveedor C8 agregar un miembro: el cuerpo es el id del usuario como texto  (958 ms)
+2026-12-02T00:49:10.565478471Z PASS  S2 proveedor A1 crear con alias reservado '*' → 400 {errorMessage}  (1046 ms)
+2026-12-02T00:49:11.578864460Z PASS  S2 proveedor A2 crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)  (1008 ms)
+2026-12-02T00:49:12.573129475Z PASS  S2 proveedor A3 renombrar a un nombre existente → 409 {errorMessage}  (988 ms)

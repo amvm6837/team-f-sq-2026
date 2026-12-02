@@ -1,0 +1,40 @@
+// REQ-02 — Diagrama de componentes y conectores (Delivery 2, Equipo F).
+// Fuente editable. Regenerar:  dot -Tpng -Gdpi=150 componentes-conectores.dot -o componentes-conectores.png
+//                              dot -Tsvg componentes-conectores.dot -o componentes-conectores.svg
+// Los nombres K1..K5 y S1..S4 coinciden 1:1 con la tabla de evidence/estructura-REQ-02.md.
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.5, ranksep=0.9, pad=0.3,
+         label="Keycloak 999.0.0-SNAPSHOT (main@d22c7c58) — feature Organizations\nSólido = componente real · Punteado = sustituto (fuera del límite) · Gris = driver de prueba · K5 punteado = riesgo residual",
+         labelloc=b];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#ffffff"];
+  edge  [fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_sut {
+    label="SISTEMA BAJO PRUEBA (límite)"; style="rounded,bold"; color="#1f4e79"; fontcolor="#1f4e79";
+
+    client [label="Admin UI / keycloak-admin-client\n(js/apps/admin-ui, js/libs/keycloak-admin-client)\nTypeScript · fetch", fillcolor="#e8f1fb"];
+    kc     [label="Keycloak\nimagen team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58\nAdmin REST · Organizations · broker · email · Liquibase", fillcolor="#e8f1fb"];
+    kc2    [label="Keycloak (réplica)\nmisma imagen", fillcolor="#f5f5f5", style="rounded,filled,dashed"];
+    pg     [label="PostgreSQL\npostgres:17.6-alpine\nORG · ORG_DOMAIN · ORG_INVITATION\nKEYCLOAK_GROUP · USER_GROUP_MEMBERSHIP", shape=cylinder, fillcolor="#e8f1fb", style=filled];
+  }
+
+  subgraph cluster_ext {
+    label="PARTES EXTERNAS (sustituidas en las pruebas)"; style="rounded,dashed"; color="#7f6000"; fontcolor="#7f6000";
+    smtp [label="Servidor SMTP corporativo\n→ sustituto: Mailpit axllent/mailpit:v1.33.1\n(SMTP 1025 + API REST 8025 como oráculo)", style="rounded,filled,dashed", fillcolor="#fff7e0"];
+    idp  [label="IdP OIDC corporativo\n→ sustituto: 2.º contenedor Keycloak\n(misma imagen, otro realm)", style="rounded,filled,dashed", fillcolor="#fff7e0"];
+  }
+
+  browser [label="Navegador (driver)\nPlaywright 1.65.1 · Chromium", fillcolor="#eeeeee"];
+  toxi    [label="Toxiproxy (inyector de fallas)\nse interpone en K1 y K3", fillcolor="#eeeeee", shape=component];
+
+  client -> kc   [label="K2  HTTP/JSON (+ multipart en invite)\n/admin/realms/{r}/organizations/**\nS2 (por contrato)", color="#1f4e79", penwidth=1.6];
+  kc     -> pg   [label="K1  JDBC/JPA + Liquibase\nS1", color="#1f4e79", penwidth=1.6];
+  kc     -> smtp [label="K3  SMTP síncrono\ncorreo org-invite\nS3", color="#7f6000", penwidth=1.6];
+  kc     -> idp  [label="K4  OIDC: redirect (front) +\n/token, /certs (back)\nS4", color="#7f6000", penwidth=1.6, dir=both];
+  kc     -> kc2  [label="K5  Infinispan/JGroups\n(residual)", style=dashed, color="#999999", dir=both];
+
+  browser -> kc  [label="HTTP/HTML (login, registro,\nreview profile, link de invitación)", style=dotted, color="#555555"];
+  browser -> smtp [label="lee el correo (API)", style=dotted, color="#555555"];
+  toxi -> pg   [style=dotted, arrowhead=none, color="#555555"];
+  toxi -> smtp [style=dotted, arrowhead=none, color="#555555"];
+}

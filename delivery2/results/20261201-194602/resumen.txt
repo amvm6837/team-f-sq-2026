@@ -1,0 +1,14 @@
+# Delivery 2 - Equipo F - corrida 20261201-194602 - suites: s4 - experimento E4.2
+# Docker: servidor 29.8.2
+
+=== Suite s4 : FAIL  (3 PASS, 4 FAIL, 0 ERROR; exit del servicio = 1; 137 s)
+PASS I1 conectividad: Keycloak lee el descubrimiento del IdP por K4 y el navegador llega a su authorization_endpoint
+FAIL I2 interfaz: login por broker con email del dominio, verificado → usuario creado y 1 membresía UNMANAGED
+FAIL I3 [H-6] datos: email de un dominio ajeno (review profile en 'missing') → el login termina, pero sin membresía
+PASS I4 datos: en review profile, cambiar el email a otro dominio → error de dominio, sin usuario ni membresía
+PASS I5 interfaz: email no verificado → se pide verificación por correo; la membresía aparece solo después
+FAIL I6 falla: el IdP deja de responder en el back-channel → página de error en ≤ 15 s, 0 usuarios y 0 membresías
+FAIL I7 [H-7] interfaz: una invitación prevalece: invitado de dominio ajeno entra por el IdP → miembro UNMANAGED e invitación borrada
+
+=== RESUMEN GLOBAL: FAIL - 7 veredictos: 3 PASS, 4 FAIL, 0 ERROR - suites: s4=FAIL - 137 s - exit 1
+    [H-#] = FAIL que corresponde a un hallazgo confirmado (evidence/s1-REQ-06.md, s3-REQ-07.md, s4-REQ-08.md, s2-REQ-09.md, flujos-REQ-10.md); sigue siendo FAIL.

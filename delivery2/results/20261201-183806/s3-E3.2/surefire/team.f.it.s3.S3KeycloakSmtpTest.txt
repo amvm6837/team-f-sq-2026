@@ -1,0 +1,31 @@
+-------------------------------------------------------------------------------
+Test set: team.f.it.s3.S3KeycloakSmtpTest
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 78.46 s <<< FAILURE! -- in team.f.it.s3.S3KeycloakSmtpTest
+team.f.it.s3.S3KeycloakSmtpTest.m7 -- Time elapsed: 31.26 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: K3-08: respuesta en ≤ 7000 ms, observado 30071 ms ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s3.S3KeycloakSmtpTest.m7(S3KeycloakSmtpTest.java:259)
+	Suppressed: org.opentest4j.AssertionFailedError: K3-08: respuesta en ≤ 7000 ms, observado 30071 ms ==> expected: <true> but was: <false>
+		... 2 more
+
+team.f.it.s3.S3KeycloakSmtpTest.m8 -- Time elapsed: 1.345 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K3-09: se envió un correo cuya invitación no quedó guardada (correos=1, filas=0, respuesta 500) ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K3-09: o 204 con 1 fila y 1 correo, o rechazo sin fila ni correo; observado 500, filas=0, correos=1 ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s3.S3KeycloakSmtpTest.m8(S3KeycloakSmtpTest.java:286)
+	Suppressed: org.opentest4j.AssertionFailedError: K3-09: se envió un correo cuya invitación no quedó guardada (correos=1, filas=0, respuesta 500) ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K3-09: o 204 con 1 fila y 1 correo, o rechazo sin fila ni correo; observado 500, filas=0, correos=1 ==> expected: <true> but was: <false>
+		... 2 more
+

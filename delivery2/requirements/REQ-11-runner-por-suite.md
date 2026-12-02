@@ -21,9 +21,11 @@ PDF §3.4: "A single command per suite must create the environment, run the test
 5. Salida en `delivery2/results/<yyyyMMdd-HHmmss>/`: logs crudos, reportes, logs de contenedores (Keycloak, IdP, Mailpit), *traces* de Playwright, `resumen.txt`; copia en `results/latest/`.
 
 ## Criterios de aceptación
-- [ ] Cada suite corre sola con su comando, crea y destruye su entorno, y no deja contenedores.
-- [ ] Inyectando una falla en una suite (uno de los experimentos E#.#), solo esa suite sale FAIL con el ID exacto y exit ≠ 0.
-- [ ] Sin Docker disponible → ERROR (no PASS) y exit 2.
-- [ ] Corrida completa documentada en `results/runner-final.txt` con duración por suite.
+- [x] Cada suite corre sola con su comando, crea y destruye su entorno, y no deja contenedores.
+- [x] Inyectando una falla en una suite (uno de los experimentos E#.#), solo esa suite sale FAIL con el ID exacto y exit ≠ 0.
+- [x] Sin Docker disponible → ERROR (no PASS) y exit 2.
+- [x] Corrida completa documentada en `results/runner-final.txt` con duración por suite.
 
 ## Bitácora
+
+- **2026-12-01** — Hecho. `delivery2/run-tests.ps1` (copia adaptada del de D1; PowerShell 7 y 5.1). Corrida completa `results/20261201-190519` → 71 veredictos: 59 PASS, 12 FAIL (todos `[H-#]`), 0 ERROR, exit 1, 508 s (`results/runner-final.txt`). E3.2 solo en s3 → el único cambio es `PASS M7 → FAIL M7` (`results/runner-experimento-E3.2.txt`). Sin Docker → ERROR, exit 2 (`results/runner-sin-docker.txt`). El runner detectó, mientras se ponía a punto, nombres de test sin ID (comillas de JUnit 6) y una regla de duplicados demasiado global; ambos se corrigieron en la fuente. Detalle: `../evidence/runner-REQ-11.md`, `../bitacora/2026-12-01-req10-req11.md`.

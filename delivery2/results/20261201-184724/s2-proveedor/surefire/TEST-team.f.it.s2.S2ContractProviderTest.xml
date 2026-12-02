@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="team.f.it.s2.S2ContractProviderTest" time="46.282" tests="16" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/workspace/delivery2/it/target/test-classes:/workspace/delivery2/it/target/classes:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/root/.m2/repository/org/testcontainers/testcontainers/2.0.5/testcontainers-2.0.5.jar:/root/.m2/repository/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar:/root/.m2/repository/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar:/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/root/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/root/.m2/repository/org/rnorth/duct-tape/duct-tape/1.0.8/duct-tape-1.0.8.jar:/root/.m2/repository/org/jetbrains/annotations/17.0.0/annotations-17.0.0.jar:/root/.m2/repository/com/github/docker-java/docker-java-api/3.7.1/docker-java-api-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport-zerodep/3.7.1/docker-java-transport-zerodep-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport/3.7.1/docker-java-transport-3.7.1.jar:/root/.m2/repository/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar:/root/.m2/repository/org/testcontainers/testcontainers-junit-jupiter/2.0.5/testcontainers-junit-jupiter-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-postgresql/2.0.5/testcontainers-postgresql-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-jdbc/2.0.5/testcontainers-jdbc-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-database-commons/2.0.5/testcontainers-database-commons-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-toxiproxy/2.0.5/testcontainers-toxiproxy-2.0.5.jar:/root/.m2/repository/eu/rekawek/toxiproxy/toxiproxy-java/2.1.11/toxiproxy-java-2.1.11.jar:/root/.m2/repository/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar:/root/.m2/repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.20.1/jackson-databind-2.20.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.20/jackson-annotations-2.20.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.20.1/jackson-core-2.20.1.jar:/root/.m2/repository/com/microsoft/playwright/playwright/1.65.1/playwright-1.65.1.jar:/root/.m2/repository/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/com/microsoft/playwright/driver/1.65.1/driver-1.65.1.jar:/root/.m2/repository/com/microsoft/playwright/driver-bundle/1.65.1/driver-bundle-1.65.1.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar:/root/.m2/repository/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="experiment" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/opt/java/openjdk/lib"/>
+    <property name="sun.java.command" value="/workspace/delivery2/it/target/surefire/surefirebooter-20261201235311561_3.jar /workspace/delivery2/it/target/surefire 2026-12-01T23-53-11_299-jvmRun1 surefire-20261201235311561_1tmp surefire_0-20261201235311561_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/workspace/delivery2/it/target/test-classes:/workspace/delivery2/it/target/classes:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/root/.m2/repository/org/testcontainers/testcontainers/2.0.5/testcontainers-2.0.5.jar:/root/.m2/repository/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar:/root/.m2/repository/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar:/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/root/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/root/.m2/repository/org/rnorth/duct-tape/duct-tape/1.0.8/duct-tape-1.0.8.jar:/root/.m2/repository/org/jetbrains/annotations/17.0.0/annotations-17.0.0.jar:/root/.m2/repository/com/github/docker-java/docker-java-api/3.7.1/docker-java-api-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport-zerodep/3.7.1/docker-java-transport-zerodep-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport/3.7.1/docker-java-transport-3.7.1.jar:/root/.m2/repository/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar:/root/.m2/repository/org/testcontainers/testcontainers-junit-jupiter/2.0.5/testcontainers-junit-jupiter-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-postgresql/2.0.5/testcontainers-postgresql-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-jdbc/2.0.5/testcontainers-jdbc-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-database-commons/2.0.5/testcontainers-database-commons-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-toxiproxy/2.0.5/testcontainers-toxiproxy-2.0.5.jar:/root/.m2/repository/eu/rekawek/toxiproxy/toxiproxy-java/2.1.11/toxiproxy-java-2.1.11.jar:/root/.m2/repository/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar:/root/.m2/repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.20.1/jackson-databind-2.20.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.20/jackson-annotations-2.20.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.20.1/jackson-core-2.20.1.jar:/root/.m2/repository/com/microsoft/playwright/playwright/1.65.1/playwright-1.65.1.jar:/root/.m2/repository/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/com/microsoft/playwright/driver/1.65.1/driver-1.65.1.jar:/root/.m2/repository/com/microsoft/playwright/driver-bundle/1.65.1/driver-bundle-1.65.1.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar:/root/.m2/repository/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="contract" value="/workspace/delivery2/contracts/organizations-api.json"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="/opt/java/openjdk"/>
+    <property name="image.postgres" value="postgres:17.6-alpine"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/delivery2/it"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/workspace/delivery2/it/target/surefire/surefirebooter-20261201235311561_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.9+10-LTS"/>
+    <property name="user.name" value="root"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.6.87.2-microsoft-standard-WSL2"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="jnidispatch.path" value="/root/.cache/JNA/temp/jna8781073801272373208.tmp"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="jna.platform.library.path" value="/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu:/usr/lib64:/lib64:/usr/lib:/lib:/opt/java/openjdk/lib:/opt/java/openjdk/lib/server"/>
+    <property name="java.vendor.version" value="Temurin-21.0.9+10"/>
+    <property name="surefire.reports" value="/workspace/delivery2/results/20261201-184724/s2-proveedor/surefire"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="jna.loaded" value="true"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="results.dir" value="/workspace/delivery2/results"/>
+    <property name="image.mailpit" value="axllent/mailpit:v1.33.1"/>
+    <property name="java.version" value="21.0.9"/>
+    <property name="user.dir" value="/workspace/delivery2/it"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="groups" value="s2"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="suite" value="20261201-184724"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="21.0.9+10-LTS"/>
+    <property name="run.id" value="s2-proveedor"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="image.toxiproxy" value="ghcr.io/shopify/toxiproxy:2.12.0"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="S2 proveedor C1 listar organizaciones de un realm sin organizaciones" classname="team.f.it.s2.S2ContractProviderTest" time="2.421">
+    <system-out><![CDATA[[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=1919 ms, keycloak hasta /health/ready=21505 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:60875 mailpit=http://host.docker.internal:60834 jdbc=jdbc:postgresql://host.docker.internal:60870/keycloak
+[evidencia] C1 GET /admin/realms/s2-c1-7c2fc2/organizations/ → 200 en 35 ms []
+[evidencia] PASS  S2 proveedor C1 listar organizaciones de un realm sin organizaciones  (2404 ms)
+]]></system-out>
+    <system-err><![CDATA[54 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+62 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+86 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1490 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1495 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1523 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1670 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1682 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+1954 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: e49696c906d8e2e261b29579d94c6789d31d609b566add5725cba6aa955d78fe
+2387 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.717123329S
+2393 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2393 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2394 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2415 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2415 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2415 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2415 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2597 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: ce8d3a024a176f51554f77af0aeb136c6ea164fcac3c397a97bf0282db7454de
+2607 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 4cfe992a7b1e069a706e85a1631906ccd5142dd057ce4fb19b8d9bf8978eb24a
+2622 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: 731d5c788c9be5967838718cb6d7134ed9f3d1cb9e061efd64187a7443f27de1
+2850 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /unruffled_carson: Waiting for 90 seconds for URL: http://host.docker.internal:60834/api/v1/info (where port 60834 maps to container port 8025)
+3211 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /nice_swanson: Waiting for 90 seconds for URL: http://host.docker.internal:60862/version (where port 60862 maps to container port 8474)
+3217 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.801609482S
+3375 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT0.959380191S
+4332 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.917475608S
+4333 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:60870/keycloak?loggerLevel=OFF)
+4462 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4535 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: cc8fedc770e3517b0c70ea34b89a4dea246921a08eac494fb8a536a9a2cbc72f
+4785 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /confident_brahmagupta: Waiting for 300 seconds for URL: http://host.docker.internal:60874/health/ready (where port 60874 maps to container port 9000)
+25968 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT21.505557792S
+]]></system-err>
+  </testcase>
+  <testcase name="S2 proveedor C1b listar organizaciones con datos" classname="team.f.it.s2.S2ContractProviderTest" time="1.434">
+    <system-out><![CDATA[[evidencia] C1b GET /admin/realms/s2-c1b-64bc8c/organizations/ → 200 en 19 ms [{"id":"7fdbf73c-5117-400b-9100-9af8d0b034de","name":"acme","alias":"acme","enabled":true,"domains":[{"name":"acme.test","verified":false,"autoRedirect":false}]}]
+[evidencia] PASS  S2 proveedor C1b listar organizaciones con datos  (1428 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor C2 contar organizaciones" classname="team.f.it.s2.S2ContractProviderTest" time="1.251">
+    <system-out><![CDATA[[evidencia] C2 GET /admin/realms/s2-c2-e05192/organizations/count → 200 en 11 ms 1
+[evidencia] PASS  S2 proveedor C2 contar organizaciones  (1245 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor C3 crear organización: 201 y Location con el id" classname="team.f.it.s2.S2ContractProviderTest" time="1.179">
+    <system-out><![CDATA[[evidencia] C3 POST /admin/realms/s2-c3-7b4c84/organizations/ → 201 en 30 ms 
+[evidencia] PASS  S2 proveedor C3 crear organización: 201 y Location con el id  (1173 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor C4 obtener una organización existente (tipos de los campos que usa la UI)" classname="team.f.it.s2.S2ContractProviderTest" time="1.266">
+    <system-out><![CDATA[[evidencia] C4 GET /admin/realms/s2-c4-2bcb20/organizations/1ffb417e-bea7-493c-bfd5-c6785ea59433 → 200 en 17 ms {"id":"1ffb417e-bea7-493c-bfd5-c6785ea59433","name":"acme","alias":"acme","enabled":true,"attributes":{},"domains":[{"name":"acme.test","verified":false,"autoRedirect":false}]}
+[evidencia] PASS  S2 proveedor C4 obtener una organización existente (tipos de los campos que usa la UI)  (1259 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor C4b obtener una organización inexistente: 404 y el cliente devuelve null" classname="team.f.it.s2.S2ContractProviderTest" time="1.044">
+    <system-out><![CDATA[[evidencia] C4b GET /admin/realms/s2-c4b-e47b54/organizations/00000000-0000-0000-0000-000000000000 → 404 en 17 ms {"errorMessage":"Organization not found."}
+[evidencia] PASS  S2 proveedor C4b obtener una organización inexistente: 404 y el cliente devuelve null  (1038 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor C5 invitar por email con FormData (multipart) y client_id en la query" classname="team.f.it.s2.S2ContractProviderTest" time="1.553">
+    <system-out><![CDATA[[evidencia] C5 POST /admin/realms/s2-c5-3fdb3a/organizations/64d6402a-3d35-4d84-9a0f-ab7d257e3a4d/members/invite-user → 204 en 285 ms 
+[evidencia] PASS  S2 proveedor C5 invitar por email con FormData (multipart) y client_id en la query  (1548 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor C5b invitar a un usuario existente con FormData (id)" classname="team.f.it.s2.S2ContractProviderTest" time="1.241">
+    <system-out><![CDATA[[evidencia] C5b POST /admin/realms/s2-c5b-470b27/organizations/80164ba4-931f-40bc-9cb7-aecd9339cabd/members/invite-existing-user → 204 en 48 ms 
+[evidencia] PASS  S2 proveedor C5b invitar a un usuario existente con FormData (id)  (1236 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor C6 listar invitaciones de una organización" classname="team.f.it.s2.S2ContractProviderTest" time="1.145">
+    <system-out><![CDATA[[evidencia] C6 GET /admin/realms/s2-c6-81cfb4/organizations/7db673fa-891b-4b7e-962e-6ada7db0c8c4/invitations → 200 en 11 ms [{"id":"37b81d6e-66a0-4c2f-8ef9-0e23c52cfd25","organizationId":"7db673fa-891b-4b7e-962e-6ada7db0c8c4","email":"pendiente@acme.test","sentDate":1796169231,"expiresAt":1796212431,"status":"PENDING"}]
+[evidencia] PASS  S2 proveedor C6 listar invitaciones de una organización  (1139 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor C6b la ruta de invitaciones que cita la documentación (/orgs/…) no existe en el proveedor" classname="team.f.it.s2.S2ContractProviderTest" time="1.149">
+    <system-out><![CDATA[[evidencia] C6b GET /admin/realms/s2-c6b-cb3526/orgs/d7f95717-327b-4d24-8464-bcd5f1164907/invitations → 404 en 8 ms {"error":"HTTP 404 Not Found"}
+[evidencia] PASS  S2 proveedor C6b la ruta de invitaciones que cita la documentación (/orgs/…) no existe en el proveedor  (1105 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor C7 actualizar una organización" classname="team.f.it.s2.S2ContractProviderTest" time="0.997">
+    <system-out><![CDATA[[evidencia] C7 PUT /admin/realms/s2-c7-ba25ce/organizations/98ab5fd9-39f0-4481-8423-4bb6772f8c02 → 204 en 16 ms 
+[evidencia] PASS  S2 proveedor C7 actualizar una organización  (992 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor C7b borrar una organización" classname="team.f.it.s2.S2ContractProviderTest" time="1.009">
+    <system-out><![CDATA[[evidencia] C7b DELETE /admin/realms/s2-c7b-4e7838/organizations/5449c9b7-16b9-4d13-ae0a-5280f3328092 → 204 en 41 ms 
+[evidencia] PASS  S2 proveedor C7b borrar una organización  (1004 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor C8 agregar un miembro: el cuerpo es el id del usuario como texto" classname="team.f.it.s2.S2ContractProviderTest" time="1.066">
+    <system-out><![CDATA[[evidencia] C8 POST /admin/realms/s2-c8-74ad8d/organizations/16828015-7cf5-49e6-b223-2ebfdd698e08/members → 201 en 22 ms 
+[evidencia] PASS  S2 proveedor C8 agregar un miembro: el cuerpo es el id del usuario como texto  (1060 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor A1 crear con alias reservado &apos;*&apos; → 400 {errorMessage}" classname="team.f.it.s2.S2ContractProviderTest" time="1.065">
+    <system-out><![CDATA[[evidencia] A1 POST /admin/realms/s2-a1-8357ed/organizations/ → 400 en 13 ms {"errorMessage":"Organization alias '*' is reserved."}
+[evidencia] PASS  S2 proveedor A1 crear con alias reservado '*' → 400 {errorMessage}  (1059 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor A2 crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)" classname="team.f.it.s2.S2ContractProviderTest" time="0.966">
+    <system-out><![CDATA[[evidencia] A2 POST /admin/realms/s2-a2-c4395d/organizations/ → 409 en 8 ms {"errorMessage":"A organization with the same name already exists."}
+[evidencia] PASS  S2 proveedor A2 crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)  (958 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="S2 proveedor A3 renombrar a un nombre existente → 409 {errorMessage}" classname="team.f.it.s2.S2ContractProviderTest" time="0.941">
+    <system-out><![CDATA[[evidencia] A3 PUT /admin/realms/s2-a3-97f2d9/organizations/572d288f-0011-44e3-95f9-bb71c6e6edf2 → 409 en 12 ms {"errorMessage":"A organization with the same name already exists."}
+[evidencia] PASS  S2 proveedor A3 renombrar a un nombre existente → 409 {errorMessage}  (936 ms)
+]]></system-out>
+  </testcase>
+</testsuite>

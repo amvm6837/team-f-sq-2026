@@ -1,0 +1,19 @@
+-- mvn exit=1, duración 127 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/s1/20261201-165801-E1.9/veredictos.txt):
+PASS  D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales ["reset_peer"]  (250 ms)
+PASS  D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales ["bd_caida"]  (4215 ms)
+FAIL  D13 falla: la BD no responde (toxic timeout) → 5xx en ≤ 30 s; al quitarla vuelve y sin filas parciales  (35154 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+PASS  D1 conectividad: Keycloak migró el esquema de Organizations en la BD efímera  (38 ms)
+PASS  D2 interfaz: crear sin alias deja ALIAS=NAME, ENABLED y un grupo interno de tipo organización  (96 ms)
+PASS  D3 límite: nombre de 255 caracteres cruza K2→K1 y se almacena íntegro  (39 ms)
+FAIL  D4 límite: nombre de 256 caracteres se rechaza con 400 y sin filas nuevas  (87 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+PASS  D5 datos: texto no ASCII ida y vuelta API→BD→API sin pérdida  (74 ms)
+PASS  D6 interfaz: nombre con espacio y sin alias se rechaza con 400 (el alias heredado es inválido)  (49 ms)
+FAIL  D7 límite: description de 4000 se guarda íntegra y la de 4001 se rechaza con 400 sin filas  (108 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+FAIL  D8 límite: redirectUrl de 2048 se guarda íntegra y la de 2049 se rechaza con 400 sin filas  (98 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+FAIL  D9 límite: alias de 255 se guarda íntegro y el de 256 se rechaza con 400 sin filas  (96 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+FAIL  D10 datos: un dominio no se comparte entre organizaciones (regla que el esquema no impone)  (94 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+PASS  D11 error: segundo alta con el mismo nombre responde 409 y queda 1 fila  (43 ms)
+FAIL  D12 concurrencia: 10 altas simultáneas del mismo nombre → 1 fila, un 201, el resto 409 (5 rondas)  (259 ms)  ← AssertionFailedError: K1-07: [ronda 1: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 2: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 3: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 4: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 5: respuestas fuera de {201,409}: {201=1, 500=9}] ==> expected: <true> but was: <false>
+PASS  D15 interfaz: agregar un usuario existente crea 1 membresía UNMANAGED en el grupo de la org; repetir da 409  (99 ms)

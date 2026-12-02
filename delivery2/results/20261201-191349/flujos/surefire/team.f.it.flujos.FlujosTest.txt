@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: team.f.it.flujos.FlujosTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 67.01 s <<< FAILURE! -- in team.f.it.flujos.FlujosTest
+team.f.it.flujos.FlujosTest.b1 -- Time elapsed: 4.268 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: K1-10: 1 membresía UNMANAGED ==> expected: <[{membership_type=UNMANAGED}]> but was: <[{membership_type=MANAGED}]>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.flujos.FlujosTest.b1(FlujosTest.java:139)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-10: 1 membresía UNMANAGED ==> expected: <[{membership_type=UNMANAGED}]> but was: <[{membership_type=MANAGED}]>
+		... 2 more
+
+team.f.it.flujos.FlujosTest.b4 -- Time elapsed: 4.098 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: K1-10: miembro al final ==> expected: <[{membership_type=UNMANAGED}]> but was: <[{membership_type=MANAGED}]>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.flujos.FlujosTest.b4(FlujosTest.java:236)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-10: miembro al final ==> expected: <[{membership_type=UNMANAGED}]> but was: <[{membership_type=MANAGED}]>
+		... 2 more
+

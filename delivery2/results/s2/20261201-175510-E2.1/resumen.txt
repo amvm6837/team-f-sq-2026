@@ -1,0 +1,19 @@
+-- mvn exit=1, duración 57 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/s2/20261201-175510-E2.1/veredictos.txt):
+PASS  S2 proveedor "C1" "listar organizaciones de un realm sin organizaciones"  (2308 ms)
+FAIL  S2 proveedor "C1b" "listar organizaciones con datos"  (1235 ms)  ← AssertionFailedError: Contrato C1b (listar organizaciones con datos): [$[0].slug: falta (se esperaba string), $[0].slug: falta (regla ^acme$)] ==> expected: <true> but was: <false>
+PASS  S2 proveedor "C2" "contar organizaciones"  (1117 ms)
+PASS  S2 proveedor "C3" "crear organización: 201 y Location con el id"  (1142 ms)
+FAIL  S2 proveedor "C4" "obtener una organización existente (tipos de los campos que usa la UI)"  (987 ms)  ← AssertionFailedError: Contrato C4 (obtener una organización existente (tipos de los campos que usa la UI)): [$.slug: falta (se esperaba string), $.slug: falta (regla ^acme$)] ==> expected: <true> but was: <false>
+PASS  S2 proveedor "C4b" "obtener una organización inexistente: 404 y el cliente devuelve null"  (973 ms)
+PASS  S2 proveedor "C5" "invitar por email con FormData (multipart) y client_id en la query"  (1331 ms)
+PASS  S2 proveedor "C5b" "invitar a un usuario existente con FormData (id)"  (1090 ms)
+PASS  S2 proveedor "C6" "listar invitaciones de una organización"  (1054 ms)
+PASS  S2 proveedor "C6b" "la ruta de invitaciones que cita la documentación (/orgs/…) no existe en el proveedor"  (1043 ms)
+PASS  S2 proveedor "C7" "actualizar una organización"  (935 ms)
+PASS  S2 proveedor "C7b" "borrar una organización"  (1050 ms)
+PASS  S2 proveedor "C8" "agregar un miembro: el cuerpo es el id del usuario como texto"  (931 ms)
+PASS  S2 proveedor "A1" "crear con alias reservado '*' → 400 {errorMessage}"  (890 ms)
+PASS  S2 proveedor "A2" "crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)"  (1005 ms)
+PASS  S2 proveedor "A3" "renombrar a un nombre existente → 409 {errorMessage}"  (930 ms)

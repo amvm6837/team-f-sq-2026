@@ -27,8 +27,10 @@ M1–M6 de REQ-04. Driver: cliente HTTP del test (`POST .../members/invite-user`
 - **E3.3** Invitar con un email con mayúsculas y quitar la normalización del oráculo → M2 detecta la diferencia (demuestra que el oráculo mira el destinatario real).
 
 ## Criterios de aceptación
-- [ ] Suite S3 verde con el sistema intacto (o rojo **documentado como hallazgo** si el sistema contradice el contrato decidido; en ese caso el test queda con el esperado del contrato y se reporta).
-- [ ] ≥2 fallas distintas inyectadas en K3 con evidencia.
-- [ ] E3.1–E3.3 documentados y revertidos.
+- [x] Suite S3 verde con el sistema intacto (o rojo **documentado como hallazgo** si el sistema contradice el contrato decidido; en ese caso el test queda con el esperado del contrato y se reporta).
+- [x] ≥2 fallas distintas inyectadas en K3 con evidencia.
+- [x] E3.1–E3.3 documentados y revertidos.
 
 ## Bitácora
+
+- **2026-12-01** — Hecho con M1–M8 de REQ-04 (los IDs finales; esta especificación usaba M1–M6). `bash scripts/suite.sh s3` → 9 PASS + 1 FAIL idénticos en 2 corridas (`results/s3/20261201-171747`, `…-174047`). 4 fallas en K3: Mailpit *chaos* 550 (el modo *chaos* existe en v1.33.1: D-4 resuelto), proxy deshabilitado, `reset_peer`, `timeout`. Persistir/enviar: sin invitación huérfana tras un fallo de envío (K3-07 se cumple). **H-4** (M8): el correo sale y después falla el *commit* (`INVITE_LINK` > 2048). **H-5**: `ORG.REDIRECT_URL` 2048 vs `REDIRECT_URIS.VALUE` 255. E3.1, E3.2 y E3.3 ponen en rojo lo previsto (`results/s3/matriz-experimentos.txt`). Detalle: `../evidence/s3-REQ-07.md`, `../bitacora/2026-12-01-req07-req08-req09.md`.

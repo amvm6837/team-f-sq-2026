@@ -1,0 +1,30 @@
+2026-12-02T00:05:52.446938803Z D14 [reset_peer] con falla en K1 (Toxiproxy): POST 500 en 18 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+2026-12-02T00:05:52.535209261Z   recuperación tras quitar la falla: Recovery[ok=true, ms=72, last=200 en 35 ms []]
+2026-12-02T00:05:52.848728689Z   oráculo tras la falla: filas 'd14-reset-peer'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-02T00:05:54.694388572Z D14 [bd_caida] con falla en K1 (Toxiproxy): POST 500 en 10 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+2026-12-02T00:05:58.820374896Z   recuperación tras quitar la falla: Recovery[ok=true, ms=4113, last=200 en 25 ms []]
+2026-12-02T00:05:58.862210685Z   oráculo tras la falla: filas 'd14-bd-caida'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-02T00:06:35.090389832Z D13 con falla en K1 (Toxiproxy): POST -1 en 35003 ms sin respuesta en 35000 ms
+2026-12-02T00:06:35.162922664Z   recuperación tras quitar la falla: Recovery[ok=true, ms=54, last=200 en 21 ms []]
+2026-12-02T00:06:35.207614513Z   oráculo tras la falla: filas 'd13'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-02T00:07:07.420821930Z D1 tablas org/org_domain/org_invitation=3, membership_type is_nullable=NO
+2026-12-02T00:07:09.161621208Z D2 POST 201 en 62 ms 
+2026-12-02T00:07:09.191538214Z D2 fila ORG {id=26bb31f3-69f7-4154-a890-c3348a7c7b4b, name=acme-d2, alias=acme-d2, enabled=true, realm_id=d2-a549f0ce, group_id=6cfbf42e-3491-4f2d-9069-a6b3e4386210}, grupo interno tipo 1: 1
+2026-12-02T00:07:10.530147268Z D3 POST nombre(255) 201 en 23 ms 
+2026-12-02T00:07:11.832104353Z D4 POST fuera de límite 500 en 31 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 0→0, grupos de organización 0→0
+2026-12-02T00:07:12.996579017Z D5 enviado=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; API=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; BD=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀
+2026-12-02T00:07:14.148601917Z D6 POST 400 en 18 ms {"errorMessage":"Organization alias contains invalid characters."}
+2026-12-02T00:07:15.139401712Z D7 description(4000) 201 en 22 ms 
+2026-12-02T00:07:15.223820437Z D7 POST fuera de límite 500 en 22 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-02T00:07:16.277106388Z D8 redirectUrl(2048) 201 en 22 ms 
+2026-12-02T00:07:16.351760598Z D8 POST fuera de límite 500 en 15 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-02T00:07:17.401324596Z D9 alias(255) 201 en 20 ms 
+2026-12-02T00:07:17.478382633Z D9 POST fuera de límite 500 en 15 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-02T00:07:18.482361544Z D10 POST org B 400 en 19 ms {"errorMessage":"Domain d10.test is already linked to organization d10-a in realm d10-e93274f0"}; dueños de d10.test en ORG_DOMAIN=[{org_id=02eb93cc-5e3c-4d90-acfa-77a287aa5e29}]; filas ORG de B (observación, fuera del contrato)=0
+2026-12-02T00:07:19.508095174Z D11 1.º 201 en 19 ms  | 2.º 409 en 8 ms {"errorMessage":"A organization with the same name already exists."} | filas=1
+2026-12-02T00:07:20.520531186Z D12 ronda 1: respuestas {201=1, 409=2, 500=7}, filas ORG=1
+2026-12-02T00:07:20.565177391Z D12 ronda 2: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-02T00:07:20.616731325Z D12 ronda 3: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-02T00:07:20.659607084Z D12 ronda 4: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-02T00:07:20.702687877Z D12 ronda 5: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-02T00:07:21.993632244Z D15 1.º 201 en 22 ms  | 2.º 409 en 15 ms {"errorMessage":"User is already a member of the organization."} | membresías=[{membership_type=UNMANAGED}]

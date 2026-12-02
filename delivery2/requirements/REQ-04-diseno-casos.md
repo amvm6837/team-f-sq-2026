@@ -41,8 +41,10 @@ Derivar los casos **antes de implementarlos** y documentarlos con: ID, sub-estru
 | B3 | Flujo | K1,K3 | Negocio | Error alterno | Enlace de invitación revocada/vencida | página "stale link"; 0 membresías |
 
 ## Criterios de aceptación
-- [ ] Tabla final en `evidence/diseno-casos-REQ-04.md` con columnas exigidas + columna "cláusula".
-- [ ] Todos los mínimos del PDF cubiertos (tabla de arriba con IDs definitivos).
-- [ ] Ningún caso con esperado "lo que haga el sistema": el esperado sale del contrato, aunque luego el test lo contradiga (eso es un hallazgo).
+- [x] Tabla final en `evidence/diseno-casos-REQ-04.md` con columnas exigidas + columna "cláusula".
+- [x] Todos los mínimos del PDF cubiertos (tabla de arriba con IDs definitivos).
+- [x] Ningún caso con esperado "lo que haga el sistema": el esperado sale del contrato, aunque luego el test lo contradiga (eso es un hallazgo).
 
 ## Bitácora
+
+- **2026-12-01** — Hecho (papel, sin ejecución). Entregable: `../evidence/diseno-casos-REQ-04.md`. 46 casos definitivos (D1–D15, M1–M8, I1–I7, C1–C8, A1–A3, C-T, B1–B4), 27 P1. Mínimos del PDF cubiertos solo con P1; trazabilidad cláusula→caso 46/46 (comprobada con un script). Ajustes sobre los candidatos documentados en §1 del entregable. Detalle: `../bitacora/2026-12-01-req02-req03-req04.md`.

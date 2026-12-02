@@ -1,0 +1,30 @@
+2026-12-01T21:52:29.706272355Z D14 [reset_peer] con falla en K1 (Toxiproxy): POST 500 en 17 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+2026-12-01T21:52:29.795298383Z   recuperación tras quitar la falla: Recovery[ok=true, ms=81, last=200 en 37 ms []]
+2026-12-01T21:52:29.873366014Z   oráculo tras la falla: filas 'd14-reset-peer'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-01T21:52:31.520300383Z D14 [bd_caida] con falla en K1 (Toxiproxy): POST 500 en 9 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+2026-12-01T21:52:35.624809365Z   recuperación tras quitar la falla: Recovery[ok=true, ms=4098, last=200 en 19 ms []]
+2026-12-01T21:52:35.663502047Z   oráculo tras la falla: filas 'd14-bd-caida'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-01T21:53:11.783300400Z D13 con falla en K1 (Toxiproxy): POST -1 en 35003 ms sin respuesta en 35000 ms
+2026-12-01T21:53:11.843876336Z   recuperación tras quitar la falla: Recovery[ok=true, ms=50, last=200 en 19 ms []]
+2026-12-01T21:53:11.884611511Z   oráculo tras la falla: filas 'd13'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-01T21:53:42.742594395Z D1 tablas org/org_domain/org_invitation=3, membership_type is_nullable=NO
+2026-12-01T21:53:44.460050153Z D2 POST 201 en 57 ms 
+2026-12-01T21:53:44.485984757Z D2 fila ORG {id=415ee841-958a-447a-b230-41b6e2d78ce1, name=acme-d2, alias=acme-d2, enabled=true, realm_id=d2-106d6e82, group_id=8eb0daf1-6a11-40a9-b424-d92beb6fc485}, grupo interno tipo 1: 1
+2026-12-01T21:53:45.573125716Z D3 POST nombre(255) 201 en 23 ms 
+2026-12-01T21:53:46.814842121Z D4 POST fuera de límite 500 en 28 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 0→0, grupos de organización 0→0
+2026-12-01T21:53:48.020071729Z D5 enviado=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; API=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; BD=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀
+2026-12-01T21:53:49.167300106Z D6 POST 400 en 18 ms {"errorMessage":"Organization alias contains invalid characters."}
+2026-12-01T21:53:50.223423047Z D7 description(4000) 201 en 20 ms 
+2026-12-01T21:53:50.298736490Z D7 POST fuera de límite 500 en 19 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-01T21:53:51.292572639Z D8 redirectUrl(2048) 201 en 21 ms 
+2026-12-01T21:53:51.368839337Z D8 POST fuera de límite 500 en 16 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-01T21:53:52.404233142Z D9 alias(255) 201 en 20 ms 
+2026-12-01T21:53:52.473347432Z D9 POST fuera de límite 500 en 13 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-01T21:53:53.455911404Z D10 POST org B 400 en 19 ms {"errorMessage":"Domain d10.test is already linked to organization d10-a in realm d10-d34e4d60"}; dueños de d10.test en ORG_DOMAIN=[{org_id=e9929ac1-e932-4d76-9484-cfcea2839639}]; filas ORG de B (observación, fuera del contrato)=0
+2026-12-01T21:53:54.535026619Z D11 1.º 201 en 16 ms  | 2.º 409 en 7 ms {"errorMessage":"A organization with the same name already exists."} | filas=1
+2026-12-01T21:53:55.560353497Z D12 ronda 1: respuestas {201=1, 409=2, 500=7}, filas ORG=1
+2026-12-01T21:53:55.607324345Z D12 ronda 2: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T21:53:55.652291686Z D12 ronda 3: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T21:53:55.693249900Z D12 ronda 4: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T21:53:55.737250391Z D12 ronda 5: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T21:53:56.700906941Z D15 1.º 201 en 27 ms  | 2.º 409 en 14 ms {"errorMessage":"User is already a member of the organization."} | membresías=[{membership_type=MANAGED}]

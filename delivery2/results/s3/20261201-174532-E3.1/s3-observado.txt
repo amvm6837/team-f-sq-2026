@@ -1,0 +1,10 @@
+2026-12-01T22:47:16.760904799Z M1 invite 500 en 333 ms {"errorMessage":"Failed to send invite email"} | correos para m1@acme.test=0
+2026-12-01T22:47:23.707385696Z M2 enviado="  M2.User@ACME.test " invite 500 en 32 ms {"errorMessage":"Failed to send invite email"} | destinatario real=null | ORG_INVITATION=[] | esperado (E3.1)=m2.user@acme.test
+2026-12-01T22:47:35.257669702Z M4 1.º 500 en 28 ms {"errorMessage":"Failed to send invite email"} | 2.º 500 en 17 ms {"errorMessage":"Failed to send invite email"} | correos m4=0 | agregar miembro 201 | invitar a miembro 409 en 16 ms {"errorMessage":"User already a member of the organization"} | correos miembro=0
+2026-12-01T22:47:37.528378550Z M5 invite 400 en 10 ms {"errorMessage":"Invalid email format"} | correos=0 | filas=0
+2026-12-01T22:47:43.767813855Z M6 [rechaza] con falla: 500 en 29 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 500 en 16 ms {"errorMessage":"Failed to send invite email"} | correos=0
+2026-12-01T22:47:49.940617100Z M6 [no_esta] con falla: 500 en 29 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 500 en 16 ms {"errorMessage":"Failed to send invite email"} | correos=0
+2026-12-01T22:47:56.070329968Z M6 [conexion_cortada] con falla: 500 en 20 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 500 en 14 ms {"errorMessage":"Failed to send invite email"} | correos=0
+2026-12-01T22:47:57.212983155Z M7 timeouts SMTP del realm=2000 ms, SMTP sin respuesta: invite 500 en 35 ms {"errorMessage":"Failed to send invite email"} | límite 7000 ms | correos=0
+2026-12-01T22:47:58.434955535Z M8 registrar la redirectUrl exacta (2048) en account: 500 en 34 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | registrar el comodín https://acme.test/*: 204
+2026-12-01T22:48:01.537312267Z M8 invite 500 en 25 ms {"errorMessage":"Failed to send invite email"} | correos=0 (largo del enlace enviado=-) | filas ORG_INVITATION=[]

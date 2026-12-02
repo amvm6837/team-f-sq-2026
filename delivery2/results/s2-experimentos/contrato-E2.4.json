@@ -1,0 +1,545 @@
+{
+  "consumer": "admin-ui / keycloak-admin-client (js/libs/keycloak-admin-client/src/resources/organizations.ts)",
+  "provider": "keycloak Admin REST /admin/realms/{realm}/organizations (imagen team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58)",
+  "version": "2026-12-01",
+  "notes": [
+    "Contrato consumer-driven (REQ-09): solo entran las interacciones que el cliente real usa.",
+    "Comparación POR TIPO: el proveedor puede enviar más campos, nunca menos ni de otro tipo. Un array de ejemplo con 1 elemento es la plantilla de cada elemento.",
+    "rules: ruta JSON → expresión regular sobre el valor como texto; 'len=N' para longitud de array. headers: nombre → regex.",
+    "Plantillas en rutas y cuerpos: {realm}, {id}, {userId}. El consumidor usa los valores de 'examples'; el proveedor, los del estado que construye.",
+    "side: 'both' (por defecto) o 'provider' (no hay método del cliente que lo emita).",
+    "clientCall: método real de KeycloakAdminClient.organizations y sus argumentos; 'result' = lo que el consumidor debe devolver.",
+    "Rutas de find/create con barra final: es lo que emite el cliente real (find: path \"/\" en organizations.ts:59; create: sin path, organizations.ts:80-83); el proveedor debe aceptarlo."
+  ],
+  "examples": {
+    "realm": "contrato",
+    "id": "11111111-2222-3333-4444-555555555555",
+    "userId": "99999999-8888-7777-6666-555555555555"
+  },
+  "interactions": [
+    {
+      "id": "C1",
+      "description": "listar organizaciones de un realm sin organizaciones",
+      "clauses": [
+        "K2-01"
+      ],
+      "providerState": [],
+      "clientCall": {
+        "method": "find",
+        "args": {},
+        "result": "body"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/admin/realms/{realm}/organizations/"
+      },
+      "response": {
+        "status": 200,
+        "body": []
+      },
+      "rules": {
+        "$": "len=0"
+      }
+    },
+    {
+      "id": "C1b",
+      "description": "listar organizaciones con datos",
+      "clauses": [
+        "K2-01",
+        "K2-15"
+      ],
+      "providerState": [
+        "org acme"
+      ],
+      "clientCall": {
+        "method": "find",
+        "args": {},
+        "result": "body"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/admin/realms/{realm}/organizations/"
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": "{id}",
+            "name": "acme",
+            "alias": "acme",
+            "enabled": true,
+            "domains": [
+              "acme.test"
+            ]
+          }
+        ]
+      },
+      "rules": {
+        "$": "len=1",
+        "$[0].name": "^acme$",
+        "$[0].alias": "^acme$",
+        "$[0].domains[0]": "^acme\\.test$"
+      }
+    },
+    {
+      "id": "C2",
+      "description": "contar organizaciones",
+      "clauses": [
+        "K2-02"
+      ],
+      "providerState": [
+        "org acme"
+      ],
+      "clientCall": {
+        "method": "count",
+        "args": {},
+        "result": "body"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/admin/realms/{realm}/organizations/count"
+      },
+      "response": {
+        "status": 200,
+        "body": 1
+      },
+      "rules": {
+        "$": "^1$"
+      }
+    },
+    {
+      "id": "C3",
+      "description": "crear organización: 201 y Location con el id",
+      "clauses": [
+        "K2-04"
+      ],
+      "providerState": [],
+      "clientCall": {
+        "method": "create",
+        "args": {},
+        "payload": "request.body",
+        "result": {
+          "id": "{id}"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/admin/realms/{realm}/organizations/",
+        "contentType": "application/json",
+        "body": {
+          "name": "nueva",
+          "alias": "nueva",
+          "domains": [
+            "nueva.test"
+          ]
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "Location": "/admin/realms/{realm}/organizations/{id}"
+        }
+      },
+      "headerRules": {
+        "Location": "/admin/realms/[^/]+/organizations/[0-9a-f-]{36}$"
+      }
+    },
+    {
+      "id": "C4",
+      "description": "obtener una organización existente (tipos de los campos que usa la UI)",
+      "clauses": [
+        "K2-03",
+        "K2-15"
+      ],
+      "providerState": [
+        "org acme"
+      ],
+      "clientCall": {
+        "method": "findOne",
+        "args": {
+          "id": "{id}"
+        },
+        "result": "body"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/admin/realms/{realm}/organizations/{id}"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "{id}",
+          "name": "acme",
+          "alias": "acme",
+          "enabled": true,
+          "attributes": {},
+          "domains": [
+            "acme.test"
+          ]
+        }
+      },
+      "rules": {
+        "$.id": "^[0-9a-f-]{36}$",
+        "$.alias": "^acme$",
+        "$.enabled": "^(true|false)$"
+      }
+    },
+    {
+      "id": "C4b",
+      "description": "obtener una organización inexistente: 404 y el cliente devuelve null",
+      "clauses": [
+        "K2-03"
+      ],
+      "providerState": [],
+      "clientCall": {
+        "method": "findOne",
+        "args": {
+          "id": "00000000-0000-0000-0000-000000000000"
+        },
+        "result": "null"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/admin/realms/{realm}/organizations/00000000-0000-0000-0000-000000000000"
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "errorMessage": "Organization not found."
+        }
+      },
+      "rules": {
+        "$.errorMessage": ".+"
+      }
+    },
+    {
+      "id": "C5",
+      "description": "invitar por email con FormData (multipart) y client_id en la query",
+      "clauses": [
+        "K2-10",
+        "K2-13"
+      ],
+      "providerState": [
+        "smtp",
+        "org acme"
+      ],
+      "clientCall": {
+        "method": "invite",
+        "args": {
+          "orgId": "{id}",
+          "clientId": "account"
+        },
+        "payload": "formData",
+        "result": "empty"
+      },
+      "request": {
+        "method": "POST",
+        "path": "/admin/realms/{realm}/organizations/{id}/members/invite-user",
+        "query": {
+          "client_id": "account"
+        },
+        "contentType": "multipart/form-data",
+        "form": {
+          "email": "c5@acme.test",
+          "firstName": "Ce",
+          "lastName": "Cinco"
+        }
+      },
+      "response": {
+        "status": 204
+      }
+    },
+    {
+      "id": "C5b",
+      "description": "invitar a un usuario existente con FormData (id)",
+      "clauses": [
+        "K2-11",
+        "K2-13"
+      ],
+      "providerState": [
+        "smtp",
+        "org acme",
+        "usuario"
+      ],
+      "clientCall": {
+        "method": "inviteExistingUser",
+        "args": {
+          "orgId": "{id}"
+        },
+        "payload": "formData",
+        "result": "empty"
+      },
+      "request": {
+        "method": "POST",
+        "path": "/admin/realms/{realm}/organizations/{id}/members/invite-existing-user",
+        "contentType": "multipart/form-data",
+        "form": {
+          "id": "{userId}"
+        }
+      },
+      "response": {
+        "status": 204
+      }
+    },
+    {
+      "id": "C6",
+      "description": "listar invitaciones de una organización",
+      "clauses": [
+        "K2-12"
+      ],
+      "providerState": [
+        "smtp",
+        "org acme",
+        "invitacion pendiente"
+      ],
+      "clientCall": {
+        "method": "listInvitations",
+        "args": {
+          "orgId": "{id}"
+        },
+        "result": "body"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/admin/realms/{realm}/organizations/{id}/invitations"
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": "x",
+            "email": "pendiente@acme.test",
+            "status": "PENDING"
+          }
+        ]
+      },
+      "rules": {
+        "$": "len=1",
+        "$[0].email": "^pendiente@acme\\.test$",
+        "$[0].status": "^PENDING$"
+      }
+    },
+    {
+      "id": "C6b",
+      "description": "la ruta de invitaciones que cita la documentación (/orgs/…) no existe en el proveedor",
+      "clauses": [
+        "K2-17"
+      ],
+      "side": "provider",
+      "providerState": [
+        "org acme"
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/admin/realms/{realm}/orgs/{id}/invitations"
+      },
+      "response": {
+        "status": 404
+      }
+    },
+    {
+      "id": "C7",
+      "description": "actualizar una organización",
+      "clauses": [
+        "K2-06"
+      ],
+      "providerState": [
+        "org acme"
+      ],
+      "clientCall": {
+        "method": "updateById",
+        "args": {
+          "id": "{id}"
+        },
+        "payload": "request.body",
+        "result": "empty"
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/admin/realms/{realm}/organizations/{id}",
+        "contentType": "application/json",
+        "body": {
+          "id": "{id}",
+          "name": "acme-renombrada",
+          "alias": "acme",
+          "enabled": true,
+          "domains": [
+            "acme.test"
+          ]
+        }
+      },
+      "response": {
+        "status": 204
+      }
+    },
+    {
+      "id": "C7b",
+      "description": "borrar una organización",
+      "clauses": [
+        "K2-08"
+      ],
+      "providerState": [
+        "org acme"
+      ],
+      "clientCall": {
+        "method": "delById",
+        "args": {
+          "id": "{id}"
+        },
+        "result": "empty"
+      },
+      "request": {
+        "method": "DELETE",
+        "path": "/admin/realms/{realm}/organizations/{id}"
+      },
+      "response": {
+        "status": 204
+      }
+    },
+    {
+      "id": "C8",
+      "description": "agregar un miembro: el cuerpo es el id del usuario como texto",
+      "clauses": [
+        "K2-09"
+      ],
+      "providerState": [
+        "org acme",
+        "usuario"
+      ],
+      "clientCall": {
+        "method": "addMember",
+        "args": {
+          "orgId": "{id}",
+          "userId": "{userId}"
+        },
+        "result": "any"
+      },
+      "request": {
+        "method": "POST",
+        "path": "/admin/realms/{realm}/organizations/{id}/members",
+        "contentType": "application/json",
+        "text": "{userId}"
+      },
+      "response": {
+        "status": 201
+      }
+    },
+    {
+      "id": "A1",
+      "description": "crear con alias reservado '*' → 400 {errorMessage}",
+      "clauses": [
+        "K2-05",
+        "K2-14"
+      ],
+      "providerState": [],
+      "clientCall": {
+        "method": "create",
+        "args": {},
+        "payload": "request.body",
+        "result": "error"
+      },
+      "request": {
+        "method": "POST",
+        "path": "/admin/realms/{realm}/organizations/",
+        "contentType": "application/json",
+        "body": {
+          "name": "a1",
+          "alias": "*"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "errorMessage": "Organization alias '*' is reserved."
+        }
+      },
+      "rules": {
+        "$.errorMessage": ".+"
+      }
+    },
+    {
+      "id": "A2",
+      "description": "crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)",
+      "clauses": [
+        "K2-07",
+        "K2-14"
+      ],
+      "providerState": [
+        "org acme"
+      ],
+      "clientCall": {
+        "method": "create",
+        "args": {},
+        "payload": "request.body",
+        "result": "error"
+      },
+      "request": {
+        "method": "POST",
+        "path": "/admin/realms/{realm}/organizations/",
+        "contentType": "application/json",
+        "body": {
+          "name": "acme",
+          "alias": "acme-2"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "errorMessage": "A organization with the same name already exists."
+        }
+      },
+      "rules": {
+        "$.errorMessage": ".+"
+      }
+    },
+    {
+      "id": "A3",
+      "description": "renombrar a un nombre existente → 409 {errorMessage}",
+      "clauses": [
+        "K2-06",
+        "K2-14"
+      ],
+      "providerState": [
+        "org acme",
+        "org otra"
+      ],
+      "clientCall": {
+        "method": "updateById",
+        "args": {
+          "id": "{id}"
+        },
+        "payload": "request.body",
+        "result": "error"
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/admin/realms/{realm}/organizations/{id}",
+        "contentType": "application/json",
+        "body": {
+          "id": "{id}",
+          "name": "otra",
+          "alias": "acme",
+          "enabled": true
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "errorMessage": "A organization with the same name already exists."
+        }
+      },
+      "rules": {
+        "$.errorMessage": ".+"
+      }
+    }
+  ],
+  "experiment": {
+    "id": "E2.4",
+    "interacciones_cambiadas": [
+      "C1b",
+      "C3",
+      "C4",
+      "C7"
+    ]
+  }
+}

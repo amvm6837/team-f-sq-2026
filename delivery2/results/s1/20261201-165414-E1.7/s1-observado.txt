@@ -1,0 +1,30 @@
+2026-12-01T21:54:44.683764313Z D14 [reset_peer] con falla en K1 (K1 DIRECTO, E1.7: la falla no llega): POST 201 en 79 ms 
+2026-12-01T21:54:44.745256489Z   recuperación tras quitar la falla: Recovery[ok=true, ms=54, last=200 en 22 ms [{"id":"81c86810-9798-4bf4-a807-cbbae7cf8d05","name":"d14-reset-peer","alias":"d14-reset-peer","enabled":true,"domains":[]}]]
+2026-12-01T21:54:45.037411652Z   oráculo tras la falla: filas 'd14-reset-peer'=1, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-01T21:54:46.288810438Z D14 [bd_caida] con falla en K1 (K1 DIRECTO, E1.7: la falla no llega): POST 201 en 26 ms 
+2026-12-01T21:54:46.345122783Z   recuperación tras quitar la falla: Recovery[ok=true, ms=48, last=200 en 15 ms [{"id":"6dc76fbf-922b-4093-93f8-9ef4f0bee86e","name":"d14-bd-caida","alias":"d14-bd-caida","enabled":true,"domains":[]}]]
+2026-12-01T21:54:46.385230391Z   oráculo tras la falla: filas 'd14-bd-caida'=1, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-01T21:54:47.342461110Z D13 con falla en K1 (K1 DIRECTO, E1.7: la falla no llega): POST 201 en 18 ms 
+2026-12-01T21:54:47.391491383Z   recuperación tras quitar la falla: Recovery[ok=true, ms=41, last=200 en 13 ms [{"id":"0ee1e933-bd2d-4f48-b8a7-9786a5b355da","name":"d13","alias":"d13","enabled":true,"domains":[]}]]
+2026-12-01T21:54:47.434881315Z   oráculo tras la falla: filas 'd13'=1, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-01T21:55:15.957687541Z D1 tablas org/org_domain/org_invitation=3, membership_type is_nullable=NO
+2026-12-01T21:55:17.220488896Z D2 POST 201 en 56 ms 
+2026-12-01T21:55:17.247197117Z D2 fila ORG {id=173cd95a-d802-41b6-983c-1db3b77ea4c1, name=acme-d2, alias=acme-d2, enabled=true, realm_id=d2-cbf05cd9, group_id=af738eb6-f825-486d-aee7-b6afaabd8c41}, grupo interno tipo 1: 1
+2026-12-01T21:55:18.035408983Z D3 POST nombre(255) 201 en 19 ms 
+2026-12-01T21:55:18.895417030Z D4 POST fuera de límite 500 en 26 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 0→0, grupos de organización 0→0
+2026-12-01T21:55:19.690354908Z D5 enviado=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; API=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; BD=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀
+2026-12-01T21:55:20.372919210Z D6 POST 400 en 16 ms {"errorMessage":"Organization alias contains invalid characters."}
+2026-12-01T21:55:21.075545711Z D7 description(4000) 201 en 17 ms 
+2026-12-01T21:55:21.158617440Z D7 POST fuera de límite 500 en 21 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-01T21:55:21.903203727Z D8 redirectUrl(2048) 201 en 17 ms 
+2026-12-01T21:55:21.974265769Z D8 POST fuera de límite 500 en 14 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-01T21:55:22.652312019Z D9 alias(255) 201 en 17 ms 
+2026-12-01T21:55:22.721453934Z D9 POST fuera de límite 500 en 13 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-01T21:55:23.509087904Z D10 POST org B 400 en 18 ms {"errorMessage":"Domain d10.test is already linked to organization d10-a in realm d10-9fb0f59c"}; dueños de d10.test en ORG_DOMAIN=[{org_id=a26ebb59-02b0-47c5-ae03-7f431c592371}]; filas ORG de B (observación, fuera del contrato)=0
+2026-12-01T21:55:24.105161719Z D11 1.º 201 en 14 ms  | 2.º 409 en 10 ms {"errorMessage":"A organization with the same name already exists."} | filas=1
+2026-12-01T21:55:24.844356141Z D12 ronda 1: respuestas {201=1, 409=7, 500=2}, filas ORG=1
+2026-12-01T21:55:24.881920650Z D12 ronda 2: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T21:55:24.921194536Z D12 ronda 3: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T21:55:24.962556477Z D12 ronda 4: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T21:55:25.005401415Z D12 ronda 5: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T21:55:25.912568814Z D15 1.º 201 en 18 ms  | 2.º 409 en 13 ms {"errorMessage":"User is already a member of the organization."} | membresías=[{membership_type=UNMANAGED}]

@@ -25,8 +25,10 @@ Listar organizaciones (vacía y con datos), obtener por id (existente / 404), cr
 - **E2.3** Cambiar `keyTransform` `clientId → client_id` en el cliente (copia temporal) → el lado consumidor detecta la petición distinta.
 
 ## Criterios de aceptación
-- [ ] Ambos lados en verde con el código intacto, ejecutados por separado (proveedor sin Node; consumidor sin Keycloak).
-- [ ] E2.1–E2.3 documentados y revertidos.
-- [ ] El documento explica por qué K2 se verifica por contrato y K3/K4 con sustitutos (pregunta del lab).
+- [x] Ambos lados en verde con el código intacto, ejecutados por separado (proveedor sin Node; consumidor sin Keycloak).
+- [x] E2.1–E2.3 documentados y revertidos.
+- [x] El documento explica por qué K2 se verifica por contrato y K3/K4 con sustitutos (pregunta del lab).
 
 ## Bitácora
+
+- **2026-12-01** — Hecho. Contrato `contracts/organizations-api.json` (16 interacciones). Proveedor: `bash scripts/suite.sh s2` → 16/16 PASS en 2 corridas. Consumidor: `bash scripts/s2-consumidor.sh` → 15/15 interacciones PASS + **C-T FAIL (H-8**: el cliente creado como en la Admin UI no termina nunca si Keycloak no responde; la corrección con `timeout: 5000` queda demostrada sin aplicarla). **Desvío**: el test consumidor vive en `contracts/consumer/` y no en `admin-ui/src/__integration__/`, para que ninguna corrida de vitest de D1 lo recoja; no se añadió nada a `keycloak/`. La ejecución corrigió 3 errores del contrato en papel (barra final, `null` en 404, campo opcional) y confirmó PC-1, PC-3 y que PC-2 es solo documental. E2.1 → C1b y C4 en rojo en el proveedor; E2.2 → C4; E2.3 → C5 en el consumidor (revertido, `git diff` vacío). Detalle: `../evidence/s2-REQ-09.md`, `../bitacora/2026-12-01-req07-req08-req09.md`.

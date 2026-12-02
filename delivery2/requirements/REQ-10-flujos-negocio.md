@@ -26,8 +26,10 @@ Playwright para todo lo que hace el usuario (abrir enlace, formularios de regist
 - **E5.2** Diagnóstico de B4 con los logs de Keycloak (lab E4.2).
 
 ## Criterios de aceptación
-- [ ] B1 y B2 verdes con el sistema intacto (o rojos documentados como hallazgo, con el esperado del contrato).
-- [ ] B3–B5 ejecutados con veredicto por test.
-- [ ] Evidencia de cada flujo (log + captura del estado final) en `results/`.
+- [x] B1 y B2 verdes con el sistema intacto (o rojos documentados como hallazgo, con el esperado del contrato).
+- [x] B3–B5 ejecutados con veredicto por test.
+- [x] Evidencia de cada flujo (log + captura del estado final) en `results/`.
 
 ## Bitácora
+
+- **2026-12-01** — Hecho. IDs según la tabla de REQ-04: B4 = SMTP sin respuesta (cubre el B5 de esta especificación) y **B5 nuevo** = BD caída al aceptar (el B4 de esta especificación), añadido a REQ-04. `FlujosTest` (tag `flujos`) → 3 PASS + 2 FAIL, idénticos en 3 corridas. B2, B3 y B5 en verde. **B1 y B4 en FAIL por H-9**: quien acepta una invitación registrándose queda `MANAGED` (`RegistrationUserCreation.java:369`), y la documentación/contrato dice `UNMANAGED`; el resto de B1/B4 cumple. Captura y traza de Playwright por flujo. E5.1 → B1 con 3 discrepancias; E5.2 → diagnóstico de B5 en el log (`processRegister → preHandleActionToken`, *rollback* completo). Además, E4.1 pone en rojo B2 y E1.7 pone en rojo B5. Configuración de K4 extraída a `support/BrokerFixture` (S4 y flujos usan la misma). Detalle: `../evidence/flujos-REQ-10.md`, `../bitacora/2026-12-01-req10-req11.md`.

@@ -1,0 +1,8 @@
+-- mvn exit=1, duración 151 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/flujos/20261201-182030/veredictos.txt):
+FAIL  B1 principal: el admin invita, llega 1 correo, el usuario se registra por el enlace y queda como miembro  (1627 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+PASS  B2 error: login por broker; en la revisión de perfil el email pasa a un dominio ajeno → rechazo visible, sin usuario ni membresía  (87248 ms)
+PASS  B3 error alterno: el admin revoca la invitación; el enlace del correo muestra 'enlace inválido' y no hay membresía  (222 ms)
+FAIL  B4 falla: el SMTP no responde al invitar → error al admin en ≤ 7 s sin invitación; al restaurar, el reintento y el flujo completan  (2634 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+PASS  B5 falla: PostgreSQL cae al enviar el registro → error visible en ≤ 30 s; al restaurar, sin usuario ni membresía a medias  (6531 ms)

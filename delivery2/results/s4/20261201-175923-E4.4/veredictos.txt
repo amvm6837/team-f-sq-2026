@@ -1,0 +1,7 @@
+2026-12-01T23:00:31.095483952Z FAIL  I1 conectividad: Keycloak lee el descubrimiento del IdP por K4 y el navegador llega a su authorization_endpoint  (8515 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+2026-12-01T23:00:36.506219463Z ERROR I2 interfaz: login por broker con email del dominio, verificado → usuario creado y 1 membresía UNMANAGED  (4102 ms)  ← PlaywrightException: Error {
+2026-12-01T23:00:42.052932607Z ERROR I3 datos: email de un dominio ajeno (review profile en 'missing') → el login termina, pero sin membresía  (4182 ms)  ← PlaywrightException: Error {
+2026-12-01T23:00:51.559011322Z ERROR I4 datos: en review profile, cambiar el email a otro dominio → error de dominio, sin usuario ni membresía  (8210 ms)  ← PlaywrightException: Error {
+2026-12-01T23:00:56.695573129Z ERROR I5 interfaz: email no verificado → se pide verificación por correo; la membresía aparece solo después  (4035 ms)  ← PlaywrightException: Error {
+2026-12-01T23:01:22.609586280Z ERROR I7 interfaz: una invitación prevalece: invitado de dominio ajeno entra por el IdP → miembro UNMANAGED e invitación borrada  (24814 ms)  ← TimeoutError: Error {
+2026-12-01T23:01:32.061570209Z ERROR I6 falla: el IdP deja de responder en el back-channel → página de error en ≤ 15 s, 0 usuarios y 0 membresías  (8212 ms)  ← PlaywrightException: Error {

@@ -1,0 +1,5 @@
+2026-12-02T00:45:00.707742540Z FAIL  B1 principal: el admin invita, llega 1 correo, el usuario se registra por el enlace y queda como miembro  (1548 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+2026-12-02T00:45:21.115055076Z PASS  B2 error: login por broker; en la revisión de perfil el email pasa a un dominio ajeno → rechazo visible, sin usuario ni membresía  (18988 ms)
+2026-12-02T00:45:22.684804951Z PASS  B3 error alterno: el admin revoca la invitación; el enlace del correo muestra 'enlace inválido' y no hay membresía  (230 ms)
+2026-12-02T00:45:26.708658463Z FAIL  B4 falla: el SMTP no responde al invitar → error al admin en ≤ 7 s sin invitación; al restaurar, el reintento y el flujo completan  (2629 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+2026-12-02T00:45:34.656032387Z PASS  B5 falla: PostgreSQL cae al enviar el registro → error visible en ≤ 30 s; al restaurar, sin usuario ni membresía a medias  (6548 ms)

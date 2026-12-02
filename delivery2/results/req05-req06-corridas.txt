@@ -1,0 +1,14 @@
+== corridas REQ-05/REQ-06 2026-12-01T16:36:18-05:00
+2026-12-01T16:37:30-05:00 suite=req05 experimento=ninguno exit=0 carpeta=results/req05/20261201-163618 1 veredictos:       1 PASS 
+2026-12-01T16:39:46-05:00 suite=s1 experimento=ninguno exit=1 carpeta=results/s1/20261201-163730 16 veredictos:       6 FAIL      10 PASS 
+2026-12-01T16:40:34-05:00 suite=req05 experimento=E0.1 exit=1 carpeta=results/req05/20261201-163946-E0.1 1 veredictos:       1 ERROR 
+2026-12-01T16:42:51-05:00 suite=s1 experimento=E0.1 exit=1 carpeta=results/s1/20261201-164034-E0.1 16 veredictos:      13 ERROR       3 FAIL 
+2026-12-01T16:45:08-05:00 suite=s1 experimento=E1.2 exit=1 carpeta=results/s1/20261201-164251-E1.2 16 veredictos:       7 FAIL       9 PASS 
+2026-12-01T16:47:23-05:00 suite=s1 experimento=E1.3 exit=1 carpeta=results/s1/20261201-164508-E1.3 16 veredictos:       6 FAIL      10 PASS 
+2026-12-01T16:49:41-05:00 suite=s1 experimento=E1.4 exit=1 carpeta=results/s1/20261201-164723-E1.4 16 veredictos:       9 FAIL       7 PASS 
+2026-12-01T16:51:57-05:00 suite=s1 experimento=E1.5 exit=1 carpeta=results/s1/20261201-164941-E1.5 16 veredictos:       6 FAIL      10 PASS 
+2026-12-01T16:54:14-05:00 suite=s1 experimento=E1.6 exit=1 carpeta=results/s1/20261201-165157-E1.6 16 veredictos:       7 FAIL       9 PASS 
+2026-12-01T16:55:42-05:00 suite=s1 experimento=E1.7 exit=1 carpeta=results/s1/20261201-165414-E1.7 16 veredictos:       8 FAIL       8 PASS 
+2026-12-01T16:58:00-05:00 suite=s1 experimento=E1.8 exit=1 carpeta=results/s1/20261201-165543-E1.8 16 veredictos:       7 FAIL       9 PASS 
+2026-12-01T17:00:19-05:00 suite=s1 experimento=E1.9 exit=1 carpeta=results/s1/20261201-165801-E1.9 16 veredictos:       7 FAIL       9 PASS 
+== fin 2026-12-01T17:00:19-05:00

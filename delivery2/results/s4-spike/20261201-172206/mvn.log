@@ -1,0 +1,128 @@
+ Container team-f-delivery2-it-run-800f8bb0ff18 Creating 
+ Container team-f-delivery2-it-run-800f8bb0ff18 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 18 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.s4.S4KeycloakIdpTest
+54 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+63 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+89 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1529 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1534 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1565 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1716 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1728 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2007 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: 5f24290b1bdfdbf391a775fd656183ec5b099252a364664e4e500a23d1b766bb
+2463 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.746798874S
+2469 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2469 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2470 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2491 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2491 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2491 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2492 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2674 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: fc644ecd395686a381b50213ee3d7089afd1dac44f7e0ac4aff53ff71d5674b7
+2685 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 2bf7e32268f653d6388bd443fcd387694ffeac68f4483192aec6bf5e0eba13e6
+2700 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: 1fd6551d2463f3d2ea683307db7886ecfc1aa9d83d9d6bd666f202f85f8c1b27
+2953 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /wizardly_lederberg: Waiting for 90 seconds for URL: http://host.docker.internal:64638/api/v1/info (where port 64638 maps to container port 8025)
+3365 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /quirky_mirzakhani: Waiting for 90 seconds for URL: http://host.docker.internal:64666/version (where port 64666 maps to container port 8474)
+3370 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.878842861S
+3954 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT1.462258932S
+4278 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.786362492S
+4278 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:64640/keycloak?loggerLevel=OFF)
+4408 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4485 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: ac5c8a86c0702991dc2fe544e1d90572bd06d825b6bc2aa18092c0e700ff8523
+4745 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /hardcore_elion: Waiting for 300 seconds for URL: http://host.docker.internal:64678/health/ready (where port 64678 maps to container port 9000)
+27148 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT22.740211945S
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=1788 ms, keycloak hasta /health/ready=22741 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:64679 mailpit=http://host.docker.internal:64638 jdbc=jdbc:postgresql://host.docker.internal:64640/keycloak
+27518 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+27591 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 65b1ccebce518b3fffb30d59ac5a73ad0656f1089f54916c213e96ff5d1a3538
+27830 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /naughty_hermann: Waiting for 300 seconds for URL: http://host.docker.internal:64718/health/ready (where port 64718 maps to container port 9000)
+45298 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT17.780849539S
+[evidencia] IdP del entorno 'compartido' listo en 17781 ms: http://host.docker.internal:64719
+[evidencia] I1 import-config (descubrimiento por back-channel) 200 tokenUrl=http://idp:8080/realms/corp/protocol/openid-connect/token | el navegador aterrizó en http://host.docker.internal:64719/realms/corp/protocol/openid-connect/auth?scope=openid+email+profile&state=uYu0zQtw7-EUMse1hIyQuAbI1W2aMKndSJJWlqOrKgI.ICKZPq-cluU.ZUW6JtMRQ7qgKeHAqO5J8g.eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2NDY3OS9yZWFsbXMvaTEtN2RkMGY0ODIvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0&response_type=code&client_id=corp-broker&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A64679%2Frealms%2Fi1-7dd0f482%2Fbroker%2Fcorp%2Fendpoint&nonce=UYmZViWizC-FRnBhJG0hQg
+[evidencia] PASS  I1 conectividad: Keycloak lee el descubrimiento del IdP por K4 y el navegador llega a su authorization_endpoint  (1060 ms)
+[evidencia] I2 review profile mostrado=false | volvió a la app=false | usuario=null | federated_identity=0 | membresías=[] | url final=http://host.docker.internal:64679/realms/i2-4350bd2d/broker/corp/endpoint?state=FZ5JoVFGYxrhhcu-7XhP7NWaW6AtdPVZzJY-4FjXaMI.pfsSOF4jHuk.mL238gfQShqSLvHrgrtlag.eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2NDY3OS9yZWFsbXMvaTItNDM1MGJkMmQvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0&session_state=sqgz9ZwZkMZj03IlS_RRnvZJ&iss=http%3A%2F%2Fhost.docker.internal%3A64719%2Frealms%2Fcorp&code=a1391e84-1884-4a72-78c2-783337dd77a2.sqgz9ZwZkMZj03IlS_RRnvZJ.a5b523aa-db3c-4e98-a7ce-39f091a2319f
+[evidencia] FAIL  I2 interfaz: login por broker con email del dominio, verificado → usuario creado y 1 membresía UNMANAGED  (21296 ms)  ← MultipleFailuresError: Multiple Failures (4 failures)
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 73.97 s <<< FAILURE! -- in team.f.it.s4.S4KeycloakIdpTest
+[ERROR] team.f.it.s4.S4KeycloakIdpTest.i2 -- Time elapsed: 22.83 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (4 failures)
+	org.opentest4j.AssertionFailedError: K4-02: el navegador vuelve autenticado a la aplicación: http://host.docker.internal:64679/realms/i2-4350bd2d/broker/corp/endpoint?state=FZ5JoVFGYxrhhcu-7XhP7NWaW6AtdPVZzJY-4FjXaMI.pfsSOF4jHuk.mL238gfQShqSLvHrgrtlag.eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2NDY3OS9yZWFsbXMvaTItNDM1MGJkMmQvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0&session_state=sqgz9ZwZkMZj03IlS_RRnvZJ&iss=http%3A%2F%2Fhost.docker.internal%3A64719%2Frealms%2Fcorp&code=a1391e84-1884-4a72-78c2-783337dd77a2.sqgz9ZwZkMZj03IlS_RRnvZJ.a5b523aa-db3c-4e98-a7ce-39f091a2319f ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K4-02: usuario creado en el realm consumidor ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K4-02: identidad federada con el IdP corp ==> expected: <1> but was: <0>
+	org.opentest4j.AssertionFailedError: K4-02/K1-10: 1 membresía UNMANAGED en acme ==> expected: <[{membership_type=UNMANAGED}]> but was: <[]>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s4.S4KeycloakIdpTest.i2(S4KeycloakIdpTest.java:170)
+	Suppressed: org.opentest4j.AssertionFailedError: K4-02: el navegador vuelve autenticado a la aplicación: http://host.docker.internal:64679/realms/i2-4350bd2d/broker/corp/endpoint?state=FZ5JoVFGYxrhhcu-7XhP7NWaW6AtdPVZzJY-4FjXaMI.pfsSOF4jHuk.mL238gfQShqSLvHrgrtlag.eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2NDY3OS9yZWFsbXMvaTItNDM1MGJkMmQvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0&session_state=sqgz9ZwZkMZj03IlS_RRnvZJ&iss=http%3A%2F%2Fhost.docker.internal%3A64719%2Frealms%2Fcorp&code=a1391e84-1884-4a72-78c2-783337dd77a2.sqgz9ZwZkMZj03IlS_RRnvZJ.a5b523aa-db3c-4e98-a7ce-39f091a2319f ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K4-02: usuario creado en el realm consumidor ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K4-02: identidad federada con el IdP corp ==> expected: <1> but was: <0>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K4-02/K1-10: 1 membresía UNMANAGED en acme ==> expected: <[{membership_type=UNMANAGED}]> but was: <[]>
+		... 2 more
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   S4KeycloakIdpTest.i2:170 Multiple Failures (4 failures)
+	org.opentest4j.AssertionFailedError: K4-02: el navegador vuelve autenticado a la aplicación: http://host.docker.internal:64679/realms/i2-4350bd2d/broker/corp/endpoint?state=FZ5JoVFGYxrhhcu-7XhP7NWaW6AtdPVZzJY-4FjXaMI.pfsSOF4jHuk.mL238gfQShqSLvHrgrtlag.eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2NDY3OS9yZWFsbXMvaTItNDM1MGJkMmQvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0&session_state=sqgz9ZwZkMZj03IlS_RRnvZJ&iss=http%3A%2F%2Fhost.docker.internal%3A64719%2Frealms%2Fcorp&code=a1391e84-1884-4a72-78c2-783337dd77a2.sqgz9ZwZkMZj03IlS_RRnvZJ.a5b523aa-db3c-4e98-a7ce-39f091a2319f ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K4-02: usuario creado en el realm consumidor ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K4-02: identidad federada con el IdP corp ==> expected: <1> but was: <0>
+	org.opentest4j.AssertionFailedError: K4-02/K1-10: 1 membresía UNMANAGED en acme ==> expected: <[{membership_type=UNMANAGED}]> but was: <[]>
+[INFO] 
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:25 min
+[INFO] Finished at: 2026-12-01T22:23:33Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project delivery2-it: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/delivery2/it/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
