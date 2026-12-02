@@ -1,0 +1,12 @@
+2026-12-01T23:50:20.614039897Z M1 invite 204 en 378 ms  | correos para m1@acme.test=1 asunto="Invitation to join the acme organization"
+2026-12-01T23:50:22.470909662Z M2 enviado="  M2.User@ACME.test " invite 204 en 46 ms  | destinatario real=m2.user@acme.test | ORG_INVITATION=[{email=m2.user@acme.test}]
+2026-12-01T23:50:24.448121667Z M3a invite 204 en 41 ms  | enlace del correo == INVITE_LINK: true | página: M3-F0FA9A34 Create an account to join the acme organization * Required fields Username * Password * Confirm password * Email * First name * Last name * Register « Back to Login
+2026-12-01T23:50:24.453557601Z M3b invite-existing-user 204 en 29 ms  | enlace del correo == INVITE_LINK: true | página: M3-F0FA9A34 You are about to join organization acme By clicking on the link below, you will become a member of the acme organization: » Click here to proceed
+2026-12-01T23:50:29.950175056Z M4 1.º 204 en 41 ms  | 2.º 409 en 12 ms {"errorMessage":"User already has a pending invitation"} | correos m4=1 | agregar miembro 201 | invitar a miembro 409 en 19 ms {"errorMessage":"User already a member of the organization"} | correos miembro=0
+2026-12-01T23:50:32.232526902Z M5 invite 400 en 14 ms {"errorMessage":"Invalid email format"} | correos=0 | filas=0
+2026-12-01T23:50:33.457483110Z M6 [rechaza] con falla: 500 en 28 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 204 en 26 ms  | correos=1
+2026-12-01T23:50:34.656119408Z M6 [no_esta] con falla: 500 en 25 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 204 en 26 ms  | correos=1
+2026-12-01T23:50:35.815766084Z M6 [conexion_cortada] con falla: 500 en 27 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 204 en 29 ms  | correos=1
+2026-12-01T23:50:39.016938834Z M7 timeouts SMTP del realm=2000 ms, SMTP sin respuesta: invite 500 en 2040 ms {"errorMessage":"Failed to send invite email"} | límite 7000 ms | correos=0
+2026-12-01T23:50:40.214311452Z M8 registrar la redirectUrl exacta (2048) en account: 500 en 32 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | registrar el comodín https://acme.test/*: 204
+2026-12-01T23:50:40.321445738Z M8 invite 500 en 84 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | correos=1 (largo del enlace enviado=3536) | filas ORG_INVITATION=[]

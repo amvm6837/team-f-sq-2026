@@ -1,0 +1,95 @@
+== suite req05 corrida 20261201-163206  → results/req05/20261201-163206
+ Container team-f-delivery2-it-run-bbecae5704a0 Creating 
+ Container team-f-delivery2-it-run-bbecae5704a0 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.req05.Req05HarnessTest
+58 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+66 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+92 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1576 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1581 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1607 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1759 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1770 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2037 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: f77701730bc360d81c708eb32c47d2c7c0d9e0bab58b25ddd5c2142f8e6ac67c
+2483 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.724055461S
+2489 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2489 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2490 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2510 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2511 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2511 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2511 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2677 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 4e316b2e9da4c25c6c8f52fd8dcc0328e5d72dd4f7d356fb623138ff3e36d1eb
+2696 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: a2978ebbc64463dfdb6ae0630516f6005478f7cd4e2f93fd1a84cd2522667608
+2710 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: be394a0245db9e4ccd238f9ab936185137b84a110875a71101239d49353ba59e
+3276 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /zen_elbakyan: Waiting for 90 seconds for URL: http://host.docker.internal:51991/version (where port 51991 maps to container port 8474)
+3286 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /dreamy_archimedes: Waiting for 90 seconds for URL: http://host.docker.internal:52023/api/v1/info (where port 52023 maps to container port 8025)
+3290 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.779696075S
+3799 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT1.288816986S
+4659 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT2.148264539S
+4659 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:52024/keycloak?loggerLevel=OFF)
+4784 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4856 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: e519dafb3e12d9a61527699d0512327700fce7123e023c436524176d1d1110bd
+5086 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /busy_driscoll: Waiting for 300 seconds for URL: http://host.docker.internal:52029/health/ready (where port 52029 maps to container port 9000)
+28281 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT23.497686721S
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=2149 ms, keycloak hasta /health/ready=23497 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:52030 mailpit=http://host.docker.internal:52023 jdbc=jdbc:postgresql://host.docker.internal:52024/keycloak
+[evidencia] conexiones de Keycloak a PostgreSQL desde [172.24.0.2]; IP de Toxiproxy 172.24.0.2
+[evidencia] realms distintos de master tras la limpieza: 0
+31148 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+[evidencia] mailpit v1.33.1 en http://host.docker.internal:52023, buzón vacío
+31226 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 11c4fc1120a31c7df68613ab6c70eddd2a7972cad74c24df2e5f043cfa85f4db
+31460 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /exciting_buck: Waiting for 300 seconds for URL: http://host.docker.internal:54018/health/ready (where port 54018 maps to container port 9000)
+47578 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT16.429724951S
+[evidencia] IdP del entorno 'compartido' listo en 16429 ms: http://host.docker.internal:54017
+[evidencia] IdP en http://host.docker.internal:54017 emite token de admin
+[evidencia] chromium 159.0.8154.6 abrió el login de Keycloak: http://host.docker.internal:52030/realms/master/protocol/openid-connect/auth?client_id=account-console&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A52030%2Frealms%2Fmaster%2Faccount&state=eb808dac-772e-44dc-a1a6-843350a14eaf&response_mode=query&response_type=code&scope=openid&nonce=f0d6f852-73a1-468e-8138-e1faf9969ba9&code_challenge=qtI6w7_dz7pLNZtxCGYHOTgk24wcEICQGGPeoNpyNDo&code_challenge_method=S256
+[evidencia] contenedores del entorno: [postgres:17.6-alpine, ghcr.io/shopify/toxiproxy:2.12.0, axllent/mailpit:v1.33.1, team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58, team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58]
+[evidencia] PASS  REQ-05 arnés: todos los fixtures arrancan, K1 pasa por Toxiproxy y el realm por test se limpia  (49840 ms)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 49.88 s -- in team.f.it.req05.Req05HarnessTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  57.578 s
+[INFO] Finished at: 2026-12-01T21:33:05Z
+[INFO] ------------------------------------------------------------------------
+-- mvn exit=0, duración 60 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/req05/20261201-163206/veredictos.txt):
+PASS  REQ-05 arnés: todos los fixtures arrancan, K1 pasa por Toxiproxy y el realm por test se limpia  (49840 ms)

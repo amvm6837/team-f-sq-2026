@@ -25,6 +25,17 @@
     <!-- Imágenes auxiliares (tag fijo; digest en results/versiones-herramientas.txt). -->
     <image.postgres>postgres:17.6-alpine</image.postgres>
     <image.mailpit>axllent/mailpit:v1.33.1</image.mailpit>
+    <image.toxiproxy>ghcr.io/shopify/toxiproxy:2.12.0</image.toxiproxy>
+
+    <!-- Arnés (REQ-05): experimento "romper a propósito" activo (vacío = sistema intacto),
+         identificador de corrida y suite (carpeta de results/). Se pasan con -Dexperiment=E1.2 … -->
+    <experiment/>
+    <run.id/>
+    <suite>adhoc</suite>
+    <!-- REQ-11: carpeta de reportes Surefire por corrida (sin XML viejos de otras corridas). -->
+    <surefire.reports>${project.build.directory}/surefire-reports</surefire.reports>
+    <!-- Contrato K2 compartido por ambos lados (REQ-09); los experimentos E2.x pasan una copia mutada. -->
+    <contract>/workspace/delivery2/contracts/organizations-api.json</contract>
 
     <!-- Por defecto se excluye smoke de las suites reales; el runner de smoke pasa -Dgroups=smoke. -->
     <groups/>
@@ -53,6 +64,12 @@
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- CoverageListener (REQ-12): TestExecutionListener del launcher; versión del junit-bom. -->
+    <dependency>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-launcher</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -118,10 +135,19 @@
         <configuration>
           <groups>${groups}</groups>
           <!-- Reporte XML por test (TEST-*.xml) para el veredicto por caso (REQ-11). -->
-          <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
+          <reportsDirectory>${surefire.reports}</reportsDirectory>
+          <!-- testcase name = @DisplayName (empieza por el ID del caso): fuente del veredicto de REQ-11. -->
+          <statelessTestsetReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5Xml30StatelessReporter">
+            <usePhrasedTestCaseMethodName>true</usePhrasedTestCaseMethodName>
+          </statelessTestsetReporter>
           <systemPropertyVariables>
             <image.postgres>${image.postgres}</image.postgres>
             <image.mailpit>${image.mailpit}</image.mailpit>
+            <image.toxiproxy>${image.toxiproxy}</image.toxiproxy>
+            <experiment>${experiment}</experiment>
+            <run.id>${run.id}</run.id>
+            <suite>${suite}</suite>
+            <contract>${contract}</contract>
             <results.dir>/workspace/delivery2/results</results.dir>
           </systemPropertyVariables>
         </configuration>

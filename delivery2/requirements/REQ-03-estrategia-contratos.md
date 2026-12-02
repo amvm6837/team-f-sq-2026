@@ -45,11 +45,13 @@ Fuentes admitidas, en orden de preferencia: (1) documentación oficial en `../..
 - Tiempo: timeouts HTTP salientes de Keycloak hacia el IdP ([Suposición]; buscar config `http-client`).
 
 ## Criterios de aceptación
-- [ ] Cada cláusula tiene fuente; las de código están marcadas **[Suposición]**.
-- [ ] Toda cláusula marcada como "no documentada" tiene un **esperado decidido por el equipo** antes de ejecutar, y se registra si la observación lo contradice (alimenta Hallazgos).
-- [ ] Cada cláusula tiene al menos un caso que la verifica en REQ-04 (trazabilidad cláusula → caso).
+- [x] Cada cláusula tiene fuente; las de código están marcadas **[Suposición]**.
+- [x] Toda cláusula marcada como "no documentada" tiene un **esperado decidido por el equipo** antes de ejecutar, y se registra si la observación lo contradice (alimenta Hallazgos).
+- [x] Cada cláusula tiene al menos un caso que la verifica en REQ-04 (trazabilidad cláusula → caso).
 
 ## Entregable
 `evidence/contratos-REQ-03.md` → sección 4 del documento.
 
 ## Bitácora
+
+- **2026-12-01** — Hecho (papel, sin ejecución). Entregable: `../evidence/contratos-REQ-03.md`. Estrategia bottom-up con driver/stub por paso; 46 cláusulas (K1 12, K2 17, K3 9, K4 8), cada una con su fuente marcada [Doc]/[API]/[DDL]/[Cliente]/[Suposición]/[Equipo]; 10 cláusulas [Equipo] con el esperado fijado antes de ejecutar. 7 problemas de contrato PC-1…PC-7 (p. ej. `POST /organizations` responde 409 sin declararlo; `invite-user` declara `x-www-form-urlencoded` y el cliente envía `multipart`; la doc cita rutas `/orgs/…`), candidatos a REQ-13 §8. Detalle: `../bitacora/2026-12-01-req02-req03-req04.md`.

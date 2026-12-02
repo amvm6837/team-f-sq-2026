@@ -16,11 +16,13 @@ Describir el sistema como componentes y conectores, elegir ≥4 sub-estructuras 
 5. Declarar los **sustitutos** y la suposición que cada uno hace sobre el sistema real (Mailpit ≈ servidor SMTP corporativo; 2.º Keycloak ≈ IdP OIDC corporativo; Toxiproxy ≈ red degradada).
 
 ## Criterios de aceptación
-- [ ] Diagrama y tabla coinciden 1:1 (mismos K#, mismos nombres).
-- [ ] Cada riesgo citado tiene referencia `archivo:línea` o sección de doc verificable en la copia local.
-- [ ] Se cumple el mínimo del PDF: ≥4 sub-estructuras, una con almacén de datos, una por red.
+- [x] Diagrama y tabla coinciden 1:1 (mismos K#, mismos nombres).
+- [x] Cada riesgo citado tiene referencia `archivo:línea` o sección de doc verificable en la copia local.
+- [x] Se cumple el mínimo del PDF: ≥4 sub-estructuras, una con almacén de datos, una por red.
 
 ## Entregable
 `evidence/estructura-REQ-02.md` (+ diagrama). Alimenta la sección 3 del documento (REQ-13).
 
 ## Bitácora
+
+- **2026-12-01** — Hecho (papel, sin ejecución). Entregable: `../evidence/estructura-REQ-02.md` + diagrama `../evidence/diagramas/componentes-conectores.{dot,png,svg}` (Graphviz; `dot -Tpng -Gdpi=150 …`). K1–K5 coinciden 1:1 entre diagrama y tabla; S1–S4 con riesgo y `archivo:línea` comprobados en `../../keycloak`; 6 sub-estructuras residuales. Hallazgos de lectura que cambian el diseño: el alias toma el nombre si no se envía y no admite espacios (`managing-organization.adoc:44`); `ORG_DOMAIN` no tiene restricción única sobre `NAME` aunque la doc dice que un dominio no se comparte. Detalle: `../bitacora/2026-12-01-req02-req03-req04.md`.

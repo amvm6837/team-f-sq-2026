@@ -22,11 +22,13 @@ Medir qué interacciones se ejercitaron (no cobertura de código) y comprobar qu
 Para cada uno: qué tests lo detectaron (IDs, salida). **Si alguno no se detecta, fortalecer los tests** (nueva regla de contrato, nuevo oráculo) y volver a correr, documentando antes/después.
 
 ## Criterios de aceptación
-- [ ] Matrices de cobertura generadas con un script desde los logs/estadísticas de la corrida final (script y salida en `results/`).
-- [ ] ≥3 defectos con tabla defecto → tests que lo detectan; los no detectados tienen su refuerzo y la nueva corrida.
-- [ ] Análisis escrito: qué no puede mostrar cada sub-estructura (tabla de cierre del lab §8).
+- [x] Matrices de cobertura generadas con un script desde los logs/estadísticas de la corrida final (script y salida en `results/`).
+- [x] ≥3 defectos con tabla defecto → tests que lo detectan; los no detectados tienen su refuerzo y la nueva corrida.
+- [x] Análisis escrito: qué no puede mostrar cada sub-estructura (tabla de cierre del lab §8).
 
 ## Entregable
 `evidence/adecuacion-REQ-12.md` → sección 7 del documento.
 
 ## Bitácora
+
+- **2026-12-01** — Hecho. Cobertura generada por `scripts/cobertura.py` desde la corrida `results/20261201-193625` (todas las suites, 59 PASS / 12 FAIL [H-#] / 0 ERROR) → `results/cobertura-final.md`. K2: 14/22 operaciones del cliente, con sus códigos. K1: todas las tablas de la interfaz con escrituras (vía `pg_stat_user_tables`). K3: 3 plantillas. K4: los dos canales y todos los endpoints del broker. 3 flujos no cubiertos y huecos de la matriz explicados. Defectos: X1a (E2.3 → C5), X1b (E2.1 → C1b, C4), X2 (E2.4 nuevo → C1b, C4; el proveedor acepta strings en la entrada → O-3), X3 (E1.2 → D3), X4 (E3.2 → M7), X5 (E4.2: **no detectado** por conectividad/interfaz → **refuerzo**: oráculo de canal en I2 sobre el *access log* del IdP → I2 en FAIL con X5). Detalle: `../evidence/adecuacion-REQ-12.md`, `../bitacora/2026-12-01-req12.md`.

@@ -1,0 +1,9 @@
+antes-de-vaciar	invitacion-registro	m1@acme.test	Invitation to join the acme organization
+antes-de-vaciar	invitacion-registro	m2.user@acme.test	Invitation to join the acme organization
+antes-de-vaciar	invitacion-usuario-existente	m3-existente@acme.test	Invitation to join the acme organization
+antes-de-vaciar	invitacion-registro	m3-nuevo@acme.test	Invitation to join the acme organization
+antes-de-vaciar	invitacion-registro	m4@acme.test	Invitation to join the acme organization
+antes-de-vaciar	invitacion-registro	m6-rechaza@acme.test	Invitation to join the acme organization
+antes-de-vaciar	invitacion-registro	m6-no-esta@acme.test	Invitation to join the acme organization
+antes-de-vaciar	invitacion-registro	m6-conexion-cortada@acme.test	Invitation to join the acme organization
+cierre-compartido	invitacion-registro	m8@acme.test	Invitation to join the m8 organization

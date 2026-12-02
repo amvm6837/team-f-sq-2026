@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="team.f.it.s4.S4KeycloakIdpTest" time="109.595" tests="7" errors="0" skipped="0" failures="2">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/workspace/delivery2/it/target/test-classes:/workspace/delivery2/it/target/classes:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/root/.m2/repository/org/testcontainers/testcontainers/2.0.5/testcontainers-2.0.5.jar:/root/.m2/repository/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar:/root/.m2/repository/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar:/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/root/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/root/.m2/repository/org/rnorth/duct-tape/duct-tape/1.0.8/duct-tape-1.0.8.jar:/root/.m2/repository/org/jetbrains/annotations/17.0.0/annotations-17.0.0.jar:/root/.m2/repository/com/github/docker-java/docker-java-api/3.7.1/docker-java-api-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport-zerodep/3.7.1/docker-java-transport-zerodep-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport/3.7.1/docker-java-transport-3.7.1.jar:/root/.m2/repository/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar:/root/.m2/repository/org/testcontainers/testcontainers-junit-jupiter/2.0.5/testcontainers-junit-jupiter-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-postgresql/2.0.5/testcontainers-postgresql-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-jdbc/2.0.5/testcontainers-jdbc-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-database-commons/2.0.5/testcontainers-database-commons-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-toxiproxy/2.0.5/testcontainers-toxiproxy-2.0.5.jar:/root/.m2/repository/eu/rekawek/toxiproxy/toxiproxy-java/2.1.11/toxiproxy-java-2.1.11.jar:/root/.m2/repository/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar:/root/.m2/repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.20.1/jackson-databind-2.20.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.20/jackson-annotations-2.20.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.20.1/jackson-core-2.20.1.jar:/root/.m2/repository/com/microsoft/playwright/playwright/1.65.1/playwright-1.65.1.jar:/root/.m2/repository/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/com/microsoft/playwright/driver/1.65.1/driver-1.65.1.jar:/root/.m2/repository/com/microsoft/playwright/driver-bundle/1.65.1/driver-bundle-1.65.1.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar:/root/.m2/repository/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="experiment" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/opt/java/openjdk/lib"/>
+    <property name="sun.java.command" value="/workspace/delivery2/it/target/surefire/surefirebooter-20261201234205746_3.jar /workspace/delivery2/it/target/surefire 2026-12-01T23-42-05_483-jvmRun1 surefire-20261201234205746_1tmp surefire_0-20261201234205746_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/workspace/delivery2/it/target/test-classes:/workspace/delivery2/it/target/classes:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/root/.m2/repository/org/testcontainers/testcontainers/2.0.5/testcontainers-2.0.5.jar:/root/.m2/repository/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar:/root/.m2/repository/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar:/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/root/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/root/.m2/repository/org/rnorth/duct-tape/duct-tape/1.0.8/duct-tape-1.0.8.jar:/root/.m2/repository/org/jetbrains/annotations/17.0.0/annotations-17.0.0.jar:/root/.m2/repository/com/github/docker-java/docker-java-api/3.7.1/docker-java-api-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport-zerodep/3.7.1/docker-java-transport-zerodep-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport/3.7.1/docker-java-transport-3.7.1.jar:/root/.m2/repository/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar:/root/.m2/repository/org/testcontainers/testcontainers-junit-jupiter/2.0.5/testcontainers-junit-jupiter-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-postgresql/2.0.5/testcontainers-postgresql-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-jdbc/2.0.5/testcontainers-jdbc-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-database-commons/2.0.5/testcontainers-database-commons-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-toxiproxy/2.0.5/testcontainers-toxiproxy-2.0.5.jar:/root/.m2/repository/eu/rekawek/toxiproxy/toxiproxy-java/2.1.11/toxiproxy-java-2.1.11.jar:/root/.m2/repository/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar:/root/.m2/repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.20.1/jackson-databind-2.20.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.20/jackson-annotations-2.20.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.20.1/jackson-core-2.20.1.jar:/root/.m2/repository/com/microsoft/playwright/playwright/1.65.1/playwright-1.65.1.jar:/root/.m2/repository/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/com/microsoft/playwright/driver/1.65.1/driver-1.65.1.jar:/root/.m2/repository/com/microsoft/playwright/driver-bundle/1.65.1/driver-bundle-1.65.1.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar:/root/.m2/repository/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="contract" value="/workspace/delivery2/contracts/organizations-api.json"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="/opt/java/openjdk"/>
+    <property name="image.postgres" value="postgres:17.6-alpine"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/delivery2/it"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/workspace/delivery2/it/target/surefire/surefirebooter-20261201234205746_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.9+10-LTS"/>
+    <property name="user.name" value="root"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.6.87.2-microsoft-standard-WSL2"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="jnidispatch.path" value="/root/.cache/JNA/temp/jna15328278231784954637.tmp"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="jna.platform.library.path" value="/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu:/usr/lib64:/lib64:/usr/lib:/lib:/opt/java/openjdk/lib:/opt/java/openjdk/lib/server"/>
+    <property name="java.vendor.version" value="Temurin-21.0.9+10"/>
+    <property name="surefire.reports" value="/workspace/delivery2/results/20261201-183806/s4/surefire"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="jna.loaded" value="true"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="results.dir" value="/workspace/delivery2/results"/>
+    <property name="image.mailpit" value="axllent/mailpit:v1.33.1"/>
+    <property name="java.version" value="21.0.9"/>
+    <property name="user.dir" value="/workspace/delivery2/it"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="groups" value="s4"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="suite" value="20261201-183806"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="21.0.9+10-LTS"/>
+    <property name="run.id" value="s4"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="image.toxiproxy" value="ghcr.io/shopify/toxiproxy:2.12.0"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="I1 conectividad: Keycloak lee el descubrimiento del IdP por K4 y el navegador llega a su authorization_endpoint" classname="team.f.it.s4.S4KeycloakIdpTest" time="3.746">
+    <system-out><![CDATA[[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=2352 ms, keycloak hasta /health/ready=22112 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:54861 mailpit=http://host.docker.internal:54855 jdbc=jdbc:postgresql://host.docker.internal:54854/keycloak
+[evidencia] IdP del entorno 'compartido' listo en 17787 ms: http://host.docker.internal:54898
+[evidencia] I1 import-config (descubrimiento por back-channel) 200 tokenUrl=http://toxiproxy:8668/realms/corp/protocol/openid-connect/token | el navegador aterrizó en http://host.docker.internal:54898/realms/corp/protocol/openid-connect/auth?scope=openid+email+profile&state=DC_UkUqUirwfFyEphCC0wg20PKT13MhoaO7zOJ3VJ3U.9saYVkOaVLE.WhbgXzsoSkSwhYrhwU1i1w.eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo1NDg2MS9yZWFsbXMvaTEtMzJkOWM5OTUvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0&response_type=code&client_id=corp-broker&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A54861%2Frealms%2Fi1-32d9c995%2Fbroker%2Fcorp%2Fendpoint&nonce=SysM6fYcBOr47RZcVnispQ
+[evidencia] PASS  I1 conectividad: Keycloak lee el descubrimiento del IdP por K4 y el navegador llega a su authorization_endpoint  (981 ms)
+]]></system-out>
+    <system-err><![CDATA[53 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+61 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+86 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1516 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1520 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1548 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1700 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1712 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+1996 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: 8e7dbdc896650f6fe9518da87919cebaba526a29c03ca174a3e0d002f7333dee
+2447 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.747288156S
+2453 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2454 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2455 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2478 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2478 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2478 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2478 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2652 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: cf872bb78949a5b3f518aa562d7d18da13e2c18923ed9c137d171aa0d6d59fe4
+2666 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: ee451bc6d2f394c8943d8e5065bfc220e2e526be6cc208f2bc801abd44e7622c
+2676 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: cb2f043e08c221267b57e96da9064f9f9c26ba1789c778d0dd1d6bf108eea3dc
+3284 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /practical_bhabha: Waiting for 90 seconds for URL: http://host.docker.internal:54850/version (where port 54850 maps to container port 8474)
+3294 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.815839909S
+3300 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /serene_shtern: Waiting for 90 seconds for URL: http://host.docker.internal:54855/api/v1/info (where port 54855 maps to container port 8025)
+4377 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.899003489S
+4378 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:54854/keycloak?loggerLevel=OFF)
+4827 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT2.349151815S
+4959 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+5031 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 758b58c3456efdbee6868fd36f1944c92592d9b785fcf024adc22c1766f88a56
+5290 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /bold_roentgen: Waiting for 300 seconds for URL: http://host.docker.internal:54860/health/ready (where port 54860 maps to container port 9000)
+27071 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT22.112123704S
+27435 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+27511 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 89f9f68ec84fc95008a51c548453b926383d9f8f67f248a974f84ee28e02137a
+27733 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /magical_boyd: Waiting for 300 seconds for URL: http://host.docker.internal:54899/health/ready (where port 54899 maps to container port 9000)
+45221 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT17.786081546S
+]]></system-err>
+  </testcase>
+  <testcase name="I2 interfaz: login por broker con email del dominio, verificado → usuario creado y 1 membresía UNMANAGED" classname="team.f.it.s4.S4KeycloakIdpTest" time="3.146">
+    <system-out><![CDATA[[evidencia] I2 review profile mostrado=true | volvió a la app=true | usuario=31ef3d75-fa74-40ac-8c99-a2c59b10c6c0 | federated_identity=1 | membresías=[{membership_type=UNMANAGED}] | url final=http://host.docker.internal:54861/realms/i2-aba57f58/app-callback?session_state=xjj6JC0isZmtbLQCyuZ-HZfW&iss=http%3A%2F%2Fhost.docker.internal%3A54861%2Frealms%2Fi2-aba57f58&code=92a082e1-15eb-2887-c6c0-a48583b6caad.xjj6JC0isZmtbLQCyuZ-HZfW.767e4ec1-85e9-4689-8502-132e5dc9e799
+[evidencia] PASS  I2 interfaz: login por broker con email del dominio, verificado → usuario creado y 1 membresía UNMANAGED  (1606 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="I3 datos: email de un dominio ajeno (review profile en &apos;missing&apos;) → el login termina, pero sin membresía" classname="team.f.it.s4.S4KeycloakIdpTest" time="22.084">
+    <failure message="Multiple Failures (2 failures)&#10;	org.opentest4j.AssertionFailedError: K4-03: el login termina: http://host.docker.internal:54861/realms/i3-931c0ce0/login-actions/first-broker-login?execution=5a079431-844e-4d01-80fc-7cfa57451739&amp;client_id=app&amp;tab_id=h0fhK6tlOiY&amp;client_data=eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo1NDg2MS9yZWFsbXMvaTMtOTMxYzBjZTAvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0 ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;&#10;	org.opentest4j.AssertionFailedError: K4-03: el usuario existe ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.MultipleFailuresError"><![CDATA[org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K4-03: el login termina: http://host.docker.internal:54861/realms/i3-931c0ce0/login-actions/first-broker-login?execution=5a079431-844e-4d01-80fc-7cfa57451739&client_id=app&tab_id=h0fhK6tlOiY&client_data=eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo1NDg2MS9yZWFsbXMvaTMtOTMxYzBjZTAvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0 ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K4-03: el usuario existe ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s4.S4KeycloakIdpTest.i3(S4KeycloakIdpTest.java:187)
+	Suppressed: org.opentest4j.AssertionFailedError: K4-03: el login termina: http://host.docker.internal:54861/realms/i3-931c0ce0/login-actions/first-broker-login?execution=5a079431-844e-4d01-80fc-7cfa57451739&client_id=app&tab_id=h0fhK6tlOiY&client_data=eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo1NDg2MS9yZWFsbXMvaTMtOTMxYzBjZTAvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0 ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K4-03: el usuario existe ==> expected: <true> but was: <false>
+		... 2 more
+]]></failure>
+    <system-out><![CDATA[[evidencia] I3 review profile mostrado (modo missing)=true | página tras enviarla: I3-931C0CE0 Update Account Information * Required fields Username * Email * Email domain does not match any domain from the organization First name * Last name * Submit | volvió a la app=false | usuario=null | membresías=[]
+[evidencia] FAIL  I3 datos: email de un dominio ajeno (review profile en 'missing') → el login termina, pero sin membresía  (20784 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+]]></system-out>
+  </testcase>
+  <testcase name="I4 datos: en review profile, cambiar el email a otro dominio → error de dominio, sin usuario ni membresía" classname="team.f.it.s4.S4KeycloakIdpTest" time="2.219">
+    <system-out><![CDATA[[evidencia] I4 review profile mostrado=true | página: I4-FCB7B487 Update Account Information * Required fields Username * Email * Email domain does not match any domain from the organization First name * Last name * Submit | usuarios en el realm=0 | membresías en acme=0
+[evidencia] PASS  I4 datos: en review profile, cambiar el email a otro dominio → error de dominio, sin usuario ni membresía  (801 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="I5 interfaz: email no verificado → se pide verificación por correo; la membresía aparece solo después" classname="team.f.it.s4.S4KeycloakIdpTest" time="2.088">
+    <system-out><![CDATA[[evidencia] I5 página tras el IdP: I5-678F641C Email verification Username or email You need to verify your email address to activate your account. An email with instructions to verify your email address has been sent to your address carl@acme.test. Haven… | correos de verificación=1 | membresías antes del enlace=0 | volvió a la app=true | membresías después=[{membership_type=UNMANAGED}]
+[evidencia] PASS  I5 interfaz: email no verificado → se pide verificación por correo; la membresía aparece solo después  (795 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="I7 interfaz: una invitación prevalece: invitado de dominio ajeno entra por el IdP → miembro UNMANAGED e invitación borrada" classname="team.f.it.s4.S4KeycloakIdpTest" time="22.06">
+    <failure message="Multiple Failures (3 failures)&#10;	org.opentest4j.AssertionFailedError: K4-06: el login por el IdP termina: http://host.docker.internal:54861/realms/i7-8f121a74/login-actions/first-broker-login?execution=92b4081f-08da-4b85-bf5c-5a57a639b2e4&amp;client_id=account&amp;tab_id=TvftR_6vi84&amp;client_data=eyJydSI6Ii9yZWFsbXMvaTctOGYxMjFhNzQvYWNjb3VudCIsInJ0IjoiY29kZSJ9 ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;&#10;	org.opentest4j.AssertionFailedError: K4-06: miembro UNMANAGED pese al dominio ajeno ==&gt; expected: &lt;[{membership_type=UNMANAGED}]&gt; but was: &lt;[]&gt;&#10;	org.opentest4j.AssertionFailedError: K1-11: la invitación aceptada se borra ==&gt; expected: &lt;0&gt; but was: &lt;1&gt;" type="org.opentest4j.MultipleFailuresError"><![CDATA[org.opentest4j.MultipleFailuresError: 
+Multiple Failures (3 failures)
+	org.opentest4j.AssertionFailedError: K4-06: el login por el IdP termina: http://host.docker.internal:54861/realms/i7-8f121a74/login-actions/first-broker-login?execution=92b4081f-08da-4b85-bf5c-5a57a639b2e4&client_id=account&tab_id=TvftR_6vi84&client_data=eyJydSI6Ii9yZWFsbXMvaTctOGYxMjFhNzQvYWNjb3VudCIsInJ0IjoiY29kZSJ9 ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K4-06: miembro UNMANAGED pese al dominio ajeno ==> expected: <[{membership_type=UNMANAGED}]> but was: <[]>
+	org.opentest4j.AssertionFailedError: K1-11: la invitación aceptada se borra ==> expected: <0> but was: <1>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s4.S4KeycloakIdpTest.i7(S4KeycloakIdpTest.java:265)
+	Suppressed: org.opentest4j.AssertionFailedError: K4-06: el login por el IdP termina: http://host.docker.internal:54861/realms/i7-8f121a74/login-actions/first-broker-login?execution=92b4081f-08da-4b85-bf5c-5a57a639b2e4&client_id=account&tab_id=TvftR_6vi84&client_data=eyJydSI6Ii9yZWFsbXMvaTctOGYxMjFhNzQvYWNjb3VudCIsInJ0IjoiY29kZSJ9 ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K4-06: miembro UNMANAGED pese al dominio ajeno ==> expected: <[{membership_type=UNMANAGED}]> but was: <[]>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K1-11: la invitación aceptada se borra ==> expected: <0> but was: <1>
+		... 2 more
+]]></failure>
+    <system-out><![CDATA[[evidencia] I7 invite 204 | review profile mostrado=true | página tras enviarla: I7-8F121A74 Update Account Information * Required fields Username * Email * Email domain does not match any domain from the organization First name * Last name * Submit | volvió a la app=false | membresías=[] | invitaciones pendientes=1
+[evidencia] FAIL  I7 interfaz: una invitación prevalece: invitado de dominio ajeno entra por el IdP → miembro UNMANAGED e invitación borrada  (20936 ms)  ← MultipleFailuresError: Multiple Failures (3 failures)
+]]></system-out>
+  </testcase>
+  <testcase name="I6 falla: el IdP deja de responder en el back-channel → página de error en ≤ 15 s, 0 usuarios y 0 membresías" classname="team.f.it.s4.S4KeycloakIdpTest" time="6.813">
+    <system-out><![CDATA[[evidencia] I6 back-channel del IdP sin respuesta (toxic timeout en toxiproxy:8668): página en 5158 ms (http://host.docker.internal:54861/realms/i6-b31a4a19/broker/corp/endpoint?state=J6YTqapd2yD0NNeZ9a6eutvUZtv8IDrrH_SWQSjDJ_o.O9JFw_3RdyY.dgfWZvk7RIuOufm3l5wt6A.eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo1NDg2MS9yZWFsbXMvaTYtYjMxYTRhMTkvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0&session_state=HbKLkfRNN0W5FjhsNbKSOjYu&iss=http%3A%2F%2Fhost.docker.internal%3A54898%2Frealms%2Fcorp&code=3d8f8077-570a-234b-b97e-eded8a9dc43e.HbKLkfRNN0W5FjhsNbKSOjYu.a92af194-fa41-4ad7-9a31-af978ed73a3f, review=false): I6-B31A4A19 We are sorry... Unexpected error when authenticating with identity provider | usuarios=0 | membresías=0
+[evidencia] PASS  I6 falla: el IdP deja de responder en el back-channel → página de error en ≤ 15 s, 0 usuarios y 0 membresías  (5655 ms)
+]]></system-out>
+  </testcase>
+</testsuite>

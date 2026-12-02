@@ -1,0 +1,773 @@
+Changes detected in configuration. Updating the server image.
+WARNING: With HTTPS not enabled, `proxy-headers` unset, and `hostname-strict=false`, the server is running in an insecure context. Secure contexts are required for full functionality, including cross-origin cookies. Also if you are using a proxy, requests from the proxy to the server will fail CORS checks with 403s because the wrong origin will be determined. Make sure `proxy-headers` are configured properly.
+Updating the configuration and installing your custom providers, if any. Please wait.
+2026-12-02 00:23:04,141 WARN  [org.keycloak.common.Profile] (build-35) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-02 00:23:08,380 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 6125ms
+Server configuration updated and persisted. Run the following command to review the configuration:
+
+	kc.sh show-config
+
+Next time you run the server, just add --optimized to the command to ensure this build is used.
+WARNING: With HTTPS not enabled, `proxy-headers` unset, and `hostname-strict=false`, the server is running in an insecure context. Secure contexts are required for full functionality, including cross-origin cookies. Also if you are using a proxy, requests from the proxy to the server will fail CORS checks with 403s because the wrong origin will be determined. Make sure `proxy-headers` are configured properly.
+2026-12-02 00:23:09,477 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+2026-12-02 00:23:10,725 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: enabled
+2026-12-02 00:23:11,407 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2026-12-02 00:23:11,445 WARN  [org.keycloak.common.Profile] (executor-thread-1) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-02 00:23:11,536 INFO  [io.quarkus] (main) Keycloak 999.0.0-SNAPSHOT on JVM (powered by Quarkus 3.40.1.2) started in 3.033s. Listening on: http://0.0.0.0:8080. Management interface listening on http://0.0.0.0:9000.
+2026-12-02 00:23:11,536 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-02 00:23:11,536 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-postgresql, keycloak, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+2026-12-02 00:23:11,969 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:23:12,112 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (executor-thread-1) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
+2026-12-02 00:23:12,980 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:23:13,986 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:23:14,993 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:23:15,999 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:23:17,004 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:23:18,011 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:23:19,017 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:23:19,966 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (executor-thread-1) JGroups JDBC_PING discovery enabled.
+2026-12-02 00:23:20,023 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:23:20,257 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (executor-thread-1) JGroups Encryption enabled (mTLS).
+2026-12-02 00:23:20,380 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (executor-thread-1) Starting JGroups certificate reload manager
+2026-12-02 00:23:20,783 INFO  [org.infinispan.CONTAINER] (executor-thread-1) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2026-12-02 00:23:20,851 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000078: Starting JGroups channel `ISPN` with stack `jdbc-ping`
+2026-12-02 00:23:20,852 INFO  [org.jgroups.JChannel] (executor-thread-1) local_addr: 00000000-0000-0000-0000-000000000001(v=16.0.15), name: 2a21a7303cbb-6861
+2026-12-02 00:23:20,856 INFO  [org.jgroups.protocols.FD_SOCK2] (executor-thread-1) server listening on *:57800
+2026-12-02 00:23:20,884 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000094: Received new cluster view for channel ISPN: [2a21a7303cbb-6861(v=16.0.15)|0] (1) [2a21a7303cbb-6861(v=16.0.15)]
+2026-12-02 00:23:20,886 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] () Reloading JGroups Certificate
+2026-12-02 00:23:20,920 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000079: Channel `ISPN` local address is `2a21a7303cbb-6861`, physical addresses are `[172.24.0.5:7800]`
+2026-12-02 00:23:21,029 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:23:21,146 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (executor-thread-1) Node name: 2a21a7303cbb-6861, Site name: null, Cluster name: ISPN
+2026-12-02 00:23:21,271 INFO  [org.keycloak.models.workflow.WorkflowsEventListenerFactory] (executor-thread-1) Workflow runner task scheduled: next execution at 12:23:21, then every PT12H
+2026-12-02 00:23:21,427 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0050: Initializing master realm
+2026-12-02 00:23:22,035 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:23:22,613 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0077: Created temporary admin user with username admin
+2026-12-02 00:23:22,747 INFO  [org.keycloak.services.resources.KeycloakApplication] (executor-thread-1) Bootstrap completed in 11.301000 seconds
+2026-12-02 00:23:24,678 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:24 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-02 00:23:25,681 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:25 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:23:25,840 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:25 +0000] "POST /admin/realms/b1-4b1ae791/organizations HTTP/2" 201 -
+2026-12-02 00:23:26,198 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "POST /admin/realms/b1-4b1ae791/organizations/f966ee09-63b4-4a29-b577-86a54cb0f478/members/invite-user HTTP/2" 204 -
+2026-12-02 00:23:26,247 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-1) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:26,356 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /realms/b1-4b1ae791/protocol/openid-connect/registrations?response_type=code&client_id=account&token=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI3MjNjMzM4ZS1hZDgyLTQ0OTctYWYxZi0wNzZmZWY2NmZhYTAifQ.eyJleHAiOjE3OTYyMTQyMDUsImlhdCI6MTc5NjE3MTAwNSwianRpIjoiZmVmYzZhZDMtNDc3My00YTcyLWJmMTUtOTUwNjUzMmM4ZmM3IiwiaXNzIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iMS00YjFhZTc5MSIsImF1ZCI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MTYyNC9yZWFsbXMvYjEtNGIxYWU3OTEiLCJ0eXAiOiJPUkdJVlQiLCJhenAiOiJhY2NvdW50Iiwibm9uY2UiOiIyNDEyZTlkYS0yNmYxLTIyYTEtZTUwMi1lNWY1M2JhOGZlN2IiLCJlbWwiOiJldmFAYWNtZS50ZXN0IiwicmVkdXJpIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iMS00YjFhZTc5MS9hY2NvdW50LyIsIm9yZ19pZCI6ImY5NjZlZTA5LTYzYjQtNGEyOS1iNTc3LTg2YTU0Y2IwZjQ3OCJ9.5hMU7EGPD7aglP2r6nVThCkEpvTO11Xdz6DejHm_704pCvmvb_d7PjWa4tOzxdYgQGTEe0z9oC0n1AS6jvrdUQ HTTP/1.1" 200 15530
+2026-12-02 00:23:26,379 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/passwordVisibility.js HTTP/1.1" 200 322
+2026-12-02 00:23:26,380 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/login/keycloak.v3/css/styles.css HTTP/1.1" 200 1678
+2026-12-02 00:23:26,379 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/authChecker.js HTTP/1.1" 200 1533
+2026-12-02 00:23:26,380 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/patternfly-addons.css HTTP/1.1" 200 11884
+2026-12-02 00:23:26,401 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/patternfly.min.css HTTP/1.1" 200 166672
+2026-12-02 00:23:26,425 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/login/keycloak.v3/img/keycloak-bg-darken.svg HTTP/1.1" 200 13793
+2026-12-02 00:23:26,441 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2 HTTP/1.1" 200 40695
+2026-12-02 00:23:26,441 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatText/RedHatTextVF.woff2 HTTP/1.1" 200 40090
+2026-12-02 00:23:26,443 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/webfonts/fa-solid-900.woff2 HTTP/1.1" 200 79029
+2026-12-02 00:23:26,446 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/password-policy.js HTTP/1.1" 200 421
+2026-12-02 00:23:26,738 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-3) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:26,752 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "POST /realms/b1-4b1ae791/login-actions/registration?session_code=RlMIJdaZ5PFiOoFS-nurmzOXFBu5EoOwAVS2ms3Uea8&execution=48f068a1-5487-47d2-ad46-0fd6e0b78601&client_id=account&tab_id=Mouv13Nm0pY&client_data=eyJydSI6Ii9yZWFsbXMvYjEtNGIxYWU3OTEvYWNjb3VudCIsInJ0IjoiY29kZSJ9&token=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI3MjNjMzM4ZS1hZDgyLTQ0OTctYWYxZi0wNzZmZWY2NmZhYTAifQ.eyJleHAiOjE3OTYyMTQyMDUsImlhdCI6MTc5NjE3MTAwNSwianRpIjoiZmVmYzZhZDMtNDc3My00YTcyLWJmMTUtOTUwNjUzMmM4ZmM3IiwiaXNzIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iMS00YjFhZTc5MSIsImF1ZCI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MTYyNC9yZWFsbXMvYjEtNGIxYWU3OTEiLCJ0eXAiOiJPUkdJVlQiLCJhenAiOiJhY2NvdW50Iiwibm9uY2UiOiIyNDEyZTlkYS0yNmYxLTIyYTEtZTUwMi1lNWY1M2JhOGZlN2IiLCJlbWwiOiJldmFAYWNtZS50ZXN0IiwicmVkdXJpIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iMS00YjFhZTc5MS9hY2NvdW50LyIsIm9yZ19pZCI6ImY5NjZlZTA5LTYzYjQtNGEyOS1iNTc3LTg2YTU0Y2IwZjQ3OCJ9.5hMU7EGPD7aglP2r6nVThCkEpvTO11Xdz6DejHm_704pCvmvb_d7PjWa4tOzxdYgQGTEe0z9oC0n1AS6jvrdUQ HTTP/1.1" 302 -
+2026-12-02 00:23:26,768 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-3) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:26,848 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /realms/b1-4b1ae791/account/?session_state=Mg3E5TjwmnPaZI-cQAq87IwH&iss=http%3A%2F%2Fhost.docker.internal%3A61624%2Frealms%2Fb1-4b1ae791&code=c7deb235-b1f6-1a1a-3fc5-3771c2dcbfb9.Mg3E5TjwmnPaZI-cQAq87IwH.4f36bae1-b2d8-476d-b4f0-31ec1798c0e6 HTTP/1.1" 200 4420
+2026-12-02 00:23:26,862 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/common/keycloak/vendor/web-crypto-shim/web-crypto-shim.js HTTP/1.1" 200 4766
+2026-12-02 00:23:26,873 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/main-BigPikZE.css HTTP/1.1" 200 87559
+2026-12-02 00:23:26,879 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/main-DNmfhRRn.js HTTP/1.1" 200 180384
+2026-12-02 00:23:26,901 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/RedHatText-Medium-CFPgPIaW.woff2 HTTP/1.1" 200 26854
+2026-12-02 00:23:26,901 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/common/keycloak/vendor/react/react.production.min.js HTTP/1.1" 200 2934
+2026-12-02 00:23:26,901 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/common/keycloak/vendor/react/react-jsx-runtime.production.min.js HTTP/1.1" 200 573
+2026-12-02 00:23:26,904 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/common/keycloak/vendor/react-dom/react-dom.production.min.js HTTP/1.1" 200 42827
+2026-12-02 00:23:26,935 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/b1-4b1ae791/account/en HTTP/1.1" 200 39502
+2026-12-02 00:23:26,953 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /realms/b1-4b1ae791/protocol/openid-connect/3p-cookies/step1.html HTTP/1.1" 200 2318
+2026-12-02 00:23:26,962 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:26 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/RedHatText-Regular-BDARZx4I.woff2 HTTP/1.1" 200 25816
+2026-12-02 00:23:26,989 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-1) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:27,053 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /realms/b1-4b1ae791/protocol/openid-connect/auth?client_id=account-console&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A61624%2Frealms%2Fb1-4b1ae791%2Faccount%2F&state=0ab7b53a-5143-4544-82da-ba8339ae7265&response_mode=query&response_type=code&scope=openid&nonce=11c7eb13-df00-47cc-96aa-6d36240a072c&code_challenge=VHNVmCZGhoPAQwATNFufa0n2VfVatYnjPymTuwlykE8&code_challenge_method=S256 HTTP/1.1" 302 -
+2026-12-02 00:23:27,060 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-1) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:27,076 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /realms/b1-4b1ae791/account/?state=0ab7b53a-5143-4544-82da-ba8339ae7265&session_state=Mg3E5TjwmnPaZI-cQAq87IwH&iss=http%3A%2F%2Fhost.docker.internal%3A61624%2Frealms%2Fb1-4b1ae791&code=36bb56f8-aae9-fc0c-6db2-93bf5e7088e3.Mg3E5TjwmnPaZI-cQAq87IwH.f9bc3d85-babb-4bfa-a1a7-517a34b126a0 HTTP/1.1" 200 4426
+2026-12-02 00:23:27,109 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /resources/b1-4b1ae791/account/en HTTP/1.1" 200 39502
+2026-12-02 00:23:27,120 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /realms/b1-4b1ae791/protocol/openid-connect/3p-cookies/step1.html HTTP/1.1" 200 2318
+2026-12-02 00:23:27,184 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "POST /realms/b1-4b1ae791/protocol/openid-connect/token HTTP/1.1" 200 3332
+2026-12-02 00:23:27,194 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /resources/zdgf2/account/keycloak.v3/content.json HTTP/1.1" 200 307
+2026-12-02 00:23:27,207 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/PersonalInfo-Bbwii8N8.css HTTP/1.1" 200 1114
+2026-12-02 00:23:27,212 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /resources/zdgf2/account/keycloak.v3/logo.svg HTTP/1.1" 200 6965
+2026-12-02 00:23:27,214 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/PersonalInfo-DFu2XLvC.js HTTP/1.1" 200 2711
+2026-12-02 00:23:27,220 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/useAccountAlerts-BCVQDR7Z.js HTTP/1.1" 200 299
+2026-12-02 00:23:27,228 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-2) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:27,229 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-1) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:27,233 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /realms/b1-4b1ae791/account/supportedLocales HTTP/1.1" 200 2
+2026-12-02 00:23:27,237 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /realms/b1-4b1ae791/account/?userProfileMetadata=true HTTP/1.1" 200 1380
+2026-12-02 00:23:27,262 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/RedHatDisplay-Medium-C1BzJLzv.woff2 HTTP/1.1" 200 26605
+2026-12-02 00:23:27,268 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /admin/realms/b1-4b1ae791/organizations/f966ee09-63b4-4a29-b577-86a54cb0f478/members HTTP/2" 200 -
+2026-12-02 00:23:27,490 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-02 00:23:27,515 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:27 +0000] "GET /admin/realms/b1-4b1ae791 HTTP/2" 200 4464
+2026-12-02 00:23:28,438 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:28 +0000] "DELETE /admin/realms/b1-4b1ae791 HTTP/2" 204 -
+2026-12-02 00:23:29,060 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:29 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:23:46,796 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:46 +0000] "POST /admin/realms/b2-7e85c41b/clients HTTP/2" 201 -
+2026-12-02 00:23:46,885 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:46 +0000] "POST /admin/realms/b2-7e85c41b/identity-provider/instances HTTP/2" 201 -
+2026-12-02 00:23:46,904 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:46 +0000] "POST /admin/realms/b2-7e85c41b/organizations HTTP/2" 201 -
+2026-12-02 00:23:46,929 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:46 +0000] "POST /admin/realms/b2-7e85c41b/organizations/6ac85291-6aa1-43c2-b336-94cd8324574c/identity-providers HTTP/2" 204 -
+2026-12-02 00:23:46,952 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:46 +0000] "PUT /admin/realms/b2-7e85c41b/organizations/6ac85291-6aa1-43c2-b336-94cd8324574c/identity-providers/corp HTTP/2" 204 -
+2026-12-02 00:23:46,964 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:46 +0000] "GET /admin/realms/b2-7e85c41b/authentication/flows/first%20broker%20login/executions HTTP/2" 200 -
+2026-12-02 00:23:46,976 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:46 +0000] "GET /admin/realms/b2-7e85c41b/authentication/config/a9aa68aa-bbde-462e-83d3-5d22e649028c HTTP/2" 200 -
+2026-12-02 00:23:46,993 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:46 +0000] "PUT /admin/realms/b2-7e85c41b/authentication/config/a9aa68aa-bbde-462e-83d3-5d22e649028c HTTP/2" 204 -
+2026-12-02 00:23:47,036 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-2) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:47,052 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:47 +0000] "GET /realms/b2-7e85c41b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A61624%2Frealms%2Fb2-7e85c41b%2Fapp-callback&kc_idp_hint=corp HTTP/1.1" 303 -
+2026-12-02 00:23:47,062 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:47 +0000] "GET /realms/b2-7e85c41b/broker/corp/login?session_code=ifBSxBRM-sw2AjY5008otuw8D6xKL7pEL9RW3ROChL8&client_id=app&tab_id=Ct8YNnT0dlY&client_data=eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MTYyNC9yZWFsbXMvYjItN2U4NWM0MWIvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0 HTTP/1.1" 303 -
+2026-12-02 00:23:47,804 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:47 +0000] "GET /realms/b2-7e85c41b/broker/corp/endpoint?state=QVCNbOjGhOUJMlCw2Y0b3TwH0ufon_5rNA0U8pdRhEE.Ct8YNnT0dlY.VUY_ZRuITIeVr9NkEEprBg.eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MTYyNC9yZWFsbXMvYjItN2U4NWM0MWIvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0&session_state=4wP8BiOdEDCJ6Svpur0h3w0G&iss=http%3A%2F%2Fhost.docker.internal%3A65258%2Frealms%2Fcorp&code=6f5775f5-3788-17a4-219c-0d0c0b847314.4wP8BiOdEDCJ6Svpur0h3w0G.4414ddc3-50c0-4bae-ac1f-380bb4afd70a HTTP/1.1" 302 -
+2026-12-02 00:23:47,847 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:47 +0000] "GET /realms/b2-7e85c41b/login-actions/first-broker-login?client_id=app&tab_id=Ct8YNnT0dlY&client_data=eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MTYyNC9yZWFsbXMvYjItN2U4NWM0MWIvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0 HTTP/1.1" 200 8564
+2026-12-02 00:23:47,860 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:47 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/authChecker.js HTTP/1.1" 200 1533
+2026-12-02 00:23:47,860 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:47 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/patternfly.min.css HTTP/1.1" 200 166672
+2026-12-02 00:23:47,860 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:47 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/patternfly-addons.css HTTP/1.1" 200 11884
+2026-12-02 00:23:47,860 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:47 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/passwordVisibility.js HTTP/1.1" 200 322
+2026-12-02 00:23:47,860 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:47 +0000] "GET /resources/zdgf2/login/keycloak.v3/css/styles.css HTTP/1.1" 200 1678
+2026-12-02 00:23:47,886 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:47 +0000] "GET /resources/zdgf2/login/keycloak.v3/img/keycloak-bg-darken.svg HTTP/1.1" 200 13793
+2026-12-02 00:23:47,888 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:47 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatText/RedHatTextVF.woff2 HTTP/1.1" 200 40090
+2026-12-02 00:23:47,888 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:47 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2 HTTP/1.1" 200 40695
+2026-12-02 00:23:48,009 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:48 +0000] "POST /realms/b2-7e85c41b/login-actions/first-broker-login?session_code=RBXuMeYs0hhJd6Sw_wsAFWwzpRMQWxh0JXhcq-sidbg&execution=f6d4d31a-5fba-4a6d-9a65-1342b0680337&client_id=app&tab_id=Ct8YNnT0dlY&client_data=eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MTYyNC9yZWFsbXMvYjItN2U4NWM0MWIvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0 HTTP/1.1" 302 -
+2026-12-02 00:23:48,036 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-1) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:48,043 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:48 +0000] "GET /realms/b2-7e85c41b/broker/after-first-broker-login?session_code=p-srDVNq8pEHs1ClOC4-3PzxA5vSJ_AWXHx_XsvnFzY&client_id=app&tab_id=Ct8YNnT0dlY&client_data=eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MTYyNC9yZWFsbXMvYjItN2U4NWM0MWIvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0 HTTP/1.1" 302 -
+2026-12-02 00:23:48,060 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:48 +0000] "GET /realms/b2-7e85c41b/app-callback?session_state=YgOjrsckP4fC4NAlpYUsd0FS&iss=http%3A%2F%2Fhost.docker.internal%3A61624%2Frealms%2Fb2-7e85c41b&code=b5152c8b-2f8c-7cc9-64b9-8a808acb299d.YgOjrsckP4fC4NAlpYUsd0FS.55463f65-1b88-4c87-95af-d364104a6b06 HTTP/1.1" 404 3529
+2026-12-02 00:23:48,329 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:48 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-02 00:23:48,341 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:48 +0000] "GET /admin/realms/b2-7e85c41b HTTP/2" 200 -
+2026-12-02 00:23:48,989 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:48 +0000] "DELETE /admin/realms/b2-7e85c41b HTTP/2" 204 -
+2026-12-02 00:23:49,596 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:23:49,650 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "POST /admin/realms/b3-d520e96c/organizations HTTP/2" 201 -
+2026-12-02 00:23:49,696 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "POST /admin/realms/b3-d520e96c/organizations/d2a344ae-7325-4380-b86e-0094f4983d34/members/invite-user HTTP/2" 204 -
+2026-12-02 00:23:49,713 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "GET /admin/realms/b3-d520e96c/organizations/d2a344ae-7325-4380-b86e-0094f4983d34/invitations HTTP/2" 200 -
+2026-12-02 00:23:49,724 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "DELETE /admin/realms/b3-d520e96c/organizations/d2a344ae-7325-4380-b86e-0094f4983d34/invitations/ff9dc7d6-5e46-4461-86a8-b0bfc99f8810 HTTP/2" 204 -
+2026-12-02 00:23:49,742 WARN  [org.keycloak.events] (executor-thread-1) type="EXECUTE_ACTION_TOKEN_ERROR", realmId="b3-d520e96c", realmName="b3-d520e96c", clientId="null", userId="null", ipAddress="172.24.0.1", error="invalid_token", action="ORGIVT", token_id="ff9dc7d6-5e46-4461-86a8-b0bfc99f8810", org_id="d2a344ae-7325-4380-b86e-0094f4983d34", email="fer@acme.test"
+2026-12-02 00:23:49,758 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "GET /realms/b3-d520e96c/protocol/openid-connect/registrations?response_type=code&client_id=account&token=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJkN2FkNTc4ZS0yZGQ3LTQwZjEtYmU3NS1lMjE2MDk2ZTgzNjUifQ.eyJleHAiOjE3OTYyMTQyMjksImlhdCI6MTc5NjE3MTAyOSwianRpIjoiZmY5ZGM3ZDYtNWU0Ni00NDYxLTg2YTgtYjBiZmM5OWY4ODEwIiwiaXNzIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iMy1kNTIwZTk2YyIsImF1ZCI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MTYyNC9yZWFsbXMvYjMtZDUyMGU5NmMiLCJ0eXAiOiJPUkdJVlQiLCJhenAiOiJhY2NvdW50Iiwibm9uY2UiOiJmMjQyNzc5Zi04ZmZhLTFiYmMtM2VhNS0zOWMzNjE5MTcwZmYiLCJlbWwiOiJmZXJAYWNtZS50ZXN0IiwicmVkdXJpIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iMy1kNTIwZTk2Yy9hY2NvdW50LyIsIm9yZ19pZCI6ImQyYTM0NGFlLTczMjUtNDM4MC1iODZlLTAwOTRmNDk4M2QzNCJ9.NfaM18D-k9z7_5kpZZ0oPMdhqi2AJ90kryBwE5qKFzXLTSkKJQww7Tyfk5PzKUim2UWCFqaSIAPXQoNu1WccPw HTTP/1.1" 400 3619
+2026-12-02 00:23:49,770 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/patternfly.min.css HTTP/1.1" 200 166672
+2026-12-02 00:23:49,770 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/authChecker.js HTTP/1.1" 200 1533
+2026-12-02 00:23:49,770 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "GET /resources/zdgf2/login/keycloak.v3/css/styles.css HTTP/1.1" 200 1678
+2026-12-02 00:23:49,770 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/passwordVisibility.js HTTP/1.1" 200 322
+2026-12-02 00:23:49,770 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/patternfly-addons.css HTTP/1.1" 200 11884
+2026-12-02 00:23:49,792 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "GET /resources/zdgf2/login/keycloak.v3/img/keycloak-bg-darken.svg HTTP/1.1" 200 13793
+2026-12-02 00:23:49,798 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2 HTTP/1.1" 200 40695
+2026-12-02 00:23:49,798 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:49 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatText/RedHatTextVF.woff2 HTTP/1.1" 200 40090
+2026-12-02 00:23:50,018 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:50 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-02 00:23:50,032 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:50 +0000] "GET /admin/realms/b3-d520e96c HTTP/2" 200 -
+2026-12-02 00:23:50,618 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:50 +0000] "DELETE /admin/realms/b3-d520e96c HTTP/2" 204 -
+2026-12-02 00:23:51,236 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:51 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:23:51,283 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:51 +0000] "POST /admin/realms/b4-9073679e/organizations HTTP/2" 201 -
+2026-12-02 00:23:51,315 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:51 +0000] "PUT /admin/realms/b4-9073679e HTTP/2" 204 -
+2026-12-02 00:23:53,377 ERROR [org.keycloak.services] (executor-thread-4) KC-SERVICES0029: Failed to send email: org.keycloak.email.EmailException: Non authenticated connect failed
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:17)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:95)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:77)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:341)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:328)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:319)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:306)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.sendOrgInviteEmail(FreeMarkerEmailTemplateProvider.java:211)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.sendInvitation(OrganizationInvitationResource.java:204)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.inviteUser(OrganizationInvitationResource.java:155)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource.inviteUser(OrganizationMemberResource.java:151)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource$quarkusrestinvoker$inviteUser_58b72f561bbb32b6bd9b9d9ef9483f72992b810e.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: jakarta.mail.MessagingException: Exception reading response;
+  nested exception is:
+	java.net.SocketTimeoutException: Read timed out
+	at org.eclipse.angus.mail.smtp.SMTPTransport.readServerResponse(SMTPTransport.java:2520)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2205)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729)
+	at jakarta.mail.Service.connect(Service.java:342)
+	at jakarta.mail.Service.connect(Service.java:222)
+	at jakarta.mail.Service.connect(Service.java:171)
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:15)
+	... 24 more
+Caused by: java.net.SocketTimeoutException: Read timed out
+	at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:278)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:304)
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
+	at org.eclipse.angus.mail.util.TraceInputStream.read(TraceInputStream.java:107)
+	at java.base/java.io.BufferedInputStream.fill(BufferedInputStream.java:291)
+	at java.base/java.io.BufferedInputStream.implRead(BufferedInputStream.java:325)
+	at java.base/java.io.BufferedInputStream.read(BufferedInputStream.java:312)
+	at org.eclipse.angus.mail.util.LineInputStream.readLine(LineInputStream.java:104)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.readServerResponse(SMTPTransport.java:2500)
+	... 30 more
+
+2026-12-02 00:23:53,378 ERROR [org.keycloak.services] (executor-thread-4) KC-SERVICES0029: Failed to send email: org.keycloak.email.EmailException: Error when attempting to send the email to the server. More information is available in the server log.
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:105)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:77)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:341)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:328)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:319)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:306)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.sendOrgInviteEmail(FreeMarkerEmailTemplateProvider.java:211)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.sendInvitation(OrganizationInvitationResource.java:204)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.inviteUser(OrganizationInvitationResource.java:155)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource.inviteUser(OrganizationMemberResource.java:151)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource$quarkusrestinvoker$inviteUser_58b72f561bbb32b6bd9b9d9ef9483f72992b810e.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.keycloak.email.EmailException: Non authenticated connect failed
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:17)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:95)
+	... 23 more
+Caused by: jakarta.mail.MessagingException: Exception reading response;
+  nested exception is:
+	java.net.SocketTimeoutException: Read timed out
+	at org.eclipse.angus.mail.smtp.SMTPTransport.readServerResponse(SMTPTransport.java:2520)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2205)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729)
+	at jakarta.mail.Service.connect(Service.java:342)
+	at jakarta.mail.Service.connect(Service.java:222)
+	at jakarta.mail.Service.connect(Service.java:171)
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:15)
+	... 24 more
+Caused by: java.net.SocketTimeoutException: Read timed out
+	at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:278)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:304)
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
+	at org.eclipse.angus.mail.util.TraceInputStream.read(TraceInputStream.java:107)
+	at java.base/java.io.BufferedInputStream.fill(BufferedInputStream.java:291)
+	at java.base/java.io.BufferedInputStream.implRead(BufferedInputStream.java:325)
+	at java.base/java.io.BufferedInputStream.read(BufferedInputStream.java:312)
+	at org.eclipse.angus.mail.util.LineInputStream.readLine(LineInputStream.java:104)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.readServerResponse(SMTPTransport.java:2500)
+	... 30 more
+
+2026-12-02 00:23:53,383 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "POST /admin/realms/b4-9073679e/organizations/63a681e4-950c-448e-ba52-34e46a694701/members/invite-user HTTP/2" 500 -
+2026-12-02 00:23:53,435 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "POST /admin/realms/b4-9073679e/organizations/63a681e4-950c-448e-ba52-34e46a694701/members/invite-user HTTP/2" 204 -
+2026-12-02 00:23:53,454 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-4) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:53,466 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /realms/b4-9073679e/protocol/openid-connect/registrations?response_type=code&client_id=account&token=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIyZmU3MDdjZS1jODAxLTQ2MDgtYWVjMS0zNTUyMDYzM2JiNzEifQ.eyJleHAiOjE3OTYyMTQyMzMsImlhdCI6MTc5NjE3MTAzMywianRpIjoiYjA3MGViNDMtYjRkNi00OTUwLTliNmEtYzdiNjQxMDRhNDRmIiwiaXNzIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iNC05MDczNjc5ZSIsImF1ZCI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MTYyNC9yZWFsbXMvYjQtOTA3MzY3OWUiLCJ0eXAiOiJPUkdJVlQiLCJhenAiOiJhY2NvdW50Iiwibm9uY2UiOiI5YjJkMjMwYi1hOGM0LTg3MzQtMzkzNS0wODUwNzhiMWEzMWMiLCJlbWwiOiJnYWJAYWNtZS50ZXN0IiwicmVkdXJpIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iNC05MDczNjc5ZS9hY2NvdW50LyIsIm9yZ19pZCI6IjYzYTY4MWU0LTk1MGMtNDQ4ZS1iYTUyLTM0ZTQ2YTY5NDcwMSJ9.CGkedro5b1wF2T7quSb5bF9CtgySFdrVMsZF4LZmrcnM2xHlAL-1hYSEPytqkGHCU-43m0mirzSXwuxKJCLIOw HTTP/1.1" 200 15530
+2026-12-02 00:23:53,477 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/patternfly.min.css HTTP/1.1" 200 166672
+2026-12-02 00:23:53,477 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/authChecker.js HTTP/1.1" 200 1533
+2026-12-02 00:23:53,477 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/passwordVisibility.js HTTP/1.1" 200 322
+2026-12-02 00:23:53,477 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/patternfly-addons.css HTTP/1.1" 200 11884
+2026-12-02 00:23:53,477 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/login/keycloak.v3/css/styles.css HTTP/1.1" 200 1678
+2026-12-02 00:23:53,493 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/password-policy.js HTTP/1.1" 200 421
+2026-12-02 00:23:53,504 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/login/keycloak.v3/img/keycloak-bg-darken.svg HTTP/1.1" 200 13793
+2026-12-02 00:23:53,515 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatText/RedHatTextVF.woff2 HTTP/1.1" 200 40090
+2026-12-02 00:23:53,516 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2 HTTP/1.1" 200 40695
+2026-12-02 00:23:53,516 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/webfonts/fa-solid-900.woff2 HTTP/1.1" 200 79029
+2026-12-02 00:23:53,715 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-5) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:53,723 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "POST /realms/b4-9073679e/login-actions/registration?session_code=1qUJkjnz27WwfdFlmAmXOoHvGx0XpG9QFXd0xnZEZXg&execution=fbd464b4-5d52-4412-bd07-6038c43221fa&client_id=account&tab_id=-4QLAEt1nas&client_data=eyJydSI6Ii9yZWFsbXMvYjQtOTA3MzY3OWUvYWNjb3VudCIsInJ0IjoiY29kZSJ9&token=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIyZmU3MDdjZS1jODAxLTQ2MDgtYWVjMS0zNTUyMDYzM2JiNzEifQ.eyJleHAiOjE3OTYyMTQyMzMsImlhdCI6MTc5NjE3MTAzMywianRpIjoiYjA3MGViNDMtYjRkNi00OTUwLTliNmEtYzdiNjQxMDRhNDRmIiwiaXNzIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iNC05MDczNjc5ZSIsImF1ZCI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MTYyNC9yZWFsbXMvYjQtOTA3MzY3OWUiLCJ0eXAiOiJPUkdJVlQiLCJhenAiOiJhY2NvdW50Iiwibm9uY2UiOiI5YjJkMjMwYi1hOGM0LTg3MzQtMzkzNS0wODUwNzhiMWEzMWMiLCJlbWwiOiJnYWJAYWNtZS50ZXN0IiwicmVkdXJpIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iNC05MDczNjc5ZS9hY2NvdW50LyIsIm9yZ19pZCI6IjYzYTY4MWU0LTk1MGMtNDQ4ZS1iYTUyLTM0ZTQ2YTY5NDcwMSJ9.CGkedro5b1wF2T7quSb5bF9CtgySFdrVMsZF4LZmrcnM2xHlAL-1hYSEPytqkGHCU-43m0mirzSXwuxKJCLIOw HTTP/1.1" 302 -
+2026-12-02 00:23:53,733 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-5) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:53,759 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /realms/b4-9073679e/account/?session_state=YGFsFZd4dBaK8DXE8V5GEC-C&iss=http%3A%2F%2Fhost.docker.internal%3A61624%2Frealms%2Fb4-9073679e&code=593024d6-45c8-8f19-d8e6-761160ee2e33.YGFsFZd4dBaK8DXE8V5GEC-C.fad52960-57b2-4176-ba78-7da6df9edd4b HTTP/1.1" 200 4420
+2026-12-02 00:23:53,768 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/common/keycloak/vendor/web-crypto-shim/web-crypto-shim.js HTTP/1.1" 200 4766
+2026-12-02 00:23:53,769 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/main-BigPikZE.css HTTP/1.1" 200 87559
+2026-12-02 00:23:53,769 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/main-DNmfhRRn.js HTTP/1.1" 200 180384
+2026-12-02 00:23:53,786 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/RedHatText-Medium-CFPgPIaW.woff2 HTTP/1.1" 200 26854
+2026-12-02 00:23:53,797 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/common/keycloak/vendor/react/react.production.min.js HTTP/1.1" 200 2934
+2026-12-02 00:23:53,797 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/common/keycloak/vendor/react-dom/react-dom.production.min.js HTTP/1.1" 200 42827
+2026-12-02 00:23:53,797 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/common/keycloak/vendor/react/react-jsx-runtime.production.min.js HTTP/1.1" 200 573
+2026-12-02 00:23:53,824 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/b4-9073679e/account/en HTTP/1.1" 200 39502
+2026-12-02 00:23:53,841 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /realms/b4-9073679e/protocol/openid-connect/3p-cookies/step1.html HTTP/1.1" 200 2318
+2026-12-02 00:23:53,842 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/RedHatText-Regular-BDARZx4I.woff2 HTTP/1.1" 200 25816
+2026-12-02 00:23:53,871 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-3) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:53,890 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /realms/b4-9073679e/protocol/openid-connect/auth?client_id=account-console&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A61624%2Frealms%2Fb4-9073679e%2Faccount%2F&state=b4c2e67d-fd26-4e2a-bd9d-c1e30a449742&response_mode=query&response_type=code&scope=openid&nonce=f5757d94-643c-49eb-b5e6-ab22bad80a16&code_challenge=iauBF2DKD9gZbm_XG3US45Dvb264JGV3b8GUjNcrRKM&code_challenge_method=S256 HTTP/1.1" 302 -
+2026-12-02 00:23:53,895 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-3) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:53,905 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /realms/b4-9073679e/account/?state=b4c2e67d-fd26-4e2a-bd9d-c1e30a449742&session_state=YGFsFZd4dBaK8DXE8V5GEC-C&iss=http%3A%2F%2Fhost.docker.internal%3A61624%2Frealms%2Fb4-9073679e&code=900f07a7-60bc-599a-9de9-fb94e8dfbfb1.YGFsFZd4dBaK8DXE8V5GEC-C.e277fcac-b1be-47bf-84b0-7d90e7e889a4 HTTP/1.1" 200 4426
+2026-12-02 00:23:53,936 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /resources/b4-9073679e/account/en HTTP/1.1" 200 39502
+2026-12-02 00:23:53,948 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "GET /realms/b4-9073679e/protocol/openid-connect/3p-cookies/step1.html HTTP/1.1" 200 2318
+2026-12-02 00:23:53,991 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:53 +0000] "POST /realms/b4-9073679e/protocol/openid-connect/token HTTP/1.1" 200 3332
+2026-12-02 00:23:54,000 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:54 +0000] "GET /resources/zdgf2/account/keycloak.v3/content.json HTTP/1.1" 200 307
+2026-12-02 00:23:54,012 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:54 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/PersonalInfo-Bbwii8N8.css HTTP/1.1" 200 1114
+2026-12-02 00:23:54,018 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:54 +0000] "GET /resources/zdgf2/account/keycloak.v3/logo.svg HTTP/1.1" 200 6965
+2026-12-02 00:23:54,019 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:54 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/PersonalInfo-DFu2XLvC.js HTTP/1.1" 200 2711
+2026-12-02 00:23:54,026 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:54 +0000] "GET /resources/zdgf2/account/keycloak.v3/assets/useAccountAlerts-BCVQDR7Z.js HTTP/1.1" 200 299
+2026-12-02 00:23:54,034 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-1) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:54,034 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-3) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:54,036 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:54 +0000] "GET /realms/b4-9073679e/account/?userProfileMetadata=true HTTP/1.1" 200 1380
+2026-12-02 00:23:54,039 INFO  [org.keycloak.http.access-log] (vert.x-eventloop-thread-20) 172.24.0.1 - - [02/Dec/2026:00:23:54 +0000] "GET /realms/b4-9073679e/account/supportedLocales HTTP/1.1" 200 -
+2026-12-02 00:23:54,078 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:54 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-02 00:23:54,090 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:54 +0000] "GET /admin/realms/b4-9073679e HTTP/2" 200 4530
+2026-12-02 00:23:54,652 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:54 +0000] "DELETE /admin/realms/b4-9073679e HTTP/2" 204 -
+2026-12-02 00:23:55,200 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:23:55,247 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "POST /admin/realms/b5-3eb50b01/organizations HTTP/2" 201 -
+2026-12-02 00:23:55,289 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "POST /admin/realms/b5-3eb50b01/organizations/4f9ae7fd-e56b-4820-bcb7-85ff51fe11fe/members/invite-user HTTP/2" 204 -
+2026-12-02 00:23:55,308 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-1) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:23:55,318 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "GET /realms/b5-3eb50b01/protocol/openid-connect/registrations?response_type=code&client_id=account&token=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJmZTQ1MmJiNi1kZGIzLTRlYWUtOWEzMy1iYTRjOTkyMDRlMWUifQ.eyJleHAiOjE3OTYyMTQyMzUsImlhdCI6MTc5NjE3MTAzNSwianRpIjoiMjg3MGMwMjgtOWJkMS00MzdjLTk0YjctMWYwZTM1OTIwMzE4IiwiaXNzIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iNS0zZWI1MGIwMSIsImF1ZCI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MTYyNC9yZWFsbXMvYjUtM2ViNTBiMDEiLCJ0eXAiOiJPUkdJVlQiLCJhenAiOiJhY2NvdW50Iiwibm9uY2UiOiIzYThkZGIzYS1lMGM0LWIwNDItMjgyMy03MTA1Yzg2ZmNiYTYiLCJlbWwiOiJoYWxAYWNtZS50ZXN0IiwicmVkdXJpIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iNS0zZWI1MGIwMS9hY2NvdW50LyIsIm9yZ19pZCI6IjRmOWFlN2ZkLWU1NmItNDgyMC1iY2I3LTg1ZmY1MWZlMTFmZSJ9.foAEIoBWeffwqo7RripPuiDe5jSGcL94L0_zSPErg333bc-AFVa2Y0yCA_qXfPlKcZqLwM5Rr6bF_BwwzKuzAg HTTP/1.1" 200 15530
+2026-12-02 00:23:55,330 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/authChecker.js HTTP/1.1" 200 1533
+2026-12-02 00:23:55,330 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/passwordVisibility.js HTTP/1.1" 200 322
+2026-12-02 00:23:55,330 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "GET /resources/zdgf2/login/keycloak.v3/css/styles.css HTTP/1.1" 200 1678
+2026-12-02 00:23:55,330 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/patternfly-addons.css HTTP/1.1" 200 11884
+2026-12-02 00:23:55,331 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/patternfly.min.css HTTP/1.1" 200 166672
+2026-12-02 00:23:55,350 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "GET /resources/zdgf2/login/keycloak.v3/js/password-policy.js HTTP/1.1" 200 421
+2026-12-02 00:23:55,359 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "GET /resources/zdgf2/login/keycloak.v3/img/keycloak-bg-darken.svg HTTP/1.1" 200 13793
+2026-12-02 00:23:55,371 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2 HTTP/1.1" 200 40695
+2026-12-02 00:23:55,371 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/webfonts/fa-solid-900.woff2 HTTP/1.1" 200 79029
+2026-12-02 00:23:55,371 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "GET /resources/zdgf2/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatText/RedHatTextVF.woff2 HTTP/1.1" 200 40090
+2026-12-02 00:23:55,509 ERROR [org.keycloak.services.error.KeycloakErrorHandler] (executor-thread-4) Uncaught server error: org.keycloak.models.ModelException: Database operation failed
+	at org.keycloak.connections.jpa.support.EntityManagerProxy.convert(EntityManagerProxy.java:254)
+	at org.keycloak.connections.jpa.support.EntityManagerProxy.invoke(EntityManagerProxy.java:157)
+	at jdk.proxy2/jdk.proxy2.$Proxy54.find(Unknown Source)
+	at org.keycloak.organization.jpa.JpaInvitationManager.getById(JpaInvitationManager.java:50)
+	at org.keycloak.models.cache.infinispan.organization.InfinispanInvitationManager.getById(InfinispanInvitationManager.java:20)
+	at org.keycloak.authentication.actiontoken.inviteorg.InviteOrgActionTokenHandler.preHandleToken(InviteOrgActionTokenHandler.java:99)
+	at org.keycloak.authentication.actiontoken.inviteorg.InviteOrgActionTokenHandler.preHandleToken(InviteOrgActionTokenHandler.java:57)
+	at org.keycloak.services.resources.LoginActionsService.lambda$preHandleActionToken$1(LoginActionsService.java:1309)
+	at org.keycloak.services.resources.LoginActionsService.handleActionToken(LoginActionsService.java:673)
+	at org.keycloak.services.resources.LoginActionsService.preHandleActionToken(LoginActionsService.java:1309)
+	at org.keycloak.services.resources.LoginActionsService.registerRequest(LoginActionsService.java:835)
+	at org.keycloak.services.resources.LoginActionsService.processRegister(LoginActionsService.java:813)
+	at org.keycloak.services.resources.LoginActionsService$quarkusrestinvoker$processRegister_c1c90a55dc28403bbc99682429310fb0ca9c5554.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.EOFException
+	at org.postgresql.core.PGStream.receiveChar(PGStream.java:482)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2383)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:140)
+	at io.agroal.pool.wrapper.PreparedStatementWrapper.executeQuery(PreparedStatementWrapper.java:76)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:269)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:188)
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:71)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValues(JdbcSelectExecutorStandardImpl.java:422)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:349)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:143)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:100)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:63)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:137)
+	at org.hibernate.loader.ast.internal.SingleIdLoadPlan.load(SingleIdLoadPlan.java:139)
+	at org.hibernate.loader.ast.internal.SingleIdEntityLoaderStandardImpl.load(SingleIdEntityLoaderStandardImpl.java:75)
+	at org.hibernate.loader.ast.internal.AbstractEntityBatchLoader.load(AbstractEntityBatchLoader.java:89)
+	at org.hibernate.loader.ast.internal.AbstractEntityBatchLoader.load(AbstractEntityBatchLoader.java:52)
+	at org.hibernate.loader.ast.internal.EntityBatchLoaderArrayParam.load(EntityBatchLoaderArrayParam.java:171)
+	at org.hibernate.persister.entity.AbstractEntityPersister.doLoad(AbstractEntityPersister.java:3684)
+	at org.hibernate.persister.entity.AbstractEntityPersister.load(AbstractEntityPersister.java:3673)
+	at org.hibernate.event.internal.DefaultLoadEventListener.loadFromDatasource(DefaultLoadEventListener.java:580)
+	at org.hibernate.event.internal.DefaultLoadEventListener.loadFromCacheOrDatasource(DefaultLoadEventListener.java:554)
+	at org.hibernate.event.internal.DefaultLoadEventListener.load(DefaultLoadEventListener.java:538)
+	at org.hibernate.event.internal.DefaultLoadEventListener.doLoad(DefaultLoadEventListener.java:521)
+	at org.hibernate.event.internal.DefaultLoadEventListener.load(DefaultLoadEventListener.java:187)
+	at org.hibernate.event.internal.DefaultLoadEventListener.proxyOrLoad(DefaultLoadEventListener.java:224)
+	at org.hibernate.event.internal.DefaultLoadEventListener.doOnLoad(DefaultLoadEventListener.java:97)
+	at org.hibernate.event.internal.DefaultLoadEventListener.onLoad(DefaultLoadEventListener.java:56)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:149)
+	at org.hibernate.internal.SessionImpl.fireLoadNoChecks(SessionImpl.java:1282)
+	at org.hibernate.internal.SessionImpl.fireLoad(SessionImpl.java:1269)
+	at org.hibernate.internal.SessionImpl.load(SessionImpl.java:1252)
+	at org.hibernate.loader.internal.IdentifierLoadAccessImpl.doLoad(IdentifierLoadAccessImpl.java:178)
+	at org.hibernate.loader.internal.IdentifierLoadAccessImpl.lambda$load$0(IdentifierLoadAccessImpl.java:164)
+	at org.hibernate.loader.internal.IdentifierLoadAccessImpl.perform(IdentifierLoadAccessImpl.java:127)
+	at org.hibernate.loader.internal.IdentifierLoadAccessImpl.load(IdentifierLoadAccessImpl.java:164)
+	at org.hibernate.internal.SessionImpl.find(SessionImpl.java:2178)
+	at org.hibernate.internal.SessionImpl.find(SessionImpl.java:2147)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.keycloak.connections.jpa.support.EntityManagerProxy.invoke(EntityManagerProxy.java:140)
+	... 24 more
+
+2026-12-02 00:23:55,513 WARN  [com.arjuna.ats.jta] (executor-thread-4) ARJUNA016045: attempted rollback of < formatId=131077, gtrid_length=35, bqual_length=36, tx_uid=0:ffffac180005:b6a3:6b0f64ee:279, node_name=quarkus, branch_uid=0:ffffac180005:b6a3:6b0f64ee:27c, subordinatenodename=null, eis_name=0 > (io.agroal.narayana.LocalXAResource@754c2312) failed with exception code XAException.XAER_RMERR: javax.transaction.xa.XAException: Error trying to transactionRollback local transaction: This connection has been closed.
+	at io.agroal.narayana.XAExceptionUtils.xaException(XAExceptionUtils.java:21)
+	at io.agroal.narayana.XAExceptionUtils.xaException(XAExceptionUtils.java:9)
+	at io.agroal.narayana.LocalXAResource.rollback(LocalXAResource.java:89)
+	at com.arjuna.ats.internal.jta.resources.arjunacore.XAResourceRecord.topLevelAbort(XAResourceRecord.java:322)
+	at com.arjuna.ats.arjuna.coordinator.BasicAction.doAbort(BasicAction.java:3203)
+	at com.arjuna.ats.arjuna.coordinator.BasicAction.doAbort(BasicAction.java:3182)
+	at com.arjuna.ats.arjuna.coordinator.BasicAction.Abort(BasicAction.java:1731)
+	at com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.cancel(TwoPhaseCoordinator.java:99)
+	at com.arjuna.ats.arjuna.AtomicAction.abort(AtomicAction.java:159)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.TransactionImple.rollbackAndDisassociate(TransactionImple.java:1397)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.BaseTransaction.rollback(BaseTransaction.java:121)
+	at io.quarkus.narayana.jta.runtime.NotifyingTransactionManager.rollback(NotifyingTransactionManager.java:94)
+	at org.keycloak.transaction.JtaTransactionWrapper.rollback(JtaTransactionWrapper.java:116)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.lambda$rollbackWithTracing$2(DefaultKeycloakTransactionManager.java:236)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:59)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:69)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.rollbackWithTracing(DefaultKeycloakTransactionManager.java:235)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.rollback(DefaultKeycloakTransactionManager.java:216)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.rollback(DefaultKeycloakTransactionManager.java:208)
+	at org.keycloak.services.DefaultKeycloakSession.closeTransactionManager(DefaultKeycloakSession.java:431)
+	at org.keycloak.services.DefaultKeycloakSession.close(DefaultKeycloakSession.java:398)
+	at org.keycloak.models.KeycloakBeanProducer_ProducerMethod_getKeycloakSession_tTDz_QOoPgdSCsZ1pnarMe9p64A_ClientProxy.close(Unknown Source)
+	at org.keycloak.quarkus.runtime.transaction.TransactionalSessionHandler.close(TransactionalSessionHandler.java:50)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.closeSession(CloseSessionFilter.java:79)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.filter(CloseSessionFilter.java:75)
+	at org.jboss.resteasy.reactive.server.handlers.ResourceResponseFilterHandler.handle(ResourceResponseFilterHandler.java:31)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:204)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: This connection has been closed.
+	at org.postgresql.jdbc.PgConnection.checkClosed(PgConnection.java:1050)
+	at org.postgresql.jdbc.PgConnection.rollback(PgConnection.java:1057)
+	at io.agroal.pool.ConnectionHandler.transactionRollback(ConnectionHandler.java:445)
+	at io.agroal.narayana.LocalXAResource.rollback(LocalXAResource.java:86)
+	... 34 more
+
+2026-12-02 00:23:55,514 WARN  [io.agroal.pool] (executor-thread-4) Datasource '<default>': This connection has been closed.
+2026-12-02 00:23:55,516 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "POST /realms/b5-3eb50b01/login-actions/registration?session_code=IDEbyVFQy-Eo06vQhZSvx6_JhdRNemzdsQuiG-mvoPc&execution=8f569099-c3a9-443a-ba61-b65daf49cf65&client_id=account&tab_id=wLb2Q9pIb5I&client_data=eyJydSI6Ii9yZWFsbXMvYjUtM2ViNTBiMDEvYWNjb3VudCIsInJ0IjoiY29kZSJ9&token=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJmZTQ1MmJiNi1kZGIzLTRlYWUtOWEzMy1iYTRjOTkyMDRlMWUifQ.eyJleHAiOjE3OTYyMTQyMzUsImlhdCI6MTc5NjE3MTAzNSwianRpIjoiMjg3MGMwMjgtOWJkMS00MzdjLTk0YjctMWYwZTM1OTIwMzE4IiwiaXNzIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iNS0zZWI1MGIwMSIsImF1ZCI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MTYyNC9yZWFsbXMvYjUtM2ViNTBiMDEiLCJ0eXAiOiJPUkdJVlQiLCJhenAiOiJhY2NvdW50Iiwibm9uY2UiOiIzYThkZGIzYS1lMGM0LWIwNDItMjgyMy03MTA1Yzg2ZmNiYTYiLCJlbWwiOiJoYWxAYWNtZS50ZXN0IiwicmVkdXJpIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjYxNjI0L3JlYWxtcy9iNS0zZWI1MGIwMS9hY2NvdW50LyIsIm9yZ19pZCI6IjRmOWFlN2ZkLWU1NmItNDgyMC1iY2I3LTg1ZmY1MWZlMTFmZSJ9.foAEIoBWeffwqo7RripPuiDe5jSGcL94L0_zSPErg333bc-AFVa2Y0yCA_qXfPlKcZqLwM5Rr6bF_BwwzKuzAg HTTP/1.1" 500 3552
+2026-12-02 00:23:55,647 ERROR [org.keycloak.services.error.KeycloakErrorHandler] (executor-thread-4) Uncaught server error: org.hibernate.exception.JDBCConnectionException: JDBC exception executing SQL [An I/O error occurred while sending to the backend.] [select ue1_0.ID,ue1_0.CREATED_TIMESTAMP,ue1_0.EMAIL,ue1_0.EMAIL_CONSTRAINT,ue1_0.EMAIL_VERIFIED,ue1_0.ENABLED,ue1_0.FEDERATION_LINK,ue1_0.FIRST_NAME,ue1_0.LAST_MODIFIED_TIMESTAMP,ue1_0.LAST_NAME,ue1_0.NOT_BEFORE,ue1_0.REALM_ID,ue1_0.SERVICE_ACCOUNT_CLIENT_LINK,ue1_0.USERNAME from USER_ENTITY ue1_0 where ue1_0.USERNAME=? and ue1_0.REALM_ID=?]
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:80)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:292)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:188)
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:71)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValues(JdbcSelectExecutorStandardImpl.java:422)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:349)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:143)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:100)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:63)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:137)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:136)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:484)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:411)
+	at org.hibernate.query.sqm.internal.SqmQueryImpl.doList(SqmQueryImpl.java:379)
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:153)
+	at org.hibernate.query.Query.getResultList(Query.java:121)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.keycloak.connections.jpa.support.EntityManagerProxy$QueryHandler.invoke(EntityManagerProxy.java:208)
+	at jdk.proxy2/jdk.proxy2.$Proxy62.getResultList(Unknown Source)
+	at org.keycloak.models.jpa.JpaUserProvider.getUserByUsername(JpaUserProvider.java:723)
+	at org.keycloak.storage.UserStorageManager.lambda$getUserByUsername$18(UserStorageManager.java:588)
+	at org.keycloak.storage.UserStorageManager.getUserByAttribute(UserStorageManager.java:1315)
+	at org.keycloak.storage.UserStorageManager.getUserByUsername(UserStorageManager.java:587)
+	at org.keycloak.models.cache.infinispan.UserCacheSession.getUserByUsername(UserCacheSession.java:302)
+	at org.keycloak.models.utils.KeycloakModelUtils.findUserByNameOrEmail(KeycloakModelUtils.java:349)
+	at org.keycloak.authentication.authenticators.directgrant.ValidateUsername.authenticate(ValidateUsername.java:84)
+	at org.keycloak.authentication.DefaultAuthenticationFlow.processSingleFlowExecutionModel(DefaultAuthenticationFlow.java:501)
+	at org.keycloak.authentication.DefaultAuthenticationFlow.processFlow(DefaultAuthenticationFlow.java:303)
+	at org.keycloak.authentication.AuthenticationProcessor.authenticateOnly(AuthenticationProcessor.java:1123)
+	at org.keycloak.protocol.oidc.grants.ResourceOwnerPasswordCredentialsGrantType.process(ResourceOwnerPasswordCredentialsGrantType.java:118)
+	at org.keycloak.protocol.oidc.endpoints.TokenEndpoint.processGrantRequest(TokenEndpoint.java:178)
+	at org.keycloak.protocol.oidc.endpoints.TokenEndpoint$quarkusrestinvoker$processGrantRequest_3903cccf0670c489ab77dc2ba1ba757573ec6d78.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: An I/O error occurred while sending to the backend.
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:474)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:140)
+	at io.agroal.pool.wrapper.PreparedStatementWrapper.executeQuery(PreparedStatementWrapper.java:76)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:269)
+	... 44 more
+Caused by: java.io.EOFException
+	at org.postgresql.core.PGStream.receiveChar(PGStream.java:482)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2383)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	... 50 more
+
+2026-12-02 00:23:55,648 WARN  [com.arjuna.ats.jta] (executor-thread-4) ARJUNA016045: attempted rollback of < formatId=131077, gtrid_length=35, bqual_length=36, tx_uid=0:ffffac180005:b6a3:6b0f64ee:280, node_name=quarkus, branch_uid=0:ffffac180005:b6a3:6b0f64ee:283, subordinatenodename=null, eis_name=0 > (io.agroal.narayana.LocalXAResource@3a5e41ae) failed with exception code XAException.XAER_RMERR: javax.transaction.xa.XAException: Error trying to transactionRollback local transaction: This connection has been closed.
+	at io.agroal.narayana.XAExceptionUtils.xaException(XAExceptionUtils.java:21)
+	at io.agroal.narayana.XAExceptionUtils.xaException(XAExceptionUtils.java:9)
+	at io.agroal.narayana.LocalXAResource.rollback(LocalXAResource.java:89)
+	at com.arjuna.ats.internal.jta.resources.arjunacore.XAResourceRecord.topLevelAbort(XAResourceRecord.java:322)
+	at com.arjuna.ats.arjuna.coordinator.BasicAction.doAbort(BasicAction.java:3203)
+	at com.arjuna.ats.arjuna.coordinator.BasicAction.doAbort(BasicAction.java:3182)
+	at com.arjuna.ats.arjuna.coordinator.BasicAction.Abort(BasicAction.java:1731)
+	at com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.cancel(TwoPhaseCoordinator.java:99)
+	at com.arjuna.ats.arjuna.AtomicAction.abort(AtomicAction.java:159)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.TransactionImple.rollbackAndDisassociate(TransactionImple.java:1397)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.BaseTransaction.rollback(BaseTransaction.java:121)
+	at io.quarkus.narayana.jta.runtime.NotifyingTransactionManager.rollback(NotifyingTransactionManager.java:94)
+	at org.keycloak.transaction.JtaTransactionWrapper.rollback(JtaTransactionWrapper.java:116)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.lambda$rollbackWithTracing$2(DefaultKeycloakTransactionManager.java:236)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:59)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:69)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.rollbackWithTracing(DefaultKeycloakTransactionManager.java:235)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.rollback(DefaultKeycloakTransactionManager.java:216)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.rollback(DefaultKeycloakTransactionManager.java:208)
+	at org.keycloak.services.DefaultKeycloakSession.closeTransactionManager(DefaultKeycloakSession.java:431)
+	at org.keycloak.services.DefaultKeycloakSession.close(DefaultKeycloakSession.java:398)
+	at org.keycloak.models.KeycloakBeanProducer_ProducerMethod_getKeycloakSession_tTDz_QOoPgdSCsZ1pnarMe9p64A_ClientProxy.close(Unknown Source)
+	at org.keycloak.quarkus.runtime.transaction.TransactionalSessionHandler.close(TransactionalSessionHandler.java:50)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.closeSession(CloseSessionFilter.java:79)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.filter(CloseSessionFilter.java:75)
+	at org.jboss.resteasy.reactive.server.handlers.ResourceResponseFilterHandler.handle(ResourceResponseFilterHandler.java:31)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:204)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: This connection has been closed.
+	at org.postgresql.jdbc.PgConnection.checkClosed(PgConnection.java:1050)
+	at org.postgresql.jdbc.PgConnection.rollback(PgConnection.java:1057)
+	at io.agroal.pool.ConnectionHandler.transactionRollback(ConnectionHandler.java:445)
+	at io.agroal.narayana.LocalXAResource.rollback(LocalXAResource.java:86)
+	... 34 more
+
+2026-12-02 00:23:55,648 WARN  [io.agroal.pool] (executor-thread-4) Datasource '<default>': This connection has been closed.
+2026-12-02 00:23:55,649 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:55 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 500 -
+2026-12-02 00:23:57,656 ERROR [org.keycloak.services.error.KeycloakErrorHandler] (executor-thread-4) Uncaught server error: org.hibernate.exception.JDBCConnectionException: JDBC exception executing SQL [An I/O error occurred while sending to the backend.] [select ue1_0.ID,ue1_0.CREATED_TIMESTAMP,ue1_0.EMAIL,ue1_0.EMAIL_CONSTRAINT,ue1_0.EMAIL_VERIFIED,ue1_0.ENABLED,ue1_0.FEDERATION_LINK,ue1_0.FIRST_NAME,ue1_0.LAST_MODIFIED_TIMESTAMP,ue1_0.LAST_NAME,ue1_0.NOT_BEFORE,ue1_0.REALM_ID,ue1_0.SERVICE_ACCOUNT_CLIENT_LINK,ue1_0.USERNAME from USER_ENTITY ue1_0 where ue1_0.USERNAME=? and ue1_0.REALM_ID=?]
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:80)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:292)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:188)
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:71)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValues(JdbcSelectExecutorStandardImpl.java:422)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:349)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:143)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:100)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:63)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:137)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:136)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:484)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:411)
+	at org.hibernate.query.sqm.internal.SqmQueryImpl.doList(SqmQueryImpl.java:379)
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:153)
+	at org.hibernate.query.Query.getResultList(Query.java:121)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.keycloak.connections.jpa.support.EntityManagerProxy$QueryHandler.invoke(EntityManagerProxy.java:208)
+	at jdk.proxy2/jdk.proxy2.$Proxy62.getResultList(Unknown Source)
+	at org.keycloak.models.jpa.JpaUserProvider.getUserByUsername(JpaUserProvider.java:723)
+	at org.keycloak.storage.UserStorageManager.lambda$getUserByUsername$18(UserStorageManager.java:588)
+	at org.keycloak.storage.UserStorageManager.getUserByAttribute(UserStorageManager.java:1315)
+	at org.keycloak.storage.UserStorageManager.getUserByUsername(UserStorageManager.java:587)
+	at org.keycloak.models.cache.infinispan.UserCacheSession.getUserByUsername(UserCacheSession.java:302)
+	at org.keycloak.models.utils.KeycloakModelUtils.findUserByNameOrEmail(KeycloakModelUtils.java:349)
+	at org.keycloak.authentication.authenticators.directgrant.ValidateUsername.authenticate(ValidateUsername.java:84)
+	at org.keycloak.authentication.DefaultAuthenticationFlow.processSingleFlowExecutionModel(DefaultAuthenticationFlow.java:501)
+	at org.keycloak.authentication.DefaultAuthenticationFlow.processFlow(DefaultAuthenticationFlow.java:303)
+	at org.keycloak.authentication.AuthenticationProcessor.authenticateOnly(AuthenticationProcessor.java:1123)
+	at org.keycloak.protocol.oidc.grants.ResourceOwnerPasswordCredentialsGrantType.process(ResourceOwnerPasswordCredentialsGrantType.java:118)
+	at org.keycloak.protocol.oidc.endpoints.TokenEndpoint.processGrantRequest(TokenEndpoint.java:178)
+	at org.keycloak.protocol.oidc.endpoints.TokenEndpoint$quarkusrestinvoker$processGrantRequest_3903cccf0670c489ab77dc2ba1ba757573ec6d78.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: An I/O error occurred while sending to the backend.
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:474)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:140)
+	at io.agroal.pool.wrapper.PreparedStatementWrapper.executeQuery(PreparedStatementWrapper.java:76)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:269)
+	... 44 more
+Caused by: java.io.EOFException
+	at org.postgresql.core.PGStream.receiveChar(PGStream.java:482)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2383)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	... 50 more
+
+2026-12-02 00:23:57,657 WARN  [com.arjuna.ats.jta] (executor-thread-4) ARJUNA016045: attempted rollback of < formatId=131077, gtrid_length=35, bqual_length=36, tx_uid=0:ffffac180005:b6a3:6b0f64ee:286, node_name=quarkus, branch_uid=0:ffffac180005:b6a3:6b0f64ee:289, subordinatenodename=null, eis_name=0 > (io.agroal.narayana.LocalXAResource@169ecb98) failed with exception code XAException.XAER_RMERR: javax.transaction.xa.XAException: Error trying to transactionRollback local transaction: This connection has been closed.
+	at io.agroal.narayana.XAExceptionUtils.xaException(XAExceptionUtils.java:21)
+	at io.agroal.narayana.XAExceptionUtils.xaException(XAExceptionUtils.java:9)
+	at io.agroal.narayana.LocalXAResource.rollback(LocalXAResource.java:89)
+	at com.arjuna.ats.internal.jta.resources.arjunacore.XAResourceRecord.topLevelAbort(XAResourceRecord.java:322)
+	at com.arjuna.ats.arjuna.coordinator.BasicAction.doAbort(BasicAction.java:3203)
+	at com.arjuna.ats.arjuna.coordinator.BasicAction.doAbort(BasicAction.java:3182)
+	at com.arjuna.ats.arjuna.coordinator.BasicAction.Abort(BasicAction.java:1731)
+	at com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.cancel(TwoPhaseCoordinator.java:99)
+	at com.arjuna.ats.arjuna.AtomicAction.abort(AtomicAction.java:159)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.TransactionImple.rollbackAndDisassociate(TransactionImple.java:1397)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.BaseTransaction.rollback(BaseTransaction.java:121)
+	at io.quarkus.narayana.jta.runtime.NotifyingTransactionManager.rollback(NotifyingTransactionManager.java:94)
+	at org.keycloak.transaction.JtaTransactionWrapper.rollback(JtaTransactionWrapper.java:116)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.lambda$rollbackWithTracing$2(DefaultKeycloakTransactionManager.java:236)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:59)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:69)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.rollbackWithTracing(DefaultKeycloakTransactionManager.java:235)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.rollback(DefaultKeycloakTransactionManager.java:216)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.rollback(DefaultKeycloakTransactionManager.java:208)
+	at org.keycloak.services.DefaultKeycloakSession.closeTransactionManager(DefaultKeycloakSession.java:431)
+	at org.keycloak.services.DefaultKeycloakSession.close(DefaultKeycloakSession.java:398)
+	at org.keycloak.models.KeycloakBeanProducer_ProducerMethod_getKeycloakSession_tTDz_QOoPgdSCsZ1pnarMe9p64A_ClientProxy.close(Unknown Source)
+	at org.keycloak.quarkus.runtime.transaction.TransactionalSessionHandler.close(TransactionalSessionHandler.java:50)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.closeSession(CloseSessionFilter.java:79)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.filter(CloseSessionFilter.java:75)
+	at org.jboss.resteasy.reactive.server.handlers.ResourceResponseFilterHandler.handle(ResourceResponseFilterHandler.java:31)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:204)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: This connection has been closed.
+	at org.postgresql.jdbc.PgConnection.checkClosed(PgConnection.java:1050)
+	at org.postgresql.jdbc.PgConnection.rollback(PgConnection.java:1057)
+	at io.agroal.pool.ConnectionHandler.transactionRollback(ConnectionHandler.java:445)
+	at io.agroal.narayana.LocalXAResource.rollback(LocalXAResource.java:86)
+	... 34 more
+
+2026-12-02 00:23:57,657 WARN  [io.agroal.pool] (executor-thread-4) Datasource '<default>': This connection has been closed.
+2026-12-02 00:23:57,657 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:57 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 500 -
+2026-12-02 00:23:59,664 ERROR [org.keycloak.services.error.KeycloakErrorHandler] (executor-thread-4) Uncaught server error: org.hibernate.exception.JDBCConnectionException: JDBC exception executing SQL [An I/O error occurred while sending to the backend.] [select ue1_0.ID,ue1_0.CREATED_TIMESTAMP,ue1_0.EMAIL,ue1_0.EMAIL_CONSTRAINT,ue1_0.EMAIL_VERIFIED,ue1_0.ENABLED,ue1_0.FEDERATION_LINK,ue1_0.FIRST_NAME,ue1_0.LAST_MODIFIED_TIMESTAMP,ue1_0.LAST_NAME,ue1_0.NOT_BEFORE,ue1_0.REALM_ID,ue1_0.SERVICE_ACCOUNT_CLIENT_LINK,ue1_0.USERNAME from USER_ENTITY ue1_0 where ue1_0.USERNAME=? and ue1_0.REALM_ID=?]
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:80)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:292)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.getResultSet(DeferredResultSetAccess.java:188)
+	at org.hibernate.sql.results.jdbc.internal.JdbcValuesResultSetImpl.<init>(JdbcValuesResultSetImpl.java:71)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValues(JdbcSelectExecutorStandardImpl.java:422)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.resolveJdbcValuesSource(JdbcSelectExecutorStandardImpl.java:349)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.doExecuteQuery(JdbcSelectExecutorStandardImpl.java:143)
+	at org.hibernate.sql.exec.internal.JdbcSelectExecutorStandardImpl.executeQuery(JdbcSelectExecutorStandardImpl.java:100)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.executeQuery(JdbcSelectExecutor.java:63)
+	at org.hibernate.sql.exec.spi.JdbcSelectExecutor.list(JdbcSelectExecutor.java:137)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$1(ConcreteSqmSelectQueryPlan.java:136)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:484)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performList(ConcreteSqmSelectQueryPlan.java:411)
+	at org.hibernate.query.sqm.internal.SqmQueryImpl.doList(SqmQueryImpl.java:379)
+	at org.hibernate.query.spi.AbstractSelectionQuery.list(AbstractSelectionQuery.java:153)
+	at org.hibernate.query.Query.getResultList(Query.java:121)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.keycloak.connections.jpa.support.EntityManagerProxy$QueryHandler.invoke(EntityManagerProxy.java:208)
+	at jdk.proxy2/jdk.proxy2.$Proxy62.getResultList(Unknown Source)
+	at org.keycloak.models.jpa.JpaUserProvider.getUserByUsername(JpaUserProvider.java:723)
+	at org.keycloak.storage.UserStorageManager.lambda$getUserByUsername$18(UserStorageManager.java:588)
+	at org.keycloak.storage.UserStorageManager.getUserByAttribute(UserStorageManager.java:1315)
+	at org.keycloak.storage.UserStorageManager.getUserByUsername(UserStorageManager.java:587)
+	at org.keycloak.models.cache.infinispan.UserCacheSession.getUserByUsername(UserCacheSession.java:302)
+	at org.keycloak.models.utils.KeycloakModelUtils.findUserByNameOrEmail(KeycloakModelUtils.java:349)
+	at org.keycloak.authentication.authenticators.directgrant.ValidateUsername.authenticate(ValidateUsername.java:84)
+	at org.keycloak.authentication.DefaultAuthenticationFlow.processSingleFlowExecutionModel(DefaultAuthenticationFlow.java:501)
+	at org.keycloak.authentication.DefaultAuthenticationFlow.processFlow(DefaultAuthenticationFlow.java:303)
+	at org.keycloak.authentication.AuthenticationProcessor.authenticateOnly(AuthenticationProcessor.java:1123)
+	at org.keycloak.protocol.oidc.grants.ResourceOwnerPasswordCredentialsGrantType.process(ResourceOwnerPasswordCredentialsGrantType.java:118)
+	at org.keycloak.protocol.oidc.endpoints.TokenEndpoint.processGrantRequest(TokenEndpoint.java:178)
+	at org.keycloak.protocol.oidc.endpoints.TokenEndpoint$quarkusrestinvoker$processGrantRequest_3903cccf0670c489ab77dc2ba1ba757573ec6d78.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: An I/O error occurred while sending to the backend.
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:474)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:140)
+	at io.agroal.pool.wrapper.PreparedStatementWrapper.executeQuery(PreparedStatementWrapper.java:76)
+	at org.hibernate.sql.results.jdbc.internal.DeferredResultSetAccess.executeQuery(DeferredResultSetAccess.java:269)
+	... 44 more
+Caused by: java.io.EOFException
+	at org.postgresql.core.PGStream.receiveChar(PGStream.java:482)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2383)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	... 50 more
+
+2026-12-02 00:23:59,665 WARN  [com.arjuna.ats.jta] (executor-thread-4) ARJUNA016045: attempted rollback of < formatId=131077, gtrid_length=35, bqual_length=36, tx_uid=0:ffffac180005:b6a3:6b0f64ee:28c, node_name=quarkus, branch_uid=0:ffffac180005:b6a3:6b0f64ee:28f, subordinatenodename=null, eis_name=0 > (io.agroal.narayana.LocalXAResource@73b2a4d2) failed with exception code XAException.XAER_RMERR: javax.transaction.xa.XAException: Error trying to transactionRollback local transaction: This connection has been closed.
+	at io.agroal.narayana.XAExceptionUtils.xaException(XAExceptionUtils.java:21)
+	at io.agroal.narayana.XAExceptionUtils.xaException(XAExceptionUtils.java:9)
+	at io.agroal.narayana.LocalXAResource.rollback(LocalXAResource.java:89)
+	at com.arjuna.ats.internal.jta.resources.arjunacore.XAResourceRecord.topLevelAbort(XAResourceRecord.java:322)
+	at com.arjuna.ats.arjuna.coordinator.BasicAction.doAbort(BasicAction.java:3203)
+	at com.arjuna.ats.arjuna.coordinator.BasicAction.doAbort(BasicAction.java:3182)
+	at com.arjuna.ats.arjuna.coordinator.BasicAction.Abort(BasicAction.java:1731)
+	at com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.cancel(TwoPhaseCoordinator.java:99)
+	at com.arjuna.ats.arjuna.AtomicAction.abort(AtomicAction.java:159)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.TransactionImple.rollbackAndDisassociate(TransactionImple.java:1397)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.BaseTransaction.rollback(BaseTransaction.java:121)
+	at io.quarkus.narayana.jta.runtime.NotifyingTransactionManager.rollback(NotifyingTransactionManager.java:94)
+	at org.keycloak.transaction.JtaTransactionWrapper.rollback(JtaTransactionWrapper.java:116)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.lambda$rollbackWithTracing$2(DefaultKeycloakTransactionManager.java:236)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:59)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:69)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.rollbackWithTracing(DefaultKeycloakTransactionManager.java:235)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.rollback(DefaultKeycloakTransactionManager.java:216)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.rollback(DefaultKeycloakTransactionManager.java:208)
+	at org.keycloak.services.DefaultKeycloakSession.closeTransactionManager(DefaultKeycloakSession.java:431)
+	at org.keycloak.services.DefaultKeycloakSession.close(DefaultKeycloakSession.java:398)
+	at org.keycloak.models.KeycloakBeanProducer_ProducerMethod_getKeycloakSession_tTDz_QOoPgdSCsZ1pnarMe9p64A_ClientProxy.close(Unknown Source)
+	at org.keycloak.quarkus.runtime.transaction.TransactionalSessionHandler.close(TransactionalSessionHandler.java:50)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.closeSession(CloseSessionFilter.java:79)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.filter(CloseSessionFilter.java:75)
+	at org.jboss.resteasy.reactive.server.handlers.ResourceResponseFilterHandler.handle(ResourceResponseFilterHandler.java:31)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:204)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: This connection has been closed.
+	at org.postgresql.jdbc.PgConnection.checkClosed(PgConnection.java:1050)
+	at org.postgresql.jdbc.PgConnection.rollback(PgConnection.java:1057)
+	at io.agroal.pool.ConnectionHandler.transactionRollback(ConnectionHandler.java:445)
+	at io.agroal.narayana.LocalXAResource.rollback(LocalXAResource.java:86)
+	... 34 more
+
+2026-12-02 00:23:59,665 WARN  [io.agroal.pool] (executor-thread-4) Datasource '<default>': This connection has been closed.
+2026-12-02 00:23:59,666 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:23:59 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 500 -
+2026-12-02 00:24:01,708 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:24:01 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-02 00:24:01,723 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:24:01 +0000] "GET /admin/realms/b5-3eb50b01 HTTP/2" 200 -
+2026-12-02 00:24:01,929 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:24:01 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-02 00:24:01,935 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:24:01 +0000] "GET /admin/realms/b5-3eb50b01 HTTP/2" 200 -
+2026-12-02 00:24:02,524 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:24:02 +0000] "DELETE /admin/realms/b5-3eb50b01 HTTP/2" 204 -

@@ -32,8 +32,10 @@ El equivalente Java del `conftest.py` del laboratorio (§3.3): las dependencias 
 - Los tiempos de espera del arnés (arranque, waits) son explícitos y registrados.
 
 ## Criterios de aceptación
-- [ ] Un test vacío que usa todos los fixtures arranca y limpia (sin contenedores residuales, sin realms residuales).
-- [ ] Dos corridas seguidas → mismos veredictos (repetible).
-- [ ] Experimento **E0.1** (como E1.1 del lab): reemplazar el puerto mapeado del oráculo JDBC por `5432` → los tests fallan por conexión; salida guardada y cambio revertido.
+- [x] Un test vacío que usa todos los fixtures arranca y limpia (sin contenedores residuales, sin realms residuales).
+- [x] Dos corridas seguidas → mismos veredictos (repetible).
+- [x] Experimento **E0.1** (como E1.1 del lab): reemplazar el puerto mapeado del oráculo JDBC por `5432` → los tests fallan por conexión; salida guardada y cambio revertido.
 
 ## Bitácora
+
+- **2026-12-01** — Hecho. Arnés en `it/src/test/java/team/f/it/support/` (`Env`, `Db`, `KcAdmin`, `Mailpit`, `Experiments`, `Verdicts`, `Results`) + `scripts/suite.sh <suite> [experimento]`. Keycloak entra a PostgreSQL y a SMTP a través de Toxiproxy `2.12.0` (digest en `results/versiones-herramientas.txt`); el oráculo JDBC va directo. `bash scripts/suite.sh req05` → PASS en 2 corridas (`results/req05/20261201-163206`, `…-163618`), 0 contenedores y 0 realms residuales. E0.1 → ERROR por conexión y **respondió otro PostgreSQL del host** (`results/req05/20261201-163946-E0.1`). Detalle: `../evidence/arnes-REQ-05.md`, `../bitacora/2026-12-01-req05-req06.md`.

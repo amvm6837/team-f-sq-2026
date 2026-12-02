@@ -49,7 +49,39 @@ Qué se corrige en la copia y por qué: [`results/version-bajo-prueba.md`](resul
 
 ### Suites
 
-Las completa REQ-11 (un comando por suite).
+**Runner (REQ-11)**, un comando para una, varias o todas las suites, con veredicto por test:
+
+```powershell
+pwsh ./run-tests.ps1                         # s1, s3, s4, s2-proveedor, s2-consumidor, flujos
+pwsh ./run-tests.ps1 -Suite flujos           # una suite
+pwsh ./run-tests.ps1 -Experiment E3.2 -ExperimentSuite s3   # inyectar una falla en una suite
+```
+
+Salida: `results/<yyyyMMdd-HHmmss>/resumen.txt` (`PASS|FAIL|ERROR <ID> [H-#] <descripción>`) y una carpeta por suite.
+Exit 0/1/2 como en D1. Detalle: [`evidence/runner-REQ-11.md`](evidence/runner-REQ-11.md).
+
+Por debajo, cada suite también se puede correr sola con los scripts de bash (REQ-05):
+
+```bash
+bash scripts/suite.sh req05          # arnés: todos los fixtures arrancan y limpian
+bash scripts/suite.sh s1             # S1 Keycloak ↔ PostgreSQL (D1–D15)
+bash scripts/suite.sh s3             # S3 Keycloak ↔ SMTP/Mailpit (M1–M8)
+bash scripts/suite.sh s4             # S4 Keycloak ↔ IdP OIDC, con Playwright (I1–I7)
+bash scripts/suite.sh s2             # S2 contrato K2, lado proveedor (C#, A#), sin Node
+bash scripts/s2-consumidor.sh        # S2 contrato K2, lado consumidor (vitest, cliente JS real), sin Keycloak
+bash scripts/suite.sh flujos         # flujos de negocio B1–B5 (Playwright + Mailpit + IdP)
+bash scripts/suite.sh s1 E1.2        # con un experimento "romper a propósito" (E0.1, E1.x, E3.x, E4.x, E2.x)
+```
+
+El lado consumidor necesita una vez `docker compose --profile contract run --rm --entrypoint bash ui-contract -c 'pnpm install --frozen-lockfile --filter "@keycloak/keycloak-admin-ui..."'`
+(volúmenes propios de D2; ver `results/s2-consumidor/pnpm-install.log`).
+
+Cada corrida deja `results/<suite>/<corrida>[-<experimento>]/` con `veredictos.txt` (PASS/FAIL/ERROR por test),
+`mvn.log`, logs de cada contenedor (`keycloak-*.log`), `arnes.txt` y lo observado por los oráculos.
+Exit 0 solo si todos los tests pasan y no queda ningún contenedor de Testcontainers.
+Hoy `s1`, `s3`, `s4`, `flujos` y el lado consumidor de `s2` terminan con exit 1 a propósito: hay tests que destapan
+defectos reales (H-1…H-9; `evidence/s1-REQ-06.md`, `s3-REQ-07.md`, `s4-REQ-08.md`, `s2-REQ-09.md`, `flujos-REQ-10.md`).
+Diseño del arnés y aislamiento: [`evidence/arnes-REQ-05.md`](evidence/arnes-REQ-05.md).
 
 ### Limpiar
 

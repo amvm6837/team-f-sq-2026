@@ -1,0 +1,424 @@
+Changes detected in configuration. Updating the server image.
+WARNING: With HTTPS not enabled, `proxy-headers` unset, and `hostname-strict=false`, the server is running in an insecure context. Secure contexts are required for full functionality, including cross-origin cookies. Also if you are using a proxy, requests from the proxy to the server will fail CORS checks with 403s because the wrong origin will be determined. Make sure `proxy-headers` are configured properly.
+Updating the configuration and installing your custom providers, if any. Please wait.
+2026-12-01 21:46:33,608 WARN  [org.keycloak.common.Profile] (build-64) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-01 21:46:37,814 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 6021ms
+Server configuration updated and persisted. Run the following command to review the configuration:
+
+	kc.sh show-config
+
+Next time you run the server, just add --optimized to the command to ensure this build is used.
+WARNING: With HTTPS not enabled, `proxy-headers` unset, and `hostname-strict=false`, the server is running in an insecure context. Secure contexts are required for full functionality, including cross-origin cookies. Also if you are using a proxy, requests from the proxy to the server will fail CORS checks with 403s because the wrong origin will be determined. Make sure `proxy-headers` are configured properly.
+2026-12-01 21:46:39,078 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+2026-12-01 21:46:40,033 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: enabled
+2026-12-01 21:46:40,683 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2026-12-01 21:46:40,716 WARN  [org.keycloak.common.Profile] (executor-thread-1) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-01 21:46:40,800 INFO  [io.quarkus] (main) Keycloak 999.0.0-SNAPSHOT on JVM (powered by Quarkus 3.40.1.2) started in 2.871s. Listening on: http://0.0.0.0:8080. Management interface listening on http://0.0.0.0:9000.
+2026-12-01 21:46:40,800 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-01 21:46:40,800 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-postgresql, keycloak, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+2026-12-01 21:46:41,339 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (executor-thread-1) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
+2026-12-01 21:46:41,489 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 21:46:42,499 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 21:46:43,505 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 21:46:44,511 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 21:46:45,517 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 21:46:46,522 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 21:46:47,526 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 21:46:48,532 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 21:46:48,887 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (executor-thread-1) JGroups JDBC_PING discovery enabled.
+2026-12-01 21:46:49,103 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (executor-thread-1) JGroups Encryption enabled (mTLS).
+2026-12-01 21:46:49,435 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (executor-thread-1) Starting JGroups certificate reload manager
+2026-12-01 21:46:49,501 INFO  [org.infinispan.CONTAINER] (executor-thread-1) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2026-12-01 21:46:49,538 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 21:46:49,557 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000078: Starting JGroups channel `ISPN` with stack `jdbc-ping`
+2026-12-01 21:46:49,558 INFO  [org.jgroups.JChannel] (executor-thread-1) local_addr: 00000000-0000-0000-0000-000000000001(v=16.0.15), name: decb92ad784c-45200
+2026-12-01 21:46:49,562 INFO  [org.jgroups.protocols.FD_SOCK2] (executor-thread-1) server listening on *:57800
+2026-12-01 21:46:49,589 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000094: Received new cluster view for channel ISPN: [decb92ad784c-45200(v=16.0.15)|0] (1) [decb92ad784c-45200(v=16.0.15)]
+2026-12-01 21:46:49,592 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] () Reloading JGroups Certificate
+2026-12-01 21:46:49,620 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000079: Channel `ISPN` local address is `decb92ad784c-45200`, physical addresses are `[172.24.0.5:7800]`
+2026-12-01 21:46:49,827 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (executor-thread-1) Node name: decb92ad784c-45200, Site name: null, Cluster name: ISPN
+2026-12-01 21:46:50,081 INFO  [org.keycloak.models.workflow.WorkflowsEventListenerFactory] (executor-thread-1) Workflow runner task scheduled: next execution at 09:46:50, then every PT12H
+2026-12-01 21:46:50,094 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0050: Initializing master realm
+2026-12-01 21:46:50,544 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 21:46:51,104 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0077: Created temporary admin user with username admin
+2026-12-01 21:46:51,238 INFO  [org.keycloak.services.resources.KeycloakApplication] (executor-thread-1) Bootstrap completed in 10.523000 seconds
+2026-12-01 21:46:51,904 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:51 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-01 21:46:52,688 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:52 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:46:53,742 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:53 +0000] "DELETE /admin/realms/d1-a2825baf HTTP/2" 204 -
+2026-12-01 21:46:54,259 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:54 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:46:54,319 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:54 +0000] "POST /admin/realms/d2-745fb7b6/organizations HTTP/2" 201 -
+2026-12-01 21:46:54,958 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:54 +0000] "DELETE /admin/realms/d2-745fb7b6 HTTP/2" 204 -
+2026-12-01 21:46:55,617 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:55 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:46:55,640 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:55 +0000] "POST /admin/realms/d3-0f81afd4/organizations HTTP/2" 201 -
+2026-12-01 21:46:56,243 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:56 +0000] "DELETE /admin/realms/d3-0f81afd4 HTTP/2" 204 -
+2026-12-01 21:46:56,640 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:56 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:46:56,688 ERROR [org.keycloak.services.error.KeycloakErrorHandler] (executor-thread-1) Uncaught server error: org.hibernate.exception.DataException: could not execute batch [Batch entry 0 <unknown> was aborted: ERROR: value too long for type character varying(255)  Call getNextException to see other errors in the batch.] [insert into ORG (ALIAS,DESCRIPTION,ENABLED,GROUP_ID,NAME,REALM_ID,REDIRECT_URL,ID) values (?,?,?,?,?,?,?,?)]
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:84)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.lambda$performExecution$0(BatchImpl.java:276)
+	at org.hibernate.engine.jdbc.mutation.internal.PreparedStatementGroupSingleTable.forEachStatement(PreparedStatementGroupSingleTable.java:63)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.performExecution(BatchImpl.java:247)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.execute(BatchImpl.java:226)
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.executeBatch(JdbcCoordinatorImpl.java:194)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:658)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:505)
+	at org.hibernate.event.internal.AbstractFlushingEventListener.performExecutions(AbstractFlushingEventListener.java:386)
+	at org.hibernate.event.internal.DefaultAutoFlushEventListener.onAutoFlush(DefaultAutoFlushEventListener.java:56)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:138)
+	at org.hibernate.internal.SessionImpl.autoFlushIfRequired(SessionImpl.java:1423)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$2(ConcreteSqmSelectQueryPlan.java:157)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:484)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performScroll(ConcreteSqmSelectQueryPlan.java:418)
+	at org.hibernate.query.sqm.internal.SqmQueryImpl.doScroll(SqmQueryImpl.java:445)
+	at org.hibernate.query.spi.AbstractSelectionQuery.scroll(AbstractSelectionQuery.java:263)
+	at org.hibernate.query.spi.AbstractSelectionQuery.stream(AbstractSelectionQuery.java:279)
+	at org.hibernate.query.spi.AbstractSelectionQuery.getResultStream(AbstractSelectionQuery.java:274)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.keycloak.connections.jpa.support.EntityManagerProxy$QueryHandler.invoke(EntityManagerProxy.java:208)
+	at jdk.proxy2/jdk.proxy2.$Proxy62.getResultStream(Unknown Source)
+	at org.keycloak.models.jpa.JpaIdentityProviderStorageProvider.getAllStream(JpaIdentityProviderStorageProvider.java:338)
+	at org.keycloak.models.IdentityProviderStorageProvider.getByOrganization(IdentityProviderStorageProvider.java:149)
+	at org.keycloak.models.cache.infinispan.idp.InfinispanIdentityProviderStorageProvider.getByOrganization(InfinispanIdentityProviderStorageProvider.java:219)
+	at org.keycloak.organization.jpa.JpaOrganizationProvider.getIdentityProviders(JpaOrganizationProvider.java:875)
+	at org.keycloak.organization.jpa.OrganizationAdapter.getIdentityProviders(OrganizationAdapter.java:233)
+	at org.keycloak.models.cache.infinispan.organization.InfinispanOrganizationProvider.getById(InfinispanOrganizationProvider.java:125)
+	at org.keycloak.models.cache.infinispan.organization.InfinispanOrganizationProvider.create(InfinispanOrganizationProvider.java:83)
+	at org.keycloak.organization.OrganizationProvider.create(OrganizationProvider.java:48)
+	at org.keycloak.organization.admin.resource.OrganizationsResource.create(OrganizationsResource.java:114)
+	at org.keycloak.organization.admin.resource.OrganizationsResource$quarkusrestinvoker$create_27facffd6cc09ce790815b54e69e7a9cde43f035.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.sql.BatchUpdateException: Batch entry 0 <unknown> was aborted: ERROR: value too long for type character varying(255)  Call getNextException to see other errors in the batch.
+	at org.postgresql.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:167)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2657)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:702)
+	at org.postgresql.jdbc.PgStatement.internalExecuteBatch(PgStatement.java:940)
+	at org.postgresql.jdbc.PgStatement.executeBatch(PgStatement.java:964)
+	at org.postgresql.jdbc.PgPreparedStatement.executeBatch(PgPreparedStatement.java:1779)
+	at io.agroal.pool.wrapper.StatementWrapper.executeBatch(StatementWrapper.java:371)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.lambda$performExecution$0(BatchImpl.java:258)
+	... 44 more
+Caused by: org.postgresql.util.PSQLException: ERROR: value too long for type character varying(255)
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	... 50 more
+
+2026-12-01 21:46:56,692 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:56 +0000] "POST /admin/realms/d4-6ad33c13/organizations HTTP/2" 500 -
+2026-12-01 21:46:57,286 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:57 +0000] "DELETE /admin/realms/d4-6ad33c13 HTTP/2" 204 -
+2026-12-01 21:46:57,775 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:57 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:46:57,801 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:57 +0000] "POST /admin/realms/d5-ba6d45ea/organizations HTTP/2" 201 -
+2026-12-01 21:46:57,821 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:57 +0000] "GET /admin/realms/d5-ba6d45ea/organizations/c4265b7b-f1d9-4c62-bb99-c5f6039c2b4f HTTP/2" 200 -
+2026-12-01 21:46:58,389 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:58 +0000] "DELETE /admin/realms/d5-ba6d45ea HTTP/2" 204 -
+2026-12-01 21:46:58,817 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:58 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:46:58,847 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:58 +0000] "POST /admin/realms/d6-9f13afea/organizations HTTP/2" 400 -
+2026-12-01 21:46:59,409 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:59 +0000] "DELETE /admin/realms/d6-9f13afea HTTP/2" 204 -
+2026-12-01 21:46:59,929 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:59 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:46:59,951 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:46:59 +0000] "POST /admin/realms/d7-2d2b538e/organizations HTTP/2" 201 -
+2026-12-01 21:47:00,003 ERROR [org.keycloak.services.error.KeycloakErrorHandler] (executor-thread-1) Uncaught server error: org.keycloak.models.ModelException: Database operation failed
+	at org.keycloak.connections.jpa.support.EntityManagerProxy.convert(EntityManagerProxy.java:254)
+	at org.keycloak.connections.jpa.PersistenceExceptionConverter.convert(PersistenceExceptionConverter.java:30)
+	at org.keycloak.connections.jpa.JpaExceptionConverter.convert(JpaExceptionConverter.java:31)
+	at org.keycloak.transaction.JtaTransactionWrapper.lambda$handleException$0(JtaTransactionWrapper.java:79)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.HashMap$ValueSpliterator.forEachRemaining(HashMap.java:1787)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.keycloak.transaction.JtaTransactionWrapper.handleException(JtaTransactionWrapper.java:81)
+	at org.keycloak.transaction.JtaTransactionWrapper.commit(JtaTransactionWrapper.java:106)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.lambda$commitWithTracing$1(DefaultKeycloakTransactionManager.java:195)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:59)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:69)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.commitWithTracing(DefaultKeycloakTransactionManager.java:194)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.lambda$commit$0(DefaultKeycloakTransactionManager.java:161)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:59)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:69)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.commit(DefaultKeycloakTransactionManager.java:146)
+	at org.keycloak.services.DefaultKeycloakSession.closeTransactionManager(DefaultKeycloakSession.java:433)
+	at org.keycloak.services.DefaultKeycloakSession.close(DefaultKeycloakSession.java:398)
+	at org.keycloak.models.KeycloakBeanProducer_ProducerMethod_getKeycloakSession_tTDz_QOoPgdSCsZ1pnarMe9p64A_ClientProxy.close(Unknown Source)
+	at org.keycloak.quarkus.runtime.transaction.TransactionalSessionHandler.close(TransactionalSessionHandler.java:50)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.closeSession(CloseSessionFilter.java:79)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.filter(CloseSessionFilter.java:75)
+	at org.jboss.resteasy.reactive.server.handlers.ResourceResponseFilterHandler.handle(ResourceResponseFilterHandler.java:31)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:204)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: ERROR: value too long for type character varying(4000)
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:702)
+	at org.postgresql.jdbc.PgStatement.internalExecuteBatch(PgStatement.java:940)
+	at org.postgresql.jdbc.PgStatement.executeBatch(PgStatement.java:964)
+	at org.postgresql.jdbc.PgPreparedStatement.executeBatch(PgPreparedStatement.java:1779)
+	at io.agroal.pool.wrapper.StatementWrapper.executeBatch(StatementWrapper.java:371)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.lambda$performExecution$0(BatchImpl.java:258)
+	at org.hibernate.engine.jdbc.mutation.internal.PreparedStatementGroupSingleTable.forEachStatement(PreparedStatementGroupSingleTable.java:63)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.performExecution(BatchImpl.java:247)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.execute(BatchImpl.java:226)
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.executeBatch(JdbcCoordinatorImpl.java:194)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:658)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:505)
+	at org.hibernate.event.internal.AbstractFlushingEventListener.performExecutions(AbstractFlushingEventListener.java:386)
+	at org.hibernate.event.internal.DefaultFlushEventListener.onFlush(DefaultFlushEventListener.java:40)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:138)
+	at org.hibernate.internal.SessionImpl.fireFlush(SessionImpl.java:1472)
+	at org.hibernate.internal.SessionImpl.managedFlush(SessionImpl.java:498)
+	at org.hibernate.internal.SessionImpl.flushBeforeTransactionCompletion(SessionImpl.java:2100)
+	at org.hibernate.internal.SessionImpl.beforeTransactionCompletion(SessionImpl.java:2021)
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.beforeTransactionCompletion(JdbcCoordinatorImpl.java:426)
+	at org.hibernate.resource.transaction.backend.jta.internal.JtaTransactionCoordinatorImpl.beforeCompletion(JtaTransactionCoordinatorImpl.java:323)
+	at org.hibernate.resource.transaction.backend.jta.internal.synchronization.SynchronizationCallbackCoordinatorNonTrackingImpl.beforeCompletion(SynchronizationCallbackCoordinatorNonTrackingImpl.java:38)
+	at org.hibernate.resource.transaction.backend.jta.internal.synchronization.RegisteredSynchronization.beforeCompletion(RegisteredSynchronization.java:32)
+	at com.arjuna.ats.internal.jta.resources.arjunacore.SynchronizationImple.beforeCompletion(SynchronizationImple.java:52)
+	at com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.beforeCompletion(TwoPhaseCoordinator.java:352)
+	at com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.end(TwoPhaseCoordinator.java:66)
+	at com.arjuna.ats.arjuna.AtomicAction.commit(AtomicAction.java:135)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.TransactionImple.commitAndDisassociate(TransactionImple.java:1315)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.BaseTransaction.commit(BaseTransaction.java:104)
+	at io.quarkus.narayana.jta.runtime.NotifyingTransactionManager.commit(NotifyingTransactionManager.java:70)
+	at org.keycloak.transaction.JtaTransactionWrapper.commit(JtaTransactionWrapper.java:104)
+	... 26 more
+
+2026-12-01 21:47:00,004 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:00 +0000] "POST /admin/realms/d7-2d2b538e/organizations HTTP/2" 500 -
+2026-12-01 21:47:00,574 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:00 +0000] "DELETE /admin/realms/d7-2d2b538e HTTP/2" 204 -
+2026-12-01 21:47:01,050 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:01 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:47:01,071 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:01 +0000] "POST /admin/realms/d8-23825db9/organizations HTTP/2" 201 -
+2026-12-01 21:47:01,124 ERROR [org.keycloak.services.error.KeycloakErrorHandler] (executor-thread-1) Uncaught server error: org.keycloak.models.ModelException: Database operation failed
+	at org.keycloak.connections.jpa.support.EntityManagerProxy.convert(EntityManagerProxy.java:254)
+	at org.keycloak.connections.jpa.PersistenceExceptionConverter.convert(PersistenceExceptionConverter.java:30)
+	at org.keycloak.connections.jpa.JpaExceptionConverter.convert(JpaExceptionConverter.java:31)
+	at org.keycloak.transaction.JtaTransactionWrapper.lambda$handleException$0(JtaTransactionWrapper.java:79)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.HashMap$ValueSpliterator.forEachRemaining(HashMap.java:1787)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.keycloak.transaction.JtaTransactionWrapper.handleException(JtaTransactionWrapper.java:81)
+	at org.keycloak.transaction.JtaTransactionWrapper.commit(JtaTransactionWrapper.java:106)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.lambda$commitWithTracing$1(DefaultKeycloakTransactionManager.java:195)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:59)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:69)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.commitWithTracing(DefaultKeycloakTransactionManager.java:194)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.lambda$commit$0(DefaultKeycloakTransactionManager.java:161)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:59)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:69)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.commit(DefaultKeycloakTransactionManager.java:146)
+	at org.keycloak.services.DefaultKeycloakSession.closeTransactionManager(DefaultKeycloakSession.java:433)
+	at org.keycloak.services.DefaultKeycloakSession.close(DefaultKeycloakSession.java:398)
+	at org.keycloak.models.KeycloakBeanProducer_ProducerMethod_getKeycloakSession_tTDz_QOoPgdSCsZ1pnarMe9p64A_ClientProxy.close(Unknown Source)
+	at org.keycloak.quarkus.runtime.transaction.TransactionalSessionHandler.close(TransactionalSessionHandler.java:50)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.closeSession(CloseSessionFilter.java:79)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.filter(CloseSessionFilter.java:75)
+	at org.jboss.resteasy.reactive.server.handlers.ResourceResponseFilterHandler.handle(ResourceResponseFilterHandler.java:31)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:204)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: ERROR: value too long for type character varying(2048)
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:702)
+	at org.postgresql.jdbc.PgStatement.internalExecuteBatch(PgStatement.java:940)
+	at org.postgresql.jdbc.PgStatement.executeBatch(PgStatement.java:964)
+	at org.postgresql.jdbc.PgPreparedStatement.executeBatch(PgPreparedStatement.java:1779)
+	at io.agroal.pool.wrapper.StatementWrapper.executeBatch(StatementWrapper.java:371)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.lambda$performExecution$0(BatchImpl.java:258)
+	at org.hibernate.engine.jdbc.mutation.internal.PreparedStatementGroupSingleTable.forEachStatement(PreparedStatementGroupSingleTable.java:63)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.performExecution(BatchImpl.java:247)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.execute(BatchImpl.java:226)
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.executeBatch(JdbcCoordinatorImpl.java:194)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:658)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:505)
+	at org.hibernate.event.internal.AbstractFlushingEventListener.performExecutions(AbstractFlushingEventListener.java:386)
+	at org.hibernate.event.internal.DefaultFlushEventListener.onFlush(DefaultFlushEventListener.java:40)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:138)
+	at org.hibernate.internal.SessionImpl.fireFlush(SessionImpl.java:1472)
+	at org.hibernate.internal.SessionImpl.managedFlush(SessionImpl.java:498)
+	at org.hibernate.internal.SessionImpl.flushBeforeTransactionCompletion(SessionImpl.java:2100)
+	at org.hibernate.internal.SessionImpl.beforeTransactionCompletion(SessionImpl.java:2021)
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.beforeTransactionCompletion(JdbcCoordinatorImpl.java:426)
+	at org.hibernate.resource.transaction.backend.jta.internal.JtaTransactionCoordinatorImpl.beforeCompletion(JtaTransactionCoordinatorImpl.java:323)
+	at org.hibernate.resource.transaction.backend.jta.internal.synchronization.SynchronizationCallbackCoordinatorNonTrackingImpl.beforeCompletion(SynchronizationCallbackCoordinatorNonTrackingImpl.java:38)
+	at org.hibernate.resource.transaction.backend.jta.internal.synchronization.RegisteredSynchronization.beforeCompletion(RegisteredSynchronization.java:32)
+	at com.arjuna.ats.internal.jta.resources.arjunacore.SynchronizationImple.beforeCompletion(SynchronizationImple.java:52)
+	at com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.beforeCompletion(TwoPhaseCoordinator.java:352)
+	at com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.end(TwoPhaseCoordinator.java:66)
+	at com.arjuna.ats.arjuna.AtomicAction.commit(AtomicAction.java:135)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.TransactionImple.commitAndDisassociate(TransactionImple.java:1315)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.BaseTransaction.commit(BaseTransaction.java:104)
+	at io.quarkus.narayana.jta.runtime.NotifyingTransactionManager.commit(NotifyingTransactionManager.java:70)
+	at org.keycloak.transaction.JtaTransactionWrapper.commit(JtaTransactionWrapper.java:104)
+	... 26 more
+
+2026-12-01 21:47:01,125 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:01 +0000] "POST /admin/realms/d8-23825db9/organizations HTTP/2" 500 94
+2026-12-01 21:47:01,663 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:01 +0000] "DELETE /admin/realms/d8-23825db9 HTTP/2" 204 -
+2026-12-01 21:47:02,164 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:02 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:47:02,186 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:02 +0000] "POST /admin/realms/d9-23e9acbf/organizations HTTP/2" 201 -
+2026-12-01 21:47:02,236 ERROR [org.keycloak.services.error.KeycloakErrorHandler] (executor-thread-1) Uncaught server error: org.hibernate.exception.DataException: could not execute batch [Batch entry 0 <unknown> was aborted: ERROR: value too long for type character varying(255)  Call getNextException to see other errors in the batch.] [insert into ORG (ALIAS,DESCRIPTION,ENABLED,GROUP_ID,NAME,REALM_ID,REDIRECT_URL,ID) values (?,?,?,?,?,?,?,?)]
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:84)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:34)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:115)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.lambda$performExecution$0(BatchImpl.java:276)
+	at org.hibernate.engine.jdbc.mutation.internal.PreparedStatementGroupSingleTable.forEachStatement(PreparedStatementGroupSingleTable.java:63)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.performExecution(BatchImpl.java:247)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.execute(BatchImpl.java:226)
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.executeBatch(JdbcCoordinatorImpl.java:194)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:658)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:505)
+	at org.hibernate.event.internal.AbstractFlushingEventListener.performExecutions(AbstractFlushingEventListener.java:386)
+	at org.hibernate.event.internal.DefaultAutoFlushEventListener.onAutoFlush(DefaultAutoFlushEventListener.java:56)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:138)
+	at org.hibernate.internal.SessionImpl.autoFlushIfRequired(SessionImpl.java:1423)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.lambda$new$2(ConcreteSqmSelectQueryPlan.java:157)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.withCacheableSqmInterpretation(ConcreteSqmSelectQueryPlan.java:484)
+	at org.hibernate.query.sqm.internal.ConcreteSqmSelectQueryPlan.performScroll(ConcreteSqmSelectQueryPlan.java:418)
+	at org.hibernate.query.sqm.internal.SqmQueryImpl.doScroll(SqmQueryImpl.java:445)
+	at org.hibernate.query.spi.AbstractSelectionQuery.scroll(AbstractSelectionQuery.java:263)
+	at org.hibernate.query.spi.AbstractSelectionQuery.stream(AbstractSelectionQuery.java:279)
+	at org.hibernate.query.spi.AbstractSelectionQuery.getResultStream(AbstractSelectionQuery.java:274)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.keycloak.connections.jpa.support.EntityManagerProxy$QueryHandler.invoke(EntityManagerProxy.java:208)
+	at jdk.proxy2/jdk.proxy2.$Proxy62.getResultStream(Unknown Source)
+	at org.keycloak.models.jpa.JpaIdentityProviderStorageProvider.getAllStream(JpaIdentityProviderStorageProvider.java:338)
+	at org.keycloak.models.IdentityProviderStorageProvider.getByOrganization(IdentityProviderStorageProvider.java:149)
+	at org.keycloak.models.cache.infinispan.idp.InfinispanIdentityProviderStorageProvider.getByOrganization(InfinispanIdentityProviderStorageProvider.java:219)
+	at org.keycloak.organization.jpa.JpaOrganizationProvider.getIdentityProviders(JpaOrganizationProvider.java:875)
+	at org.keycloak.organization.jpa.OrganizationAdapter.getIdentityProviders(OrganizationAdapter.java:233)
+	at org.keycloak.models.cache.infinispan.organization.InfinispanOrganizationProvider.getById(InfinispanOrganizationProvider.java:125)
+	at org.keycloak.models.cache.infinispan.organization.InfinispanOrganizationProvider.create(InfinispanOrganizationProvider.java:83)
+	at org.keycloak.organization.OrganizationProvider.create(OrganizationProvider.java:48)
+	at org.keycloak.organization.admin.resource.OrganizationsResource.create(OrganizationsResource.java:114)
+	at org.keycloak.organization.admin.resource.OrganizationsResource$quarkusrestinvoker$create_27facffd6cc09ce790815b54e69e7a9cde43f035.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.sql.BatchUpdateException: Batch entry 0 <unknown> was aborted: ERROR: value too long for type character varying(255)  Call getNextException to see other errors in the batch.
+	at org.postgresql.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:167)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2657)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:702)
+	at org.postgresql.jdbc.PgStatement.internalExecuteBatch(PgStatement.java:940)
+	at org.postgresql.jdbc.PgStatement.executeBatch(PgStatement.java:964)
+	at org.postgresql.jdbc.PgPreparedStatement.executeBatch(PgPreparedStatement.java:1779)
+	at io.agroal.pool.wrapper.StatementWrapper.executeBatch(StatementWrapper.java:371)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.lambda$performExecution$0(BatchImpl.java:258)
+	... 44 more
+Caused by: org.postgresql.util.PSQLException: ERROR: value too long for type character varying(255)
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	... 50 more
+
+2026-12-01 21:47:02,239 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:02 +0000] "POST /admin/realms/d9-23e9acbf/organizations HTTP/2" 500 -
+2026-12-01 21:47:02,801 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:02 +0000] "DELETE /admin/realms/d9-23e9acbf HTTP/2" 204 -
+2026-12-01 21:47:03,265 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:03 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:47:03,302 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:03 +0000] "POST /admin/realms/d10-5e8eb7fe/organizations HTTP/2" 201 -
+2026-12-01 21:47:03,321 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:03 +0000] "POST /admin/realms/d10-5e8eb7fe/organizations HTTP/2" 400 -
+2026-12-01 21:47:03,870 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:03 +0000] "DELETE /admin/realms/d10-5e8eb7fe HTTP/2" 204 -
+2026-12-01 21:47:04,296 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:04 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:47:04,314 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:04 +0000] "POST /admin/realms/d11-133238fc/organizations HTTP/2" 201 -
+2026-12-01 21:47:04,323 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:04 +0000] "POST /admin/realms/d11-133238fc/organizations HTTP/2" 409 -
+2026-12-01 21:47:04,837 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:04 +0000] "DELETE /admin/realms/d11-133238fc HTTP/2" 204 -
+2026-12-01 21:47:05,280 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:47:05,322 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-01 21:47:05,355 INFO  [org.keycloak.http.access-log] (executor-thread-6) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,355 INFO  [org.keycloak.http.access-log] (executor-thread-10) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 409 -
+2026-12-01 21:47:05,355 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,356 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,356 INFO  [org.keycloak.http.access-log] (executor-thread-7) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 409 -
+2026-12-01 21:47:05,359 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,361 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,361 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,361 INFO  [org.keycloak.http.access-log] (executor-thread-8) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,362 INFO  [org.keycloak.http.access-log] (executor-thread-9) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,402 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,402 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,402 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,402 INFO  [org.keycloak.http.access-log] (executor-thread-9) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,403 INFO  [org.keycloak.http.access-log] (executor-thread-8) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,403 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,403 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,404 INFO  [org.keycloak.http.access-log] (executor-thread-6) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,405 INFO  [org.keycloak.http.access-log] (executor-thread-7) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,405 INFO  [org.keycloak.http.access-log] (executor-thread-10) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,440 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,440 INFO  [org.keycloak.http.access-log] (executor-thread-9) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,440 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,440 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,440 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,440 INFO  [org.keycloak.http.access-log] (executor-thread-7) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,440 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,440 INFO  [org.keycloak.http.access-log] (executor-thread-8) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,440 INFO  [org.keycloak.http.access-log] (executor-thread-6) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,440 INFO  [org.keycloak.http.access-log] (executor-thread-10) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,477 INFO  [org.keycloak.http.access-log] (executor-thread-7) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,477 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,477 INFO  [org.keycloak.http.access-log] (executor-thread-10) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,478 INFO  [org.keycloak.http.access-log] (executor-thread-8) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,478 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,478 INFO  [org.keycloak.http.access-log] (executor-thread-6) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,478 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,478 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,481 INFO  [org.keycloak.http.access-log] (executor-thread-9) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,481 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,515 INFO  [org.keycloak.http.access-log] (executor-thread-9) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,515 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,515 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,515 INFO  [org.keycloak.http.access-log] (executor-thread-7) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,515 INFO  [org.keycloak.http.access-log] (executor-thread-10) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,516 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,516 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,516 INFO  [org.keycloak.http.access-log] (executor-thread-6) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,517 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:05,517 INFO  [org.keycloak.http.access-log] (executor-thread-8) 172.24.0.1 - - [01/Dec/2026:21:47:05 +0000] "POST /admin/realms/d12-d51fe890/organizations HTTP/2" 201 -
+2026-12-01 21:47:06,058 INFO  [org.keycloak.http.access-log] (executor-thread-8) 172.24.0.1 - - [01/Dec/2026:21:47:06 +0000] "DELETE /admin/realms/d12-d51fe890 HTTP/2" 204 -
+2026-12-01 21:47:06,465 INFO  [org.keycloak.http.access-log] (executor-thread-8) 172.24.0.1 - - [01/Dec/2026:21:47:06 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 21:47:06,496 INFO  [org.keycloak.http.access-log] (executor-thread-8) 172.24.0.1 - - [01/Dec/2026:21:47:06 +0000] "POST /admin/realms/d15-1cff006f/users HTTP/2" 201 -
+2026-12-01 21:47:06,509 INFO  [org.keycloak.http.access-log] (executor-thread-8) 172.24.0.1 - - [01/Dec/2026:21:47:06 +0000] "POST /admin/realms/d15-1cff006f/organizations HTTP/2" 201 -
+2026-12-01 21:47:06,533 INFO  [org.keycloak.http.access-log] (executor-thread-8) 172.24.0.1 - - [01/Dec/2026:21:47:06 +0000] "POST /admin/realms/d15-1cff006f/organizations/123f351b-ed13-42ce-9f78-2bdc139f8619/members HTTP/2" 201 -
+2026-12-01 21:47:06,547 INFO  [org.keycloak.http.access-log] (executor-thread-8) 172.24.0.1 - - [01/Dec/2026:21:47:06 +0000] "POST /admin/realms/d15-1cff006f/organizations/123f351b-ed13-42ce-9f78-2bdc139f8619/members HTTP/2" 409 -
+2026-12-01 21:47:07,045 INFO  [org.keycloak.http.access-log] (executor-thread-8) 172.24.0.1 - - [01/Dec/2026:21:47:07 +0000] "DELETE /admin/realms/d15-1cff006f HTTP/2" 204 -

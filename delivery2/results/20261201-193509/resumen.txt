@@ -1,0 +1,8 @@
+# Delivery 2 - Equipo F - corrida 20261201-193509 - suites: s4 - experimento E4.2
+# Docker: servidor 29.8.2
+
+=== Suite s4 : ERROR  (0 PASS, 0 FAIL, 1 ERROR; exit del servicio = 1; 4 s)
+ERROR SIN-ID suite: no hay reporte Surefire de esta corrida (ver s4-E4.2\mvn.log)
+
+=== RESUMEN GLOBAL: ERROR - 1 veredictos: 0 PASS, 0 FAIL, 1 ERROR - suites: s4=ERROR - 4 s - exit 2
+    [H-#] = FAIL que corresponde a un hallazgo confirmado (evidence/s1-REQ-06.md, s3-REQ-07.md, s4-REQ-08.md, s2-REQ-09.md, flujos-REQ-10.md); sigue siendo FAIL.

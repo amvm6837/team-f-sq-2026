@@ -1,0 +1,30 @@
+2026-12-01T23:07:43.129786192Z D14 [reset_peer] con falla en K1 (Toxiproxy): POST 500 en 16 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+2026-12-01T23:07:43.217326475Z   recuperación tras quitar la falla: Recovery[ok=true, ms=72, last=200 en 36 ms []]
+2026-12-01T23:07:43.510278311Z   oráculo tras la falla: filas 'd14-reset-peer'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-01T23:07:45.076606996Z D14 [bd_caida] con falla en K1 (Toxiproxy): POST 500 en 8 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+2026-12-01T23:07:49.217412192Z   recuperación tras quitar la falla: Recovery[ok=true, ms=4127, last=200 en 26 ms []]
+2026-12-01T23:07:49.258716287Z   oráculo tras la falla: filas 'd14-bd-caida'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-01T23:08:25.431601206Z D13 con falla en K1 (Toxiproxy): POST -1 en 35004 ms sin respuesta en 35000 ms
+2026-12-01T23:08:25.509166129Z   recuperación tras quitar la falla: Recovery[ok=true, ms=60, last=200 en 19 ms []]
+2026-12-01T23:08:25.553077887Z   oráculo tras la falla: filas 'd13'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-01T23:08:55.773547429Z D1 tablas org/org_domain/org_invitation=3, membership_type is_nullable=NO
+2026-12-01T23:08:57.398936650Z D2 POST 201 en 57 ms 
+2026-12-01T23:08:57.425447832Z D2 fila ORG {id=312372a4-3751-48f1-8e59-b15314b310cb, name=acme-d2, alias=acme-d2, enabled=true, realm_id=d2-9f119c2e, group_id=c12c9539-b83e-46ba-b802-80db8a8b195e}, grupo interno tipo 1: 1
+2026-12-01T23:08:58.668293122Z D3 POST nombre(255) 201 en 22 ms 
+2026-12-01T23:08:59.781096082Z D4 POST fuera de límite 500 en 28 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 0→0, grupos de organización 0→0
+2026-12-01T23:09:00.890028467Z D5 enviado=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; API=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; BD=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀
+2026-12-01T23:09:01.934280902Z D6 POST 400 en 17 ms {"errorMessage":"Organization alias contains invalid characters."}
+2026-12-01T23:09:02.925583602Z D7 description(4000) 201 en 20 ms 
+2026-12-01T23:09:03.002008144Z D7 POST fuera de límite 500 en 18 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-01T23:09:04.073195257Z D8 redirectUrl(2048) 201 en 20 ms 
+2026-12-01T23:09:04.149479578Z D8 POST fuera de límite 500 en 16 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-01T23:09:05.154536608Z D9 alias(255) 201 en 20 ms 
+2026-12-01T23:09:05.228321586Z D9 POST fuera de límite 500 en 14 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-01T23:09:06.352914579Z D10 POST org B 400 en 18 ms {"errorMessage":"Domain d10.test is already linked to organization d10-a in realm d10-1e5516da"}; dueños de d10.test en ORG_DOMAIN=[{org_id=61ecb7de-270c-4295-95c8-73a68198ff21}]; filas ORG de B (observación, fuera del contrato)=0
+2026-12-01T23:09:07.345065925Z D11 1.º 201 en 18 ms  | 2.º 409 en 8 ms {"errorMessage":"A organization with the same name already exists."} | filas=1
+2026-12-01T23:09:08.500030663Z D12 ronda 1: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T23:09:08.542839379Z D12 ronda 2: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T23:09:08.588935690Z D12 ronda 3: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T23:09:08.628815258Z D12 ronda 4: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T23:09:08.670555470Z D12 ronda 5: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T23:09:09.798234755Z D15 1.º 201 en 24 ms  | 2.º 409 en 14 ms {"errorMessage":"User is already a member of the organization."} | membresías=[{membership_type=UNMANAGED}]

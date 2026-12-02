@@ -80,13 +80,13 @@ Estrategia: **bottom-up** como el lab (la BD primero, luego partes externas, lue
 
 ## Plan (orden)
 Especificación detallada de cada paso en `requirements/` (ver `requirements/README.md`; decisiones D-1…D-5 ya tomadas).
-- [ ] 0. Resolver D-1…D-5 con spikes de ≤1 h cada uno; guardar evidencia en `results/spikes/`.
-- [ ] 1. Estructura: diagrama de componentes y conectores + tabla K1–K5 + selección S1–S4 justificada por riesgo + residuales (S5, LDAP/federación, SAML, eventos de admin).
-- [ ] 2. Contratos K1–K4 (operaciones, formatos, errores, tiempos) con fuente por cláusula; **[Suposición]** donde aplique.
-- [ ] 3. Tabla de diseño de casos (ID, sub-estructura, conector, aspecto, técnica, entradas, esperado) derivada de los contratos.
-- [ ] 4. Entorno efímero: fixtures de red, PostgreSQL, Keycloak, SMTP, Toxiproxy, IdP; oráculo JDBC; aislamiento por realm.
-- [ ] 5. S1 (+ E1.x). 6. S3 (+ E3.x). 7. S4 (+ E4.x). 8. S2 contrato consumidor/proveedor (+ E2.x).
-- [ ] 9. Flujos B# (principal + error), con fallas en conector y en parte.
-- [ ] 10. Un comando por suite con veredicto por test; salidas en `results/`.
-- [ ] 11. Adecuación: matriz de cobertura de interacción (conector × operación × flujo, qué queda sin cubrir) + ≥3 defectos inyectados, qué tests los detectan, refuerzo de los no detectados.
+- [x] 0. Resolver D-1…D-5 con spikes de ≤1 h cada uno; guardar evidencia en `results/spikes/`. *(Hecho 2026-11-30 vía REQ-00 y REQ-01; la evidencia quedó en `results/req-00/`, `results/req-01/`, `results/smoke-*.txt` e `results/imagen-keycloak.txt`, no en `results/spikes/`. Pendiente de D-4: probar el modo* chaos *de Mailpit para F2 en REQ-05/REQ-07.)*
+- [x] 1. Estructura: diagrama de componentes y conectores + tabla K1–K5 + selección S1–S4 justificada por riesgo + residuales (S5, LDAP/federación, SAML, eventos de admin). *(Hecho 2026-12-01, REQ-02: `evidence/estructura-REQ-02.md`.)*
+- [x] 2. Contratos K1–K4 (operaciones, formatos, errores, tiempos) con fuente por cláusula; **[Suposición]** donde aplique. *(Hecho 2026-12-01, REQ-03: `evidence/contratos-REQ-03.md`; 46 cláusulas, problemas de contrato PC-1…PC-7.)*
+- [x] 3. Tabla de diseño de casos (ID, sub-estructura, conector, aspecto, técnica, entradas, esperado) derivada de los contratos. *(Hecho 2026-12-01, REQ-04: `evidence/diseno-casos-REQ-04.md`; 46 casos, 27 P1.)*
+- [x] 4. Entorno efímero: fixtures de red, PostgreSQL, Keycloak, SMTP, Toxiproxy, IdP; oráculo JDBC; aislamiento por realm. *(Hecho 2026-12-01, REQ-05: `evidence/arnes-REQ-05.md`.)*
+- [x] 5. S1 (+ E1.x). 6. S3 (+ E3.x). 7. S4 (+ E4.x). 8. S2 contrato consumidor/proveedor (+ E2.x). *(Hecho 2026-12-01: S1 REQ-06 `evidence/s1-REQ-06.md`; S3 REQ-07 `evidence/s3-REQ-07.md`; S4 REQ-08 `evidence/s4-REQ-08.md`; S2 REQ-09 `evidence/s2-REQ-09.md`. Hallazgos H-1…H-8.)*
+- [x] 9. Flujos B# (principal + error), con fallas en conector y en parte. *(Hecho 2026-12-01, REQ-10: `evidence/flujos-REQ-10.md`; B1–B5, hallazgo H-9.)*
+- [x] 10. Un comando por suite con veredicto por test; salidas en `results/`. *(Hecho 2026-12-01, REQ-11: `run-tests.ps1`, `evidence/runner-REQ-11.md`, `results/runner-final.txt`.)*
+- [x] 11. Adecuación: matriz de cobertura de interacción (conector × operación × flujo, qué queda sin cubrir) + ≥3 defectos inyectados, qué tests los detectan, refuerzo de los no detectados. *(Hecho 2026-12-01, REQ-12: `evidence/adecuacion-REQ-12.md`, `results/cobertura-final.md`; X1–X5, refuerzo de I2.)*
 - [ ] 12. `evidence/team-F-p2-es.md` (8 secciones del PDF) → PDF `team-F-p2`.

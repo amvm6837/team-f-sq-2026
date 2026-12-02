@@ -1,0 +1,110 @@
+Changes detected in configuration. Updating the server image.
+WARNING: With HTTPS not enabled, `proxy-headers` unset, and `hostname-strict=false`, the server is running in an insecure context. Secure contexts are required for full functionality, including cross-origin cookies. Also if you are using a proxy, requests from the proxy to the server will fail CORS checks with 403s because the wrong origin will be determined. Make sure `proxy-headers` are configured properly.
+Updating the configuration and installing your custom providers, if any. Please wait.
+2026-12-01 23:44:24,669 WARN  [org.keycloak.common.Profile] (build-59) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-01 23:44:28,944 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 6165ms
+Server configuration updated and persisted. Run the following command to review the configuration:
+
+	kc.sh show-config
+
+Next time you run the server, just add --optimized to the command to ensure this build is used.
+WARNING: With HTTPS not enabled, `proxy-headers` unset, and `hostname-strict=false`, the server is running in an insecure context. Secure contexts are required for full functionality, including cross-origin cookies. Also if you are using a proxy, requests from the proxy to the server will fail CORS checks with 403s because the wrong origin will be determined. Make sure `proxy-headers` are configured properly.
+2026-12-01 23:44:30,002 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+2026-12-01 23:44:31,205 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: enabled
+2026-12-01 23:44:31,876 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2026-12-01 23:44:31,915 WARN  [org.keycloak.common.Profile] (executor-thread-1) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-01 23:44:32,004 INFO  [io.quarkus] (main) Keycloak 999.0.0-SNAPSHOT on JVM (powered by Quarkus 3.40.1.2) started in 2.947s. Listening on: http://0.0.0.0:8080. Management interface listening on http://0.0.0.0:9000.
+2026-12-01 23:44:32,005 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-01 23:44:32,005 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-postgresql, keycloak, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+2026-12-01 23:44:32,524 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (executor-thread-1) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
+2026-12-01 23:44:32,540 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 23:44:33,550 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 23:44:34,556 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 23:44:35,569 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 23:44:36,575 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 23:44:37,580 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 23:44:38,586 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 23:44:39,591 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 23:44:40,077 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (executor-thread-1) JGroups JDBC_PING discovery enabled.
+2026-12-01 23:44:40,224 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (executor-thread-1) JGroups Encryption enabled (mTLS).
+2026-12-01 23:44:40,487 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (executor-thread-1) Starting JGroups certificate reload manager
+2026-12-01 23:44:40,598 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 23:44:40,769 INFO  [org.infinispan.CONTAINER] (executor-thread-1) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2026-12-01 23:44:40,841 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000078: Starting JGroups channel `ISPN` with stack `jdbc-ping`
+2026-12-01 23:44:40,842 INFO  [org.jgroups.JChannel] (executor-thread-1) local_addr: 00000000-0000-0000-0000-000000000001(v=16.0.15), name: ef830410740d-7934
+2026-12-01 23:44:40,846 INFO  [org.jgroups.protocols.FD_SOCK2] (executor-thread-1) server listening on *:57800
+2026-12-01 23:44:40,875 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000094: Received new cluster view for channel ISPN: [ef830410740d-7934(v=16.0.15)|0] (1) [ef830410740d-7934(v=16.0.15)]
+2026-12-01 23:44:40,877 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] () Reloading JGroups Certificate
+2026-12-01 23:44:40,913 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000079: Channel `ISPN` local address is `ef830410740d-7934`, physical addresses are `[172.24.0.5:7800]`
+2026-12-01 23:44:41,148 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (executor-thread-1) Node name: ef830410740d-7934, Site name: null, Cluster name: ISPN
+2026-12-01 23:44:41,279 INFO  [org.keycloak.models.workflow.WorkflowsEventListenerFactory] (executor-thread-1) Workflow runner task scheduled: next execution at 11:44:41, then every PT12H
+2026-12-01 23:44:41,431 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0050: Initializing master realm
+2026-12-01 23:44:41,602 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 23:44:42,609 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 23:44:42,629 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0077: Created temporary admin user with username admin
+2026-12-01 23:44:42,766 INFO  [org.keycloak.services.resources.KeycloakApplication] (executor-thread-1) Bootstrap completed in 10.853000 seconds
+2026-12-01 23:44:44,397 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:44 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-01 23:44:45,176 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:45 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:45,216 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:45 +0000] "GET /admin/realms/s2-c1-9c4355/organizations/ HTTP/2" 200 -
+2026-12-01 23:44:46,317 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:46 +0000] "DELETE /admin/realms/s2-c1-9c4355 HTTP/2" 204 -
+2026-12-01 23:44:46,846 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:46 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:46,926 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:46 +0000] "POST /admin/realms/s2-c1b-4e4ce1/organizations HTTP/2" 201 -
+2026-12-01 23:44:46,949 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:46 +0000] "GET /admin/realms/s2-c1b-4e4ce1/organizations/ HTTP/2" 200 -
+2026-12-01 23:44:47,587 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:47 +0000] "DELETE /admin/realms/s2-c1b-4e4ce1 HTTP/2" 204 -
+2026-12-01 23:44:48,117 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:48 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:48,146 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:48 +0000] "POST /admin/realms/s2-c2-006ca6/organizations HTTP/2" 201 -
+2026-12-01 23:44:48,158 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:48 +0000] "GET /admin/realms/s2-c2-006ca6/organizations/count HTTP/2" 200 -
+2026-12-01 23:44:48,767 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:48 +0000] "DELETE /admin/realms/s2-c2-006ca6 HTTP/2" 204 -
+2026-12-01 23:44:49,287 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:49 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:49,320 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:49 +0000] "POST /admin/realms/s2-c3-d9275c/organizations/ HTTP/2" 201 -
+2026-12-01 23:44:49,904 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:49 +0000] "DELETE /admin/realms/s2-c3-d9275c HTTP/2" 204 -
+2026-12-01 23:44:50,534 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:50 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:50,561 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:50 +0000] "POST /admin/realms/s2-c4-890609/organizations HTTP/2" 201 -
+2026-12-01 23:44:50,579 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:50 +0000] "GET /admin/realms/s2-c4-890609/organizations/faba5b6d-b18d-400e-8a89-64e5f9f8a0de HTTP/2" 200 -
+2026-12-01 23:44:51,148 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:51 +0000] "DELETE /admin/realms/s2-c4-890609 HTTP/2" 204 -
+2026-12-01 23:44:51,577 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:51 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:51,595 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:51 +0000] "GET /admin/realms/s2-c4b-6d1337/organizations/00000000-0000-0000-0000-000000000000 HTTP/2" 404 -
+2026-12-01 23:44:52,156 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:52 +0000] "DELETE /admin/realms/s2-c4b-6d1337 HTTP/2" 204 -
+2026-12-01 23:44:52,554 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:52 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:52,580 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:52 +0000] "POST /admin/realms/s2-c5-82798c/organizations HTTP/2" 201 -
+2026-12-01 23:44:52,894 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:52 +0000] "POST /admin/realms/s2-c5-82798c/organizations/97ab1645-1e97-4af7-a0e0-e1ddd88748cf/members/invite-user?client_id=account HTTP/2" 204 -
+2026-12-01 23:44:53,489 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [01/Dec/2026:23:44:53 +0000] "DELETE /admin/realms/s2-c5-82798c HTTP/2" 204 -
+2026-12-01 23:44:53,967 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [01/Dec/2026:23:44:53 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:53,993 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [01/Dec/2026:23:44:53 +0000] "POST /admin/realms/s2-c5b-919631/organizations HTTP/2" 201 -
+2026-12-01 23:44:54,018 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [01/Dec/2026:23:44:54 +0000] "POST /admin/realms/s2-c5b-919631/users HTTP/2" 201 -
+2026-12-01 23:44:54,057 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [01/Dec/2026:23:44:54 +0000] "POST /admin/realms/s2-c5b-919631/organizations/1d306167-eae7-4fce-9032-611b730cab3b/members/invite-existing-user HTTP/2" 204 -
+2026-12-01 23:44:54,609 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:54 +0000] "DELETE /admin/realms/s2-c5b-919631 HTTP/2" 204 -
+2026-12-01 23:44:55,128 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:55 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:55,153 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:55 +0000] "POST /admin/realms/s2-c6-0d29ec/organizations HTTP/2" 201 -
+2026-12-01 23:44:55,188 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:55 +0000] "POST /admin/realms/s2-c6-0d29ec/organizations/d3924b4f-5c7d-414e-839a-1a30bafea347/members/invite-user HTTP/2" 204 -
+2026-12-01 23:44:55,199 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:55 +0000] "GET /admin/realms/s2-c6-0d29ec/organizations/d3924b4f-5c7d-414e-839a-1a30bafea347/invitations HTTP/2" 200 -
+2026-12-01 23:44:55,739 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:55 +0000] "DELETE /admin/realms/s2-c6-0d29ec HTTP/2" 204 -
+2026-12-01 23:44:56,209 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:56 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:56,233 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:56 +0000] "POST /admin/realms/s2-c6b-9997d4/organizations HTTP/2" 201 -
+2026-12-01 23:44:56,241 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:56 +0000] "GET /admin/realms/s2-c6b-9997d4/orgs/544de7b8-0cb2-4ccb-81ed-45f7b03a6073/invitations HTTP/2" 404 -
+2026-12-01 23:44:56,762 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:56 +0000] "DELETE /admin/realms/s2-c6b-9997d4 HTTP/2" 204 -
+2026-12-01 23:44:57,194 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:57 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:57,216 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:57 +0000] "POST /admin/realms/s2-c7-6a927e/organizations HTTP/2" 201 -
+2026-12-01 23:44:57,233 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:57 +0000] "PUT /admin/realms/s2-c7-6a927e/organizations/fdca1661-7227-4d99-a7a5-4ed9f42e9cb0 HTTP/2" 204 -
+2026-12-01 23:44:57,756 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:57 +0000] "DELETE /admin/realms/s2-c7-6a927e HTTP/2" 204 -
+2026-12-01 23:44:58,196 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:58 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:58,221 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:58 +0000] "POST /admin/realms/s2-c7b-584839/organizations HTTP/2" 201 -
+2026-12-01 23:44:58,255 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:58 +0000] "DELETE /admin/realms/s2-c7b-584839/organizations/96206f68-96cb-4587-ae99-0b8d12500412 HTTP/2" 204 -
+2026-12-01 23:44:58,787 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:58 +0000] "DELETE /admin/realms/s2-c7b-584839 HTTP/2" 204 -
+2026-12-01 23:44:59,201 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:59 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:44:59,225 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:59 +0000] "POST /admin/realms/s2-c8-3af7a3/organizations HTTP/2" 201 -
+2026-12-01 23:44:59,241 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:59 +0000] "POST /admin/realms/s2-c8-3af7a3/users HTTP/2" 201 -
+2026-12-01 23:44:59,263 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:59 +0000] "POST /admin/realms/s2-c8-3af7a3/organizations/68b6ea58-e7ba-4500-b5f6-3e02ce8743e7/members HTTP/2" 201 -
+2026-12-01 23:44:59,743 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:44:59 +0000] "DELETE /admin/realms/s2-c8-3af7a3 HTTP/2" 204 -
+2026-12-01 23:45:00,101 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:45:00 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:45:00,114 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:45:00 +0000] "POST /admin/realms/s2-a1-899992/organizations/ HTTP/2" 400 -
+2026-12-01 23:45:00,590 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:45:00 +0000] "DELETE /admin/realms/s2-a1-899992 HTTP/2" 204 -
+2026-12-01 23:45:01,262 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:45:01 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:45:01,284 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:45:01 +0000] "POST /admin/realms/s2-a2-fb061f/organizations HTTP/2" 201 -
+2026-12-01 23:45:01,292 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:45:01 +0000] "POST /admin/realms/s2-a2-fb061f/organizations/ HTTP/2" 409 -
+2026-12-01 23:45:01,791 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:45:01 +0000] "DELETE /admin/realms/s2-a2-fb061f HTTP/2" 204 -
+2026-12-01 23:45:02,182 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:45:02 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 23:45:02,206 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:45:02 +0000] "POST /admin/realms/s2-a3-715d16/organizations HTTP/2" 201 -
+2026-12-01 23:45:02,220 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:45:02 +0000] "POST /admin/realms/s2-a3-715d16/organizations HTTP/2" 201 -
+2026-12-01 23:45:02,242 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:45:02 +0000] "PUT /admin/realms/s2-a3-715d16/organizations/f809531a-9174-4766-81cd-ac9df7259304 HTTP/2" 409 68
+2026-12-01 23:45:02,740 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:23:45:02 +0000] "DELETE /admin/realms/s2-a3-715d16 HTTP/2" 204 -

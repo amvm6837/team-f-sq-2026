@@ -1,0 +1,564 @@
+== suite s1 corrida 20261201-164034 experimento E0.1 → results/s1/20261201-164034-E0.1
+ Container team-f-delivery2-it-run-228651cdb873 Creating 
+ Container team-f-delivery2-it-run-228651cdb873 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [experiment], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.s1.S1FallasTest
+53 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+62 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+89 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1495 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1499 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1527 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1676 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1688 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+1961 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: b454dbee5fe81a6fde37cc55097d5152ced6a5c201c5f92275c76e3453dcc0eb
+2382 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.706010623S
+2388 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2389 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2389 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2410 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2410 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2410 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2410 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2593 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: 2dd572a9bb63149fe383bd019a45642ea14bba6aa265eca4004b642f7aee161e
+2596 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: bc94c47f07d68122af7432f015985b8078620dd3df3da019b572dc6b30ad777a
+2603 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: 9732595a8f90b4cb69ba15b9225de3db2d212493474ec363aef35c80a3c9e559
+2873 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /nervous_visvesvaraya: Waiting for 90 seconds for URL: http://host.docker.internal:50599/api/v1/info (where port 50599 maps to container port 8025)
+3301 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /pensive_antonelli: Waiting for 90 seconds for URL: http://host.docker.internal:50619/version (where port 50619 maps to container port 8474)
+3306 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.895665295S
+3336 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT0.925126295S
+4245 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.835332364S
+4245 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:50600/keycloak?loggerLevel=OFF)
+4380 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4455 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: a1e07029a89b8d86080ebaada4dc9f88fb99de4d24fcc0fd9aa90d0a6488d584
+4697 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /goofy_jang: Waiting for 300 seconds for URL: http://host.docker.internal:50638/health/ready (where port 50638 maps to container port 9000)
+26922 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT22.541476241S
+[evidencia] entorno 's1-fallas' listo: auxiliares(pg,toxiproxy,mailpit)=1837 ms, keycloak hasta /health/ready=22541 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:50639 mailpit=http://host.docker.internal:50599 jdbc=jdbc:postgresql://host.docker.internal:5432/keycloak
+[evidencia] D14 [reset_peer] con falla en K1 (Toxiproxy): POST 500 en 17 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+[evidencia]   recuperación tras quitar la falla: Recovery[ok=true, ms=73, last=200 en 36 ms []]
+[evidencia] FAIL  D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales ["reset_peer"]  (317 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+[evidencia] D14 [bd_caida] con falla en K1 (Toxiproxy): POST 500 en 9 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+[evidencia]   recuperación tras quitar la falla: Recovery[ok=true, ms=4108, last=200 en 19 ms []]
+[evidencia] FAIL  D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales ["bd_caida"]  (4181 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+[evidencia] D13 con falla en K1 (Toxiproxy): POST -1 en 35003 ms sin respuesta en 35000 ms
+[evidencia]   recuperación tras quitar la falla: Recovery[ok=true, ms=1038, last=200 en 18 ms []]
+[evidencia] FAIL  D13 falla: la BD no responde (toxic timeout) → 5xx en ≤ 30 s; al quitarla vuelve y sin filas parciales  (36107 ms)  ← MultipleFailuresError: Multiple Failures (3 failures)
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 76.92 s <<< FAILURE! -- in team.f.it.s1.S1FallasTest
+[ERROR] team.f.it.s1.S1FallasTest.d14(String)[1] -- Time elapsed: 2.549 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (1 failure)
+	java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1FallasTest.d14(S1FallasTest.java:93)
+	Suppressed: java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+		at team.f.it.support.Db.rows(Db.java:78)
+		at team.f.it.support.Db.scalar(Db.java:55)
+		at team.f.it.support.Db.count(Db.java:50)
+		at team.f.it.s1.S1FallasTest.assertNoPartialRows(S1FallasTest.java:159)
+		at team.f.it.s1.S1FallasTest.lambda$d14$3(S1FallasTest.java:97)
+		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
+		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:575)
+		at java.base/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:260)
+		at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)
+		at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)
+		at java.base/java.util.stream.ReferencePipeline.toList(ReferencePipeline.java:627)
+		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
+		... 4 more
+	Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+		at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+		at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+		at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+		at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+		at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+		at org.postgresql.Driver.makeConnection(Driver.java:437)
+		at org.postgresql.Driver.connect(Driver.java:305)
+		at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+		at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+		at team.f.it.support.Db.connect(Db.java:93)
+		at team.f.it.support.Db.rows(Db.java:65)
+		... 19 more
+
+[ERROR] team.f.it.s1.S1FallasTest.d14(String)[2] -- Time elapsed: 5.291 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (1 failure)
+	java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1FallasTest.d14(S1FallasTest.java:93)
+	Suppressed: java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+		at team.f.it.support.Db.rows(Db.java:78)
+		at team.f.it.support.Db.scalar(Db.java:55)
+		at team.f.it.support.Db.count(Db.java:50)
+		at team.f.it.s1.S1FallasTest.assertNoPartialRows(S1FallasTest.java:159)
+		at team.f.it.s1.S1FallasTest.lambda$d14$3(S1FallasTest.java:97)
+		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
+		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:575)
+		at java.base/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:260)
+		at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)
+		at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)
+		at java.base/java.util.stream.ReferencePipeline.toList(ReferencePipeline.java:627)
+		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
+		... 4 more
+	Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+		at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+		at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+		at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+		at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+		at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+		at org.postgresql.Driver.makeConnection(Driver.java:437)
+		at org.postgresql.Driver.connect(Driver.java:305)
+		at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+		at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+		at team.f.it.support.Db.connect(Db.java:93)
+		at team.f.it.support.Db.rows(Db.java:65)
+		... 19 more
+
+[ERROR] team.f.it.s1.S1FallasTest.d13 -- Time elapsed: 37.34 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (3 failures)
+	org.opentest4j.AssertionFailedError: K1-12: se esperaba 5xx, observado -1 en 35003 ms sin respuesta en 35000 ms ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K1-12: respuesta en ≤ 30 s, observado 35003 ms ==> expected: <true> but was: <false>
+	java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1FallasTest.d13(S1FallasTest.java:107)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-12: se esperaba 5xx, observado -1 en 35003 ms sin respuesta en 35000 ms ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K1-12: respuesta en ≤ 30 s, observado 35003 ms ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+		at team.f.it.support.Db.rows(Db.java:78)
+		at team.f.it.support.Db.scalar(Db.java:55)
+		at team.f.it.support.Db.count(Db.java:50)
+		at team.f.it.s1.S1FallasTest.assertNoPartialRows(S1FallasTest.java:159)
+		at team.f.it.s1.S1FallasTest.lambda$d13$7(S1FallasTest.java:111)
+		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
+		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+		at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+		at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+		at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:575)
+		at java.base/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:260)
+		at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)
+		at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)
+		at java.base/java.util.stream.ReferencePipeline.toList(ReferencePipeline.java:627)
+		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
+		... 4 more
+	Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+		at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+		at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+		at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+		at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+		at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+		at org.postgresql.Driver.makeConnection(Driver.java:437)
+		at org.postgresql.Driver.connect(Driver.java:305)
+		at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+		at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+		at team.f.it.support.Db.connect(Db.java:93)
+		at team.f.it.support.Db.rows(Db.java:65)
+		... 19 more
+
+[INFO] Running team.f.it.s1.S1KeycloakPostgresTest
+76840 [testcontainers-lifecycle-3] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+76840 [testcontainers-lifecycle-4] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+76841 [testcontainers-lifecycle-5] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+76990 [testcontainers-lifecycle-4] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 69aaf8a2c56d91e05114a0248914109d0b42c218cb7a8a49a53b67da08891138
+76999 [testcontainers-lifecycle-5] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: f6ae2244e66d219fd3c3dcb554dcabc2cdc35200b47463edba22f4b62bf06cec
+77012 [testcontainers-lifecycle-3] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: 92d68add82314934807ed00eeb1ff048cdcd71adeeba8c8a863e862c8f2d11f7
+77561 [testcontainers-lifecycle-4] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /unruffled_hamilton: Waiting for 90 seconds for URL: http://host.docker.internal:55662/version (where port 55662 maps to container port 8474)
+77564 [testcontainers-lifecycle-4] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.723457363S
+77578 [testcontainers-lifecycle-5] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /practical_borg: Waiting for 90 seconds for URL: http://host.docker.internal:55671/api/v1/info (where port 55671 maps to container port 8025)
+79080 [testcontainers-lifecycle-5] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT2.239642429S
+79311 [testcontainers-lifecycle-3] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT2.470744557S
+79311 [testcontainers-lifecycle-3] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:55670/keycloak?loggerLevel=OFF)
+79316 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+79412 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: bf9454dec36c22ae6b5268dda99374681b6bee64c6708ebb83b93974f4b3aa98
+79657 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /priceless_neumann: Waiting for 300 seconds for URL: http://host.docker.internal:55677/health/ready (where port 55677 maps to container port 9000)
+101347 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT22.031503845S
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=2471 ms, keycloak hasta /health/ready=22032 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:55676 mailpit=http://host.docker.internal:55671 jdbc=jdbc:postgresql://host.docker.internal:5432/keycloak
+[evidencia] ERROR D1 conectividad: Keycloak migró el esquema de Organizations en la BD efímera  (8 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('org', 'org_domain', 'org_invitation')
+[evidencia] D2 POST 201 en 61 ms 
+[evidencia] ERROR D2 interfaz: crear sin alias deja ALIAS=NAME, ENABLED y un grupo interno de tipo organización  (75 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT id, name, alias, enabled, realm_id, group_id FROM org WHERE realm_id = ?
+[evidencia] D3 POST nombre(255) 201 en 22 ms 
+[evidencia] ERROR D3 límite: nombre de 255 caracteres cruza K2→K1 y se almacena íntegro  (33 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT name FROM org WHERE realm_id = ? AND alias = 'd3'
+[evidencia] ERROR D4 límite: nombre de 256 caracteres se rechaza con 400 y sin filas nuevas  (7 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ?
+[evidencia] ERROR D5 datos: texto no ASCII ida y vuelta API→BD→API sin pérdida  (55 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT name, description FROM org WHERE id = ?
+[evidencia] ERROR D6 interfaz: nombre con espacio y sin alias se rechaza con 400 (el alias heredado es inválido)  (7 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ?
+[evidencia] D7 description(4000) 201 en 20 ms 
+[evidencia] ERROR D7 límite: description de 4000 se guarda íntegra y la de 4001 se rechaza con 400 sin filas  (32 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT char_length(description) FROM org WHERE realm_id = ? AND alias = 'd7a'
+[evidencia] D8 redirectUrl(2048) 201 en 23 ms 
+[evidencia] ERROR D8 límite: redirectUrl de 2048 se guarda íntegra y la de 2049 se rechaza con 400 sin filas  (35 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT char_length(redirect_url) FROM org WHERE realm_id = ? AND alias = 'd8a'
+[evidencia] D9 alias(255) 201 en 18 ms 
+[evidencia] ERROR D9 límite: alias de 255 se guarda íntegro y el de 256 se rechaza con 400 sin filas  (29 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT char_length(alias) FROM org WHERE realm_id = ? AND name = 'd9a'
+[evidencia] ERROR D10 datos: un dominio no se comparte entre organizaciones (regla que el esquema no impone)  (67 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT d.org_id FROM org_domain d JOIN org o ON o.id = d.org_id WHERE o.realm_id = ? AND d.name = 'd10.test'
+[evidencia] ERROR D11 error: segundo alta con el mismo nombre responde 409 y queda 1 fila  (37 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = 'dup-d11'
+[evidencia] ERROR D12 concurrencia: 10 altas simultáneas del mismo nombre → 1 fila, un 201, el resto 409 (5 rondas)  (92 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+[evidencia] ERROR D15 interfaz: agregar un usuario existente crea 1 membresía UNMANAGED en el grupo de la org; repetir da 409  (98 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT m.membership_type FROM user_group_membership m JOIN org g ON g.group_id = m.group_id WHERE g.id = ? AND m.user_id = ?
+[ERROR] Tests run: 13, Failures: 0, Errors: 13, Skipped: 0, Time elapsed: 39.31 s <<< FAILURE! -- in team.f.it.s1.S1KeycloakPostgresTest
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d1 -- Time elapsed: 2.165 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('org', 'org_domain', 'org_invitation')
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.support.Db.scalar(Db.java:55)
+	at team.f.it.support.Db.count(Db.java:50)
+	at team.f.it.s1.S1KeycloakPostgresTest.d1(S1KeycloakPostgresTest.java:79)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 3 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d2 -- Time elapsed: 1.189 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT id, name, alias, enabled, realm_id, group_id FROM org WHERE realm_id = ?
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.s1.S1KeycloakPostgresTest.d2(S1KeycloakPostgresTest.java:98)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 1 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d3 -- Time elapsed: 1.242 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT name FROM org WHERE realm_id = ? AND alias = 'd3'
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.support.Db.scalar(Db.java:55)
+	at team.f.it.support.Db.str(Db.java:60)
+	at team.f.it.s1.S1KeycloakPostgresTest.d3(S1KeycloakPostgresTest.java:119)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 3 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d4 -- Time elapsed: 1.103 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ?
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.support.Db.scalar(Db.java:55)
+	at team.f.it.support.Db.count(Db.java:50)
+	at team.f.it.s1.S1KeycloakPostgresTest.orgCount(S1KeycloakPostgresTest.java:305)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:284)
+	at team.f.it.s1.S1KeycloakPostgresTest.d4(S1KeycloakPostgresTest.java:125)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 5 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d5 -- Time elapsed: 1.039 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT name, description FROM org WHERE id = ?
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.s1.S1KeycloakPostgresTest.d5(S1KeycloakPostgresTest.java:137)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 1 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d6 -- Time elapsed: 0.994 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ?
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.support.Db.scalar(Db.java:55)
+	at team.f.it.support.Db.count(Db.java:50)
+	at team.f.it.s1.S1KeycloakPostgresTest.orgCount(S1KeycloakPostgresTest.java:305)
+	at team.f.it.s1.S1KeycloakPostgresTest.d6(S1KeycloakPostgresTest.java:150)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 4 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d7 -- Time elapsed: 1.031 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT char_length(description) FROM org WHERE realm_id = ? AND alias = 'd7a'
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.support.Db.scalar(Db.java:55)
+	at team.f.it.support.Db.count(Db.java:50)
+	at team.f.it.s1.S1KeycloakPostgresTest.d7(S1KeycloakPostgresTest.java:165)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 3 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d8 -- Time elapsed: 0.998 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT char_length(redirect_url) FROM org WHERE realm_id = ? AND alias = 'd8a'
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.support.Db.scalar(Db.java:55)
+	at team.f.it.support.Db.count(Db.java:50)
+	at team.f.it.s1.S1KeycloakPostgresTest.d8(S1KeycloakPostgresTest.java:176)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 3 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d9 -- Time elapsed: 0.971 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT char_length(alias) FROM org WHERE realm_id = ? AND name = 'd9a'
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.support.Db.scalar(Db.java:55)
+	at team.f.it.support.Db.count(Db.java:50)
+	at team.f.it.s1.S1KeycloakPostgresTest.d9(S1KeycloakPostgresTest.java:187)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 3 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d10 -- Time elapsed: 1.037 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT d.org_id FROM org_domain d JOIN org o ON o.id = d.org_id WHERE o.realm_id = ? AND d.name = 'd10.test'
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.s1.S1KeycloakPostgresTest.d10(S1KeycloakPostgresTest.java:198)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 1 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d11 -- Time elapsed: 0.947 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = 'dup-d11'
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.support.Db.scalar(Db.java:55)
+	at team.f.it.support.Db.count(Db.java:50)
+	at team.f.it.s1.S1KeycloakPostgresTest.d11(S1KeycloakPostgresTest.java:215)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 3 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d12 -- Time elapsed: 1.068 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.support.Db.scalar(Db.java:55)
+	at team.f.it.support.Db.count(Db.java:50)
+	at team.f.it.s1.S1KeycloakPostgresTest.d12(S1KeycloakPostgresTest.java:245)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 3 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d15 -- Time elapsed: 0.976 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT m.membership_type FROM user_group_membership m JOIN org g ON g.group_id = m.group_id WHERE g.id = ? AND m.user_id = ?
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.s1.S1KeycloakPostgresTest.d15(S1KeycloakPostgresTest.java:272)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 1 more
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   S1FallasTest.d13:107 Multiple Failures (3 failures)
+	org.opentest4j.AssertionFailedError: K1-12: se esperaba 5xx, observado -1 en 35003 ms sin respuesta en 35000 ms ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K1-12: respuesta en ≤ 30 s, observado 35003 ms ==> expected: <true> but was: <false>
+	java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+[ERROR]   S1FallasTest.d14:93 Multiple Failures (1 failure)
+	java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+[ERROR]   S1FallasTest.d14:93 Multiple Failures (1 failure)
+	java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+[ERROR] Errors: 
+[ERROR]   S1KeycloakPostgresTest.d1:79 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('org', 'org_domain', 'org_invitation')
+[ERROR]   S1KeycloakPostgresTest.d10:198 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT d.org_id FROM org_domain d JOIN org o ON o.id = d.org_id WHERE o.realm_id = ? AND d.name = 'd10.test'
+[ERROR]   S1KeycloakPostgresTest.d11:215 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = 'dup-d11'
+[ERROR]   S1KeycloakPostgresTest.d12:245 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+[ERROR]   S1KeycloakPostgresTest.d15:272 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT m.membership_type FROM user_group_membership m JOIN org g ON g.group_id = m.group_id WHERE g.id = ? AND m.user_id = ?
+[ERROR]   S1KeycloakPostgresTest.d2:98 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT id, name, alias, enabled, realm_id, group_id FROM org WHERE realm_id = ?
+[ERROR]   S1KeycloakPostgresTest.d3:119 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT name FROM org WHERE realm_id = ? AND alias = 'd3'
+[ERROR]   S1KeycloakPostgresTest.d4:125->assertRejectedWithoutRows:284->orgCount:305 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ?
+[ERROR]   S1KeycloakPostgresTest.d5:137 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT name, description FROM org WHERE id = ?
+[ERROR]   S1KeycloakPostgresTest.d6:150->orgCount:305 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ?
+[ERROR]   S1KeycloakPostgresTest.d7:165 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT char_length(description) FROM org WHERE realm_id = ? AND alias = 'd7a'
+[ERROR]   S1KeycloakPostgresTest.d8:176 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT char_length(redirect_url) FROM org WHERE realm_id = ? AND alias = 'd8a'
+[ERROR]   S1KeycloakPostgresTest.d9:187 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT char_length(alias) FROM org WHERE realm_id = ? AND name = 'd9a'
+[INFO] 
+[ERROR] Tests run: 16, Failures: 3, Errors: 13, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:03 min
+[INFO] Finished at: 2026-12-01T21:42:40Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project delivery2-it: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/delivery2/it/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
+-- mvn exit=1, duración 126 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/s1/20261201-164034-E0.1/veredictos.txt):
+FAIL  D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales ["reset_peer"]  (317 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+FAIL  D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales ["bd_caida"]  (4181 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+FAIL  D13 falla: la BD no responde (toxic timeout) → 5xx en ≤ 30 s; al quitarla vuelve y sin filas parciales  (36107 ms)  ← MultipleFailuresError: Multiple Failures (3 failures)
+ERROR D1 conectividad: Keycloak migró el esquema de Organizations en la BD efímera  (8 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('org', 'org_domain', 'org_invitation')
+ERROR D2 interfaz: crear sin alias deja ALIAS=NAME, ENABLED y un grupo interno de tipo organización  (75 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT id, name, alias, enabled, realm_id, group_id FROM org WHERE realm_id = ?
+ERROR D3 límite: nombre de 255 caracteres cruza K2→K1 y se almacena íntegro  (33 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT name FROM org WHERE realm_id = ? AND alias = 'd3'
+ERROR D4 límite: nombre de 256 caracteres se rechaza con 400 y sin filas nuevas  (7 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ?
+ERROR D5 datos: texto no ASCII ida y vuelta API→BD→API sin pérdida  (55 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT name, description FROM org WHERE id = ?
+ERROR D6 interfaz: nombre con espacio y sin alias se rechaza con 400 (el alias heredado es inválido)  (7 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ?
+ERROR D7 límite: description de 4000 se guarda íntegra y la de 4001 se rechaza con 400 sin filas  (32 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT char_length(description) FROM org WHERE realm_id = ? AND alias = 'd7a'
+ERROR D8 límite: redirectUrl de 2048 se guarda íntegra y la de 2049 se rechaza con 400 sin filas  (35 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT char_length(redirect_url) FROM org WHERE realm_id = ? AND alias = 'd8a'
+ERROR D9 límite: alias de 255 se guarda íntegro y el de 256 se rechaza con 400 sin filas  (29 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT char_length(alias) FROM org WHERE realm_id = ? AND name = 'd9a'
+ERROR D10 datos: un dominio no se comparte entre organizaciones (regla que el esquema no impone)  (67 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT d.org_id FROM org_domain d JOIN org o ON o.id = d.org_id WHERE o.realm_id = ? AND d.name = 'd10.test'
+ERROR D11 error: segundo alta con el mismo nombre responde 409 y queda 1 fila  (37 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = 'dup-d11'
+ERROR D12 concurrencia: 10 altas simultáneas del mismo nombre → 1 fila, un 201, el resto 409 (5 rondas)  (92 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT count(*) FROM org WHERE realm_id = ? AND name = ?
+ERROR D15 interfaz: agregar un usuario existente crea 1 membresía UNMANAGED en el grupo de la org; repetir da 409  (98 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT m.membership_type FROM user_group_membership m JOIN org g ON g.group_id = m.group_id WHERE g.id = ? AND m.user_id = ?

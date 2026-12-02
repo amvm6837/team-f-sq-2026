@@ -29,8 +29,10 @@ I1–I4 de REQ-04. Oráculos: BD (usuario/membresía en `USER_GROUP_MEMBERSHIP` 
 - **E4.3** Revisar los logs de ambos contenedores para un I4 fallido (diagnóstico, como E4.2 del lab).
 
 ## Criterios de aceptación
-- [ ] Spike documentado (configuración de canales) en `results/`.
-- [ ] I1–I4 ejecutados con veredicto por test; evidencias de pantalla (captura/trace de Playwright) guardadas para los casos de error.
-- [ ] E4.1–E4.3 documentados y revertidos.
+- [x] Spike documentado (configuración de canales) en `results/`.
+- [x] I1–I4 ejecutados con veredicto por test; evidencias de pantalla (captura/trace de Playwright) guardadas para los casos de error.
+- [x] E4.1–E4.3 documentados y revertidos.
 
 ## Bitácora
+
+- **2026-12-01** — Hecho con I1–I7 de REQ-04. Spike en `results/s4-spike/spike-canales.md` (4 corridas): el IdP fija `iss` con la URL del canal del navegador y `userinfo` rechaza tokens pedidos por otro host → `issuer` = URL mapeada, `tokenUrl`/`jwksUrl` = alias interno vía Toxiproxy, `userinfo` desactivado. `bash scripts/suite.sh s4` → 5 PASS + 2 FAIL idénticos en 2 corridas (`results/s4/20261201-173001`, `…-174157`), con capturas por caso. **H-6** (I3) y **H-7** (I7): con el dominio vinculado al IdP, los usuarios de otro dominio y los invitados quedan bloqueados en la revisión de perfil, en contra de la documentación. I6 (IdP sin respuesta en el *back-channel*) → página de error en 5,1 s. E4.1, E4.2, E4.3 y el añadido E4.4 documentados (`results/s4/matriz-experimentos.txt`). Detalle: `../evidence/s4-REQ-08.md`, `../bitacora/2026-12-01-req07-req08-req09.md`.

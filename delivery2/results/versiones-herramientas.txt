@@ -41,3 +41,6 @@ registry.access.redhat.com/ubi9:9.9-1796086884 registry.access.redhat.com/ubi9@s
 registry.access.redhat.com/ubi9-micro:9.9-1794478307 registry.access.redhat.com/ubi9-micro@sha256:dbd325b96bcd432dd42816d31412bdf1dc0fb973b79ed310344bc23c76c068db
 distribucion keycloak-999.0.0-SNAPSHOT.tar.gz sha256=4cda18df85182a2eeef8cd11993f61ecb7a0df272c6d466367614f401d347938
 build: node v24.22.2 + pnpm 11.1.1 (frontend-maven-plugin 1.15.0, descargados por red en el primer intento a la caché m2-kc-build)
+--- REQ-05: inyector de fallas (agregado 2026-12-01T17:04:13-05:00)
+ghcr.io/shopify/toxiproxy:2.12.0 ghcr.io/shopify/toxiproxy@sha256:9378ed52a28bc50edc1350f936f518f31fa95f0d15917d6eb40b8e376d1a214e
+testcontainers-toxiproxy 2.0.5; eu.rekawek:toxiproxy-java 2.1.11 (transitiva)

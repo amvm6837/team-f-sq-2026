@@ -1,0 +1,11 @@
+2026-12-01T21:41:07.396377823Z D14 [reset_peer] con falla en K1 (Toxiproxy): POST 500 en 17 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+2026-12-01T21:41:07.476878346Z   recuperación tras quitar la falla: Recovery[ok=true, ms=73, last=200 en 36 ms []]
+2026-12-01T21:41:09.231057204Z D14 [bd_caida] con falla en K1 (Toxiproxy): POST 500 en 9 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+2026-12-01T21:41:13.345341432Z   recuperación tras quitar la falla: Recovery[ok=true, ms=4108, last=200 en 19 ms []]
+2026-12-01T21:41:49.629133551Z D13 con falla en K1 (Toxiproxy): POST -1 en 35003 ms sin respuesta en 35000 ms
+2026-12-01T21:41:50.678648475Z   recuperación tras quitar la falla: Recovery[ok=true, ms=1038, last=200 en 18 ms []]
+2026-12-01T21:42:22.917747964Z D2 POST 201 en 61 ms 
+2026-12-01T21:42:24.183636980Z D3 POST nombre(255) 201 en 22 ms 
+2026-12-01T21:42:28.410993307Z D7 description(4000) 201 en 20 ms 
+2026-12-01T21:42:29.414222727Z D8 redirectUrl(2048) 201 en 23 ms 
+2026-12-01T21:42:30.395348564Z D9 alias(255) 201 en 18 ms 

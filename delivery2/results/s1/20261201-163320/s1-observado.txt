@@ -1,0 +1,30 @@
+2026-12-01T21:33:51.676437064Z D14 [reset_peer] con falla en K1 (Toxiproxy): POST 500 en 17 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+2026-12-01T21:33:51.753172178Z   recuperación tras quitar la falla: Recovery[ok=true, ms=68, last=200 en 33 ms []]
+2026-12-01T21:33:52.043340421Z   oráculo tras la falla: filas 'd14-reset-peer'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-01T21:33:53.658876805Z D14 [bd_caida] con falla en K1 (Toxiproxy): POST 500 en 10 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+2026-12-01T21:33:57.769543281Z   recuperación tras quitar la falla: Recovery[ok=true, ms=4103, last=200 en 18 ms []]
+2026-12-01T21:33:57.805342654Z   oráculo tras la falla: filas 'd14-bd-caida'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-01T21:34:33.913472140Z D13 con falla en K1 (Toxiproxy): POST -1 en 35003 ms sin respuesta en 35000 ms
+2026-12-01T21:34:34.964952211Z   recuperación tras quitar la falla: Recovery[ok=true, ms=1040, last=200 en 19 ms []]
+2026-12-01T21:34:35.009354163Z   oráculo tras la falla: filas 'd13'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+2026-12-01T21:35:05.758245080Z D1 tablas org/org_domain/org_invitation=3, membership_type is_nullable=NO
+2026-12-01T21:35:07.409162859Z D2 POST 201 en 62 ms 
+2026-12-01T21:35:07.436757839Z D2 fila ORG {id=7fc2bda1-9c2d-4035-bbd0-179e997e4512, name=acme-d2, alias=acme-d2, enabled=true, realm_id=d2-bb7de0db, group_id=63a3aa95-9a6a-4cf9-a529-b68ec18aa913}, grupo interno tipo 1: 1
+2026-12-01T21:35:08.589017367Z D3 POST nombre(255) 201 en 26 ms 
+2026-12-01T21:35:09.775325175Z D4 POST fuera de límite 500 en 33 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 0→0, grupos de organización 0→0
+2026-12-01T21:35:10.844001749Z D5 enviado=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; API=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; BD=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀
+2026-12-01T21:35:11.987332307Z D6 POST 400 en 21 ms {"errorMessage":"Organization alias contains invalid characters."}
+2026-12-01T21:35:12.941530019Z D7 description(4000) 201 en 21 ms 
+2026-12-01T21:35:13.023055251Z D7 POST fuera de límite 500 en 20 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-01T21:35:14.014932254Z D8 redirectUrl(2048) 201 en 20 ms 
+2026-12-01T21:35:14.088010928Z D8 POST fuera de límite 500 en 16 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-01T21:35:15.066696994Z D9 alias(255) 201 en 21 ms 
+2026-12-01T21:35:15.137290122Z D9 POST fuera de límite 500 en 13 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+2026-12-01T21:35:16.346243539Z D10 POST org B 400 en 20 ms {"errorMessage":"Domain d10.test is already linked to organization d10-a in realm d10-8bb0fda6"}; dueños de d10.test en ORG_DOMAIN=[{org_id=6686d4a4-c2ca-49fd-ab8c-71e6b76b132d}]; filas ORG de B (observación, fuera del contrato)=0
+2026-12-01T21:35:17.389148093Z D11 1.º 201 en 18 ms  | 2.º 409 en 8 ms {"errorMessage":"A organization with the same name already exists."} | filas=1
+2026-12-01T21:35:18.404797778Z D12 ronda 1: respuestas {201=1, 409=4, 500=5}, filas ORG=1
+2026-12-01T21:35:18.449233958Z D12 ronda 2: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T21:35:18.491491621Z D12 ronda 3: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T21:35:18.544964844Z D12 ronda 4: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T21:35:18.600060507Z D12 ronda 5: respuestas {201=1, 500=9}, filas ORG=1
+2026-12-01T21:35:19.686764441Z D15 1.º 201 en 24 ms  | 2.º 409 en 13 ms {"errorMessage":"User is already a member of the organization."} | membresías=[{membership_type=UNMANAGED}]

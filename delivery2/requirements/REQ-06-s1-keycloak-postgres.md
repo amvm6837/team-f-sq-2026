@@ -17,8 +17,10 @@ D1–D9 de REQ-04 (IDs finales según la tabla de diseño). Driver: cliente HTTP
 - **E1.3** Quitar la única defensa: `DROP CONSTRAINT uk_org_name` en la BD efímera → D8 debe ponerse en rojo (dos filas con el mismo nombre).
 
 ## Criterios de aceptación
-- [ ] Suite S1 verde con el sistema intacto; salida por test en `results/`.
-- [ ] E1.2 y E1.3 ponen en rojo exactamente los casos previstos; salidas guardadas.
-- [ ] Cada test de S1 se vio fallar al menos una vez (tabla test → experimento que lo pone en rojo).
+- [x] Suite S1 verde con el sistema intacto; salida por test en `results/`. *(10 PASS + 6 FAIL que son defectos reales H-1…H-3: conservan el esperado del contrato por la regla 7 de "hecho"; repetible en 2 corridas)*
+- [x] E1.2 y E1.3 ponen en rojo exactamente los casos previstos; salidas guardadas.
+- [x] Cada test de S1 se vio fallar al menos una vez (tabla test → experimento que lo pone en rojo).
 
 ## Bitácora
+
+- **2026-12-01** — Hecho con los 15 casos de S1 (D1–D15 de REQ-04, no solo D1–D9). `bash scripts/suite.sh s1` → 10 PASS, 6 FAIL idénticos en 2 corridas (`results/s1/20261201-163320`, `…-163730`). Hallazgos: **H-1** límites de la BD → 500 en vez de 400 (D4, D7, D8, D9); **H-2** carrera → 500 en vez de 409, con 1 fila (D12); **H-3** BD que no responde → la petición se cuelga sin límite (D13). E1.2 → solo D3 en rojo; E1.3 → D12 con filas duplicadas. Experimentos adicionales E1.4–E1.10 hasta ver fallar cada test (D6 solo con E0.1: limitación declarada). Matriz: `results/s1/matriz-experimentos.txt`. Detalle: `../evidence/s1-REQ-06.md`, `../bitacora/2026-12-01-req05-req06.md`.

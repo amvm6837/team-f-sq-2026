@@ -1,0 +1,43 @@
+ Volume team-f-delivery2_pnpm-store Creating 
+ Volume team-f-delivery2_pnpm-store Creating 
+ Volume team-f-delivery2_nm-admin-client Creating 
+ Volume team-f-delivery2_nm-admin-client Creating 
+ Volume team-f-delivery2_nm-root Creating 
+ Volume team-f-delivery2_nm-admin-ui Creating 
+ Volume team-f-delivery2_nm-admin-ui Creating 
+ Volume team-f-delivery2_nm-ui-shared Creating 
+ Volume team-f-delivery2_nm-ui-shared Creating 
+ Volume team-f-delivery2_nm-root Creating 
+ Volume team-f-delivery2_pnpm-store Created 
+ Volume team-f-delivery2_pnpm-store Created 
+ Volume team-f-delivery2_nm-ui-shared Created 
+ Volume team-f-delivery2_nm-ui-shared Created 
+ Volume team-f-delivery2_nm-admin-client Created 
+ Volume team-f-delivery2_nm-admin-client Created 
+ Volume team-f-delivery2_nm-admin-ui Created 
+ Volume team-f-delivery2_nm-admin-ui Created 
+ Volume team-f-delivery2_nm-root Created 
+ Volume team-f-delivery2_nm-root Created 
+ Container team-f-delivery2-ui-contract-run-636b41410bc0 Creating 
+ Container team-f-delivery2-ui-contract-run-636b41410bc0 Created 
+node v24.22.2 pnpm 11.1.1
+Scope: 3 of 8 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+.                                        | +846 ++++++++++++++++++++++++++++++++
+Progress: resolved 846, reused 0, downloaded 433, added 433
+Progress: resolved 846, reused 0, downloaded 838, added 842
+Progress: resolved 846, reused 0, downloaded 841, added 845
+Progress: resolved 846, reused 0, downloaded 841, added 846, done
+.../node_modules/@swc/core postinstall$ node postinstall.js
+.../esbuild@0.27.7/node_modules/esbuild postinstall$ node install.js
+.../node_modules/@swc/core postinstall: Done
+.../esbuild@0.27.7/node_modules/esbuild postinstall: Done
+. prepare$ cd .. && husky js/.husky
+. prepare: HUSKY=0 skip install
+. prepare: Done
+Done in 4.6s using pnpm v11.1.1
+
+real	0m4.735s
+user	0m8.784s
+sys	0m9.882s

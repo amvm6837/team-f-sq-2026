@@ -1,0 +1,107 @@
+Changes detected in configuration. Updating the server image.
+WARNING: With HTTPS not enabled, `proxy-headers` unset, and `hostname-strict=false`, the server is running in an insecure context. Secure contexts are required for full functionality, including cross-origin cookies. Also if you are using a proxy, requests from the proxy to the server will fail CORS checks with 403s because the wrong origin will be determined. Make sure `proxy-headers` are configured properly.
+Updating the configuration and installing your custom providers, if any. Please wait.
+2026-12-01 22:24:04,099 WARN  [org.keycloak.common.Profile] (build-50) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-01 22:24:08,553 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 6344ms
+Server configuration updated and persisted. Run the following command to review the configuration:
+
+	kc.sh show-config
+
+Next time you run the server, just add --optimized to the command to ensure this build is used.
+WARNING: With HTTPS not enabled, `proxy-headers` unset, and `hostname-strict=false`, the server is running in an insecure context. Secure contexts are required for full functionality, including cross-origin cookies. Also if you are using a proxy, requests from the proxy to the server will fail CORS checks with 403s because the wrong origin will be determined. Make sure `proxy-headers` are configured properly.
+2026-12-01 22:24:09,893 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+2026-12-01 22:24:10,831 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: enabled
+2026-12-01 22:24:11,554 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2026-12-01 22:24:11,588 WARN  [org.keycloak.common.Profile] (executor-thread-1) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-01 22:24:11,643 INFO  [io.quarkus] (main) Keycloak 999.0.0-SNAPSHOT on JVM (powered by Quarkus 3.40.1.2) started in 2.966s. Listening on: http://0.0.0.0:8080. Management interface listening on http://0.0.0.0:9000.
+2026-12-01 22:24:11,643 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-01 22:24:11,643 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-postgresql, keycloak, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+2026-12-01 22:24:12,285 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (executor-thread-1) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
+2026-12-01 22:24:12,474 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 22:24:13,484 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 22:24:14,492 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 22:24:15,498 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 22:24:16,504 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 22:24:17,509 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 22:24:18,515 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 22:24:19,521 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 22:24:20,050 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (executor-thread-1) JGroups JDBC_PING discovery enabled.
+2026-12-01 22:24:20,268 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (executor-thread-1) JGroups Encryption enabled (mTLS).
+2026-12-01 22:24:20,527 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 22:24:20,657 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (executor-thread-1) Starting JGroups certificate reload manager
+2026-12-01 22:24:20,843 INFO  [org.infinispan.CONTAINER] (executor-thread-1) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2026-12-01 22:24:20,911 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000078: Starting JGroups channel `ISPN` with stack `jdbc-ping`
+2026-12-01 22:24:20,912 INFO  [org.jgroups.JChannel] (executor-thread-1) local_addr: 00000000-0000-0000-0000-000000000001(v=16.0.15), name: 89c475d1209e-15071
+2026-12-01 22:24:20,915 INFO  [org.jgroups.protocols.FD_SOCK2] (executor-thread-1) server listening on *:57800
+2026-12-01 22:24:20,940 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000094: Received new cluster view for channel ISPN: [89c475d1209e-15071(v=16.0.15)|0] (1) [89c475d1209e-15071(v=16.0.15)]
+2026-12-01 22:24:20,943 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] () Reloading JGroups Certificate
+2026-12-01 22:24:20,975 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000079: Channel `ISPN` local address is `89c475d1209e-15071`, physical addresses are `[172.24.0.5:7800]`
+2026-12-01 22:24:21,205 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (executor-thread-1) Node name: 89c475d1209e-15071, Site name: null, Cluster name: ISPN
+2026-12-01 22:24:21,330 INFO  [org.keycloak.models.workflow.WorkflowsEventListenerFactory] (executor-thread-1) Workflow runner task scheduled: next execution at 10:24:21, then every PT12H
+2026-12-01 22:24:21,486 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0050: Initializing master realm
+2026-12-01 22:24:21,534 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 22:24:22,541 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-01 22:24:22,750 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0077: Created temporary admin user with username admin
+2026-12-01 22:24:22,890 INFO  [org.keycloak.services.resources.KeycloakApplication] (executor-thread-1) Bootstrap completed in 11.301000 seconds
+2026-12-01 22:24:44,124 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:44 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-01 22:24:44,960 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:44 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 22:24:45,079 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "POST /admin/realms/i1-cdd5e02e/clients HTTP/2" 201 -
+2026-12-01 22:24:45,252 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "POST /admin/realms/i1-cdd5e02e/identity-provider/import-config HTTP/2" 200 -
+2026-12-01 22:24:45,283 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "POST /admin/realms/i1-cdd5e02e/identity-provider/instances HTTP/2" 201 -
+2026-12-01 22:24:45,342 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "POST /admin/realms/i1-cdd5e02e/organizations HTTP/2" 201 -
+2026-12-01 22:24:45,375 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "POST /admin/realms/i1-cdd5e02e/organizations/03e48b7d-df2b-412a-8f97-406acbc9e932/identity-providers HTTP/2" 204 -
+2026-12-01 22:24:45,411 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "GET /admin/realms/i1-cdd5e02e/organizations/03e48b7d-df2b-412a-8f97-406acbc9e932 HTTP/2" 200 -
+2026-12-01 22:24:45,458 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "PUT /admin/realms/i1-cdd5e02e/organizations/03e48b7d-df2b-412a-8f97-406acbc9e932 HTTP/2" 204 -
+2026-12-01 22:24:45,482 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "PUT /admin/realms/i1-cdd5e02e/organizations/03e48b7d-df2b-412a-8f97-406acbc9e932/identity-providers/corp HTTP/2" 204 -
+2026-12-01 22:24:45,496 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "GET /admin/realms/i1-cdd5e02e/authentication/flows/first%20broker%20login/executions HTTP/2" 200 -
+2026-12-01 22:24:45,509 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "GET /admin/realms/i1-cdd5e02e/authentication/config/0465e373-42a9-4598-9f40-368df739f359 HTTP/2" 200 -
+2026-12-01 22:24:45,528 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "PUT /admin/realms/i1-cdd5e02e/authentication/config/0465e373-42a9-4598-9f40-368df739f359 HTTP/2" 204 -
+2026-12-01 22:24:45,593 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-1) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-01 22:24:45,630 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "GET /realms/i1-cdd5e02e/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A54707%2Frealms%2Fi1-cdd5e02e%2Fapp-callback&kc_idp_hint=corp HTTP/1.1" 303 -
+2026-12-01 22:24:45,648 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:45 +0000] "GET /realms/i1-cdd5e02e/broker/corp/login?session_code=oJE_WV9LVwHqzcJJusAOXe_OS4U-O6196sy_dR-Wjyg&client_id=app&tab_id=uUyqt6PQ9rc&client_data=eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo1NDcwNy9yZWFsbXMvaTEtY2RkNWUwMmUvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0 HTTP/1.1" 303 -
+2026-12-01 22:24:47,331 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:47 +0000] "DELETE /admin/realms/i1-cdd5e02e HTTP/2" 204 -
+2026-12-01 22:24:48,039 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-01 22:24:48,093 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "POST /admin/realms/i2-fc9f7654/clients HTTP/2" 201 -
+2026-12-01 22:24:48,193 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "POST /admin/realms/i2-fc9f7654/identity-provider/instances HTTP/2" 201 -
+2026-12-01 22:24:48,223 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "POST /admin/realms/i2-fc9f7654/organizations HTTP/2" 201 -
+2026-12-01 22:24:48,248 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "POST /admin/realms/i2-fc9f7654/organizations/61ff2932-b7b2-4ea8-9c57-f03413d8a245/identity-providers HTTP/2" 204 -
+2026-12-01 22:24:48,265 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "GET /admin/realms/i2-fc9f7654/organizations/61ff2932-b7b2-4ea8-9c57-f03413d8a245 HTTP/2" 200 -
+2026-12-01 22:24:48,288 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "PUT /admin/realms/i2-fc9f7654/organizations/61ff2932-b7b2-4ea8-9c57-f03413d8a245 HTTP/2" 204 -
+2026-12-01 22:24:48,305 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "PUT /admin/realms/i2-fc9f7654/organizations/61ff2932-b7b2-4ea8-9c57-f03413d8a245/identity-providers/corp HTTP/2" 204 -
+2026-12-01 22:24:48,317 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "GET /admin/realms/i2-fc9f7654/authentication/flows/first%20broker%20login/executions HTTP/2" 200 -
+2026-12-01 22:24:48,329 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "GET /admin/realms/i2-fc9f7654/authentication/config/6ae848e2-ebee-4bb2-a909-57614824a94e HTTP/2" 200 -
+2026-12-01 22:24:48,343 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "PUT /admin/realms/i2-fc9f7654/authentication/config/6ae848e2-ebee-4bb2-a909-57614824a94e HTTP/2" 204 -
+2026-12-01 22:24:48,378 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-1) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-01 22:24:48,394 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "GET /realms/i2-fc9f7654/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A54707%2Frealms%2Fi2-fc9f7654%2Fapp-callback&kc_idp_hint=corp HTTP/1.1" 303 -
+2026-12-01 22:24:48,401 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:48 +0000] "GET /realms/i2-fc9f7654/broker/corp/login?session_code=0_Ag0Ij0luAht65J--gKjJNrEhef0066T25Aw4d1t54&client_id=app&tab_id=ahSOV4aVu68&client_data=eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo1NDcwNy9yZWFsbXMvaTItZmM5Zjc2NTQvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0 HTTP/1.1" 303 -
+2026-12-01 22:24:48,831 ERROR [org.keycloak.broker.oidc.AbstractOAuth2IdentityProvider] (executor-thread-1) Failed to make identity provider oauth callback: org.keycloak.broker.provider.IdentityBrokerException: Failed to invoke url [http://idp:8080/realms/corp/protocol/openid-connect/userinfo]: 
+	at org.keycloak.broker.oidc.OIDCIdentityProvider.executeRequest(OIDCIdentityProvider.java:606)
+	at org.keycloak.broker.oidc.OIDCIdentityProvider.extractIdentity(OIDCIdentityProvider.java:466)
+	at org.keycloak.broker.oidc.OIDCIdentityProvider.getFederatedIdentity(OIDCIdentityProvider.java:364)
+	at org.keycloak.broker.oidc.AbstractOAuth2IdentityProvider$Endpoint.authResponse(AbstractOAuth2IdentityProvider.java:1058)
+	at org.keycloak.broker.oidc.AbstractOAuth2IdentityProvider$Endpoint$quarkusrestinvoker$authResponse_6fb5b01a2f01bc2a3f5c3bfb26dfe8c191cad835.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+2026-12-01 22:24:48,833 WARN  [org.keycloak.events] (executor-thread-1) type="IDENTITY_PROVIDER_LOGIN_ERROR", realmId="i2-fc9f7654", realmName="i2-fc9f7654", clientId="app", userId="null", ipAddress="172.24.0.1", error="identity_provider_login_failure", code_id="VaM9SvVM6lfv3Dh3QS_orRwF"
+2026-12-01 22:24:49,055 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:49 +0000] "GET /realms/i2-fc9f7654/broker/corp/endpoint?state=XVIkh-SaJ2cPCdU-rwoHFR7bGj8MzgtmmyXuPNIwov0.ahSOV4aVu68.sujXHFFvTnOS-h0QVa85bw.eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo1NDcwNy9yZWFsbXMvaTItZmM5Zjc2NTQvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0&session_state=QUpeqmrhfIx6IGYveNBm9_AX&iss=http%3A%2F%2Fhost.docker.internal%3A54752%2Frealms%2Fcorp&code=c349bc82-2b6d-82cb-84dd-6698ba2e39b7.QUpeqmrhfIx6IGYveNBm9_AX.a65ddacb-0a14-4a39-b8a7-a3aa9c98f835 HTTP/1.1" 502 3588
+2026-12-01 22:24:49,083 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [01/Dec/2026:22:24:49 +0000] "GET /resources/1rdr0/login/keycloak.v3/css/styles.css HTTP/1.1" 200 1678
+2026-12-01 22:24:49,083 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [01/Dec/2026:22:24:49 +0000] "GET /resources/1rdr0/login/keycloak.v3/js/passwordVisibility.js HTTP/1.1" 200 322
+2026-12-01 22:24:49,083 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [01/Dec/2026:22:24:49 +0000] "GET /resources/1rdr0/login/keycloak.v3/js/authChecker.js HTTP/1.1" 200 1533
+2026-12-01 22:24:49,084 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [01/Dec/2026:22:24:49 +0000] "GET /resources/1rdr0/common/keycloak/vendor/patternfly-v6/patternfly-addons.css HTTP/1.1" 200 11884
+2026-12-01 22:24:49,102 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:49 +0000] "GET /resources/1rdr0/common/keycloak/vendor/patternfly-v6/patternfly.min.css HTTP/1.1" 200 166672
+2026-12-01 22:24:49,130 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [01/Dec/2026:22:24:49 +0000] "GET /resources/1rdr0/login/keycloak.v3/img/keycloak-bg-darken.svg HTTP/1.1" 200 13793
+2026-12-01 22:24:49,130 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [01/Dec/2026:22:24:49 +0000] "GET /resources/1rdr0/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatText/RedHatTextVF.woff2 HTTP/1.1" 200 40090
+2026-12-01 22:24:49,132 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [01/Dec/2026:22:24:49 +0000] "GET /resources/1rdr0/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2 HTTP/1.1" 200 40695
+2026-12-01 22:25:10,191 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [01/Dec/2026:22:25:10 +0000] "DELETE /admin/realms/i2-fc9f7654 HTTP/2" 204 -

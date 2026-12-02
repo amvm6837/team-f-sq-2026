@@ -1,0 +1,39 @@
+# Delivery 2 - Equipo F - corrida 20261201-193429 - suites: s1, s3, s4, s2-proveedor, s2-consumidor, flujos
+# Docker: servidor 29.8.2
+
+=== Suite s1 : ERROR  (0 PASS, 0 FAIL, 1 ERROR; exit del servicio = 1; 4 s)
+ERROR SIN-ID suite: no hay reporte Surefire de esta corrida (ver s1\mvn.log)
+
+=== Suite s3 : ERROR  (0 PASS, 0 FAIL, 1 ERROR; exit del servicio = 1; 4 s)
+ERROR SIN-ID suite: no hay reporte Surefire de esta corrida (ver s3\mvn.log)
+
+=== Suite s4 : ERROR  (0 PASS, 0 FAIL, 1 ERROR; exit del servicio = 1; 4 s)
+ERROR SIN-ID suite: no hay reporte Surefire de esta corrida (ver s4\mvn.log)
+
+=== Suite s2-proveedor : ERROR  (0 PASS, 0 FAIL, 1 ERROR; exit del servicio = 1; 4 s)
+ERROR SIN-ID suite: no hay reporte Surefire de esta corrida (ver s2-proveedor\mvn.log)
+
+=== Suite s2-consumidor : FAIL  (16 PASS, 1 FAIL, 0 ERROR; exit del servicio = 1; 17 s)
+PASS A1 crear con alias reservado '*' → 400 {errorMessage}
+PASS A2 crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)
+PASS A3 renombrar a un nombre existente → 409 {errorMessage}
+PASS C1 listar organizaciones de un realm sin organizaciones
+PASS C1b listar organizaciones con datos
+PASS C2 contar organizaciones
+PASS C3 crear organización: 201 y Location con el id
+PASS C4 obtener una organización existente (tipos de los campos que usa la UI)
+PASS C4b obtener una organización inexistente: 404 y el cliente devuelve null
+PASS C5 invitar por email con FormData (multipart) y client_id en la query
+PASS C5b invitar a un usuario existente con FormData (id)
+PASS C6 listar invitaciones de una organización
+PASS C7 actualizar una organización
+PASS C7b borrar una organización
+PASS C8 agregar un miembro: el cuerpo es el id del usuario como texto
+FAIL C-T [H-8] tiempo: si Keycloak no responde, el cliente creado como en la Admin UI reporta error en ≤ 10 s
+PASS C-T.fix corrección propuesta (no aplicada en producción): el mismo cliente con timeout 5000 rechaza a tiempo
+
+=== Suite flujos : ERROR  (0 PASS, 0 FAIL, 1 ERROR; exit del servicio = 1; 4 s)
+ERROR SIN-ID suite: no hay reporte Surefire de esta corrida (ver flujos\mvn.log)
+
+=== RESUMEN GLOBAL: ERROR - 22 veredictos: 16 PASS, 1 FAIL, 5 ERROR - suites: s1=ERROR, s3=ERROR, s4=ERROR, s2-proveedor=ERROR, s2-consumidor=FAIL, flujos=ERROR - 37 s - exit 2
+    [H-#] = FAIL que corresponde a un hallazgo confirmado (evidence/s1-REQ-06.md, s3-REQ-07.md, s4-REQ-08.md, s2-REQ-09.md, flujos-REQ-10.md); sigue siendo FAIL.
