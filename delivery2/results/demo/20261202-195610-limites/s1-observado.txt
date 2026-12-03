@@ -1,0 +1,2 @@
+2026-12-03T00:56:46.554025583Z D3 POST nombre(255) 201 en 87 ms 
+2026-12-03T00:56:48.502623981Z D4 POST fuera de límite 500 en 41 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 0→0, grupos de organización 0→0

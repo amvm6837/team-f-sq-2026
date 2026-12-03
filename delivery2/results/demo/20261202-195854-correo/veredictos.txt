@@ -1,0 +1,4 @@
+2026-12-03T00:59:29.211178917Z PASS  M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario  (400 ms)
+2026-12-03T00:59:30.928544595Z PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 ["rechaza"]  (379 ms)
+2026-12-03T00:59:32.263312620Z PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 ["no_esta"]  (93 ms)
+2026-12-03T00:59:33.650526977Z PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 ["conexion_cortada"]  (109 ms)

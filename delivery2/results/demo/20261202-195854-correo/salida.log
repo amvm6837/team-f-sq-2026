@@ -1,0 +1,86 @@
+ Container team-f-delivery2-it-run-6a594bfbc13e Creating 
+ Container team-f-delivery2-it-run-6a594bfbc13e Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.s3.S3KeycloakSmtpTest
+55 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+64 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+92 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1481 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1488 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1514 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1663 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1675 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+1941 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: 517a4f9fe4bfa0d246881501fa422c9fb0040039ced7c81c80cb83d1e02efc0b
+2405 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.741903641S
+2411 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2411 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2412 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2434 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2435 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2435 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2435 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2612 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: f59fe4bbc6e6092cb0f9159fb7541eebd83b6a0f8e63dd985b58f5b0efeb0bb9
+2615 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: efb6af7da6a2b473e3462fa56320178f63cd51efdb74ac4af26d24093387c58f
+2624 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: b7c9cfde3927b0e077a37d97919b0ca7a5613384d9bd30c919cb2cf275abeb2e
+2881 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /compassionate_elgamal: Waiting for 90 seconds for URL: http://host.docker.internal:62267/api/v1/info (where port 62267 maps to container port 8025)
+3286 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /vibrant_thompson: Waiting for 90 seconds for URL: http://host.docker.internal:62298/version (where port 62298 maps to container port 8474)
+3291 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.856543776S
+3426 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT0.990975871S
+4150 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.716178007S
+4151 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:62268/keycloak?loggerLevel=OFF)
+4284 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4360 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 8728f23f16b8a40cd014d97600cc891e75e14378fb8ea051d43a7002739e00c1
+4594 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /pensive_einstein: Waiting for 300 seconds for URL: http://host.docker.internal:60408/health/ready (where port 60408 maps to container port 9000)
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=1718 ms, keycloak hasta /health/ready=22511 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:60407 mailpit=http://host.docker.internal:62267 jdbc=jdbc:postgresql://host.docker.internal:62268/keycloak toxiproxy_ip=172.24.0.4
+26794 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT22.509928247S
+[evidencia] M1 invite 204 en 389 ms  | correos para m1@acme.test=1 asunto="Invitation to join the acme organization"
+[evidencia] PASS  M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario  (400 ms)
+[evidencia] M6 [rechaza] con falla: 500 en 36 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 204 en 57 ms  | correos=1
+[evidencia] PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 ["rechaza"]  (379 ms)
+[evidencia] M6 [no_esta] con falla: 500 en 24 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 204 en 32 ms  | correos=1
+[evidencia] PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 ["no_esta"]  (93 ms)
+[evidencia] M6 [conexion_cortada] con falla: 500 en 29 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 204 en 30 ms  | correos=1
+[evidencia] PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 ["conexion_cortada"]  (109 ms)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 36.31 s -- in team.f.it.s3.S3KeycloakSmtpTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  54.910 s
+[INFO] Finished at: 2026-12-03T00:59:50Z
+[INFO] ------------------------------------------------------------------------

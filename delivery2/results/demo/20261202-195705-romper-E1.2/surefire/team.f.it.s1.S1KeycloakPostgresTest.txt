@@ -1,0 +1,9 @@
+-------------------------------------------------------------------------------
+Test set: team.f.it.s1.S1KeycloakPostgresTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 88.22 s <<< FAILURE! -- in team.f.it.s1.S1KeycloakPostgresTest
+team.f.it.s1.S1KeycloakPostgresTest.d3 -- Time elapsed: 2.573 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: K1-04: 500 en 91 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <201> but was: <500>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:601)
+	at team.f.it.s1.S1KeycloakPostgresTest.d3(S1KeycloakPostgresTest.java:118)
+

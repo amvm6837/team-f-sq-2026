@@ -1,0 +1,1 @@
+2026-12-03T00:58:37.505796137Z FAIL  D3 límite: nombre de 255 caracteres cruza K2→K1 y se almacena íntegro  (110 ms)  ← AssertionFailedError: K1-04: 500 en 91 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <201> but was: <500>
