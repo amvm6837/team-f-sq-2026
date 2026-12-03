@@ -1,0 +1,2 @@
+2026-12-03T00:56:47.824982431Z PASS  D3 límite: nombre de 255 caracteres cruza K2→K1 y se almacena íntegro  (361 ms)
+2026-12-03T00:56:49.160937408Z FAIL  D4 límite: nombre de 256 caracteres se rechaza con 400 y sin filas nuevas  (121 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
