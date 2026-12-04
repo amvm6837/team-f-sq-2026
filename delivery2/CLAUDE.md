@@ -89,4 +89,4 @@ Especificación detallada de cada paso en `requirements/` (ver `requirements/REA
 - [x] 9. Flujos B# (principal + error), con fallas en conector y en parte. *(Hecho 2026-12-01, REQ-10: `evidence/flujos-REQ-10.md`; B1–B5, hallazgo H-9.)*
 - [x] 10. Un comando por suite con veredicto por test; salidas en `results/`. *(Hecho 2026-12-01, REQ-11: `run-tests.ps1`, `evidence/runner-REQ-11.md`, `results/runner-final.txt`.)*
 - [x] 11. Adecuación: matriz de cobertura de interacción (conector × operación × flujo, qué queda sin cubrir) + ≥3 defectos inyectados, qué tests los detectan, refuerzo de los no detectados. *(Hecho 2026-12-01, REQ-12: `evidence/adecuacion-REQ-12.md`, `results/cobertura-final.md`; X1–X5, refuerzo de I2.)*
-- [ ] 12. `evidence/team-F-p2-es.md` (8 secciones del PDF) → PDF `team-F-p2`.
+- [x] 12. `evidence/team-F-p2-es.md` (8 secciones del PDF) → PDF `team-F-p2`. *(Hecho 2026-12-03, REQ-13: `scripts/documento.py` + `scripts/generar-pdf.py`; pendiente completar los nombres de §1.)*
