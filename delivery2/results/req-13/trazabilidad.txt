@@ -1,0 +1,15 @@
+# REQ-13 · Cruce documento ↔ runner. Corrida de referencia: results/20261201-193625/resumen.txt
+veredictos=71 PASS=59 FAIL=12 ERROR=0
+  s1: {'PASS': 10, 'FAIL': 6, 'ERROR': 0}
+  s3: {'PASS': 9, 'FAIL': 1, 'ERROR': 0}
+  s4: {'PASS': 5, 'FAIL': 2, 'ERROR': 0}
+  s2-proveedor: {'PASS': 16, 'FAIL': 0, 'ERROR': 0}
+  s2-consumidor: {'PASS': 16, 'FAIL': 1, 'ERROR': 0}
+  flujos: {'PASS': 3, 'FAIL': 2, 'ERROR': 0}
+casos en la tabla de diseño (§5)=47
+IDs distintos en el runner (con variantes)=56; sin variantes=53
+casos de diseño sin veredicto: ninguno
+veredictos sin caso de diseño: ninguno
+IDs del runner que el texto no cita (fuera de la tabla de veredictos): ninguno
+IDs citados en el texto que el runner no tiene: ninguno
+resultado=OK
