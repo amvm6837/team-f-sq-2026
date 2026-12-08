@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /workspace/system-tests
+configfile: pytest.ini
+testpaths: .
+collecting ... collected 57 items / 51 deselected / 6 selected
+
+test_ui_scenarios.py::test_u1_an_admin_creates_an_organization PASSED    [ 16%]
+test_ui_scenarios.py::test_u2_a_duplicated_name_shows_an_error PASSED    [ 33%]
+test_ui_scenarios.py::test_u3_an_invited_person_registers_and_becomes_a_member PASSED [ 50%]
+test_ui_scenarios.py::test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member PASSED [ 66%]
+test_ui_scenarios.py::test_u5_the_link_of_a_deleted_invitation_no_longer_works PASSED [ 83%]
+test_ui_scenarios.py::test_u6_the_invited_person_must_register_with_the_invited_email PASSED [100%]
+================================= traceability =================================
+
+FR-01   1 tests  1 passed
+FR-02   1 tests  1 passed
+FR-05   1 tests  1 passed
+FR-07   2 tests  2 passed
+FR-10   1 tests  1 passed
+FR-11   1 tests  1 passed
+FR-12   2 tests  2 passed
+FR-13   1 tests  1 passed
+FR-14   1 tests  1 passed
+====================== 6 passed, 51 deselected in 40.49s =======================

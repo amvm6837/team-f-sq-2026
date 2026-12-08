@@ -1,0 +1,104 @@
+# Despliegue del sistema bajo prueba de Delivery 3 (REQ-01): Keycloak completo, como operaría,
+# tratado como CAJA NEGRA. Un solo comando lo levanta (PDF Delivery 3 §3.3; Lab 3 §3.1):
+#
+#   docker compose up -d --wait                 # despliega y espera a que todo esté sano
+#   docker compose --profile tests run --rm system-tests      # corre la suite (runner en contenedor)
+#   docker compose down -v                      # al terminar: borra también los datos
+#
+# Frontera del sistema (Lab 3 §3.1):
+#   - Punto de entrada: http://localhost:${KC_PORT:-18080}  (UI: /admin/team-f/console y páginas de login
+#     de /realms/team-f; API: /admin/realms/team-f/...). Es el ÚNICO puerto del sistema.
+#   - Punto de observación: Mailpit (http://localhost:${MAILPIT_PORT:-18025}), el servidor SMTP externo.
+#     Un correo enviado a un sistema externo es una salida del sistema (análogo al journal de WireMock).
+#   - Interno (no relevante para el veredicto): PostgreSQL. No publica puertos.
+#
+# Puertos del host configurables: 8080/8081/5432 están ocupados por otros proyectos en la máquina del
+# equipo; por eso 18080/18025 por defecto. Nombre de proyecto propio: no toca team-f-delivery1/2.
+
+name: team-f-delivery3
+
+services:
+
+  kc-db:
+    image: postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: keycloak
+    volumes:
+      - kc-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 5s
+      retries: 20
+
+  mailpit:
+    # Sistema externo: el "servidor SMTP de la organización", sustituido por Mailpit (mismo que D2, D-4).
+    image: axllent/mailpit:v1.33.1@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce
+    ports:
+      - "${MAILPIT_PORT:-18025}:8025"   # punto de observación: lo que el sistema envió por correo
+
+  keycloak:
+    # Versión bajo prueba (REQ-00): la misma imagen construida en D2 desde la copia local
+    # (keycloak main@d22c7c58, 999.0.0-SNAPSHOT). Si no existe: delivery2/scripts/req00-build-dist.sh.
+    # KC_IMAGE solo lo cambia el experimento E1.2 (una "versión nueva" con un defecto inyectado).
+    image: ${KC_IMAGE:-team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58}
+    pull_policy: never
+    command:
+      - start
+      - --import-realm                  # datos de prueba controlados: realm base versionado (deploy/realm)
+      - --http-enabled=true
+      - --hostname-strict=false         # el host lo toma de la petición: localhost:18080 o keycloak:8080
+      - --health-enabled=true
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://kc-db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: keycloak
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      TZ: America/Bogota
+    volumes:
+      - ./deploy/realm:/opt/keycloak/data/import:ro
+    ports:
+      - "${KC_PORT:-18080}:8080"        # punto de entrada: UI y API
+    depends_on:
+      kc-db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    healthcheck:
+      # "Listo" = el sistema sirve el realm bajo prueba con sus datos importados, no solo /health/ready:
+      # Keycloak declara /health/ready=UP ANTES de importar el realm (visto el 2026-12-07, corrida
+      # results/20261207-191047-referencia, 57 INCONCLUSO). La imagen (ubi9-micro) no trae curl: bash /dev/tcp.
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /realms/team-f HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && head -1 <&3 | grep -q ' 200'"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+
+  # Runner de las pruebas de sistema (REQ-04/REQ-09): fuera de la frontera, en la misma red, como un
+  # actor más. Python 3.12 + pytest + requests + Selenium con Chromium (Debian). Solo con --profile tests.
+  system-tests:
+    profiles: ["tests"]
+    build:
+      context: ./system-tests              # requirements.txt sale de aquí (una sola copia)
+      dockerfile: ../docker/system-tests/Dockerfile
+    image: team-f-delivery3/system-tests:py3.12-selenium-4.27.1
+    environment:
+      BASE_URL: http://keycloak:8080
+      MAIL_URL: http://mailpit:8025
+      RESULTS_DIR: /workspace/results
+      RUN_ID: ${RUN_ID:-}
+      E22_WAIT: ${E22_WAIT:-}
+    volumes:
+      - ./system-tests:/workspace/system-tests
+      - ./results:/workspace/results
+      - ./scripts:/workspace/scripts:ro       # realm_config.py (experimentos E2.x)
+    working_dir: /workspace/system-tests
+    shm_size: 1gb
+    entrypoint: ["pytest"]
+    command: ["-v", "-rs"]
+
+volumes:
+  kc-db-data:

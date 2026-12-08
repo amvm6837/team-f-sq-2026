@@ -1,0 +1,224 @@
+[
+ {
+  "id": "X01",
+  "hice": "nombre con HTML/JS y alias explícito",
+  "observe": {
+   "status": 201,
+   "error": null,
+   "guardado": {
+    "name": "<b>Acme</b><script>alert(1)</script>-7f5dc34e",
+    "alias": "html-ad6fa690",
+    "domains": []
+   }
+  }
+ },
+ {
+  "id": "X02",
+  "hice": "dos nombres que solo difieren en mayúsculas",
+  "observe": [
+   {
+    "status": 201,
+    "error": null,
+    "guardado": {
+     "name": "Mayus-9b847e6c",
+     "alias": "Mayus-9b847e6c",
+     "domains": []
+    }
+   },
+   {
+    "status": 201,
+    "error": null,
+    "guardado": {
+     "name": "mayus-9b847e6c",
+     "alias": "mayus-9b847e6c",
+     "domains": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "X03",
+  "hice": "nombre con espacios al inicio y al final",
+  "observe": {
+   "status": 201,
+   "error": null,
+   "guardado": {
+    "name": "  espacios-0e9be712  ",
+    "alias": "esp-3bd9474d",
+    "domains": []
+   }
+  }
+ },
+ {
+  "id": "X04",
+  "hice": "nombre de 255 caracteres",
+  "observe": 201
+ },
+ {
+  "id": "X05",
+  "hice": "nombre de 256 caracteres",
+  "observe": {
+   "status": 500,
+   "error": "For more on this error consult the server log.",
+   "guardado": null
+  }
+ },
+ {
+  "id": "X06",
+  "hice": "dos alias que solo difieren en mayúsculas",
+  "observe": [
+   201,
+   {
+    "status": 201,
+    "error": null,
+    "guardado": {
+     "name": "a2-919cacc7",
+     "alias": "alias-aa31f9ab",
+     "domains": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "X07",
+  "hice": "dominio con punto final",
+  "observe": {
+   "status": 400,
+   "error": "Invalid domain format: d0434247e.test.",
+   "guardado": null
+  }
+ },
+ {
+  "id": "X08",
+  "hice": "dominio de una sola parte (localhost)",
+  "observe": {
+   "status": 201,
+   "error": null,
+   "guardado": {
+    "name": "uno-417b579d",
+    "alias": "uno-417b579d",
+    "domains": [
+     {
+      "name": "localhost",
+      "verified": false,
+      "autoRedirect": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "X09",
+  "hice": "dominio con puerto",
+  "observe": {
+   "status": 400,
+   "error": "Invalid domain format: d7d977049.test:8080",
+   "guardado": null
+  }
+ },
+ {
+  "id": "X10",
+  "hice": "dominio internacionalizado (Unicode)",
+  "observe": {
+   "status": 201,
+   "error": null,
+   "guardado": {
+    "name": "idn-0967e3ba",
+    "alias": "idn-0967e3ba",
+    "domains": [
+     {
+      "name": "ñandú-8882d28d.test",
+      "verified": false,
+      "autoRedirect": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "X11",
+  "hice": "dominio con espacio en medio",
+  "observe": {
+   "status": 400,
+   "error": "Invalid domain format: ddebfc0d1 x.test",
+   "guardado": null
+  }
+ },
+ {
+  "id": "X12",
+  "hice": "el mismo dominio dos veces en la misma organización (distinto caso)",
+  "observe": {
+   "status": 201,
+   "error": null,
+   "guardado": {
+    "name": "dupdom-9b1d2122",
+    "alias": "dupdom-9b1d2122",
+    "domains": [
+     {
+      "name": "dupcd01673f.test",
+      "verified": false,
+      "autoRedirect": false
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "X13",
+  "hice": "dominio vacío",
+  "observe": {
+   "status": 400,
+   "error": "Domain name cannot be empty",
+   "guardado": null
+  }
+ },
+ {
+  "id": "X14",
+  "hice": "invitar dos veces el mismo correo",
+  "observe": {
+   "1ra": 204,
+   "2da": 409,
+   "error": "User already has a pending invitation",
+   "invitaciones": 1,
+   "correos": 1
+  }
+ },
+ {
+  "id": "X15",
+  "hice": "invitar por correo a quien ya es miembro",
+  "observe": {
+   "status": 409,
+   "error": "User already a member of the organization",
+   "invitaciones": 0
+  }
+ },
+ {
+  "id": "X16",
+  "hice": "invitar con el correo en MAYÚSCULAS",
+  "observe": {
+   "status": 204,
+   "guardado": [
+    "mayus-f7196611@x.test"
+   ],
+   "correos_a_minusculas": 1
+  }
+ },
+ {
+  "id": "X17",
+  "hice": "registrarse por una invitación con el registro del realm deshabilitado",
+  "observe": {
+   "registrationAllowed": false,
+   "formulario_registro": true,
+   "url_final": "http://keycloak:8080/realms/team-f/account/?state=849187ff-5a38-41a6-beee-ece7760a3fe9&session_state=jtaAP2y8yBl3_dO7pDwrVoOj&iss=http%3A%2F%2Fkeycloak%3A8080%2Frealms%2Fteam-f&code=6e1651c6-0773-78e6-9c1b-d885405c07d1.jtaAP2y8yBl3_dO7pDwrVoOj.79934c84-0dbb-43ea-ae76-9f330186d57c",
+   "miembros": 1
+  }
+ },
+ {
+  "id": "X18",
+  "hice": "login de un miembro gestionado de una organización deshabilitada: solo el usuario, sin contraseña",
+  "observe": {
+   "pidio_contrasena": false,
+   "mensaje": "Account is disabled, contact your administrator.\n« Back to Application"
+  }
+ }
+]

@@ -1,0 +1,84 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /workspace/system-tests
+configfile: pytest.ini
+testpaths: .
+collecting ... collected 57 items / 51 deselected / 6 selected
+
+test_ui_scenarios.py::test_u1_an_admin_creates_an_organization PASSED    [ 16%]
+test_ui_scenarios.py::test_u2_a_duplicated_name_shows_an_error PASSED    [ 33%]
+test_ui_scenarios.py::test_u3_an_invited_person_registers_and_becomes_a_member FAILED [ 50%]
+test_ui_scenarios.py::test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member FAILED [ 66%]
+test_ui_scenarios.py::test_u5_the_link_of_a_deleted_invitation_no_longer_works PASSED [ 83%]
+test_ui_scenarios.py::test_u6_the_invited_person_must_register_with_the_invited_email PASSED [100%]
+
+=================================== FAILURES ===================================
+___________ test_u3_an_invited_person_registers_and_becomes_a_member ___________
+
+console = <pages.OrganizationsPage object at 0x703c027760f0>
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="e63a191379c8a3c4c65902e9fc7d2b2f")>
+api = <conftest.Api object at 0x703c03627140>
+mailbox = <conftest.Mailbox object at 0x703c02775640>
+unique = <function unique.<locals>.<lambda> at 0x703c027560c0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x703c027553a0>
+
+    @pytest.mark.ui
+    @pytest.mark.fr("FR-10", "FR-12", "FR-07")
+    def test_u3_an_invited_person_registers_and_becomes_a_member(console, browser, api, mailbox, unique, unique_domain):
+        org_id = api.new_org(unique, unique_domain)
+        name = api.org(org_id).body["name"]
+        email = f"ui-invitada-{new_suffix()}@invitados.test"
+    
+        org_page = console.open_org(name)
+        assert "sent" in org_page.invite(email, "Ana", "Invitada").lower()
+        assert any(email in row and "Pending" in row for row in org_page.invitations())
+    
+        messages = mailbox.wait_for(email)                                      # el sistema externo recibió 1 correo
+        assert len(messages) == 1
+        link = InvitationLink(browser, BASE_URL).open(mailbox.action_link(messages[0]["ID"]))
+        assert link.shows_registration()
+        assert link.email_field()[0] == email                                   # propone el correo invitado
+        username = unique("ui-invitada")
+        final_url = link.register(username, PASSWORD)
+>       assert "/account" in final_url
+E       AssertionError: assert '/account' in 'http://keycloak:8080/realms/team-f/protocol/openid-connect/registrations?response_type=code&client_id=account&token=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJmZjdmZWMxYS02NjBjLTQ5NzctOWQyZC1kNzM4OWI3YmFkZTkifQ.eyJleHAiOjE3OTY3MzE2MzMsImlhdCI6MTc5NjY4ODQzMywianRpIjoiODY1Y2ExZDktYjMxYy00ZTBiLWIwMDYtOGMzOWJjZmZlZDQzIiwiaXNzIjoiaHR0cDovL2tleWNsb2FrOjgwODAvcmVhbG1zL3RlYW0tZiIsImF1ZCI6Imh0dHA6Ly9rZXljbG9hazo4MDgwL3JlYWxtcy90ZWFtLWYiLCJ0eXAiOiJPUkdJVlQiLCJhenAiOiJhY2NvdW50Iiwibm9uY2UiOiI5MzY3MTA3Yi05OGQ3LTJhNjYtNWViNS01NmQ2NGEzNTRmMzYiLCJlbWwiOiJ1aS1pbnZpdGFkYS0xYjVjYWYzYUBpbnZpdGFkb3MudGVzdCIsInJlZHVyaSI6Imh0dHA6Ly9rZXljbG9hazo4MDgwL3JlYWxtcy90ZWFtLWYvYWNjb3VudC8iLCJvcmdfaWQiOiJkMmUwZTZmNi0wMjQxLTQ4NGItYTcwOS1lZTEyZWJiZjM5YzgifQ.MPDlZYZnCcCFIdkgzjQwT5UUbOhHotDOUf9htgQkLIE801CDoVhBfHjfmvpA9nkNF1CSTOc88wpN_mfAhIYiPQ'
+
+test_ui_scenarios.py:67: AssertionError
+______ test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member ______
+
+console = <pages.OrganizationsPage object at 0x703c0295ec60>
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="f9ac022a7dbf1f6957d97272ee73b1a8")>
+api = <conftest.Api object at 0x703c03627140>
+unique = <function unique.<locals>.<lambda> at 0x703c027576a0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x703c02756340>
+
+    @pytest.mark.ui
+    @pytest.mark.fr("FR-07", "FR-13", "FR-14")
+    def test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member(console, browser, api, unique, unique_domain):
+        org_id = api.new_org(unique, unique_domain)
+        name = api.org(org_id).body["name"]
+        username = unique("ui-miembro")
+        user_id = api.create_user(username)
+    
+        org_page = console.open_org(name)
+        assert "added" in org_page.add_realm_user(username).lower()
+        assert any(username in row for row in org_page.members())
+        assert api.set_membership_type(org_id, user_id, "MANAGED").status in (200, 204)  # cuenta federada por la org
+    
+        login = RealmLogin(browser, BASE_URL, REALM)
+>       assert login.login(username, PASSWORD)[0]                               # habilitada: entra
+E       assert False
+
+test_ui_scenarios.py:89: AssertionError
+================================= traceability =================================
+FR-01   1 tests  1 passed
+FR-02   1 tests  1 passed
+FR-05   1 tests  1 passed
+FR-07   2 tests  2 failed   failed: U3 U4
+FR-10   1 tests  1 failed   failed: U3
+FR-11   1 tests  1 passed
+FR-12   2 tests  1 passed, 1 failed   failed: U3
+FR-13   1 tests  1 failed   failed: U4
+FR-14   1 tests  1 failed   failed: U4
+================= 2 failed, 4 passed, 51 deselected in 19.96s ==================
+

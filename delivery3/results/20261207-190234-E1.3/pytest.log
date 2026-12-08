@@ -1,0 +1,662 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /workspace/system-tests
+configfile: pytest.ini
+testpaths: .
+collecting ... collected 57 items
+
+test_f1_create_organization.py::test_t01_name_only_creates_an_enabled_org_with_alias_from_name PASSED [  1%]
+test_f1_create_organization.py::test_t02_every_optional_field_is_stored PASSED [  3%]
+test_f1_create_organization.py::test_blank_names_are_rejected[T03] PASSED [  5%]
+test_f1_create_organization.py::test_blank_names_are_rejected[T04] PASSED [  7%]
+test_f1_create_organization.py::test_t05_a_duplicated_name_is_rejected PASSED [  8%]
+test_f1_create_organization.py::test_alias_characters[T06] PASSED        [ 10%]
+test_f1_create_organization.py::test_alias_characters[T07] PASSED        [ 12%]
+test_f1_create_organization.py::test_alias_characters[T08] PASSED        [ 14%]
+test_f1_create_organization.py::test_alias_characters[T09] PASSED        [ 15%]
+test_f1_create_organization.py::test_alias_characters[T10] PASSED        [ 17%]
+test_f1_create_organization.py::test_alias_characters[T11] PASSED        [ 19%]
+test_f1_create_organization.py::test_alias_characters[T12] PASSED        [ 21%]
+test_f1_create_organization.py::test_t13_a_name_with_forbidden_characters_needs_an_alias PASSED [ 22%]
+test_f1_create_organization.py::test_t14_a_duplicated_alias_is_rejected PASSED [ 24%]
+test_f1_create_organization.py::test_t15_the_alias_cannot_be_changed PASSED [ 26%]
+test_f2_domains.py::test_t16_a_domain_cannot_be_shared_by_two_orgs PASSED [ 28%]
+test_f2_domains.py::test_t17_the_same_domain_in_other_case_is_the_same_domain PASSED [ 29%]
+test_f2_domains.py::test_t18_domains_are_stored_in_lowercase PASSED      [ 31%]
+test_f2_domains.py::test_domain_shape_rules[T19] PASSED                  [ 33%]
+test_f2_domains.py::test_domain_shape_rules[T20] PASSED                  [ 35%]
+test_f2_domains.py::test_domain_shape_rules[T21] PASSED                  [ 36%]
+test_f2_domains.py::test_domain_shape_rules[T22] PASSED                  [ 38%]
+test_f2_domains.py::test_domain_shape_rules[T23] PASSED                  [ 40%]
+test_f2_domains.py::test_domain_shape_rules[T24] FAILED                  [ 42%]
+test_f2_domains.py::test_domain_shape_rules[T24b] PASSED                 [ 43%]
+test_f2_domains.py::test_domain_shape_rules[T24c] PASSED                 [ 45%]
+test_f3_members.py::test_t25_an_existing_user_becomes_an_unmanaged_member PASSED [ 47%]
+test_f3_members.py::test_t26_adding_the_same_member_twice_is_rejected PASSED [ 49%]
+test_f3_members.py::test_t27_a_user_that_does_not_exist_cannot_be_added PASSED [ 50%]
+test_f3_members.py::test_t28_removing_an_unmanaged_member_keeps_the_user PASSED [ 52%]
+test_f3_members.py::test_t29_unmanaged_to_managed PASSED                 [ 54%]
+test_f3_members.py::test_t30_managed_to_unmanaged PASSED                 [ 56%]
+test_f3_members.py::test_t31_removing_a_managed_member_removes_the_user PASSED [ 57%]
+test_f3_members.py::test_t32_an_unknown_membership_type_is_rejected PASSED [ 59%]
+test_f4_invitations.py::test_t33_inviting_sends_one_email_with_a_link_and_leaves_a_pending_invitation PASSED [ 61%]
+test_f4_invitations.py::test_an_invalid_email_is_rejected_and_nothing_is_sent[T34] PASSED [ 63%]
+test_f4_invitations.py::test_an_invalid_email_is_rejected_and_nothing_is_sent[T34b] PASSED [ 64%]
+test_f4_invitations.py::test_t35_resending_sends_a_new_email_for_the_same_invitation PASSED [ 66%]
+test_f4_invitations.py::test_t36_a_deleted_invitation_is_no_longer_listed PASSED [ 68%]
+test_f4_invitations.py::test_t37_inviting_an_existing_user_emails_that_user PASSED [ 70%]
+test_f5_enable_disable.py::test_who_can_authenticate[T38] PASSED         [ 71%]
+test_f5_enable_disable.py::test_who_can_authenticate[T39] PASSED         [ 73%]
+test_f5_enable_disable.py::test_who_can_authenticate[T40] PASSED         [ 75%]
+test_f5_enable_disable.py::test_who_can_authenticate[T41] PASSED         [ 77%]
+test_f5_enable_disable.py::test_t42_a_disabled_org_can_still_be_managed PASSED [ 78%]
+test_f5_enable_disable.py::test_t43_enabling_again_restores_the_managed_member PASSED [ 80%]
+test_f5_enable_disable.py::test_t44_a_disabled_org_cannot_invite PASSED  [ 82%]
+test_f6_delete_organization.py::test_t45_a_deleted_org_is_gone PASSED    [ 84%]
+test_f6_delete_organization.py::test_what_happens_to_members[T46] PASSED [ 85%]
+test_f6_delete_organization.py::test_what_happens_to_members[T47] PASSED [ 87%]
+test_f6_delete_organization.py::test_t48_deleting_an_org_that_does_not_exist PASSED [ 89%]
+test_ui_scenarios.py::test_u1_an_admin_creates_an_organization PASSED    [ 91%]
+test_ui_scenarios.py::test_u2_a_duplicated_name_shows_an_error PASSED    [ 92%]
+test_ui_scenarios.py::test_u3_an_invited_person_registers_and_becomes_a_member FAILED [ 94%]
+test_ui_scenarios.py::test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member FAILED [ 96%]
+test_ui_scenarios.py::test_u5_the_link_of_a_deleted_invitation_no_longer_works FAILED [ 98%]
+test_ui_scenarios.py::test_u6_the_invited_person_must_register_with_the_invited_email FAILED [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_domain_shape_rules[T24] _________________________
+
+api = <conftest.Api object at 0x73712816ca70>
+unique = <function unique.<locals>.<lambda> at 0x737127292a20>
+domain_template = '11', accepted = False
+
+    @pytest.mark.fr("FR-06")
+    @pytest.mark.parametrize("domain_template, accepted", [
+        ("*.d{s}.test", True),                 # T19 comodín con 2 partes base: límite válido
+        ("*.test", False),                     # T20 comodín sobre un TLD solo (1 parte base)
+        ("sub.*.d{s}.test", False),            # T21 comodín que no está al inicio
+        ("*.*.d{s}.test", False),              # T22 comodín repetido
+        ("10", True),                          # T23 10 partes: límite superior
+        ("11", False),                         # T24 11 partes: sobre el límite
+        ("*9", True),                          # T24b comodín + 9 partes base (10 con el '*'): válido
+        ("*11", False),                        # T24c comodín + 11 partes base: sobre el límite
+    ], ids=["T19", "T20", "T21", "T22", "T23", "T24", "T24b", "T24c"])
+    def test_domain_shape_rules(api, unique, domain_template, accepted):
+        s = new_suffix()
+        if domain_template.lstrip("*").isdigit():
+            count = int(domain_template.lstrip("*"))
+            domain = ("*." if domain_template.startswith("*") else "") + _parts(count, s)
+        else:
+            domain = domain_template.format(s=s)
+        name, before = unique("forma"), api.org_count()
+        response = api.create_org(name, domains=[domain])
+        if accepted:
+            assert response.status == 201, response
+            assert [d["name"] for d in api.org(response.created_id).body["domains"]] == [domain]
+        else:
+>           assert response.status in REJECTED and response.error, f"{domain!r} debía rechazarse: {response}"
+E           AssertionError: 'p0.p1.p2.p3.p4.p5.p6.p7.p8.d5b5cc083.test' debía rechazarse: <201 None>
+E           assert (201 in (400, 409))
+E            +  where 201 = <201 None>.status
+
+test_f2_domains.py:70: AssertionError
+___________ test_u3_an_invited_person_registers_and_becomes_a_member ___________
+
+console = <pages.OrganizationsPage object at 0x7371274a4ef0>
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="b6b461f0e14e2eea10ce3bc34d77fdb4")>
+api = <conftest.Api object at 0x73712816ca70>
+mailbox = <conftest.Mailbox object at 0x7371272bb9b0>
+unique = <function unique.<locals>.<lambda> at 0x7371272211c0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7371272207c0>
+
+    @pytest.mark.ui
+    @pytest.mark.fr("FR-10", "FR-12", "FR-07")
+    def test_u3_an_invited_person_registers_and_becomes_a_member(console, browser, api, mailbox, unique, unique_domain):
+        org_id = api.new_org(unique, unique_domain)
+        name = api.org(org_id).body["name"]
+        email = f"ui-invitada-{new_suffix()}@invitados.test"
+    
+        org_page = console.open_org(name)
+        assert "sent" in org_page.invite(email, "Ana", "Invitada").lower()
+        assert any(email in row and "Pending" in row for row in org_page.invitations())
+    
+        messages = mailbox.wait_for(email)                                      # el sistema externo recibió 1 correo
+        assert len(messages) == 1
+>       link = InvitationLink(browser, BASE_URL).open(mailbox.action_link(messages[0]["ID"]))
+
+test_ui_scenarios.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages.py:265: in open
+    self.driver.get(link)
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:393: in get
+    self.execute(Command.GET, {"url": url})
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:384: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x7371274a5bb0>
+response = {'status': 500, 'value': '{"value":{"error":"unknown error","message":"unknown error: net::ERR_CONNECTION_REFUSED\\n  ...\\n#22 0x56dffb326052 \\u003Cunknown>\\n#23 0x56dffb33a85f \\u003Cunknown>\\n#24 0x71bee5cf71f5 \\u003Cunknown>\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -> None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "<anonymous>")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "<anonymous>")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+>       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+E         (Session info: chrome=156.0.8078.129)
+E       Stacktrace:
+E       #0 0x56dffb33be0e <unknown>
+E       #1 0x56dffac4c264 <unknown>
+E       #2 0x56dffac4920e <unknown>
+E       #3 0x56dffac34df1 <unknown>
+E       #4 0x56dffac3694e <unknown>
+E       #5 0x56dffac351e7 <unknown>
+E       #6 0x56dffac3494a <unknown>
+E       #7 0x56dffac348a2 <unknown>
+E       #8 0x56dffac32d39 <unknown>
+E       #9 0x56dffac3308a <unknown>
+E       #10 0x56dffac5025c <unknown>
+E       #11 0x56dfface52a4 <unknown>
+E       #12 0x56dfface4d27 <unknown>
+E       #13 0x56dffac8f8aa <unknown>
+E       #14 0x56dffac905b1 <unknown>
+E       #15 0x56dffb2fe19a <unknown>
+E       #16 0x56dffb2fcd4d <unknown>
+E       #17 0x56dffb2fc6fa <unknown>
+E       #18 0x56dffb2ebada <unknown>
+E       #19 0x56dffb2fd563 <unknown>
+E       #20 0x56dffb2d3be6 <unknown>
+E       #21 0x56dffb325e65 <unknown>
+E       #22 0x56dffb326052 <unknown>
+E       #23 0x56dffb33a85f <unknown>
+E       #24 0x71bee5cf71f5 <unknown>
+
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: WebDriverException
+______ test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member ______
+
+console = <pages.OrganizationsPage object at 0x7371273d3350>
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="5556ec18b4c5835a89bb1d4199dc6135")>
+api = <conftest.Api object at 0x73712816ca70>
+unique = <function unique.<locals>.<lambda> at 0x737127292a20>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x737127220540>
+
+    @pytest.mark.ui
+    @pytest.mark.fr("FR-07", "FR-13", "FR-14")
+    def test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member(console, browser, api, unique, unique_domain):
+        org_id = api.new_org(unique, unique_domain)
+        name = api.org(org_id).body["name"]
+        username = unique("ui-miembro")
+        user_id = api.create_user(username)
+    
+        org_page = console.open_org(name)
+        assert "added" in org_page.add_realm_user(username).lower()
+        assert any(username in row for row in org_page.members())
+        assert api.set_membership_type(org_id, user_id, "MANAGED").status in (200, 204)  # cuenta federada por la org
+    
+        login = RealmLogin(browser, BASE_URL, REALM)
+>       assert login.login(username, PASSWORD)[0]                               # habilitada: entra
+
+test_ui_scenarios.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages.py:250: in login
+    self._type((By.ID, "username"), username)
+pages.py:55: in _type
+    field = self._visible(locator)
+pages.py:34: in _visible
+    return self.wait.until(EC.visibility_of_element_located(locator))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="5556ec18b4c5835a89bb1d4199dc6135")>
+method = <function visibility_of_element_located.<locals>._predicate at 0x737127223240>
+message = ''
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Calls the method provided with the driver as an argument until the \
+        return value does not evaluate to ``False``.
+    
+        :param method: callable(WebDriver)
+        :param message: optional message for :exc:`TimeoutException`
+        :returns: the result of the last call to `method`
+        :raises: :exc:`selenium.common.exceptions.TimeoutException` if timeout occurs
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: 
+E       Stacktrace:
+E       #0 0x6367a07f5e0e <unknown>
+E       #1 0x6367a0106264 <unknown>
+E       #2 0x6367a0154e60 <unknown>
+E       #3 0x6367a0155171 <unknown>
+E       #4 0x6367a01a0fa4 <unknown>
+E       #5 0x6367a019ed27 <unknown>
+E       #6 0x6367a01498aa <unknown>
+E       #7 0x6367a014a5b1 <unknown>
+E       #8 0x6367a07b819a <unknown>
+E       #9 0x6367a07b6d4d <unknown>
+E       #10 0x6367a07b66fa <unknown>
+E       #11 0x6367a07a5ada <unknown>
+E       #12 0x6367a07b7563 <unknown>
+E       #13 0x6367a078dbe6 <unknown>
+E       #14 0x6367a07dfe65 <unknown>
+E       #15 0x6367a07e0052 <unknown>
+E       #16 0x6367a07f485f <unknown>
+E       #17 0x7fc8715691f5 <unknown>
+
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:105: TimeoutException
+___________ test_u5_the_link_of_a_deleted_invitation_no_longer_works ___________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="c6f5c31102b3477dd78bff04c2611da7")>
+api = <conftest.Api object at 0x73712816ca70>
+mailbox = <conftest.Mailbox object at 0x7371272bb9b0>
+unique = <function unique.<locals>.<lambda> at 0x7371272234c0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x737127223380>
+
+    @pytest.mark.ui
+    @pytest.mark.fr("FR-11")
+    def test_u5_the_link_of_a_deleted_invitation_no_longer_works(browser, api, mailbox, unique, unique_domain):
+        org_id = api.new_org(unique, unique_domain)
+        email = f"ui-revocada-{new_suffix()}@invitados.test"
+        api.invite(org_id, email)
+        messages = mailbox.wait_for(email)
+        api.delete_invitation(org_id, api.invitation_for(org_id, email)["id"])
+    
+>       link = InvitationLink(browser, BASE_URL).open(mailbox.action_link(messages[0]["ID"]))
+
+test_ui_scenarios.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages.py:265: in open
+    self.driver.get(link)
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:393: in get
+    self.execute(Command.GET, {"url": url})
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:384: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x7371272c1340>
+response = {'status': 500, 'value': '{"value":{"error":"unknown error","message":"unknown error: net::ERR_CONNECTION_REFUSED\\n  ...\\n#22 0x5689e06b6052 \\u003Cunknown>\\n#23 0x5689e06ca85f \\u003Cunknown>\\n#24 0x7229ad1061f5 \\u003Cunknown>\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -> None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "<anonymous>")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "<anonymous>")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+>       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+E         (Session info: chrome=156.0.8078.129)
+E       Stacktrace:
+E       #0 0x5689e06cbe0e <unknown>
+E       #1 0x5689dffdc264 <unknown>
+E       #2 0x5689dffd920e <unknown>
+E       #3 0x5689dffc4df1 <unknown>
+E       #4 0x5689dffc694e <unknown>
+E       #5 0x5689dffc51e7 <unknown>
+E       #6 0x5689dffc494a <unknown>
+E       #7 0x5689dffc48a2 <unknown>
+E       #8 0x5689dffc2d39 <unknown>
+E       #9 0x5689dffc308a <unknown>
+E       #10 0x5689dffe025c <unknown>
+E       #11 0x5689e00752a4 <unknown>
+E       #12 0x5689e0074d27 <unknown>
+E       #13 0x5689e001f8aa <unknown>
+E       #14 0x5689e00205b1 <unknown>
+E       #15 0x5689e068e19a <unknown>
+E       #16 0x5689e068cd4d <unknown>
+E       #17 0x5689e068c6fa <unknown>
+E       #18 0x5689e067bada <unknown>
+E       #19 0x5689e068d563 <unknown>
+E       #20 0x5689e0663be6 <unknown>
+E       #21 0x5689e06b5e65 <unknown>
+E       #22 0x5689e06b6052 <unknown>
+E       #23 0x5689e06ca85f <unknown>
+E       #24 0x7229ad1061f5 <unknown>
+
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: WebDriverException
+_______ test_u6_the_invited_person_must_register_with_the_invited_email ________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="ce9f8e2ec410057c0e1e2e9d6c200105")>
+api = <conftest.Api object at 0x73712816ca70>
+mailbox = <conftest.Mailbox object at 0x7371272bb9b0>
+unique = <function unique.<locals>.<lambda> at 0x737127223f60>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x737126fb40e0>
+
+    @pytest.mark.ui
+    @pytest.mark.fr("FR-12")
+    def test_u6_the_invited_person_must_register_with_the_invited_email(browser, api, mailbox, unique, unique_domain):
+        org_id = api.new_org(unique, unique_domain)
+        email = f"ui-obligada-{new_suffix()}@invitados.test"
+        other = f"ui-otra-{new_suffix()}@otro-dominio.test"
+        api.invite(org_id, email)
+        messages = mailbox.wait_for(email)
+    
+>       link = InvitationLink(browser, BASE_URL).open(mailbox.action_link(messages[0]["ID"]))
+
+test_ui_scenarios.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages.py:265: in open
+    self.driver.get(link)
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:393: in get
+    self.execute(Command.GET, {"url": url})
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:384: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x737128163c80>
+response = {'status': 500, 'value': '{"value":{"error":"unknown error","message":"unknown error: net::ERR_CONNECTION_REFUSED\\n  ...\\n#22 0x57ba92ab6052 \\u003Cunknown>\\n#23 0x57ba92aca85f \\u003Cunknown>\\n#24 0x77659a1fd1f5 \\u003Cunknown>\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -> None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "<anonymous>")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "<anonymous>")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+>       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.WebDriverException: Message: unknown error: net::ERR_CONNECTION_REFUSED
+E         (Session info: chrome=156.0.8078.129)
+E       Stacktrace:
+E       #0 0x57ba92acbe0e <unknown>
+E       #1 0x57ba923dc264 <unknown>
+E       #2 0x57ba923d920e <unknown>
+E       #3 0x57ba923c4df1 <unknown>
+E       #4 0x57ba923c694e <unknown>
+E       #5 0x57ba923c51e7 <unknown>
+E       #6 0x57ba923c494a <unknown>
+E       #7 0x57ba923c48a2 <unknown>
+E       #8 0x57ba923c2d39 <unknown>
+E       #9 0x57ba923c308a <unknown>
+E       #10 0x57ba923e025c <unknown>
+E       #11 0x57ba924752a4 <unknown>
+E       #12 0x57ba92474d27 <unknown>
+E       #13 0x57ba9241f8aa <unknown>
+E       #14 0x57ba924205b1 <unknown>
+E       #15 0x57ba92a8e19a <unknown>
+E       #16 0x57ba92a8cd4d <unknown>
+E       #17 0x57ba92a8c6fa <unknown>
+E       #18 0x57ba92a7bada <unknown>
+E       #19 0x57ba92a8d563 <unknown>
+E       #20 0x57ba92a63be6 <unknown>
+E       #21 0x57ba92ab5e65 <unknown>
+E       #22 0x57ba92ab6052 <unknown>
+E       #23 0x57ba92aca85f <unknown>
+E       #24 0x77659a1fd1f5 <unknown>
+
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: WebDriverException
+================================= traceability =================================
+FR-01   3 tests  3 passed
+FR-02   4 tests  4 passed
+FR-03  11 tests  11 passed
+FR-04   2 tests  2 passed
+FR-05   3 tests  3 passed
+FR-06   8 tests  7 passed, 1 failed   failed: T24
+FR-07   5 tests  3 passed, 2 failed   failed: U3 U4
+FR-08   2 tests  2 passed
+FR-09   4 tests  4 passed
+FR-10   6 tests  5 passed, 1 failed   failed: U3
+FR-11   3 tests  2 passed, 1 failed   failed: U5
+FR-12   2 tests  2 failed   failed: U3 U6
+FR-13   8 tests  7 passed, 1 failed   failed: U4
+FR-14   5 tests  4 passed, 1 failed   failed: U4
+======================== 5 failed, 52 passed in 42.49s =========================
+

@@ -1,0 +1,70 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0
+rootdir: /workspace/system-tests
+configfile: pytest.ini
+testpaths: .
+collected 57 items
+
+test_f1_create_organization.py sssssssssssssss                           [ 26%]
+test_f2_domains.py sssssssssss                                           [ 45%]
+test_f3_members.py ssssssss                                              [ 59%]
+test_f4_invitations.py ssssss                                            [ 70%]
+test_f5_enable_disable.py sssssss                                        [ 82%]
+test_f6_delete_organization.py ssss                                      [ 89%]
+test_ui_scenarios.py ssssss                                              [100%]
+================================= traceability =================================
+
+FR-01   3 tests  3 inconclusive
+FR-02   4 tests  4 inconclusive
+FR-03  11 tests  11 inconclusive
+FR-04   2 tests  2 inconclusive
+FR-05   3 tests  3 inconclusive
+FR-06   8 tests  8 inconclusive
+FR-07   5 tests  5 inconclusive
+FR-08   2 tests  2 inconclusive
+FR-09   4 tests  4 inconclusive
+FR-10   6 tests  6 inconclusive
+FR-11   3 tests  3 inconclusive
+FR-12   2 tests  2 inconclusive
+FR-13   8 tests  8 inconclusive
+FR-14   5 tests  5 inconclusive
+=========================== short test summary info ============================
+SKIPPED [1] test_f1_create_organization.py:21: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f1_create_organization.py:31: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [2] test_f1_create_organization.py:41: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f1_create_organization.py:50: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [7] test_f1_create_organization.py:63: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f1_create_organization.py:85: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f1_create_organization.py:93: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f1_create_organization.py:103: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f2_domains.py:9: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f2_domains.py:19: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f2_domains.py:29: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [8] test_f2_domains.py:46: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f3_members.py:22: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f3_members.py:31: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f3_members.py:40: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f3_members.py:48: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f3_members.py:57: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f3_members.py:65: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f3_members.py:74: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f3_members.py:84: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f4_invitations.py:16: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [2] test_f4_invitations.py:27: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f4_invitations.py:38: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f4_invitations.py:49: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f4_invitations.py:58: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [4] test_f5_enable_disable.py:31: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f5_enable_disable.py:43: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f5_enable_disable.py:52: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f5_enable_disable.py:60: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f6_delete_organization.py:12: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [2] test_f6_delete_organization.py:20: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_f6_delete_organization.py:36: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_ui_scenarios.py:27: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_ui_scenarios.py:39: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_ui_scenarios.py:49: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_ui_scenarios.py:75: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_ui_scenarios.py:104: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+SKIPPED [1] test_ui_scenarios.py:118: INCONCLUSIVE: the system is not available at http://keycloak:8080 / http://mailpit:8025 (ConnectionError)
+============================= 57 skipped in 8.26s ==============================

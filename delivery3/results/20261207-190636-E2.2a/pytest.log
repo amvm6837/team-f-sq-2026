@@ -1,0 +1,184 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /workspace/system-tests
+configfile: pytest.ini
+testpaths: .
+collecting ... collected 57 items / 51 deselected / 6 selected
+
+test_ui_scenarios.py::test_u1_an_admin_creates_an_organization PASSED    [ 16%]
+test_ui_scenarios.py::test_u2_a_duplicated_name_shows_an_error PASSED    [ 33%]
+test_ui_scenarios.py::test_u3_an_invited_person_registers_and_becomes_a_member PASSED [ 50%]
+test_ui_scenarios.py::test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member FAILED [ 66%]
+test_ui_scenarios.py::test_u5_the_link_of_a_deleted_invitation_no_longer_works PASSED [ 83%]
+test_ui_scenarios.py::test_u6_the_invited_person_must_register_with_the_invited_email PASSED [100%]
+
+=================================== FAILURES ===================================
+______ test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member ______
+
+console = <pages.OrganizationsPage object at 0x712c0932c920>
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="bc95c4cbc907dc192ad9063a65a61261")>
+api = <conftest.Api object at 0x712c092582f0>
+unique = <function unique.<locals>.<lambda> at 0x712c08f69300>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x712c08f6a0c0>
+
+    @pytest.mark.ui
+    @pytest.mark.fr("FR-07", "FR-13", "FR-14")
+    def test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member(console, browser, api, unique, unique_domain):
+        org_id = api.new_org(unique, unique_domain)
+        name = api.org(org_id).body["name"]
+        username = unique("ui-miembro")
+        user_id = api.create_user(username)
+    
+        org_page = console.open_org(name)
+        assert "added" in org_page.add_realm_user(username).lower()
+        assert any(username in row for row in org_page.members())
+        assert api.set_membership_type(org_id, user_id, "MANAGED").status in (200, 204)  # cuenta federada por la org
+    
+        login = RealmLogin(browser, BASE_URL, REALM)
+>       assert login.login(username, PASSWORD)[0]                               # habilitada: entra
+
+test_ui_scenarios.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages.py:256: in login
+    errors = [e.text for e in self.driver.find_elements(*self.ERROR) if e.text.strip()]
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py:90: in text
+    return self._execute(Command.GET_ELEMENT_TEXT)["value"]
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/webelement.py:395: in _execute
+    return self._parent.execute(command, params)
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/webdriver.py:384: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x712c09735970>
+response = {'status': 404, 'value': '{"value":{"error":"stale element reference","message":"stale element reference: stale elemen...\\n#21 0x62b758397052 \\u003Cunknown>\\n#22 0x62b7583ab85f \\u003Cunknown>\\n#23 0x7249501831f5 \\u003Cunknown>\\n"}}'}
+
+    def check_response(self, response: Dict[str, Any]) -> None:
+        """Checks that a JSON response from the WebDriver does not have an
+        error.
+    
+        :Args:
+         - response - The JSON response from the WebDriver server as a dictionary
+           object.
+    
+        :Raises: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                import json
+    
+                try:
+                    value = json.loads(value_json)
+                    if len(value) == 1:
+                        value = value["value"]
+                    status = value.get("error", None)
+                    if not status:
+                        status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                        message = value.get("value") or value.get("message")
+                        if not isinstance(message, str):
+                            value = message
+                            message = message.get("message")
+                    else:
+                        message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: Type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "<anonymous>")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "<anonymous>")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)  # type: ignore[call-arg]  # mypy is not smart enough here
+>       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: stale element not found
+E         (Session info: chrome=156.0.8078.129); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#stale-element-reference-exception
+E       Stacktrace:
+E       #0 0x62b7583ace0e <unknown>
+E       #1 0x62b757cbd264 <unknown>
+E       #2 0x62b757cd02ec <unknown>
+E       #3 0x62b757ccf2e1 <unknown>
+E       #4 0x62b757cd0729 <unknown>
+E       #5 0x62b757cc4748 <unknown>
+E       #6 0x62b757cc335e <unknown>
+E       #7 0x62b757cc65e0 <unknown>
+E       #8 0x62b757cc66e6 <unknown>
+E       #9 0x62b757d07cd3 <unknown>
+E       #10 0x62b757d0229e <unknown>
+E       #11 0x62b757d55d27 <unknown>
+E       #12 0x62b757d008aa <unknown>
+E       #13 0x62b757d015b1 <unknown>
+E       #14 0x62b75836f19a <unknown>
+E       #15 0x62b75836dd4d <unknown>
+E       #16 0x62b75836d6fa <unknown>
+E       #17 0x62b75835cada <unknown>
+E       #18 0x62b75836e563 <unknown>
+E       #19 0x62b758344be6 <unknown>
+E       #20 0x62b758396e65 <unknown>
+E       #21 0x62b758397052 <unknown>
+E       #22 0x62b7583ab85f <unknown>
+E       #23 0x7249501831f5 <unknown>
+
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/remote/errorhandler.py:232: StaleElementReferenceException
+================================= traceability =================================
+FR-01   1 tests  1 passed
+FR-02   1 tests  1 passed
+FR-05   1 tests  1 passed
+FR-07   2 tests  1 passed, 1 failed   failed: U4
+FR-10   1 tests  1 passed
+FR-11   1 tests  1 passed
+FR-12   2 tests  2 passed
+FR-13   1 tests  1 failed   failed: U4
+FR-14   1 tests  1 failed   failed: U4
+================= 1 failed, 5 passed, 51 deselected in 21.88s ==================
+

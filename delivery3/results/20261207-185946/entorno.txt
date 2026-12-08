@@ -1,0 +1,11 @@
+corrida=20261207-185946
+fecha=2026-12-07T18:59:46-05:00
+commit_repo=72c245c06be4a1f0246dc78409243c717a898d75
+imagen_keycloak=team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 sha256:737499e34b31642e234b40b4b16b4502717aefc256bbbbbfffee31b48891b328
+imagen_runner=sha256:7f9d9ec23a96a1eef46cb579b8f736a78af76887e7ff9ae6c7ef0bb4dfa91c1b
+args=
+--- docker compose ps
+kc-db  postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94  Up 21 minutes (healthy)
+keycloak  team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58  Up 21 minutes (healthy)
+mailpit  axllent/mailpit:v1.33.1@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce  Up 21 minutes (healthy)
+exit=1

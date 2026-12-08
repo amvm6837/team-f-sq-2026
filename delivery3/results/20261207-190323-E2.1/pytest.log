@@ -1,0 +1,272 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /workspace/system-tests
+configfile: pytest.ini
+testpaths: .
+collecting ... collected 57 items
+
+test_f1_create_organization.py::test_t01_name_only_creates_an_enabled_org_with_alias_from_name PASSED [  1%]
+test_f1_create_organization.py::test_t02_every_optional_field_is_stored PASSED [  3%]
+test_f1_create_organization.py::test_blank_names_are_rejected[T03] PASSED [  5%]
+test_f1_create_organization.py::test_blank_names_are_rejected[T04] PASSED [  7%]
+test_f1_create_organization.py::test_t05_a_duplicated_name_is_rejected PASSED [  8%]
+test_f1_create_organization.py::test_alias_characters[T06] PASSED        [ 10%]
+test_f1_create_organization.py::test_alias_characters[T07] PASSED        [ 12%]
+test_f1_create_organization.py::test_alias_characters[T08] PASSED        [ 14%]
+test_f1_create_organization.py::test_alias_characters[T09] PASSED        [ 15%]
+test_f1_create_organization.py::test_alias_characters[T10] PASSED        [ 17%]
+test_f1_create_organization.py::test_alias_characters[T11] PASSED        [ 19%]
+test_f1_create_organization.py::test_alias_characters[T12] PASSED        [ 21%]
+test_f1_create_organization.py::test_t13_a_name_with_forbidden_characters_needs_an_alias PASSED [ 22%]
+test_f1_create_organization.py::test_t14_a_duplicated_alias_is_rejected PASSED [ 24%]
+test_f1_create_organization.py::test_t15_the_alias_cannot_be_changed PASSED [ 26%]
+test_f2_domains.py::test_t16_a_domain_cannot_be_shared_by_two_orgs PASSED [ 28%]
+test_f2_domains.py::test_t17_the_same_domain_in_other_case_is_the_same_domain PASSED [ 29%]
+test_f2_domains.py::test_t18_domains_are_stored_in_lowercase PASSED      [ 31%]
+test_f2_domains.py::test_domain_shape_rules[T19] PASSED                  [ 33%]
+test_f2_domains.py::test_domain_shape_rules[T20] PASSED                  [ 35%]
+test_f2_domains.py::test_domain_shape_rules[T21] PASSED                  [ 36%]
+test_f2_domains.py::test_domain_shape_rules[T22] PASSED                  [ 38%]
+test_f2_domains.py::test_domain_shape_rules[T23] PASSED                  [ 40%]
+test_f2_domains.py::test_domain_shape_rules[T24] FAILED                  [ 42%]
+test_f2_domains.py::test_domain_shape_rules[T24b] PASSED                 [ 43%]
+test_f2_domains.py::test_domain_shape_rules[T24c] PASSED                 [ 45%]
+test_f3_members.py::test_t25_an_existing_user_becomes_an_unmanaged_member PASSED [ 47%]
+test_f3_members.py::test_t26_adding_the_same_member_twice_is_rejected PASSED [ 49%]
+test_f3_members.py::test_t27_a_user_that_does_not_exist_cannot_be_added PASSED [ 50%]
+test_f3_members.py::test_t28_removing_an_unmanaged_member_keeps_the_user PASSED [ 52%]
+test_f3_members.py::test_t29_unmanaged_to_managed PASSED                 [ 54%]
+test_f3_members.py::test_t30_managed_to_unmanaged PASSED                 [ 56%]
+test_f3_members.py::test_t31_removing_a_managed_member_removes_the_user PASSED [ 57%]
+test_f3_members.py::test_t32_an_unknown_membership_type_is_rejected PASSED [ 59%]
+test_f4_invitations.py::test_t33_inviting_sends_one_email_with_a_link_and_leaves_a_pending_invitation PASSED [ 61%]
+test_f4_invitations.py::test_an_invalid_email_is_rejected_and_nothing_is_sent[T34] PASSED [ 63%]
+test_f4_invitations.py::test_an_invalid_email_is_rejected_and_nothing_is_sent[T34b] PASSED [ 64%]
+test_f4_invitations.py::test_t35_resending_sends_a_new_email_for_the_same_invitation PASSED [ 66%]
+test_f4_invitations.py::test_t36_a_deleted_invitation_is_no_longer_listed PASSED [ 68%]
+test_f4_invitations.py::test_t37_inviting_an_existing_user_emails_that_user PASSED [ 70%]
+test_f5_enable_disable.py::test_who_can_authenticate[T38] PASSED         [ 71%]
+test_f5_enable_disable.py::test_who_can_authenticate[T39] PASSED         [ 73%]
+test_f5_enable_disable.py::test_who_can_authenticate[T40] PASSED         [ 75%]
+test_f5_enable_disable.py::test_who_can_authenticate[T41] PASSED         [ 77%]
+test_f5_enable_disable.py::test_t42_a_disabled_org_can_still_be_managed PASSED [ 78%]
+test_f5_enable_disable.py::test_t43_enabling_again_restores_the_managed_member PASSED [ 80%]
+test_f5_enable_disable.py::test_t44_a_disabled_org_cannot_invite PASSED  [ 82%]
+test_f6_delete_organization.py::test_t45_a_deleted_org_is_gone PASSED    [ 84%]
+test_f6_delete_organization.py::test_what_happens_to_members[T46] PASSED [ 85%]
+test_f6_delete_organization.py::test_what_happens_to_members[T47] PASSED [ 87%]
+test_f6_delete_organization.py::test_t48_deleting_an_org_that_does_not_exist PASSED [ 89%]
+test_ui_scenarios.py::test_u1_an_admin_creates_an_organization PASSED    [ 91%]
+test_ui_scenarios.py::test_u2_a_duplicated_name_shows_an_error PASSED    [ 92%]
+test_ui_scenarios.py::test_u3_an_invited_person_registers_and_becomes_a_member FAILED [ 94%]
+test_ui_scenarios.py::test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member FAILED [ 96%]
+test_ui_scenarios.py::test_u5_the_link_of_a_deleted_invitation_no_longer_works PASSED [ 98%]
+test_ui_scenarios.py::test_u6_the_invited_person_must_register_with_the_invited_email PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_domain_shape_rules[T24] _________________________
+
+api = <conftest.Api object at 0x7b820efaf230>
+unique = <function unique.<locals>.<lambda> at 0x7b820df16a20>
+domain_template = '11', accepted = False
+
+    @pytest.mark.fr("FR-06")
+    @pytest.mark.parametrize("domain_template, accepted", [
+        ("*.d{s}.test", True),                 # T19 comodín con 2 partes base: límite válido
+        ("*.test", False),                     # T20 comodín sobre un TLD solo (1 parte base)
+        ("sub.*.d{s}.test", False),            # T21 comodín que no está al inicio
+        ("*.*.d{s}.test", False),              # T22 comodín repetido
+        ("10", True),                          # T23 10 partes: límite superior
+        ("11", False),                         # T24 11 partes: sobre el límite
+        ("*9", True),                          # T24b comodín + 9 partes base (10 con el '*'): válido
+        ("*11", False),                        # T24c comodín + 11 partes base: sobre el límite
+    ], ids=["T19", "T20", "T21", "T22", "T23", "T24", "T24b", "T24c"])
+    def test_domain_shape_rules(api, unique, domain_template, accepted):
+        s = new_suffix()
+        if domain_template.lstrip("*").isdigit():
+            count = int(domain_template.lstrip("*"))
+            domain = ("*." if domain_template.startswith("*") else "") + _parts(count, s)
+        else:
+            domain = domain_template.format(s=s)
+        name, before = unique("forma"), api.org_count()
+        response = api.create_org(name, domains=[domain])
+        if accepted:
+            assert response.status == 201, response
+            assert [d["name"] for d in api.org(response.created_id).body["domains"]] == [domain]
+        else:
+>           assert response.status in REJECTED and response.error, f"{domain!r} debía rechazarse: {response}"
+E           AssertionError: 'p0.p1.p2.p3.p4.p5.p6.p7.p8.d5f2ccf15.test' debía rechazarse: <201 None>
+E           assert (201 in (400, 409))
+E            +  where 201 = <201 None>.status
+
+test_f2_domains.py:70: AssertionError
+___________ test_u3_an_invited_person_registers_and_becomes_a_member ___________
+
+console = <pages.OrganizationsPage object at 0x7b820e0f3f50>
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="4d26fb90c636776d2867883c22aac1f3")>
+api = <conftest.Api object at 0x7b820efaf230>
+mailbox = <conftest.Mailbox object at 0x7b820e0f7110>
+unique = <function unique.<locals>.<lambda> at 0x7b820dfbd1c0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7b820dfbc7c0>
+
+    @pytest.mark.ui
+    @pytest.mark.fr("FR-10", "FR-12", "FR-07")
+    def test_u3_an_invited_person_registers_and_becomes_a_member(console, browser, api, mailbox, unique, unique_domain):
+        org_id = api.new_org(unique, unique_domain)
+        name = api.org(org_id).body["name"]
+        email = f"ui-invitada-{new_suffix()}@invitados.test"
+    
+        org_page = console.open_org(name)
+        assert "sent" in org_page.invite(email, "Ana", "Invitada").lower()
+        assert any(email in row and "Pending" in row for row in org_page.invitations())
+    
+        messages = mailbox.wait_for(email)                                      # el sistema externo recibió 1 correo
+        assert len(messages) == 1
+        link = InvitationLink(browser, BASE_URL).open(mailbox.action_link(messages[0]["ID"]))
+        assert link.shows_registration()
+        assert link.email_field()[0] == email                                   # propone el correo invitado
+        username = unique("ui-invitada")
+>       final_url = link.register(username, PASSWORD)
+
+test_ui_scenarios.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages.py:294: in register
+    self._settle(lambda d: "login-actions" not in d.current_url and "/account" in d.current_url)
+pages.py:67: in _settle
+    self.wait.until(condition)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="4d26fb90c636776d2867883c22aac1f3")>
+method = <function InvitationLink.register.<locals>.<lambda> at 0x7b820df17ec0>
+message = ''
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Calls the method provided with the driver as an argument until the \
+        return value does not evaluate to ``False``.
+    
+        :param method: callable(WebDriver)
+        :param message: optional message for :exc:`TimeoutException`
+        :returns: the result of the last call to `method`
+        :raises: :exc:`selenium.common.exceptions.TimeoutException` if timeout occurs
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message:
+
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:105: TimeoutException
+______ test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member ______
+
+console = <pages.OrganizationsPage object at 0x7b820e0f60c0>
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="7b1fe7a28021ced480ed50af935d9237")>
+api = <conftest.Api object at 0x7b820efaf230>
+unique = <function unique.<locals>.<lambda> at 0x7b820dfbdf80>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7b820dfbc540>
+
+    @pytest.mark.ui
+    @pytest.mark.fr("FR-07", "FR-13", "FR-14")
+    def test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member(console, browser, api, unique, unique_domain):
+        org_id = api.new_org(unique, unique_domain)
+        name = api.org(org_id).body["name"]
+        username = unique("ui-miembro")
+        user_id = api.create_user(username)
+    
+        org_page = console.open_org(name)
+        assert "added" in org_page.add_realm_user(username).lower()
+        assert any(username in row for row in org_page.members())
+        assert api.set_membership_type(org_id, user_id, "MANAGED").status in (200, 204)  # cuenta federada por la org
+    
+        login = RealmLogin(browser, BASE_URL, REALM)
+>       assert login.login(username, PASSWORD)[0]                               # habilitada: entra
+
+test_ui_scenarios.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages.py:250: in login
+    self._type((By.ID, "username"), username)
+pages.py:55: in _type
+    field = self._visible(locator)
+pages.py:34: in _visible
+    return self.wait.until(EC.visibility_of_element_located(locator))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="7b1fe7a28021ced480ed50af935d9237")>
+method = <function visibility_of_element_located.<locals>._predicate at 0x7b820dfbeb60>
+message = ''
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Calls the method provided with the driver as an argument until the \
+        return value does not evaluate to ``False``.
+    
+        :param method: callable(WebDriver)
+        :param message: optional message for :exc:`TimeoutException`
+        :returns: the result of the last call to `method`
+        :raises: :exc:`selenium.common.exceptions.TimeoutException` if timeout occurs
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: 
+E       Stacktrace:
+E       #0 0x622cf82f1e0e <unknown>
+E       #1 0x622cf7c02264 <unknown>
+E       #2 0x622cf7c50e60 <unknown>
+E       #3 0x622cf7c51171 <unknown>
+E       #4 0x622cf7c9cfa4 <unknown>
+E       #5 0x622cf7c9ad27 <unknown>
+E       #6 0x622cf7c458aa <unknown>
+E       #7 0x622cf7c465b1 <unknown>
+E       #8 0x622cf82b419a <unknown>
+E       #9 0x622cf82b2d4d <unknown>
+E       #10 0x622cf82b26fa <unknown>
+E       #11 0x622cf82a1ada <unknown>
+E       #12 0x622cf82b3563 <unknown>
+E       #13 0x622cf8289be6 <unknown>
+E       #14 0x622cf82dbe65 <unknown>
+E       #15 0x622cf82dc052 <unknown>
+E       #16 0x622cf82f085f <unknown>
+E       #17 0x772e443311f5 <unknown>
+
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:105: TimeoutException
+================================= traceability =================================
+FR-01   3 tests  3 passed
+FR-02   4 tests  4 passed
+FR-03  11 tests  11 passed
+FR-04   2 tests  2 passed
+FR-05   3 tests  3 passed
+FR-06   8 tests  7 passed, 1 failed   failed: T24
+FR-07   5 tests  3 passed, 2 failed   failed: U3 U4
+FR-08   2 tests  2 passed
+FR-09   4 tests  4 passed
+FR-10   6 tests  5 passed, 1 failed   failed: U3
+FR-11   3 tests  3 passed
+FR-12   2 tests  1 passed, 1 failed   failed: U3
+FR-13   8 tests  7 passed, 1 failed   failed: U4
+FR-14   5 tests  4 passed, 1 failed   failed: U4
+=================== 3 failed, 54 passed in 62.71s (0:01:02) ====================
+

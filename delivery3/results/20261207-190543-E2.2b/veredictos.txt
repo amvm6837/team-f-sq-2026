@@ -1,0 +1,6 @@
+PASS       U1     FR-01,FR-05            test_ui_scenarios.py::test_u1_an_admin_creates_an_organization
+PASS       U2     FR-02                  test_ui_scenarios.py::test_u2_a_duplicated_name_shows_an_error
+PASS       U3     FR-10,FR-12,FR-07      test_ui_scenarios.py::test_u3_an_invited_person_registers_and_becomes_a_member
+PASS       U4     FR-07,FR-13,FR-14      test_ui_scenarios.py::test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member
+PASS       U5     FR-11                  test_ui_scenarios.py::test_u5_the_link_of_a_deleted_invitation_no_longer_works
+PASS       U6     FR-12                  test_ui_scenarios.py::test_u6_the_invited_person_must_register_with_the_invited_email
