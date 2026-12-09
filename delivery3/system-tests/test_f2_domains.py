@@ -25,6 +25,20 @@ def test_t17_the_same_domain_in_other_case_is_the_same_domain(api, unique, uniqu
     assert response.status in REJECTED and response.error
     assert api.find_org(name) is None and api.org_count() == before
 
+@pytest.mark.fr("FR-04")
+def test_t49_editing_an_org_cannot_assign_another_orgs_domain(api, unique, unique_domain):
+    # Se crean dos organizaciones con dominios distintos
+    occupied_domain = unique_domain("ocupado")
+    original_domain = unique_domain("original")
+    owner_id = api.new_org(unique, unique_domain, domains=[occupied_domain])
+    edited_id = api.new_org(unique, unique_domain, domains=[original_domain])
+    # Se actualiza una de las organizaciones con el dominio de la otra
+    response = api.update_org(edited_id, domains=[{"name": occupied_domain}])
+    # La actualización se debe rechazar
+    assert response.status in REJECTED and response.error, response
+    # Las organizaciones deben conservar sus dominios anteriores.
+    assert [d["name"] for d in api.org(edited_id).body["domains"]] == [original_domain]
+    assert [d["name"] for d in api.org(owner_id).body["domains"]] == [occupied_domain]
 
 @pytest.mark.fr("FR-05")
 def test_t18_domains_are_stored_in_lowercase(api, unique):

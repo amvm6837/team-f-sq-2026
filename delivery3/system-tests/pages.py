@@ -299,3 +299,12 @@ class InvitationLink(_Page):
 
     def message(self):
         return self.driver.find_element(By.TAG_NAME, "body").text
+
+
+    def confirmation_message(self):
+        return self._visible((By.ID, "kc-info-message")).text
+
+    def confirm_membership(self):
+        confirmation = self._visible((By.ID, "kc-info-message"))
+        self._click((By.CSS_SELECTOR, "#kc-info-message #proceedWithAction"))
+        self._settle(EC.staleness_of(confirmation))
