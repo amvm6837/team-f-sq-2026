@@ -1,0 +1,51 @@
+### 2026-12-07T19:11:12-05:00 docker compose down -v
+ Container team-f-delivery3-keycloak-1 Stopping 
+ Container team-f-delivery3-keycloak-1 Stopped 
+ Container team-f-delivery3-keycloak-1 Removing 
+ Container team-f-delivery3-keycloak-1 Removed 
+ Container team-f-delivery3-mailpit-1 Stopping 
+ Container team-f-delivery3-kc-db-1 Stopping 
+ Container team-f-delivery3-mailpit-1 Stopped 
+ Container team-f-delivery3-mailpit-1 Removing 
+ Container team-f-delivery3-mailpit-1 Removed 
+ Container team-f-delivery3-kc-db-1 Stopped 
+ Container team-f-delivery3-kc-db-1 Removing 
+ Container team-f-delivery3-kc-db-1 Removed 
+ Volume team-f-delivery3_kc-db-data Removing 
+ Network team-f-delivery3_default Removing 
+ Volume team-f-delivery3_kc-db-data Removed 
+ Network team-f-delivery3_default Removed 
+### 2026-12-07T19:11:15-05:00 docker compose up -d --wait
+ Network team-f-delivery3_default Creating 
+ Volume team-f-delivery3_kc-db-data Creating 
+ Network team-f-delivery3_default Creating 
+ Volume team-f-delivery3_kc-db-data Creating 
+ Volume team-f-delivery3_kc-db-data Created 
+ Volume team-f-delivery3_kc-db-data Created 
+ Network team-f-delivery3_default Created 
+ Network team-f-delivery3_default Created 
+ Container team-f-delivery3-kc-db-1 Creating 
+ Container team-f-delivery3-mailpit-1 Creating 
+ Container team-f-delivery3-mailpit-1 Created 
+ Container team-f-delivery3-kc-db-1 Created 
+ Container team-f-delivery3-keycloak-1 Creating 
+ Container team-f-delivery3-keycloak-1 Created 
+ Container team-f-delivery3-mailpit-1 Starting 
+ Container team-f-delivery3-kc-db-1 Starting 
+ Container team-f-delivery3-mailpit-1 Started 
+ Container team-f-delivery3-kc-db-1 Started 
+ Container team-f-delivery3-kc-db-1 Waiting 
+ Container team-f-delivery3-kc-db-1 Healthy 
+ Container team-f-delivery3-keycloak-1 Starting 
+ Container team-f-delivery3-keycloak-1 Started 
+ Container team-f-delivery3-kc-db-1 Waiting 
+ Container team-f-delivery3-mailpit-1 Waiting 
+ Container team-f-delivery3-keycloak-1 Waiting 
+ Container team-f-delivery3-mailpit-1 Healthy 
+ Container team-f-delivery3-kc-db-1 Healthy 
+ Container team-f-delivery3-keycloak-1 Healthy 
+despliegue_s=31
+### 2026-12-07T19:11:47-05:00 desplegado
+kc-db  postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94  Up 31 seconds (healthy)  5432/tcp
+keycloak  team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58  Up 25 seconds (healthy)  0.0.0.0:18080->8080/tcp, [::]:18080->8080/tcp
+mailpit  axllent/mailpit:v1.33.1@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce  Up 31 seconds (healthy)  0.0.0.0:18025->8025/tcp, [::]:18025->8025/tcp

@@ -1,0 +1,524 @@
+[
+ {
+  "id": "T01",
+  "fr": [
+   "FR-01",
+   "FR-03"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_t01_name_only_creates_an_enabled_org_with_alias_from_name"
+ },
+ {
+  "id": "T02",
+  "fr": [
+   "FR-01"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_t02_every_optional_field_is_stored"
+ },
+ {
+  "id": "T03",
+  "fr": [
+   "FR-02"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_blank_names_are_rejected[T03]"
+ },
+ {
+  "id": "T04",
+  "fr": [
+   "FR-02"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_blank_names_are_rejected[T04]"
+ },
+ {
+  "id": "T05",
+  "fr": [
+   "FR-02"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_t05_a_duplicated_name_is_rejected"
+ },
+ {
+  "id": "T06",
+  "fr": [
+   "FR-03"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_alias_characters[T06]"
+ },
+ {
+  "id": "T07",
+  "fr": [
+   "FR-03"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_alias_characters[T07]"
+ },
+ {
+  "id": "T08",
+  "fr": [
+   "FR-03"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_alias_characters[T08]"
+ },
+ {
+  "id": "T09",
+  "fr": [
+   "FR-03"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_alias_characters[T09]"
+ },
+ {
+  "id": "T10",
+  "fr": [
+   "FR-03"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_alias_characters[T10]"
+ },
+ {
+  "id": "T11",
+  "fr": [
+   "FR-03"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_alias_characters[T11]"
+ },
+ {
+  "id": "T12",
+  "fr": [
+   "FR-03"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_alias_characters[T12]"
+ },
+ {
+  "id": "T13",
+  "fr": [
+   "FR-03"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_t13_a_name_with_forbidden_characters_needs_an_alias"
+ },
+ {
+  "id": "T14",
+  "fr": [
+   "FR-03"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_t14_a_duplicated_alias_is_rejected"
+ },
+ {
+  "id": "T15",
+  "fr": [
+   "FR-03"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f1_create_organization.py::test_t15_the_alias_cannot_be_changed"
+ },
+ {
+  "id": "T16",
+  "fr": [
+   "FR-04"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f2_domains.py::test_t16_a_domain_cannot_be_shared_by_two_orgs"
+ },
+ {
+  "id": "T17",
+  "fr": [
+   "FR-04",
+   "FR-05"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f2_domains.py::test_t17_the_same_domain_in_other_case_is_the_same_domain"
+ },
+ {
+  "id": "T18",
+  "fr": [
+   "FR-05"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f2_domains.py::test_t18_domains_are_stored_in_lowercase"
+ },
+ {
+  "id": "T19",
+  "fr": [
+   "FR-06"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f2_domains.py::test_domain_shape_rules[T19]"
+ },
+ {
+  "id": "T20",
+  "fr": [
+   "FR-06"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f2_domains.py::test_domain_shape_rules[T20]"
+ },
+ {
+  "id": "T21",
+  "fr": [
+   "FR-06"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f2_domains.py::test_domain_shape_rules[T21]"
+ },
+ {
+  "id": "T22",
+  "fr": [
+   "FR-06"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f2_domains.py::test_domain_shape_rules[T22]"
+ },
+ {
+  "id": "T23",
+  "fr": [
+   "FR-06"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f2_domains.py::test_domain_shape_rules[T23]"
+ },
+ {
+  "id": "T24",
+  "fr": [
+   "FR-06"
+  ],
+  "veredicto": "failed",
+  "motivo": "test_f2_domains.py:70 AssertionError: 'p0.p1.p2.p3.p4.p5.p6.p7.p8.d0dccbeda.test' debía rechazarse: <201 None> assert (201 in (400, 409)) + where 201 = <201 None>.status",
+  "test": "test_f2_domains.py::test_domain_shape_rules[T24]"
+ },
+ {
+  "id": "T24b",
+  "fr": [
+   "FR-06"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f2_domains.py::test_domain_shape_rules[T24b]"
+ },
+ {
+  "id": "T24c",
+  "fr": [
+   "FR-06"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f2_domains.py::test_domain_shape_rules[T24c]"
+ },
+ {
+  "id": "T25",
+  "fr": [
+   "FR-07"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f3_members.py::test_t25_an_existing_user_becomes_an_unmanaged_member"
+ },
+ {
+  "id": "T26",
+  "fr": [
+   "FR-07"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f3_members.py::test_t26_adding_the_same_member_twice_is_rejected"
+ },
+ {
+  "id": "T27",
+  "fr": [
+   "FR-07"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f3_members.py::test_t27_a_user_that_does_not_exist_cannot_be_added"
+ },
+ {
+  "id": "T28",
+  "fr": [
+   "FR-08"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f3_members.py::test_t28_removing_an_unmanaged_member_keeps_the_user"
+ },
+ {
+  "id": "T29",
+  "fr": [
+   "FR-09"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f3_members.py::test_t29_unmanaged_to_managed"
+ },
+ {
+  "id": "T30",
+  "fr": [
+   "FR-09"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f3_members.py::test_t30_managed_to_unmanaged"
+ },
+ {
+  "id": "T31",
+  "fr": [
+   "FR-08",
+   "FR-09"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f3_members.py::test_t31_removing_a_managed_member_removes_the_user"
+ },
+ {
+  "id": "T32",
+  "fr": [
+   "FR-09"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f3_members.py::test_t32_an_unknown_membership_type_is_rejected"
+ },
+ {
+  "id": "T33",
+  "fr": [
+   "FR-10"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f4_invitations.py::test_t33_inviting_sends_one_email_with_a_link_and_leaves_a_pending_invitation"
+ },
+ {
+  "id": "T34",
+  "fr": [
+   "FR-10"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f4_invitations.py::test_an_invalid_email_is_rejected_and_nothing_is_sent[T34]"
+ },
+ {
+  "id": "T34b",
+  "fr": [
+   "FR-10"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f4_invitations.py::test_an_invalid_email_is_rejected_and_nothing_is_sent[T34b]"
+ },
+ {
+  "id": "T35",
+  "fr": [
+   "FR-11"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f4_invitations.py::test_t35_resending_sends_a_new_email_for_the_same_invitation"
+ },
+ {
+  "id": "T36",
+  "fr": [
+   "FR-11"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f4_invitations.py::test_t36_a_deleted_invitation_is_no_longer_listed"
+ },
+ {
+  "id": "T37",
+  "fr": [
+   "FR-10"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f4_invitations.py::test_t37_inviting_an_existing_user_emails_that_user"
+ },
+ {
+  "id": "T38",
+  "fr": [
+   "FR-13"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f5_enable_disable.py::test_who_can_authenticate[T38]"
+ },
+ {
+  "id": "T39",
+  "fr": [
+   "FR-13"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f5_enable_disable.py::test_who_can_authenticate[T39]"
+ },
+ {
+  "id": "T40",
+  "fr": [
+   "FR-13"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f5_enable_disable.py::test_who_can_authenticate[T40]"
+ },
+ {
+  "id": "T41",
+  "fr": [
+   "FR-13"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f5_enable_disable.py::test_who_can_authenticate[T41]"
+ },
+ {
+  "id": "T42",
+  "fr": [
+   "FR-13"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f5_enable_disable.py::test_t42_a_disabled_org_can_still_be_managed"
+ },
+ {
+  "id": "T43",
+  "fr": [
+   "FR-13"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f5_enable_disable.py::test_t43_enabling_again_restores_the_managed_member"
+ },
+ {
+  "id": "T44",
+  "fr": [
+   "FR-13",
+   "FR-10"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f5_enable_disable.py::test_t44_a_disabled_org_cannot_invite"
+ },
+ {
+  "id": "T45",
+  "fr": [
+   "FR-14"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f6_delete_organization.py::test_t45_a_deleted_org_is_gone"
+ },
+ {
+  "id": "T46",
+  "fr": [
+   "FR-14"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f6_delete_organization.py::test_what_happens_to_members[T46]"
+ },
+ {
+  "id": "T47",
+  "fr": [
+   "FR-14"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f6_delete_organization.py::test_what_happens_to_members[T47]"
+ },
+ {
+  "id": "T48",
+  "fr": [
+   "FR-14"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_f6_delete_organization.py::test_t48_deleting_an_org_that_does_not_exist"
+ },
+ {
+  "id": "U1",
+  "fr": [
+   "FR-01",
+   "FR-05"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_ui_scenarios.py::test_u1_an_admin_creates_an_organization"
+ },
+ {
+  "id": "U2",
+  "fr": [
+   "FR-02"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_ui_scenarios.py::test_u2_a_duplicated_name_shows_an_error"
+ },
+ {
+  "id": "U3",
+  "fr": [
+   "FR-10",
+   "FR-12",
+   "FR-07"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_ui_scenarios.py::test_u3_an_invited_person_registers_and_becomes_a_member"
+ },
+ {
+  "id": "U4",
+  "fr": [
+   "FR-07",
+   "FR-13",
+   "FR-14"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_ui_scenarios.py::test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member"
+ },
+ {
+  "id": "U5",
+  "fr": [
+   "FR-11"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_ui_scenarios.py::test_u5_the_link_of_a_deleted_invitation_no_longer_works"
+ },
+ {
+  "id": "U6",
+  "fr": [
+   "FR-12"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_ui_scenarios.py::test_u6_the_invited_person_must_register_with_the_invited_email"
+ }
+]

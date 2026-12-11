@@ -1,0 +1,115 @@
+ Container team-f-delivery2-it-run-de6bdc27a52a Creating 
+ Container team-f-delivery2-it-run-de6bdc27a52a Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.s1.S1KeycloakPostgresTest
+65 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+76 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+111 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1642 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1646 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1676 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1826 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1839 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2129 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: f09b21ad7df95a9a6e9378f4bab7f92c76907bf729071e74f789845ba996fdff
+2599 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.772721262S
+2606 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2607 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2607 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2631 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2631 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2631 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2631 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2797 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 1697b624c05cd5262ac0b2e77257dcc9099f116010ad5ef0c1f55433beb2b965
+2819 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: a655a67696fba70487139c86baf2d036176a8991ee1b9a5b0256a1adc6b1b9bb
+2851 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: a20a2cb3b7310033c6d7415aee476211bd0c652bc8ba726e73ad6ed7dff60607
+3432 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /exciting_haibt: Waiting for 90 seconds for URL: http://host.docker.internal:54971/version (where port 54971 maps to container port 8474)
+3437 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /xenodochial_feistel: Waiting for 90 seconds for URL: http://host.docker.internal:54997/api/v1/info (where port 54997 maps to container port 8025)
+3448 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.817031878S
+3928 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT1.297298708S
+4851 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT2.220209767S
+4851 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:54998/keycloak?loggerLevel=OFF)
+4986 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+5066 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 96d3435f7a473fa8d29430120f8143daf2925e1fd2f3d5ac4db4e9de5ad31b4f
+5313 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /crazy_dubinsky: Waiting for 300 seconds for URL: http://host.docker.internal:51460/health/ready (where port 51460 maps to container port 9000)
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=2222 ms, keycloak hasta /health/ready=23518 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:51459 mailpit=http://host.docker.internal:54997 jdbc=jdbc:postgresql://host.docker.internal:54998/keycloak toxiproxy_ip=172.24.0.2
+28505 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT23.518448714S
+[evidencia] D3 POST nombre(255) 201 en 81 ms 
+[evidencia] PASS  D3 límite: nombre de 255 caracteres cruza K2→K1 y se almacena íntegro  (348 ms)
+[evidencia] D4 POST fuera de límite 500 en 36 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 0→0, grupos de organización 0→0
+[evidencia] FAIL  D4 límite: nombre de 256 caracteres se rechaza con 400 y sin filas nuevas  (109 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 32.99 s <<< FAILURE! -- in team.f.it.s1.S1KeycloakPostgresTest
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d4 -- Time elapsed: 1.323 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 36 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d4(S1KeycloakPostgresTest.java:125)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 36 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   S1KeycloakPostgresTest.d4:125->assertRejectedWithoutRows:289 Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 36 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+[INFO] 
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  52.243 s
+[INFO] Finished at: 2026-12-05T14:38:49Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project delivery2-it: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/delivery2/results/demo/20261205-093755-limites/surefire for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+

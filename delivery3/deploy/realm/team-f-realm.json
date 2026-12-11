@@ -1,0 +1,34 @@
+{
+  "realm": "team-f",
+  "displayName": "Team F - Delivery 3",
+  "enabled": true,
+  "organizationsEnabled": true,
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "verifyEmail": false,
+  "internationalizationEnabled": false,
+  "smtpServer": {
+    "host": "mailpit",
+    "port": "1025",
+    "from": "noreply@team-f.test",
+    "fromDisplayName": "Team F Keycloak",
+    "auth": "false",
+    "ssl": "false",
+    "starttls": "false"
+  },
+  "clients": [
+    {
+      "clientId": "sq-login",
+      "name": "Cliente de las pruebas de sistema (login de miembros)",
+      "description": "Cliente publico usado por los tests para observar si un miembro puede autenticarse (FR-13). Datos de prueba versionados (REQ-01).",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["/*"],
+      "webOrigins": ["+"]
+    }
+  ]
+}

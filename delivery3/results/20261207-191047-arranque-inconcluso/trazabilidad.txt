@@ -1,0 +1,14 @@
+FR-01   3 tests  3 inconclusive
+FR-02   4 tests  4 inconclusive
+FR-03  11 tests  11 inconclusive
+FR-04   2 tests  2 inconclusive
+FR-05   3 tests  3 inconclusive
+FR-06   8 tests  8 inconclusive
+FR-07   5 tests  5 inconclusive
+FR-08   2 tests  2 inconclusive
+FR-09   4 tests  4 inconclusive
+FR-10   6 tests  6 inconclusive
+FR-11   3 tests  3 inconclusive
+FR-12   2 tests  2 inconclusive
+FR-13   8 tests  8 inconclusive
+FR-14   5 tests  5 inconclusive

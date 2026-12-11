@@ -1,0 +1,61 @@
+[
+ {
+  "id": "U1",
+  "fr": [
+   "FR-01",
+   "FR-05"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_ui_scenarios.py::test_u1_an_admin_creates_an_organization"
+ },
+ {
+  "id": "U2",
+  "fr": [
+   "FR-02"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_ui_scenarios.py::test_u2_a_duplicated_name_shows_an_error"
+ },
+ {
+  "id": "U3",
+  "fr": [
+   "FR-10",
+   "FR-12",
+   "FR-07"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_ui_scenarios.py::test_u3_an_invited_person_registers_and_becomes_a_member"
+ },
+ {
+  "id": "U4",
+  "fr": [
+   "FR-07",
+   "FR-13",
+   "FR-14"
+  ],
+  "veredicto": "failed",
+  "motivo": "pages.py:256 selenium.common.exceptions.StaleElementReferenceException: Message: stale element reference: stale element not found (Session info: chrome=156.0.8078.129); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#stale-elemen",
+  "test": "test_ui_scenarios.py::test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member"
+ },
+ {
+  "id": "U5",
+  "fr": [
+   "FR-11"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_ui_scenarios.py::test_u5_the_link_of_a_deleted_invitation_no_longer_works"
+ },
+ {
+  "id": "U6",
+  "fr": [
+   "FR-12"
+  ],
+  "veredicto": "passed",
+  "motivo": "",
+  "test": "test_ui_scenarios.py::test_u6_the_invited_person_must_register_with_the_invited_email"
+ }
+]

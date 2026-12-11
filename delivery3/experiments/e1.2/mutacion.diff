@@ -1,0 +1,4 @@
+367c367
+<             if (parts < MIN_DOMAIN_PARTS) {
+---
+>             if (parts <= MIN_DOMAIN_PARTS) {

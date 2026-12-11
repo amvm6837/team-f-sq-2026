@@ -1,0 +1,3 @@
+con 43200 s: {'sentDate': 1796688775, 'expiresAt': 1796731975, 'status': 'PENDING'}
+con 600 s:   {'sentDate': 1796688775, 'expiresAt': 1796689375, 'status': 'PENDING'}
+revertido: 43200

@@ -1,0 +1,14 @@
+FR-01   3 tests  3 passed
+FR-02   4 tests  4 passed
+FR-03  11 tests  11 passed
+FR-04   2 tests  2 passed
+FR-05   3 tests  3 passed
+FR-06   8 tests  7 passed, 1 failed   failed: T24
+FR-07   5 tests  3 passed, 2 failed   failed: U3 U4
+FR-08   2 tests  2 passed
+FR-09   4 tests  4 passed
+FR-10   6 tests  5 passed, 1 failed   failed: U3
+FR-11   3 tests  3 passed
+FR-12   2 tests  1 passed, 1 failed   failed: U3
+FR-13   8 tests  7 passed, 1 failed   failed: U4
+FR-14   5 tests  4 passed, 1 failed   failed: U4
