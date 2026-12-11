@@ -41,6 +41,6 @@
 - [x] REQ-08 Sesión exploratoria
 - [x] REQ-09 Runner
 - [x] REQ-10 Adecuación
-- [ ] REQ-11 Documento final: **faltan los nombres de los integrantes (§1) y la revisión del equipo**; luego regenerar el PDF
+- [x] REQ-11 Documento final: nombres en §1, tabla de casos como **Anexo A**, URL del repositorio en §2; PDF con el formato de la entrega 2 (`docs/[REFERENCIA] team-F-p2.docx.pdf`), generado el 11-dic
 
 Estado y detalle: `requirements/README.md`; historia: `bitacora/`.

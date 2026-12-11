@@ -33,6 +33,7 @@ python scripts/exploratoria.py                                     # sesión exp
 ## Documento
 ```bash
 python -I scripts/generar-pdf.py   # evidence/team-F-p3-es.md → team-F-p3.pdf (requiere python-markdown y Chrome/Edge)
+python -I scripts/generar-pptx.py  # presentación → team-F-p3-presentacion.pptx (requiere python-pptx; contenido de evidence/team-F-p3-deck.md)
 ```
 
 ## Limpiar
@@ -50,6 +51,7 @@ docker image rm team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58-E1.2   # imagen del ex
 | `system-tests/` | Suite (pytest + Selenium + Page Object) |
 | `scripts/` | Runner, experimentos, exploración, configuración del realm, PDF |
 | `experiments/` | Imagen mutada de E1.2 |
+| `assets/` | Fuentes (OFL) del PDF y de la presentación, y escudo de la portada |
 | `results/` | Todas las corridas (referencia: `20261207-191148-referencia`) |
 | `evidence/` | Evidencia por REQ y documento final |
 | `bitacora/` | Historia de las sesiones |

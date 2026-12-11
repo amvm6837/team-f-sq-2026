@@ -18,7 +18,7 @@ Leer primero `../CLAUDE.md` y los dos PDF de `../docs/`.
 | [REQ-08](REQ-08-sesion-exploratoria.md) | Sesión exploratoria | 01 | Lab 3 §6; §4.1 sección 7 | Hecho |
 | [REQ-09](REQ-09-runner-un-comando.md) | Un comando para correr con evidencia | 04 | §3.3 | Hecho |
 | [REQ-10](REQ-10-adecuacion.md) | Matriz de trazabilidad y no verificados | 05–08 | §3.4 | Hecho |
-| [REQ-11](REQ-11-documento-final.md) | Documento `team-F-p3` | 00–10 | §4 | **Borrador** (faltan nombres y PDF) |
+| [REQ-11](REQ-11-documento-final.md) | Documento `team-F-p3` | 00–10 | §4 | Hecho (PDF 11-dic) |
 
 ## Definición de "hecho" común
 1. **Caja negra**: ningún test lee la BD, los logs ni el código. Estímulo por la UI o la API; observación en la frontera (respuesta, pantalla, correo en Mailpit, *token*).
