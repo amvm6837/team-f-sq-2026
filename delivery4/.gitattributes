@@ -1,0 +1,6 @@
+# Se ejecutan o se montan en contenedores Linux: siempre LF, aunque core.autocrlf=true en Windows.
+*.sh   text eol=lf
+*.cfg  text eol=lf
+*.yml  text eol=lf
+*.js   text eol=lf
+*.json text eol=lf

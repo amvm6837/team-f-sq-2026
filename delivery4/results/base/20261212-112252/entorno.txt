@@ -1,0 +1,37 @@
+fecha=2026-12-12T11:23:43-05:00
+commit=36c4cbb6c6bcf6195cd5ce53cd023c6d1fad60b9
+cambios_sin_commit=1
+so=MINGW64_NT-10.0-26300 3.6.12-d25c02bd.x86_64
+docker=29.8.2 cpus=32 memoria_bytes=46837903360 (Docker Desktop)
+--- overlays activos, por contenedor
+/team-f-delivery4-kc-db-1 docker-compose.yml 
+/team-f-delivery4-keycloak-1 docker-compose.yml 
+/team-f-delivery4-lb-1 docker-compose.yml 
+/team-f-delivery4-mailpit-1 docker-compose.yml 
+--- contenedores: imagen, id, límites
+/team-f-delivery4-kc-db-1 postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94 sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94 nanocpus=2000000000 memoria=1073741824
+/team-f-delivery4-keycloak-1 team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 sha256:737499e34b31642e234b40b4b16b4502717aefc256bbbbbfffee31b48891b328 nanocpus=2000000000 memoria=2147483648
+/team-f-delivery4-lb-1 haproxy:3.2.26-alpine@sha256:5893840576071e6217cd52ebdcc14f454c6f7a631056fa6f4e0f40d3cac4215b sha256:5893840576071e6217cd52ebdcc14f454c6f7a631056fa6f4e0f40d3cac4215b nanocpus=0 memoria=0
+/team-f-delivery4-mailpit-1 axllent/mailpit:v1.33.1@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce nanocpus=0 memoria=0
+--- comando de Keycloak
+/team-f-delivery4-keycloak-1 ["start","--import-realm","--http-enabled=true","--hostname-strict=false","--proxy-headers=xforwarded","--health-enabled=true"]
+--- otros contenedores encendidos en la máquina (compiten por CPU)
+siembra-futuro-app-1
+siembra-futuro-db-1
+incidentops-db-eval
+incidentops-mlflow
+starter-project-api-1
+starter-project-db-1
+keycloak-prod-keycloak-2
+keycloak-prod-keycloak-1
+obs-loki
+obs-prometheus
+obs-alloy
+obs-grafana
+obs-alertmanager
+obs-cadvisor
+obs-postgres-exporter
+keycloak-prod-lb
+keycloak-prod-postgres
+kc-app
+kc-postgres

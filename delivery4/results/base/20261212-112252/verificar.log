@@ -1,0 +1,46 @@
+ Container team-f-delivery4-k6-run-fdb2239ae096 Creating 
+ Container team-f-delivery4-k6-run-fdb2239ae096 Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 12      27.776158/s
+    checks_succeeded...: 100.00% 12 out of 12
+    checks_failed......: 0.00%   0 out of 12
+
+    ✓ el admin inicia sesión
+    ✓ hay exactamente 1000 usuarios
+    ✓ hay exactamente 100 organizaciones
+    ✓ org-001 tiene 10 miembros
+    ✓ org-001 tiene plan=premium
+    ✓ fuerza bruta sin proteger (valor por defecto, QS-3)
+    ✓ un miembro inicia sesión
+    ✓ el emisor es el punto de entrada
+    ✓ el token trae su organización
+    ✓ userinfo responde
+    ✓ el token se renueva
+    ✓ una contraseña mala se rechaza
+
+    HTTP
+    http_req_duration..............: avg=38.95ms min=6.78ms  med=16.84ms max=178.87ms p(90)=93.43ms  p(95)=136.15ms
+      { expected_response:true }...: avg=40.95ms min=6.78ms  med=15.1ms  max=178.87ms p(90)=101.98ms p(95)=140.42ms
+    http_req_failed................: 9.09%  1 out of 11
+    http_reqs......................: 11     25.461478/s
+
+    EXECUTION
+    iteration_duration.............: avg=431.9ms min=431.9ms med=431.9ms max=431.9ms  p(90)=431.9ms  p(95)=431.9ms 
+    iterations.....................: 1      2.31468/s
+
+    NETWORK
+    data_received..................: 17 kB  40 kB/s
+    data_sent......................: 9.0 kB 21 kB/s
+
+
+
+exit=0
