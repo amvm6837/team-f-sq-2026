@@ -1,0 +1,7 @@
+logins: 200; fallidos antes del cambio: 0
+logins fallidos desde el cambio: 0 (umbral 0) 
+ventana con fallos: 0 s
+login más lento: 0.41 s
+duración del despliegue: 79.8 s (umbral 300 s); exit del despliegue: 0
+la sesión abierta antes del cambio se renueva después: sí
+QS-4: PASS

@@ -1,0 +1,2 @@
+/team-f-delivery4-keycloak-1
+KC_METRICS_ENABLED=true

@@ -1,0 +1,5 @@
+# QS-4, el cambio a desplegar: activar métricas. Exige reiniciar (y reconstruir) Keycloak.
+services:
+  keycloak:
+    environment:
+      KC_METRICS_ENABLED: "true"

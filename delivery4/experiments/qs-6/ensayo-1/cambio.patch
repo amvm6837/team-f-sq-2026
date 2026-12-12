@@ -1,0 +1,24 @@
+diff --git a/model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java b/model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java
+index 060d463..e5fe9c6 100644
+--- a/model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java
++++ b/model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java
+@@ -50,6 +50,9 @@ import static java.util.Optional.ofNullable;
+ 
+ public final class OrganizationAdapter implements OrganizationModel, JpaModel<OrganizationEntity> {
+ 
++    // length of the ORG.NAME column
++    private static final int MAX_NAME_LENGTH = 255;
++
+     private final KeycloakSession session;
+     private final RealmModel realm;
+     private final OrganizationEntity entity;
+@@ -83,6 +86,9 @@ public final class OrganizationAdapter implements OrganizationModel, JpaModel<Or
+ 
+     @Override
+     public void setName(String name) {
++        if (name != null && name.length() > MAX_NAME_LENGTH) {
++            throw new ModelValidationException("Organization name is too long (max " + MAX_NAME_LENGTH + " characters)");
++        }
+         entity.setName(name);
+     }
+ 

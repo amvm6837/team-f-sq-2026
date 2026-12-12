@@ -36,11 +36,11 @@ Orden sugerido: HU-6 (no necesita la base), HU-4 (Jeyson puede necesitar su over
 - **Segundo cambio, misma clase**: otra opción que exija reinicio y que el chequeo acepte.
 
 **Tareas**
-- [ ] Aprobar o ajustar el umbral antes de correr.
-- [ ] Cliente observador y script de despliegue en `quality/qs-4/`.
-- [ ] Veredicto, diagnóstico, overlay `qs-4-replicas.yml` y segunda verificación.
+- [x] Aprobar o ajustar el umbral antes de correr. *(12-dic)*
+- [x] Cliente observador y script de despliegue en `quality/qs-4/`. *(12-dic)*
+- [x] Veredicto (**FAIL**), diagnóstico, overlay `qs-4-replicas.yml` y segunda verificación (**PASS**). *(12-dic)*
 - [ ] Avisar a Jeyson cuando el overlay esté listo.
-- [ ] `evidence/qs-4.md`.
+- [x] [`evidence/qs-4.md`](../evidence/qs-4.md). *(12-dic)*
 
 ---
 
@@ -70,11 +70,11 @@ Orden sugerido: HU-6 (no necesita la base), HU-4 (Jeyson puede necesitar su over
 - **Segundo cambio, misma clase**: integrar otra aplicación con un contrato distinto.
 
 **Tareas**
-- [ ] Aprobar o ajustar el umbral antes de integrar.
-- [ ] Contrato de la aplicación escrito antes de integrar, en `quality/qs-5/`.
-- [ ] Ensayo, tabla de medidas y veredicto.
-- [ ] Si pasa, la variación; si falla, táctica y segunda verificación.
-- [ ] `evidence/qs-5.md`.
+- [x] Aprobar o ajustar el umbral antes de integrar. *(12-dic)*
+- [x] Contrato de la aplicación escrito antes de integrar, en `quality/qs-5/`. *(12-dic)*
+- [x] Ensayo, tabla de medidas y veredicto: **FAIL**. *(12-dic)*
+- [x] Táctica y segunda verificación con `facturacion`: **PASS**. *(12-dic)*
+- [x] [`evidence/qs-5.md`](../evidence/qs-5.md). *(12-dic)*
 
 ---
 
@@ -100,15 +100,31 @@ Orden sugerido: HU-6 (no necesita la base), HU-4 (Jeyson puede necesitar su over
 - Tabla de medidas: módulos, archivos (código / pruebas), líneas, pruebas cambiadas, pasos de despliegue y tiempo.
 - Comprobación: los 4 casos por la API y la suite de D3.
 
+**Variación QS-6b** *(fijada el 12-dic, después de que el ensayo 1 pasara y antes de ejecutarla)*. Cambia solo el **estímulo**: un cambio perfectivo, agregar a la organización un dato nuevo y opcional, `contactEmail`, de hasta 255 caracteres. Hereda los otros cinco elementos y el umbral: ≤ 2 archivos de producción en 1 módulo, 0 pruebas existentes modificadas y 4 casos correctos (crear con el dato, editarlo, leerlo y rechazar 256 caracteres con un 400). Se implementa solo para la API; la consola sumaría más archivos.
+
 **Táctica candidata.** Un solo punto de validación de la organización, que usen crear, editar e importar. Categoría: aumentar la cohesión y reducir el acoplamiento (encapsular). Costo esperado: un refactor que toca más archivos una vez; además, el límite queda escrito en el código y en la BD.
 - **Segundo cambio, misma clase**: `description` de más de 4.000 caracteres (`D2:H-1`). El veredicto usa **solo** el segundo cambio; el costo del refactor se reporta aparte.
 
 **Tareas**
-- [ ] Aprobar o ajustar el umbral antes de empezar el cambio.
-- [ ] Ensayo 1, tabla de medidas y veredicto.
-- [ ] Diagnóstico, refactor y ensayo 2 con la misma tabla.
-- [ ] `evidence/qs-6.md`.
+- [x] Aprobar o ajustar el umbral antes de empezar el cambio. *(12-dic)*
+- [x] Ensayo 1, tabla de medidas y veredicto: **PASS**. *(12-dic)*
+- [x] Variación QS-6b: **FAIL**. Diagnóstico, táctica y segunda verificación con otro campo: **PASS**. *(12-dic)*
+- [x] [`evidence/qs-6.md`](../evidence/qs-6.md). *(12-dic)*
 
 **Limitación que hay que declarar.** La misma persona hace ambos cambios y aprende en el primero: el tiempo se reporta, pero no decide el veredicto.
 
 ## Bitácora
+
+**2026-12-12 · QS-6.**
+- El ensayo 1 pasó: crear y editar comparten `OrganizationAdapter.setName`. El indicio "puede tocar más de un módulo" era incorrecto.
+- Por eso la táctica candidata (un único punto de validación) se descartó: ese punto ya existe. En su lugar se usó **diferir el enlace**, con los atributos de la organización. El segundo cambio fue `telefonoContacto`, de la misma clase que `contactEmail`, y no `description`.
+- Al ensayar QS-6b sobre una BD existente, la columna nueva no se creó y el servidor respondió 500. Detalle en la evidencia.
+
+**2026-12-12 · QS-4.**
+- La primera versión de la táctica falló 1 de 3 repeticiones: HAProxy enviaba logins a instancias recién creadas antes de chequearlas. Corregido con `init-state down` y repetidas las seis corridas.
+- Para correr algo sobre las réplicas sin volver a una instancia: `export COMPOSE_PATH_SEPARATOR=';' COMPOSE_FILE='docker-compose.yml;deploy/overlays/qs-4-replicas.yml'`.
+
+**2026-12-12 · QS-5.**
+- La hipótesis se confirmó: editar el *mapper* compartido cambia el *token* de `sq-login`.
+- El *mapper* propio no sirve si la aplicación exige el *claim* `organization`; ahí hace falta un *scope* propio.
+- El conteo de objetos tenía un error (orden de listas). Corregido y repetidos los cuatro ensayos.

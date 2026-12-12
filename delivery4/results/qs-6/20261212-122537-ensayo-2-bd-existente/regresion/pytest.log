@@ -1,0 +1,1995 @@
+ Container team-f-delivery4-regresion-run-d96bc540150f Creating 
+ Container team-f-delivery4-regresion-run-d96bc540150f Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /system-tests
+configfile: pytest.ini
+testpaths: .
+collecting ... collected 57 items
+
+test_f1_create_organization.py::test_t01_name_only_creates_an_enabled_org_with_alias_from_name FAILED [  1%]
+test_f1_create_organization.py::test_t02_every_optional_field_is_stored FAILED [  3%]
+test_f1_create_organization.py::test_blank_names_are_rejected[T03] FAILED [  5%]
+test_f1_create_organization.py::test_blank_names_are_rejected[T04] FAILED [  7%]
+test_f1_create_organization.py::test_t05_a_duplicated_name_is_rejected FAILED [  8%]
+test_f1_create_organization.py::test_alias_characters[T06] FAILED        [ 10%]
+test_f1_create_organization.py::test_alias_characters[T07] FAILED        [ 12%]
+test_f1_create_organization.py::test_alias_characters[T08] FAILED        [ 14%]
+test_f1_create_organization.py::test_alias_characters[T09] FAILED        [ 15%]
+test_f1_create_organization.py::test_alias_characters[T10] FAILED        [ 17%]
+test_f1_create_organization.py::test_alias_characters[T11] FAILED        [ 19%]
+test_f1_create_organization.py::test_alias_characters[T12] FAILED        [ 21%]
+test_f1_create_organization.py::test_t13_a_name_with_forbidden_characters_needs_an_alias FAILED [ 22%]
+test_f1_create_organization.py::test_t14_a_duplicated_alias_is_rejected FAILED [ 24%]
+test_f1_create_organization.py::test_t15_the_alias_cannot_be_changed FAILED [ 26%]
+test_f2_domains.py::test_t16_a_domain_cannot_be_shared_by_two_orgs FAILED [ 28%]
+test_f2_domains.py::test_t17_the_same_domain_in_other_case_is_the_same_domain FAILED [ 29%]
+test_f2_domains.py::test_t18_domains_are_stored_in_lowercase FAILED      [ 31%]
+test_f2_domains.py::test_domain_shape_rules[T19] FAILED                  [ 33%]
+test_f2_domains.py::test_domain_shape_rules[T20] FAILED                  [ 35%]
+test_f2_domains.py::test_domain_shape_rules[T21] FAILED                  [ 36%]
+test_f2_domains.py::test_domain_shape_rules[T22] FAILED                  [ 38%]
+test_f2_domains.py::test_domain_shape_rules[T23] FAILED                  [ 40%]
+test_f2_domains.py::test_domain_shape_rules[T24] FAILED                  [ 42%]
+test_f2_domains.py::test_domain_shape_rules[T24b] FAILED                 [ 43%]
+test_f2_domains.py::test_domain_shape_rules[T24c] FAILED                 [ 45%]
+test_f3_members.py::test_t25_an_existing_user_becomes_an_unmanaged_member ERROR [ 47%]
+test_f3_members.py::test_t26_adding_the_same_member_twice_is_rejected ERROR [ 49%]
+test_f3_members.py::test_t27_a_user_that_does_not_exist_cannot_be_added ERROR [ 50%]
+test_f3_members.py::test_t28_removing_an_unmanaged_member_keeps_the_user ERROR [ 52%]
+test_f3_members.py::test_t29_unmanaged_to_managed ERROR                  [ 54%]
+test_f3_members.py::test_t30_managed_to_unmanaged ERROR                  [ 56%]
+test_f3_members.py::test_t31_removing_a_managed_member_removes_the_user ERROR [ 57%]
+test_f3_members.py::test_t32_an_unknown_membership_type_is_rejected ERROR [ 59%]
+test_f4_invitations.py::test_t33_inviting_sends_one_email_with_a_link_and_leaves_a_pending_invitation FAILED [ 61%]
+test_f4_invitations.py::test_an_invalid_email_is_rejected_and_nothing_is_sent[T34] FAILED [ 63%]
+test_f4_invitations.py::test_an_invalid_email_is_rejected_and_nothing_is_sent[T34b] FAILED [ 64%]
+test_f4_invitations.py::test_t35_resending_sends_a_new_email_for_the_same_invitation FAILED [ 66%]
+test_f4_invitations.py::test_t36_a_deleted_invitation_is_no_longer_listed FAILED [ 68%]
+test_f4_invitations.py::test_t37_inviting_an_existing_user_emails_that_user FAILED [ 70%]
+test_f5_enable_disable.py::test_who_can_authenticate[T38] FAILED         [ 71%]
+test_f5_enable_disable.py::test_who_can_authenticate[T39] FAILED         [ 73%]
+test_f5_enable_disable.py::test_who_can_authenticate[T40] FAILED         [ 75%]
+test_f5_enable_disable.py::test_who_can_authenticate[T41] FAILED         [ 77%]
+test_f5_enable_disable.py::test_t42_a_disabled_org_can_still_be_managed FAILED [ 78%]
+test_f5_enable_disable.py::test_t43_enabling_again_restores_the_managed_member FAILED [ 80%]
+test_f5_enable_disable.py::test_t44_a_disabled_org_cannot_invite FAILED  [ 82%]
+test_f6_delete_organization.py::test_t45_a_deleted_org_is_gone FAILED    [ 84%]
+test_f6_delete_organization.py::test_what_happens_to_members[T46] FAILED [ 85%]
+test_f6_delete_organization.py::test_what_happens_to_members[T47] FAILED [ 87%]
+test_f6_delete_organization.py::test_t48_deleting_an_org_that_does_not_exist FAILED [ 89%]
+test_ui_scenarios.py::test_u1_an_admin_creates_an_organization ERROR     [ 91%]
+test_ui_scenarios.py::test_u2_a_duplicated_name_shows_an_error ERROR     [ 92%]
+test_ui_scenarios.py::test_u3_an_invited_person_registers_and_becomes_a_member ERROR [ 94%]
+test_ui_scenarios.py::test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member ERROR [ 96%]
+test_ui_scenarios.py::test_u5_the_link_of_a_deleted_invitation_no_longer_works FAILED [ 98%]
+test_ui_scenarios.py::test_u6_the_invited_person_must_register_with_the_invited_email FAILED [100%]
+
+==================================== ERRORS ====================================
+___ ERROR at setup of test_t25_an_existing_user_becomes_an_unmanaged_member ____
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358644360>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358644040>
+
+    @pytest.fixture
+    def org_and_user(api, unique, unique_domain):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f3_members.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358644360>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358644040>
+kwargs = {}, name = 'org-a428d0f0'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+_____ ERROR at setup of test_t26_adding_the_same_member_twice_is_rejected ______
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358645c60>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358645d00>
+
+    @pytest.fixture
+    def org_and_user(api, unique, unique_domain):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f3_members.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358645c60>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358645d00>
+kwargs = {}, name = 'org-66fc880b'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+____ ERROR at setup of test_t27_a_user_that_does_not_exist_cannot_be_added _____
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358646200>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3586462a0>
+
+    @pytest.fixture
+    def org_and_user(api, unique, unique_domain):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f3_members.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358646200>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3586462a0>
+kwargs = {}, name = 'org-b6d21c1f'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+____ ERROR at setup of test_t28_removing_an_unmanaged_member_keeps_the_user ____
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358827420>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3588244a0>
+
+    @pytest.fixture
+    def org_and_user(api, unique, unique_domain):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f3_members.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358827420>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3588244a0>
+kwargs = {}, name = 'org-a027b246'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+_______________ ERROR at setup of test_t29_unmanaged_to_managed ________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358827740>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358827060>
+
+    @pytest.fixture
+    def org_and_user(api, unique, unique_domain):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f3_members.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358827740>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358827060>
+kwargs = {}, name = 'org-a9033eb8'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+_______________ ERROR at setup of test_t30_managed_to_unmanaged ________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588af7e0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3588aeb60>
+
+    @pytest.fixture
+    def org_and_user(api, unique, unique_domain):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f3_members.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588af7e0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3588aeb60>
+kwargs = {}, name = 'org-d114353a'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+____ ERROR at setup of test_t31_removing_a_managed_member_removes_the_user _____
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358645a80>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358645b20>
+
+    @pytest.fixture
+    def org_and_user(api, unique, unique_domain):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f3_members.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358645a80>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358645b20>
+kwargs = {}, name = 'org-a1ab8fdc'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+______ ERROR at setup of test_t32_an_unknown_membership_type_is_rejected _______
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3586467a0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358646840>
+
+    @pytest.fixture
+    def org_and_user(api, unique, unique_domain):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f3_members.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3586467a0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358646840>
+kwargs = {}, name = 'org-08e6cdb4'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+__________ ERROR at setup of test_u1_an_admin_creates_an_organization __________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="04e56ecb8b0c4a7ee8f71fbf19faf070")>
+
+    @pytest.fixture
+    def console(browser):
+>       return AdminConsole(browser, BASE_URL, REALM).login(ADMIN_USER, ADMIN_PASSWORD)
+
+test_ui_scenarios.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages.py:87: in login
+    self._visible(console)
+pages.py:34: in _visible
+    return self.wait.until(EC.visibility_of_element_located(locator))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="04e56ecb8b0c4a7ee8f71fbf19faf070")>
+method = <function visibility_of_element_located.<locals>._predicate at 0x7bb35866c540>
+message = ''
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Calls the method provided with the driver as an argument until the \
+        return value does not evaluate to ``False``.
+    
+        :param method: callable(WebDriver)
+        :param message: optional message for :exc:`TimeoutException`
+        :returns: the result of the last call to `method`
+        :raises: :exc:`selenium.common.exceptions.TimeoutException` if timeout occurs
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: 
+E       Stacktrace:
+E       #0 0x5cde146e9e0e <unknown>
+E       #1 0x5cde13ffa264 <unknown>
+E       #2 0x5cde14048e60 <unknown>
+E       #3 0x5cde14049171 <unknown>
+E       #4 0x5cde14094fa4 <unknown>
+E       #5 0x5cde14092d27 <unknown>
+E       #6 0x5cde1403d8aa <unknown>
+E       #7 0x5cde1403e5b1 <unknown>
+E       #8 0x5cde146ac19a <unknown>
+E       #9 0x5cde146aad4d <unknown>
+E       #10 0x5cde146aa6fa <unknown>
+E       #11 0x5cde14699ada <unknown>
+E       #12 0x5cde146ab563 <unknown>
+E       #13 0x5cde14681be6 <unknown>
+E       #14 0x5cde146d3e65 <unknown>
+E       #15 0x5cde146d4052 <unknown>
+E       #16 0x5cde146e885f <unknown>
+E       #17 0x75329d1121f5 <unknown>
+
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:105: TimeoutException
+__________ ERROR at setup of test_u2_a_duplicated_name_shows_an_error __________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="832870ff94924ce4d13ed56ee69794b5")>
+
+    @pytest.fixture
+    def console(browser):
+>       return AdminConsole(browser, BASE_URL, REALM).login(ADMIN_USER, ADMIN_PASSWORD)
+
+test_ui_scenarios.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages.py:87: in login
+    self._visible(console)
+pages.py:34: in _visible
+    return self.wait.until(EC.visibility_of_element_located(locator))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="832870ff94924ce4d13ed56ee69794b5")>
+method = <function visibility_of_element_located.<locals>._predicate at 0x7bb3588ad300>
+message = ''
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Calls the method provided with the driver as an argument until the \
+        return value does not evaluate to ``False``.
+    
+        :param method: callable(WebDriver)
+        :param message: optional message for :exc:`TimeoutException`
+        :returns: the result of the last call to `method`
+        :raises: :exc:`selenium.common.exceptions.TimeoutException` if timeout occurs
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: 
+E       Stacktrace:
+E       #0 0x632d26ac5e0e <unknown>
+E       #1 0x632d263d6264 <unknown>
+E       #2 0x632d26424e60 <unknown>
+E       #3 0x632d26425171 <unknown>
+E       #4 0x632d26470fa4 <unknown>
+E       #5 0x632d2646ed27 <unknown>
+E       #6 0x632d264198aa <unknown>
+E       #7 0x632d2641a5b1 <unknown>
+E       #8 0x632d26a8819a <unknown>
+E       #9 0x632d26a86d4d <unknown>
+E       #10 0x632d26a866fa <unknown>
+E       #11 0x632d26a75ada <unknown>
+E       #12 0x632d26a87563 <unknown>
+E       #13 0x632d26a5dbe6 <unknown>
+E       #14 0x632d26aafe65 <unknown>
+E       #15 0x632d26ab0052 <unknown>
+E       #16 0x632d26ac485f <unknown>
+E       #17 0x7626987971f5 <unknown>
+
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:105: TimeoutException
+__ ERROR at setup of test_u3_an_invited_person_registers_and_becomes_a_member __
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="1db17c2c2c30865204a1223a8d9ffd90")>
+
+    @pytest.fixture
+    def console(browser):
+>       return AdminConsole(browser, BASE_URL, REALM).login(ADMIN_USER, ADMIN_PASSWORD)
+
+test_ui_scenarios.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages.py:87: in login
+    self._visible(console)
+pages.py:34: in _visible
+    return self.wait.until(EC.visibility_of_element_located(locator))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="1db17c2c2c30865204a1223a8d9ffd90")>
+method = <function visibility_of_element_located.<locals>._predicate at 0x7bb35866e5c0>
+message = ''
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Calls the method provided with the driver as an argument until the \
+        return value does not evaluate to ``False``.
+    
+        :param method: callable(WebDriver)
+        :param message: optional message for :exc:`TimeoutException`
+        :returns: the result of the last call to `method`
+        :raises: :exc:`selenium.common.exceptions.TimeoutException` if timeout occurs
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: 
+E       Stacktrace:
+E       #0 0x57861148ee0e <unknown>
+E       #1 0x578610d9f264 <unknown>
+E       #2 0x578610dede60 <unknown>
+E       #3 0x578610dee171 <unknown>
+E       #4 0x578610e39fa4 <unknown>
+E       #5 0x578610e37d27 <unknown>
+E       #6 0x578610de28aa <unknown>
+E       #7 0x578610de35b1 <unknown>
+E       #8 0x57861145119a <unknown>
+E       #9 0x57861144fd4d <unknown>
+E       #10 0x57861144f6fa <unknown>
+E       #11 0x57861143eada <unknown>
+E       #12 0x578611450563 <unknown>
+E       #13 0x578611426be6 <unknown>
+E       #14 0x578611478e65 <unknown>
+E       #15 0x578611479052 <unknown>
+E       #16 0x57861148d85f <unknown>
+E       #17 0x742d4ae151f5 <unknown>
+
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:105: TimeoutException
+_ ERROR at setup of test_u4_disabling_and_deleting_an_org_locks_out_its_managed_member _
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="fc19ce20f3fddf3b8cc621ca8bf0e466")>
+
+    @pytest.fixture
+    def console(browser):
+>       return AdminConsole(browser, BASE_URL, REALM).login(ADMIN_USER, ADMIN_PASSWORD)
+
+test_ui_scenarios.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages.py:87: in login
+    self._visible(console)
+pages.py:34: in _visible
+    return self.wait.until(EC.visibility_of_element_located(locator))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="fc19ce20f3fddf3b8cc621ca8bf0e466")>
+method = <function visibility_of_element_located.<locals>._predicate at 0x7bb358646660>
+message = ''
+
+    def until(self, method: Callable[[D], Union[Literal[False], T]], message: str = "") -> T:
+        """Calls the method provided with the driver as an argument until the \
+        return value does not evaluate to ``False``.
+    
+        :param method: callable(WebDriver)
+        :param message: optional message for :exc:`TimeoutException`
+        :returns: the result of the last call to `method`
+        :raises: :exc:`selenium.common.exceptions.TimeoutException` if timeout occurs
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: 
+E       Stacktrace:
+E       #0 0x57300ad2be0e <unknown>
+E       #1 0x57300a63c264 <unknown>
+E       #2 0x57300a68ae60 <unknown>
+E       #3 0x57300a68b171 <unknown>
+E       #4 0x57300a6d6fa4 <unknown>
+E       #5 0x57300a6d4d27 <unknown>
+E       #6 0x57300a67f8aa <unknown>
+E       #7 0x57300a6805b1 <unknown>
+E       #8 0x57300acee19a <unknown>
+E       #9 0x57300acecd4d <unknown>
+E       #10 0x57300acec6fa <unknown>
+E       #11 0x57300acdbada <unknown>
+E       #12 0x57300aced563 <unknown>
+E       #13 0x57300acc3be6 <unknown>
+E       #14 0x57300ad15e65 <unknown>
+E       #15 0x57300ad16052 <unknown>
+E       #16 0x57300ad2a85f <unknown>
+E       #17 0x797eae7801f5 <unknown>
+
+/usr/local/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:105: TimeoutException
+=================================== FAILURES ===================================
+________ test_t01_name_only_creates_an_enabled_org_with_alias_from_name ________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588adc60>
+
+    @pytest.mark.fr("FR-01", "FR-03")
+    def test_t01_name_only_creates_an_enabled_org_with_alias_from_name(api, unique):
+        name = unique("acme")
+        response = api.create_org(name)
+>       assert response.status == 201
+E       AssertionError: assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f1_create_organization.py:25: AssertionError
+___________________ test_t02_every_optional_field_is_stored ____________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588ae480>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3588ae520>
+
+    @pytest.mark.fr("FR-01")
+    def test_t02_every_optional_field_is_stored(api, unique, unique_domain):
+        name, alias, domain = unique("Acme Corp"), unique("acme"), unique_domain()
+        response = api.create_org(name, alias=alias, domains=[domain], description="Proveedor principal")
+>       assert response.status == 201
+E       AssertionError: assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f1_create_organization.py:35: AssertionError
+______________________ test_blank_names_are_rejected[T03] ______________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>, name = ''
+
+    @pytest.mark.fr("FR-02")
+    @pytest.mark.parametrize("name", ["", "   "], ids=["T03", "T04"])   # vacío / en blanco
+    def test_blank_names_are_rejected(api, name):
+        before = api.org_count()
+        response = api.create_org(name, alias=f"alias-{new_suffix()}")
+>       assert response.status in REJECTED and response.error
+E       AssertionError: assert (500 in (400, 409))
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f1_create_organization.py:46: AssertionError
+______________________ test_blank_names_are_rejected[T04] ______________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>, name = '   '
+
+    @pytest.mark.fr("FR-02")
+    @pytest.mark.parametrize("name", ["", "   "], ids=["T03", "T04"])   # vacío / en blanco
+    def test_blank_names_are_rejected(api, name):
+        before = api.org_count()
+        response = api.create_org(name, alias=f"alias-{new_suffix()}")
+>       assert response.status in REJECTED and response.error
+E       AssertionError: assert (500 in (400, 409))
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f1_create_organization.py:46: AssertionError
+____________________ test_t05_a_duplicated_name_is_rejected ____________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588aef20>
+
+    @pytest.mark.fr("FR-02")
+    def test_t05_a_duplicated_name_is_rejected(api, unique):
+        name = unique("dup")
+>       assert api.create_org(name).status == 201
+E       AssertionError: assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+E        +    where <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}> = create_org('dup-16a49773')
+E        +      where create_org = <conftest.Api object at 0x7bb3599dc3e0>.create_org
+
+test_f1_create_organization.py:53: AssertionError
+__________________________ test_alias_characters[T06] __________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588af420>
+alias_template = 'acme corp-{s}', accepted = False
+
+    @pytest.mark.fr("FR-03")
+    @pytest.mark.parametrize("alias_template, accepted", [
+        ("acme corp-{s}", False),     # T06 espacio ASCII
+        ("acme\\corp-{s}", False),    # T07 barra invertida
+        ("acme\tcorp-{s}", False),    # T08 carácter de control
+        ("*", False),                 # T09 '*' solo: reservado
+        ("acme*corp-{s}", True),      # T10 '*' dentro del alias
+        ("acme/corp:eu-{s}", True),   # T11 '/' y ':' permitidos
+        ("ácme-ñandú-{s}", True),     # T12 Unicode (compatibilidad)
+    ], ids=["T06", "T07", "T08", "T09", "T10", "T11", "T12"])
+    def test_alias_characters(api, unique, alias_template, accepted):
+        name = unique("alias")
+        alias = alias_template.format(s=name[-8:])
+        before = api.org_count()
+        response = api.create_org(name, alias=alias)
+        if accepted:
+            assert response.status == 201, response
+            assert api.org(response.created_id).body["alias"] == alias
+        else:
+>           assert_rejected_and_nothing_created(api, response, name, before)
+
+test_f1_create_organization.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+name = 'alias-ae9b7229'
+before = {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}
+
+    def assert_rejected_and_nothing_created(api, response, name, before):
+>       assert response.status in REJECTED, f"se esperaba un rechazo, se obtuvo {response}"
+E       AssertionError: se esperaba un rechazo, se obtuvo <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E       assert 500 in (400, 409)
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f1_create_organization.py:15: AssertionError
+__________________________ test_alias_characters[T07] __________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588af7e0>
+alias_template = 'acme\\corp-{s}', accepted = False
+
+    @pytest.mark.fr("FR-03")
+    @pytest.mark.parametrize("alias_template, accepted", [
+        ("acme corp-{s}", False),     # T06 espacio ASCII
+        ("acme\\corp-{s}", False),    # T07 barra invertida
+        ("acme\tcorp-{s}", False),    # T08 carácter de control
+        ("*", False),                 # T09 '*' solo: reservado
+        ("acme*corp-{s}", True),      # T10 '*' dentro del alias
+        ("acme/corp:eu-{s}", True),   # T11 '/' y ':' permitidos
+        ("ácme-ñandú-{s}", True),     # T12 Unicode (compatibilidad)
+    ], ids=["T06", "T07", "T08", "T09", "T10", "T11", "T12"])
+    def test_alias_characters(api, unique, alias_template, accepted):
+        name = unique("alias")
+        alias = alias_template.format(s=name[-8:])
+        before = api.org_count()
+        response = api.create_org(name, alias=alias)
+        if accepted:
+            assert response.status == 201, response
+            assert api.org(response.created_id).body["alias"] == alias
+        else:
+>           assert_rejected_and_nothing_created(api, response, name, before)
+
+test_f1_create_organization.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+name = 'alias-f2113480'
+before = {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}
+
+    def assert_rejected_and_nothing_created(api, response, name, before):
+>       assert response.status in REJECTED, f"se esperaba un rechazo, se obtuvo {response}"
+E       AssertionError: se esperaba un rechazo, se obtuvo <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E       assert 500 in (400, 409)
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f1_create_organization.py:15: AssertionError
+__________________________ test_alias_characters[T08] __________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588afc40>
+alias_template = 'acme\tcorp-{s}', accepted = False
+
+    @pytest.mark.fr("FR-03")
+    @pytest.mark.parametrize("alias_template, accepted", [
+        ("acme corp-{s}", False),     # T06 espacio ASCII
+        ("acme\\corp-{s}", False),    # T07 barra invertida
+        ("acme\tcorp-{s}", False),    # T08 carácter de control
+        ("*", False),                 # T09 '*' solo: reservado
+        ("acme*corp-{s}", True),      # T10 '*' dentro del alias
+        ("acme/corp:eu-{s}", True),   # T11 '/' y ':' permitidos
+        ("ácme-ñandú-{s}", True),     # T12 Unicode (compatibilidad)
+    ], ids=["T06", "T07", "T08", "T09", "T10", "T11", "T12"])
+    def test_alias_characters(api, unique, alias_template, accepted):
+        name = unique("alias")
+        alias = alias_template.format(s=name[-8:])
+        before = api.org_count()
+        response = api.create_org(name, alias=alias)
+        if accepted:
+            assert response.status == 201, response
+            assert api.org(response.created_id).body["alias"] == alias
+        else:
+>           assert_rejected_and_nothing_created(api, response, name, before)
+
+test_f1_create_organization.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+name = 'alias-e15e51ea'
+before = {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}
+
+    def assert_rejected_and_nothing_created(api, response, name, before):
+>       assert response.status in REJECTED, f"se esperaba un rechazo, se obtuvo {response}"
+E       AssertionError: se esperaba un rechazo, se obtuvo <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E       assert 500 in (400, 409)
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f1_create_organization.py:15: AssertionError
+__________________________ test_alias_characters[T09] __________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588af920>
+alias_template = '*', accepted = False
+
+    @pytest.mark.fr("FR-03")
+    @pytest.mark.parametrize("alias_template, accepted", [
+        ("acme corp-{s}", False),     # T06 espacio ASCII
+        ("acme\\corp-{s}", False),    # T07 barra invertida
+        ("acme\tcorp-{s}", False),    # T08 carácter de control
+        ("*", False),                 # T09 '*' solo: reservado
+        ("acme*corp-{s}", True),      # T10 '*' dentro del alias
+        ("acme/corp:eu-{s}", True),   # T11 '/' y ':' permitidos
+        ("ácme-ñandú-{s}", True),     # T12 Unicode (compatibilidad)
+    ], ids=["T06", "T07", "T08", "T09", "T10", "T11", "T12"])
+    def test_alias_characters(api, unique, alias_template, accepted):
+        name = unique("alias")
+        alias = alias_template.format(s=name[-8:])
+        before = api.org_count()
+        response = api.create_org(name, alias=alias)
+        if accepted:
+            assert response.status == 201, response
+            assert api.org(response.created_id).body["alias"] == alias
+        else:
+>           assert_rejected_and_nothing_created(api, response, name, before)
+
+test_f1_create_organization.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+name = 'alias-02534a3e'
+before = {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}
+
+    def assert_rejected_and_nothing_created(api, response, name, before):
+>       assert response.status in REJECTED, f"se esperaba un rechazo, se obtuvo {response}"
+E       AssertionError: se esperaba un rechazo, se obtuvo <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E       assert 500 in (400, 409)
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f1_create_organization.py:15: AssertionError
+__________________________ test_alias_characters[T10] __________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588af560>
+alias_template = 'acme*corp-{s}', accepted = True
+
+    @pytest.mark.fr("FR-03")
+    @pytest.mark.parametrize("alias_template, accepted", [
+        ("acme corp-{s}", False),     # T06 espacio ASCII
+        ("acme\\corp-{s}", False),    # T07 barra invertida
+        ("acme\tcorp-{s}", False),    # T08 carácter de control
+        ("*", False),                 # T09 '*' solo: reservado
+        ("acme*corp-{s}", True),      # T10 '*' dentro del alias
+        ("acme/corp:eu-{s}", True),   # T11 '/' y ':' permitidos
+        ("ácme-ñandú-{s}", True),     # T12 Unicode (compatibilidad)
+    ], ids=["T06", "T07", "T08", "T09", "T10", "T11", "T12"])
+    def test_alias_characters(api, unique, alias_template, accepted):
+        name = unique("alias")
+        alias = alias_template.format(s=name[-8:])
+        before = api.org_count()
+        response = api.create_org(name, alias=alias)
+        if accepted:
+>           assert response.status == 201, response
+E           AssertionError: <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E           assert 500 == 201
+E            +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f1_create_organization.py:79: AssertionError
+__________________________ test_alias_characters[T11] __________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588ae8e0>
+alias_template = 'acme/corp:eu-{s}', accepted = True
+
+    @pytest.mark.fr("FR-03")
+    @pytest.mark.parametrize("alias_template, accepted", [
+        ("acme corp-{s}", False),     # T06 espacio ASCII
+        ("acme\\corp-{s}", False),    # T07 barra invertida
+        ("acme\tcorp-{s}", False),    # T08 carácter de control
+        ("*", False),                 # T09 '*' solo: reservado
+        ("acme*corp-{s}", True),      # T10 '*' dentro del alias
+        ("acme/corp:eu-{s}", True),   # T11 '/' y ':' permitidos
+        ("ácme-ñandú-{s}", True),     # T12 Unicode (compatibilidad)
+    ], ids=["T06", "T07", "T08", "T09", "T10", "T11", "T12"])
+    def test_alias_characters(api, unique, alias_template, accepted):
+        name = unique("alias")
+        alias = alias_template.format(s=name[-8:])
+        before = api.org_count()
+        response = api.create_org(name, alias=alias)
+        if accepted:
+>           assert response.status == 201, response
+E           AssertionError: <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E           assert 500 == 201
+E            +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f1_create_organization.py:79: AssertionError
+__________________________ test_alias_characters[T12] __________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588ae5c0>
+alias_template = 'ácme-ñandú-{s}', accepted = True
+
+    @pytest.mark.fr("FR-03")
+    @pytest.mark.parametrize("alias_template, accepted", [
+        ("acme corp-{s}", False),     # T06 espacio ASCII
+        ("acme\\corp-{s}", False),    # T07 barra invertida
+        ("acme\tcorp-{s}", False),    # T08 carácter de control
+        ("*", False),                 # T09 '*' solo: reservado
+        ("acme*corp-{s}", True),      # T10 '*' dentro del alias
+        ("acme/corp:eu-{s}", True),   # T11 '/' y ':' permitidos
+        ("ácme-ñandú-{s}", True),     # T12 Unicode (compatibilidad)
+    ], ids=["T06", "T07", "T08", "T09", "T10", "T11", "T12"])
+    def test_alias_characters(api, unique, alias_template, accepted):
+        name = unique("alias")
+        alias = alias_template.format(s=name[-8:])
+        before = api.org_count()
+        response = api.create_org(name, alias=alias)
+        if accepted:
+>           assert response.status == 201, response
+E           AssertionError: <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E           assert 500 == 201
+E            +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f1_create_organization.py:79: AssertionError
+___________ test_t13_a_name_with_forbidden_characters_needs_an_alias ___________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588adc60>
+
+    @pytest.mark.fr("FR-03")
+    def test_t13_a_name_with_forbidden_characters_needs_an_alias(api, unique):
+        name = unique("Acme Corp")              # tiene un espacio: no sirve como alias
+        before = api.org_count()
+        response = api.create_org(name)         # sin alias
+>       assert_rejected_and_nothing_created(api, response, name, before)
+
+test_f1_create_organization.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+name = 'Acme Corp-ae7b9380'
+before = {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}
+
+    def assert_rejected_and_nothing_created(api, response, name, before):
+>       assert response.status in REJECTED, f"se esperaba un rechazo, se obtuvo {response}"
+E       AssertionError: se esperaba un rechazo, se obtuvo <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E       assert 500 in (400, 409)
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f1_create_organization.py:15: AssertionError
+___________________ test_t14_a_duplicated_alias_is_rejected ____________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358824400>
+
+    @pytest.mark.fr("FR-03")
+    def test_t14_a_duplicated_alias_is_rejected(api, unique):
+        alias = unique("alias-dup")
+>       assert api.create_org(unique("uno"), alias=alias).status == 201
+E       AssertionError: assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+E        +    where <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}> = create_org('uno-c48fe117', alias='alias-dup-15edaf6c')
+E        +      where create_org = <conftest.Api object at 0x7bb3599dc3e0>.create_org
+E        +      and   'uno-c48fe117' = <function unique.<locals>.<lambda> at 0x7bb358824400>('uno')
+
+test_f1_create_organization.py:96: AssertionError
+_____________________ test_t15_the_alias_cannot_be_changed _____________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358824900>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3588249a0>
+
+    @pytest.mark.fr("FR-03")
+    def test_t15_the_alias_cannot_be_changed(api, unique, unique_domain):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f1_create_organization.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358824900>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3588249a0>
+kwargs = {}, name = 'org-db331a67'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+________________ test_t16_a_domain_cannot_be_shared_by_two_orgs ________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588276a0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358827740>
+
+    @pytest.mark.fr("FR-04")
+    def test_t16_a_domain_cannot_be_shared_by_two_orgs(api, unique, unique_domain):
+        domain = unique_domain("compartido")
+>       assert api.create_org(unique("duena"), domains=[domain]).status == 201
+E       AssertionError: assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+E        +    where <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}> = create_org('duena-636bc848', domains=['compartido-894624fa.test'])
+E        +      where create_org = <conftest.Api object at 0x7bb3599dc3e0>.create_org
+E        +      and   'duena-636bc848' = <function unique.<locals>.<lambda> at 0x7bb3588276a0>('duena')
+
+test_f2_domains.py:12: AssertionError
+__________ test_t17_the_same_domain_in_other_case_is_the_same_domain ___________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358826520>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3588265c0>
+
+    @pytest.mark.fr("FR-04", "FR-05")
+    def test_t17_the_same_domain_in_other_case_is_the_same_domain(api, unique, unique_domain):
+        domain = unique_domain("mayus")
+>       assert api.create_org(unique("duena"), domains=[domain]).status == 201
+E       AssertionError: assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+E        +    where <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}> = create_org('duena-e5ff6772', domains=['mayus-4cfcb0b5.test'])
+E        +      where create_org = <conftest.Api object at 0x7bb3599dc3e0>.create_org
+E        +      and   'duena-e5ff6772' = <function unique.<locals>.<lambda> at 0x7bb358826520>('duena')
+
+test_f2_domains.py:22: AssertionError
+___________________ test_t18_domains_are_stored_in_lowercase ___________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588267a0>
+
+    @pytest.mark.fr("FR-05")
+    def test_t18_domains_are_stored_in_lowercase(api, unique):
+        domain = f"Acme-{new_suffix()}.Example.TEST"
+        response = api.create_org(unique("minus"), domains=[domain])
+>       assert response.status == 201
+E       AssertionError: assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f2_domains.py:33: AssertionError
+_________________________ test_domain_shape_rules[T19] _________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358826ca0>
+domain_template = '*.d{s}.test', accepted = True
+
+    @pytest.mark.fr("FR-06")
+    @pytest.mark.parametrize("domain_template, accepted", [
+        ("*.d{s}.test", True),                 # T19 comodín con 2 partes base: límite válido
+        ("*.test", False),                     # T20 comodín sobre un TLD solo (1 parte base)
+        ("sub.*.d{s}.test", False),            # T21 comodín que no está al inicio
+        ("*.*.d{s}.test", False),              # T22 comodín repetido
+        ("10", True),                          # T23 10 partes: límite superior
+        ("11", False),                         # T24 11 partes: sobre el límite
+        ("*9", True),                          # T24b comodín + 9 partes base (10 con el '*'): válido
+        ("*11", False),                        # T24c comodín + 11 partes base: sobre el límite
+    ], ids=["T19", "T20", "T21", "T22", "T23", "T24", "T24b", "T24c"])
+    def test_domain_shape_rules(api, unique, domain_template, accepted):
+        s = new_suffix()
+        if domain_template.lstrip("*").isdigit():
+            count = int(domain_template.lstrip("*"))
+            domain = ("*." if domain_template.startswith("*") else "") + _parts(count, s)
+        else:
+            domain = domain_template.format(s=s)
+        name, before = unique("forma"), api.org_count()
+        response = api.create_org(name, domains=[domain])
+        if accepted:
+>           assert response.status == 201, response
+E           AssertionError: <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E           assert 500 == 201
+E            +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f2_domains.py:67: AssertionError
+_________________________ test_domain_shape_rules[T20] _________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588adee0>
+domain_template = '*.test', accepted = False
+
+    @pytest.mark.fr("FR-06")
+    @pytest.mark.parametrize("domain_template, accepted", [
+        ("*.d{s}.test", True),                 # T19 comodín con 2 partes base: límite válido
+        ("*.test", False),                     # T20 comodín sobre un TLD solo (1 parte base)
+        ("sub.*.d{s}.test", False),            # T21 comodín que no está al inicio
+        ("*.*.d{s}.test", False),              # T22 comodín repetido
+        ("10", True),                          # T23 10 partes: límite superior
+        ("11", False),                         # T24 11 partes: sobre el límite
+        ("*9", True),                          # T24b comodín + 9 partes base (10 con el '*'): válido
+        ("*11", False),                        # T24c comodín + 11 partes base: sobre el límite
+    ], ids=["T19", "T20", "T21", "T22", "T23", "T24", "T24b", "T24c"])
+    def test_domain_shape_rules(api, unique, domain_template, accepted):
+        s = new_suffix()
+        if domain_template.lstrip("*").isdigit():
+            count = int(domain_template.lstrip("*"))
+            domain = ("*." if domain_template.startswith("*") else "") + _parts(count, s)
+        else:
+            domain = domain_template.format(s=s)
+        name, before = unique("forma"), api.org_count()
+        response = api.create_org(name, domains=[domain])
+        if accepted:
+            assert response.status == 201, response
+            assert [d["name"] for d in api.org(response.created_id).body["domains"]] == [domain]
+        else:
+>           assert response.status in REJECTED and response.error, f"{domain!r} debía rechazarse: {response}"
+E           AssertionError: '*.test' debía rechazarse: <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E           assert (500 in (400, 409))
+E            +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f2_domains.py:70: AssertionError
+_________________________ test_domain_shape_rules[T21] _________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588ae980>
+domain_template = 'sub.*.d{s}.test', accepted = False
+
+    @pytest.mark.fr("FR-06")
+    @pytest.mark.parametrize("domain_template, accepted", [
+        ("*.d{s}.test", True),                 # T19 comodín con 2 partes base: límite válido
+        ("*.test", False),                     # T20 comodín sobre un TLD solo (1 parte base)
+        ("sub.*.d{s}.test", False),            # T21 comodín que no está al inicio
+        ("*.*.d{s}.test", False),              # T22 comodín repetido
+        ("10", True),                          # T23 10 partes: límite superior
+        ("11", False),                         # T24 11 partes: sobre el límite
+        ("*9", True),                          # T24b comodín + 9 partes base (10 con el '*'): válido
+        ("*11", False),                        # T24c comodín + 11 partes base: sobre el límite
+    ], ids=["T19", "T20", "T21", "T22", "T23", "T24", "T24b", "T24c"])
+    def test_domain_shape_rules(api, unique, domain_template, accepted):
+        s = new_suffix()
+        if domain_template.lstrip("*").isdigit():
+            count = int(domain_template.lstrip("*"))
+            domain = ("*." if domain_template.startswith("*") else "") + _parts(count, s)
+        else:
+            domain = domain_template.format(s=s)
+        name, before = unique("forma"), api.org_count()
+        response = api.create_org(name, domains=[domain])
+        if accepted:
+            assert response.status == 201, response
+            assert [d["name"] for d in api.org(response.created_id).body["domains"]] == [domain]
+        else:
+>           assert response.status in REJECTED and response.error, f"{domain!r} debía rechazarse: {response}"
+E           AssertionError: 'sub.*.de86b1d8e.test' debía rechazarse: <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E           assert (500 in (400, 409))
+E            +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f2_domains.py:70: AssertionError
+_________________________ test_domain_shape_rules[T22] _________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588271a0>
+domain_template = '*.*.d{s}.test', accepted = False
+
+    @pytest.mark.fr("FR-06")
+    @pytest.mark.parametrize("domain_template, accepted", [
+        ("*.d{s}.test", True),                 # T19 comodín con 2 partes base: límite válido
+        ("*.test", False),                     # T20 comodín sobre un TLD solo (1 parte base)
+        ("sub.*.d{s}.test", False),            # T21 comodín que no está al inicio
+        ("*.*.d{s}.test", False),              # T22 comodín repetido
+        ("10", True),                          # T23 10 partes: límite superior
+        ("11", False),                         # T24 11 partes: sobre el límite
+        ("*9", True),                          # T24b comodín + 9 partes base (10 con el '*'): válido
+        ("*11", False),                        # T24c comodín + 11 partes base: sobre el límite
+    ], ids=["T19", "T20", "T21", "T22", "T23", "T24", "T24b", "T24c"])
+    def test_domain_shape_rules(api, unique, domain_template, accepted):
+        s = new_suffix()
+        if domain_template.lstrip("*").isdigit():
+            count = int(domain_template.lstrip("*"))
+            domain = ("*." if domain_template.startswith("*") else "") + _parts(count, s)
+        else:
+            domain = domain_template.format(s=s)
+        name, before = unique("forma"), api.org_count()
+        response = api.create_org(name, domains=[domain])
+        if accepted:
+            assert response.status == 201, response
+            assert [d["name"] for d in api.org(response.created_id).body["domains"]] == [domain]
+        else:
+>           assert response.status in REJECTED and response.error, f"{domain!r} debía rechazarse: {response}"
+E           AssertionError: '*.*.de28e2693.test' debía rechazarse: <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E           assert (500 in (400, 409))
+E            +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f2_domains.py:70: AssertionError
+_________________________ test_domain_shape_rules[T23] _________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358826a20>
+domain_template = '10', accepted = True
+
+    @pytest.mark.fr("FR-06")
+    @pytest.mark.parametrize("domain_template, accepted", [
+        ("*.d{s}.test", True),                 # T19 comodín con 2 partes base: límite válido
+        ("*.test", False),                     # T20 comodín sobre un TLD solo (1 parte base)
+        ("sub.*.d{s}.test", False),            # T21 comodín que no está al inicio
+        ("*.*.d{s}.test", False),              # T22 comodín repetido
+        ("10", True),                          # T23 10 partes: límite superior
+        ("11", False),                         # T24 11 partes: sobre el límite
+        ("*9", True),                          # T24b comodín + 9 partes base (10 con el '*'): válido
+        ("*11", False),                        # T24c comodín + 11 partes base: sobre el límite
+    ], ids=["T19", "T20", "T21", "T22", "T23", "T24", "T24b", "T24c"])
+    def test_domain_shape_rules(api, unique, domain_template, accepted):
+        s = new_suffix()
+        if domain_template.lstrip("*").isdigit():
+            count = int(domain_template.lstrip("*"))
+            domain = ("*." if domain_template.startswith("*") else "") + _parts(count, s)
+        else:
+            domain = domain_template.format(s=s)
+        name, before = unique("forma"), api.org_count()
+        response = api.create_org(name, domains=[domain])
+        if accepted:
+>           assert response.status == 201, response
+E           AssertionError: <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E           assert 500 == 201
+E            +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f2_domains.py:67: AssertionError
+_________________________ test_domain_shape_rules[T24] _________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358827740>
+domain_template = '11', accepted = False
+
+    @pytest.mark.fr("FR-06")
+    @pytest.mark.parametrize("domain_template, accepted", [
+        ("*.d{s}.test", True),                 # T19 comodín con 2 partes base: límite válido
+        ("*.test", False),                     # T20 comodín sobre un TLD solo (1 parte base)
+        ("sub.*.d{s}.test", False),            # T21 comodín que no está al inicio
+        ("*.*.d{s}.test", False),              # T22 comodín repetido
+        ("10", True),                          # T23 10 partes: límite superior
+        ("11", False),                         # T24 11 partes: sobre el límite
+        ("*9", True),                          # T24b comodín + 9 partes base (10 con el '*'): válido
+        ("*11", False),                        # T24c comodín + 11 partes base: sobre el límite
+    ], ids=["T19", "T20", "T21", "T22", "T23", "T24", "T24b", "T24c"])
+    def test_domain_shape_rules(api, unique, domain_template, accepted):
+        s = new_suffix()
+        if domain_template.lstrip("*").isdigit():
+            count = int(domain_template.lstrip("*"))
+            domain = ("*." if domain_template.startswith("*") else "") + _parts(count, s)
+        else:
+            domain = domain_template.format(s=s)
+        name, before = unique("forma"), api.org_count()
+        response = api.create_org(name, domains=[domain])
+        if accepted:
+            assert response.status == 201, response
+            assert [d["name"] for d in api.org(response.created_id).body["domains"]] == [domain]
+        else:
+>           assert response.status in REJECTED and response.error, f"{domain!r} debía rechazarse: {response}"
+E           AssertionError: 'p0.p1.p2.p3.p4.p5.p6.p7.p8.dceb5dfc4.test' debía rechazarse: <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E           assert (500 in (400, 409))
+E            +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f2_domains.py:70: AssertionError
+________________________ test_domain_shape_rules[T24b] _________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588244a0>
+domain_template = '*9', accepted = True
+
+    @pytest.mark.fr("FR-06")
+    @pytest.mark.parametrize("domain_template, accepted", [
+        ("*.d{s}.test", True),                 # T19 comodín con 2 partes base: límite válido
+        ("*.test", False),                     # T20 comodín sobre un TLD solo (1 parte base)
+        ("sub.*.d{s}.test", False),            # T21 comodín que no está al inicio
+        ("*.*.d{s}.test", False),              # T22 comodín repetido
+        ("10", True),                          # T23 10 partes: límite superior
+        ("11", False),                         # T24 11 partes: sobre el límite
+        ("*9", True),                          # T24b comodín + 9 partes base (10 con el '*'): válido
+        ("*11", False),                        # T24c comodín + 11 partes base: sobre el límite
+    ], ids=["T19", "T20", "T21", "T22", "T23", "T24", "T24b", "T24c"])
+    def test_domain_shape_rules(api, unique, domain_template, accepted):
+        s = new_suffix()
+        if domain_template.lstrip("*").isdigit():
+            count = int(domain_template.lstrip("*"))
+            domain = ("*." if domain_template.startswith("*") else "") + _parts(count, s)
+        else:
+            domain = domain_template.format(s=s)
+        name, before = unique("forma"), api.org_count()
+        response = api.create_org(name, domains=[domain])
+        if accepted:
+>           assert response.status == 201, response
+E           AssertionError: <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E           assert 500 == 201
+E            +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f2_domains.py:67: AssertionError
+________________________ test_domain_shape_rules[T24c] _________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588279c0>
+domain_template = '*11', accepted = False
+
+    @pytest.mark.fr("FR-06")
+    @pytest.mark.parametrize("domain_template, accepted", [
+        ("*.d{s}.test", True),                 # T19 comodín con 2 partes base: límite válido
+        ("*.test", False),                     # T20 comodín sobre un TLD solo (1 parte base)
+        ("sub.*.d{s}.test", False),            # T21 comodín que no está al inicio
+        ("*.*.d{s}.test", False),              # T22 comodín repetido
+        ("10", True),                          # T23 10 partes: límite superior
+        ("11", False),                         # T24 11 partes: sobre el límite
+        ("*9", True),                          # T24b comodín + 9 partes base (10 con el '*'): válido
+        ("*11", False),                        # T24c comodín + 11 partes base: sobre el límite
+    ], ids=["T19", "T20", "T21", "T22", "T23", "T24", "T24b", "T24c"])
+    def test_domain_shape_rules(api, unique, domain_template, accepted):
+        s = new_suffix()
+        if domain_template.lstrip("*").isdigit():
+            count = int(domain_template.lstrip("*"))
+            domain = ("*." if domain_template.startswith("*") else "") + _parts(count, s)
+        else:
+            domain = domain_template.format(s=s)
+        name, before = unique("forma"), api.org_count()
+        response = api.create_org(name, domains=[domain])
+        if accepted:
+            assert response.status == 201, response
+            assert [d["name"] for d in api.org(response.created_id).body["domains"]] == [domain]
+        else:
+>           assert response.status in REJECTED and response.error, f"{domain!r} debía rechazarse: {response}"
+E           AssertionError: '*.p0.p1.p2.p3.p4.p5.p6.p7.p8.d26f171fe.test' debía rechazarse: <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+E           assert (500 in (400, 409))
+E            +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+test_f2_domains.py:70: AssertionError
+_ test_t33_inviting_sends_one_email_with_a_link_and_leaves_a_pending_invitation _
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+mailbox = <conftest.Mailbox object at 0x7bb358fd7350>
+unique = <function unique.<locals>.<lambda> at 0x7bb358646d40>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358646de0>
+
+    @pytest.mark.fr("FR-10")
+    def test_t33_inviting_sends_one_email_with_a_link_and_leaves_a_pending_invitation(api, mailbox, unique, unique_domain):
+>       org_id, email = api.new_org(unique, unique_domain), new_email()
+
+test_f4_invitations.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358646d40>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358646de0>
+kwargs = {}, name = 'org-aa513089'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+__________ test_an_invalid_email_is_rejected_and_nothing_is_sent[T34] __________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+mailbox = <conftest.Mailbox object at 0x7bb358fd7350>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588adc60>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358827240>
+email = ''
+
+    @pytest.mark.fr("FR-10")
+    @pytest.mark.parametrize("email", ["", "no-es-un-correo"], ids=["T34", "T34b"])
+    def test_an_invalid_email_is_rejected_and_nothing_is_sent(api, mailbox, unique, unique_domain, email):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f4_invitations.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3588adc60>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358827240>
+kwargs = {}, name = 'org-03cb0675'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+_________ test_an_invalid_email_is_rejected_and_nothing_is_sent[T34b] __________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+mailbox = <conftest.Mailbox object at 0x7bb358fd7350>
+unique = <function unique.<locals>.<lambda> at 0x7bb358827060>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3588244a0>
+email = 'no-es-un-correo'
+
+    @pytest.mark.fr("FR-10")
+    @pytest.mark.parametrize("email", ["", "no-es-un-correo"], ids=["T34", "T34b"])
+    def test_an_invalid_email_is_rejected_and_nothing_is_sent(api, mailbox, unique, unique_domain, email):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f4_invitations.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358827060>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3588244a0>
+kwargs = {}, name = 'org-707744fa'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+_________ test_t35_resending_sends_a_new_email_for_the_same_invitation _________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+mailbox = <conftest.Mailbox object at 0x7bb358fd7350>
+unique = <function unique.<locals>.<lambda> at 0x7bb358645940>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358646520>
+
+    @pytest.mark.fr("FR-11")
+    def test_t35_resending_sends_a_new_email_for_the_same_invitation(api, mailbox, unique, unique_domain):
+>       org_id, email = api.new_org(unique, unique_domain), new_email()
+
+test_f4_invitations.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358645940>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358646520>
+kwargs = {}, name = 'org-6d1f421b'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+______________ test_t36_a_deleted_invitation_is_no_longer_listed _______________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+mailbox = <conftest.Mailbox object at 0x7bb358fd7350>
+unique = <function unique.<locals>.<lambda> at 0x7bb3586471a0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358647240>
+
+    @pytest.mark.fr("FR-11")
+    def test_t36_a_deleted_invitation_is_no_longer_listed(api, mailbox, unique, unique_domain):
+>       org_id, email = api.new_org(unique, unique_domain), new_email()
+
+test_f4_invitations.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3586471a0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358647240>
+kwargs = {}, name = 'org-792d005f'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+_____________ test_t37_inviting_an_existing_user_emails_that_user ______________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+mailbox = <conftest.Mailbox object at 0x7bb358fd7350>
+unique = <function unique.<locals>.<lambda> at 0x7bb3586476a0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358647740>
+
+    @pytest.mark.fr("FR-10")
+    def test_t37_inviting_an_existing_user_emails_that_user(api, mailbox, unique, unique_domain):
+>       org_id, username = api.new_org(unique, unique_domain), unique("existente")
+
+test_f4_invitations.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3586476a0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358647740>
+kwargs = {}, name = 'org-20b3c81f'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+________________________ test_who_can_authenticate[T38] ________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+member_of = <function member_of.<locals>.make at 0x7bb358647ce0>, enabled = True
+membership_type = 'UNMANAGED', can_login = True
+
+    @pytest.mark.fr("FR-13")
+    @pytest.mark.parametrize("enabled, membership_type, can_login", [
+        (True, "UNMANAGED", True),     # T38 R1
+        (True, "MANAGED", True),       # T39 R2
+        (False, "UNMANAGED", True),    # T40 R3
+        (False, "MANAGED", False),     # T41 R4
+    ], ids=["T38", "T39", "T40", "T41"])
+    def test_who_can_authenticate(api, member_of, enabled, membership_type, can_login):
+>       _, _, username = member_of(membership_type, enabled)
+
+test_f5_enable_disable.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_f5_enable_disable.py:19: in make
+    org_id = api.new_org(unique, unique_domain)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358647ba0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358647c40>
+kwargs = {}, name = 'org-35cd4aee'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+________________________ test_who_can_authenticate[T39] ________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+member_of = <function member_of.<locals>.make at 0x7bb358827420>, enabled = True
+membership_type = 'MANAGED', can_login = True
+
+    @pytest.mark.fr("FR-13")
+    @pytest.mark.parametrize("enabled, membership_type, can_login", [
+        (True, "UNMANAGED", True),     # T38 R1
+        (True, "MANAGED", True),       # T39 R2
+        (False, "UNMANAGED", True),    # T40 R3
+        (False, "MANAGED", False),     # T41 R4
+    ], ids=["T38", "T39", "T40", "T41"])
+    def test_who_can_authenticate(api, member_of, enabled, membership_type, can_login):
+>       _, _, username = member_of(membership_type, enabled)
+
+test_f5_enable_disable.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_f5_enable_disable.py:19: in make
+    org_id = api.new_org(unique, unique_domain)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358827560>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358827240>
+kwargs = {}, name = 'org-e66b70e4'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+________________________ test_who_can_authenticate[T40] ________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+member_of = <function member_of.<locals>.make at 0x7bb3586453a0>
+enabled = False, membership_type = 'UNMANAGED', can_login = True
+
+    @pytest.mark.fr("FR-13")
+    @pytest.mark.parametrize("enabled, membership_type, can_login", [
+        (True, "UNMANAGED", True),     # T38 R1
+        (True, "MANAGED", True),       # T39 R2
+        (False, "UNMANAGED", True),    # T40 R3
+        (False, "MANAGED", False),     # T41 R4
+    ], ids=["T38", "T39", "T40", "T41"])
+    def test_who_can_authenticate(api, member_of, enabled, membership_type, can_login):
+>       _, _, username = member_of(membership_type, enabled)
+
+test_f5_enable_disable.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_f5_enable_disable.py:19: in make
+    org_id = api.new_org(unique, unique_domain)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358644720>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3586451c0>
+kwargs = {}, name = 'org-396555cc'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+________________________ test_who_can_authenticate[T41] ________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+member_of = <function member_of.<locals>.make at 0x7bb358647f60>
+enabled = False, membership_type = 'MANAGED', can_login = False
+
+    @pytest.mark.fr("FR-13")
+    @pytest.mark.parametrize("enabled, membership_type, can_login", [
+        (True, "UNMANAGED", True),     # T38 R1
+        (True, "MANAGED", True),       # T39 R2
+        (False, "UNMANAGED", True),    # T40 R3
+        (False, "MANAGED", False),     # T41 R4
+    ], ids=["T38", "T39", "T40", "T41"])
+    def test_who_can_authenticate(api, member_of, enabled, membership_type, can_login):
+>       _, _, username = member_of(membership_type, enabled)
+
+test_f5_enable_disable.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_f5_enable_disable.py:19: in make
+    org_id = api.new_org(unique, unique_domain)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358647a60>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358647ec0>
+kwargs = {}, name = 'org-3840a132'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+_________________ test_t42_a_disabled_org_can_still_be_managed _________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+member_of = <function member_of.<locals>.make at 0x7bb3586476a0>
+
+    @pytest.mark.fr("FR-13")
+    def test_t42_a_disabled_org_can_still_be_managed(api, member_of):
+>       org_id, user_id, _ = member_of("UNMANAGED", enabled=False)
+
+test_f5_enable_disable.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_f5_enable_disable.py:19: in make
+    org_id = api.new_org(unique, unique_domain)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358646a20>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358644b80>
+kwargs = {}, name = 'org-b60a6ee5'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+_____________ test_t43_enabling_again_restores_the_managed_member ______________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+member_of = <function member_of.<locals>.make at 0x7bb358647740>
+
+    @pytest.mark.fr("FR-13")
+    def test_t43_enabling_again_restores_the_managed_member(api, member_of):
+>       org_id, _, username = member_of("MANAGED", enabled=False)
+
+test_f5_enable_disable.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_f5_enable_disable.py:19: in make
+    org_id = api.new_org(unique, unique_domain)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3586477e0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3586471a0>
+kwargs = {}, name = 'org-b8c4a8dc'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+____________________ test_t44_a_disabled_org_cannot_invite _____________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+mailbox = <conftest.Mailbox object at 0x7bb358fd7350>
+member_of = <function member_of.<locals>.make at 0x7bb358644f40>
+
+    @pytest.mark.fr("FR-13", "FR-10")
+    def test_t44_a_disabled_org_cannot_invite(api, mailbox, member_of):
+>       org_id, _, _ = member_of("UNMANAGED", enabled=False)
+
+test_f5_enable_disable.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_f5_enable_disable.py:19: in make
+    org_id = api.new_org(unique, unique_domain)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358645940>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358645760>
+kwargs = {}, name = 'org-6a5eb127'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+________________________ test_t45_a_deleted_org_is_gone ________________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3586474c0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358647560>
+
+    @pytest.mark.fr("FR-14")
+    def test_t45_a_deleted_org_is_gone(api, unique, unique_domain):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f6_delete_organization.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb3586474c0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358647560>
+kwargs = {}, name = 'org-750c1c3f'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+______________________ test_what_happens_to_members[T46] _______________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358646840>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358644b80>
+membership_type = 'UNMANAGED', user_remains = True
+
+    @pytest.mark.fr("FR-14")
+    @pytest.mark.parametrize("membership_type, user_remains", [
+        ("UNMANAGED", True),           # T46 R1
+        ("MANAGED", False),            # T47 R2
+    ], ids=["T46", "T47"])
+    def test_what_happens_to_members(api, unique, unique_domain, membership_type, user_remains):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f6_delete_organization.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358646840>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358644b80>
+kwargs = {}, name = 'org-2cd0be53'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+______________________ test_what_happens_to_members[T47] _______________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358646c00>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3586453a0>
+membership_type = 'MANAGED', user_remains = False
+
+    @pytest.mark.fr("FR-14")
+    @pytest.mark.parametrize("membership_type, user_remains", [
+        ("UNMANAGED", True),           # T46 R1
+        ("MANAGED", False),            # T47 R2
+    ], ids=["T46", "T47"])
+    def test_what_happens_to_members(api, unique, unique_domain, membership_type, user_remains):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_f6_delete_organization.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358646c00>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb3586453a0>
+kwargs = {}, name = 'org-ad37e0a7'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+_________________ test_t48_deleting_an_org_that_does_not_exist _________________
+
+api = <conftest.Api object at 0x7bb3599dc3e0>
+
+    @pytest.mark.fr("FR-14")
+    def test_t48_deleting_an_org_that_does_not_exist(api):
+        before = api.org_count()
+>       assert api.delete_org(str(uuid.uuid4())).status == 404
+E       AssertionError: assert 500 == 404
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+E        +    where <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}> = delete_org('8650159f-a1ce-4f6a-89ae-cb68be7d9e65')
+E        +      where delete_org = <conftest.Api object at 0x7bb3599dc3e0>.delete_org
+E        +      and   '8650159f-a1ce-4f6a-89ae-cb68be7d9e65' = str(UUID('8650159f-a1ce-4f6a-89ae-cb68be7d9e65'))
+E        +        where UUID('8650159f-a1ce-4f6a-89ae-cb68be7d9e65') = <function uuid4 at 0x7bb35a00d940>()
+E        +          where <function uuid4 at 0x7bb35a00d940> = uuid.uuid4
+
+test_f6_delete_organization.py:39: AssertionError
+___________ test_u5_the_link_of_a_deleted_invitation_no_longer_works ___________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="ccd0b07d9f5fbe8dee4fb163032a49c2")>
+api = <conftest.Api object at 0x7bb3599dc3e0>
+mailbox = <conftest.Mailbox object at 0x7bb358fd7350>
+unique = <function unique.<locals>.<lambda> at 0x7bb358646b60>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358647560>
+
+    @pytest.mark.ui
+    @pytest.mark.fr("FR-11")
+    def test_u5_the_link_of_a_deleted_invitation_no_longer_works(browser, api, mailbox, unique, unique_domain):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_ui_scenarios.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb358646b60>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb358647560>
+kwargs = {}, name = 'org-0d5826ce'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+_______ test_u6_the_invited_person_must_register_with_the_invited_email ________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="7953f3a854ce54518ec867840309be3f")>
+api = <conftest.Api object at 0x7bb3599dc3e0>
+mailbox = <conftest.Mailbox object at 0x7bb358fd7350>
+unique = <function unique.<locals>.<lambda> at 0x7bb35866f9c0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb35866fba0>
+
+    @pytest.mark.ui
+    @pytest.mark.fr("FR-12")
+    def test_u6_the_invited_person_must_register_with_the_invited_email(browser, api, mailbox, unique, unique_domain):
+>       org_id = api.new_org(unique, unique_domain)
+
+test_ui_scenarios.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Api object at 0x7bb3599dc3e0>
+unique = <function unique.<locals>.<lambda> at 0x7bb35866f9c0>
+unique_domain = <function unique_domain.<locals>.<lambda> at 0x7bb35866fba0>
+kwargs = {}, name = 'org-7ff3fe2a'
+response = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>
+@py_assert1 = 500, @py_assert4 = 201, @py_assert3 = False
+@py_format6 = "500\n{500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+@py_format8 = "precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on thi...00 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status\n} == 201"
+
+    def new_org(self, unique, unique_domain, **kwargs):
+        """Precondición: una organización recién creada (con un dominio propio); devuelve su id."""
+        name = unique("org")
+        response = self.create_org(name, domains=kwargs.pop("domains", [unique_domain()]), **kwargs)
+>       assert response.status == 201, f"precondición: no se pudo crear la organización ({response})"
+E       AssertionError: precondición: no se pudo crear la organización (<500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>)
+E       assert 500 == 201
+E        +  where 500 = <500 {'error': 'unknown_error', 'error_description': 'For more on this error consult the server log.'}>.status
+
+conftest.py:166: AssertionError
+================================= traceability =================================
+FR-01   2 tests  2 failed   failed: T01 T02
+FR-02   3 tests  3 failed   failed: T03 T04 T05
+FR-03  11 tests  11 failed   failed: T01 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15
+FR-04   2 tests  2 failed   failed: T16 T17
+FR-05   2 tests  2 failed   failed: T17 T18
+FR-06   8 tests  8 failed   failed: T19 T20 T21 T22 T23 T24 T24b T24c
+FR-10   5 tests  5 failed   failed: T33 T34 T34b T37 T44
+FR-11   3 tests  3 failed   failed: T35 T36 U5
+FR-12   1 tests  1 failed   failed: U6
+FR-13   7 tests  7 failed   failed: T38 T39 T40 T41 T42 T43 T44
+FR-14   4 tests  4 failed   failed: T45 T46 T47 T48
+=================== 45 failed, 12 errors in 88.51s (0:01:28) ===================
+

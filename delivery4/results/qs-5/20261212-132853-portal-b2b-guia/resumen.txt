@@ -1,0 +1,8 @@
+aplicación: portal-b2b; forma de integrar: guia; scope que pide: organization; tiempo de las llamadas: 0.09 s
+datos del contrato: 3 de 3 {'alias': True, 'id': True, 'plan': True}
+misma imagen y sin reinicios: sí
+objetos creados o modificados: 2 (umbral 3) ['cliente portal-b2b', 'mapper organization (scope organization)']
+cambios en el token de sq-login: 2 (umbral 0)
+  id_token.organization: ["org-001"] -> {"org-001": {"plan": ["premium"], "id": "08099b66-8e8d-45d3-85a4-0180082368c5"}}
+  access_token.organization: ["org-001"] -> {"org-001": {"plan": ["premium"], "id": "08099b66-8e8d-45d3-85a4-0180082368c5"}}
+QS-5: FAIL

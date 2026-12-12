@@ -1,0 +1,6 @@
+/team-f-delivery4-keycloak-3
+  /metrics: HTTP/1.1 404 Not Found
+  último registro: {"timestamp":"2026-12-12T12:52:29.114919109-05:00","sequence
+/team-f-delivery4-keycloak-4
+  /metrics: HTTP/1.1 404 Not Found
+  último registro: {"timestamp":"2026-12-12T12:52:28.112333172-05:00","sequence

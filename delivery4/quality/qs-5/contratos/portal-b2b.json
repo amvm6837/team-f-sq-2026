@@ -1,0 +1,12 @@
+{
+  "fijado": "2026-12-12, antes de integrar",
+  "aplicacion": "portal-b2b",
+  "token": "ID token, pidiendo los scopes openid organization",
+  "nota": "Formato que documenta Keycloak (mapping-organization-claims.adoc). {alias} es la organización del usuario.",
+  "claim": "organization",
+  "datos": {
+    "alias": "organization.{alias}",
+    "id": "organization.{alias}.id",
+    "plan": "organization.{alias}.plan"
+  }
+}

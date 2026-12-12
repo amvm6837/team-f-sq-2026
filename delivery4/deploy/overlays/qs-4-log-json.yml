@@ -1,0 +1,5 @@
+# QS-4, segundo cambio de la misma clase: registros de consola en JSON. También exige reiniciar Keycloak.
+services:
+  keycloak:
+    environment:
+      KC_LOG_CONSOLE_OUTPUT: json

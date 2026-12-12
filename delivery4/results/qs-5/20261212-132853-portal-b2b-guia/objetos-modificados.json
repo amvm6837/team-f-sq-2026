@@ -1,0 +1,24 @@
+{
+ "mapper organization (scope organization)": {
+  "config": [
+   {
+    "id.token.claim": "true",
+    "introspection.token.claim": "true",
+    "access.token.claim": "true",
+    "claim.name": "organization",
+    "jsonType.label": "String",
+    "multivalued": "true"
+   },
+   {
+    "introspection.token.claim": "true",
+    "multivalued": "true",
+    "addOrganizationAttributes": "true",
+    "id.token.claim": "true",
+    "access.token.claim": "true",
+    "claim.name": "organization",
+    "addOrganizationId": "true",
+    "jsonType.label": "String"
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+team-f-delivery4-lb-1 22.54MiB / 43.62GiB
+team-f-delivery4-keycloak-2 730MiB / 2GiB
+team-f-delivery4-keycloak-1 591.8MiB / 2GiB
+team-f-delivery4-kc-db-1 73.71MiB / 1GiB
+team-f-delivery4-mailpit-1 22.24MiB / 43.62GiB
+mismas 2 instancias al final

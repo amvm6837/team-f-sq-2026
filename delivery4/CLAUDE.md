@@ -87,6 +87,6 @@ Detalle en `requirements/README.md`; avance en el tablero de `README.md`.
 - [x] REQ-00 Base común: despliegue, datos, herramientas *(2026-12-12; falta probarla en una segunda máquina)*
 - [ ] REQ-01 Jeyson: QS-1, QS-2
 - [ ] REQ-02 Diana: QS-3
-- [ ] REQ-03 Juan: QS-4, QS-5, QS-6
+- [x] REQ-03 Juan: QS-4, QS-5, QS-6 *(2026-12-12; falta repetirlos junto con QS-1, QS-2 y QS-3 en REQ-04)*
 - [ ] REQ-04 Regresión cruzada con las tácticas combinadas
 - [ ] REQ-05 Documento final `team-F-p4`

@@ -1,0 +1,41 @@
+ Container team-f-delivery4-k6-run-e1c4348834ae Creating 
+ Container team-f-delivery4-k6-run-e1c4348834ae Created 
+time="2026-12-12T17:28:31Z" level=info msg="crear: 201 " source=console
+time="2026-12-12T17:28:31Z" level=info msg="editar: 204 " source=console
+time="2026-12-12T17:28:31Z" level=info msg="editar con 256: 400 {\"errorMessage\":\"Organization contact email is too long (max 255 characters)\"}" source=console
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4       9.740034/s
+    checks_succeeded...: 100.00% 4 out of 4
+    checks_failed......: 0.00%   0 out of 4
+
+    ✓ crear con el dato: 201
+    ✓ leer devuelve lo creado
+    ✓ editar el dato: 204 y guardado
+    ✓ 256 caracteres: 400 con mensaje y sin cambios
+
+    HTTP
+    http_req_duration..............: avg=50.94ms  min=7.12ms   med=14.47ms  max=194.58ms p(90)=121.93ms p(95)=158.26ms
+      { expected_response:true }...: avg=57.15ms  min=7.12ms   med=18.94ms  max=194.58ms p(90)=132.31ms p(95)=163.45ms
+    http_req_failed................: 12.50% 1 out of 8
+    http_reqs......................: 8      19.480069/s
+
+    EXECUTION
+    iteration_duration.............: avg=410.56ms min=410.56ms med=410.56ms max=410.56ms p(90)=410.56ms p(95)=410.56ms
+    iterations.....................: 1      2.435009/s
+
+    NETWORK
+    data_received..................: 4.4 kB 11 kB/s
+    data_sent......................: 7.9 kB 19 kB/s
+
+
+
+exit=0

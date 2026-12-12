@@ -1,0 +1,42 @@
+ Container team-f-delivery4-k6-run-63a47ac14c8f Creating 
+ Container team-f-delivery4-k6-run-63a47ac14c8f Created 
+time="2026-12-12T17:22:31Z" level=info msg="crear 255: 201 " source=console
+time="2026-12-12T17:22:31Z" level=info msg="crear 256: 400 {\"errorMessage\":\"Organization name is too long (max 255 characters)\"}" source=console
+time="2026-12-12T17:22:31Z" level=info msg="editar 255: 204 " source=console
+time="2026-12-12T17:22:31Z" level=info msg="editar 256: 400 {\"errorMessage\":\"Organization name is too long (max 255 characters)\"}" source=console
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4       9.18535/s
+    checks_succeeded...: 100.00% 4 out of 4
+    checks_failed......: 0.00%   0 out of 4
+
+    ✓ crear con 255: 201
+    ✓ crear con 256: 400 con mensaje y nada creado
+    ✓ editar con 255: 204 y guardado
+    ✓ editar con 256: 400 con mensaje y sin cambios
+
+    HTTP
+    http_req_duration..............: avg=39.27ms min=5.24ms  med=12.72ms max=211.82ms p(90)=78.92ms p(95)=145.37ms
+      { expected_response:true }...: avg=46.24ms min=5.24ms  med=12.94ms max=211.82ms p(90)=105.5ms p(95)=158.66ms
+    http_req_failed................: 18.18% 2 out of 11
+    http_reqs......................: 11     25.259713/s
+
+    EXECUTION
+    iteration_duration.............: avg=435.4ms min=435.4ms med=435.4ms max=435.4ms  p(90)=435.4ms p(95)=435.4ms 
+    iterations.....................: 1      2.296338/s
+
+    NETWORK
+    data_received..................: 5.9 kB 14 kB/s
+    data_sent......................: 12 kB  27 kB/s
+
+
+
+exit=0

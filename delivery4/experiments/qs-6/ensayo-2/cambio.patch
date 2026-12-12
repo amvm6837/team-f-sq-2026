@@ -1,0 +1,198 @@
+diff --git a/core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java b/core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java
+index a42802e..c3e170c 100644
+--- a/core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java
++++ b/core/src/main/java/org/keycloak/representations/idm/OrganizationRepresentation.java
+@@ -33,6 +33,7 @@ public class OrganizationRepresentation {
+     private boolean enabled = true;
+     private String description;
+     private String redirectUrl;
++    private String contactEmail;
+     private Map<String, List<String>> attributes;
+     private Set<OrganizationDomainRepresentation> domains;
+     private List<MemberRepresentation> members;
+@@ -95,6 +96,14 @@ public class OrganizationRepresentation {
+         this.redirectUrl = redirectUrl;
+     }
+ 
++    public String getContactEmail() {
++        return contactEmail;
++    }
++
++    public void setContactEmail(String contactEmail) {
++        this.contactEmail = contactEmail;
++    }
++
+     public Map<String, List<String>> getAttributes() {
+         return attributes;
+     }
+diff --git a/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/CachedOrganization.java b/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/CachedOrganization.java
+index 5c96dc7..4a9a492 100644
+--- a/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/CachedOrganization.java
++++ b/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/CachedOrganization.java
+@@ -45,6 +45,7 @@ public class CachedOrganization extends AbstractRevisioned implements InRealm {
+     private final String alias;
+     private final String description;
+     private final String redirectUrl;
++    private final String contactEmail;
+     private final boolean enabled;
+     private final LazyLoader<OrganizationModel, MultivaluedHashMap<String, String>> attributes;
+     private final Set<OrganizationDomainModel> domains;
+@@ -60,6 +61,7 @@ public class CachedOrganization extends AbstractRevisioned implements InRealm {
+         this.alias = organization.getAlias();
+         this.description = organization.getDescription();
+         this.redirectUrl = organization.getRedirectUrl();
++        this.contactEmail = organization.getContactEmail();
+         this.enabled = organization.isEnabled();
+         this.attributes = new DefaultLazyLoader<>(orgModel -> new MultivaluedHashMap<>(orgModel.getAttributes()), MultivaluedHashMap::new);
+         this.domains = organization.getDomains().collect(Collectors.toSet());
+@@ -99,6 +101,10 @@ public class CachedOrganization extends AbstractRevisioned implements InRealm {
+         return description;
+     }
+ 
++    public String getContactEmail() {
++        return contactEmail;
++    }
++
+     public String getRedirectUrl() {
+         return redirectUrl;
+     }
+diff --git a/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/OrganizationAdapter.java b/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/OrganizationAdapter.java
+index 0be3064..282f596 100644
+--- a/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/OrganizationAdapter.java
++++ b/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/OrganizationAdapter.java
+@@ -128,6 +128,18 @@ public class OrganizationAdapter implements OrganizationModel {
+         updated.setDescription(description);
+     }
+ 
++    @Override
++    public String getContactEmail() {
++        if (isUpdated()) return updated.getContactEmail();
++        return cached.getContactEmail();
++    }
++
++    @Override
++    public void setContactEmail(String contactEmail) {
++        getDelegateForUpdate();
++        updated.setContactEmail(contactEmail);
++    }
++
+     @Override
+     public String getRedirectUrl() {
+         if (isUpdated()) return updated.getRedirectUrl();
+diff --git a/model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationEntity.java b/model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationEntity.java
+index ba289c6..04937db 100644
+--- a/model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationEntity.java
++++ b/model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationEntity.java
+@@ -66,6 +66,9 @@ public class OrganizationEntity {
+     @Column(name = "DESCRIPTION")
+     private String description;
+ 
++    @Column(name = "CONTACT_EMAIL")
++    private String contactEmail;
++
+     @Column(name = "REDIRECT_URL")
+     private String redirectUrl;
+ 
+@@ -123,6 +126,14 @@ public class OrganizationEntity {
+         this.description = description;
+     }
+ 
++    public String getContactEmail() {
++        return contactEmail;
++    }
++
++    public void setContactEmail(String contactEmail) {
++        this.contactEmail = contactEmail;
++    }
++
+     public String getRedirectUrl() {
+         return redirectUrl;
+     }
+diff --git a/model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java b/model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java
+index d6bb096..2ece556 100644
+--- a/model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java
++++ b/model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java
+@@ -50,6 +50,9 @@ import static java.util.Optional.ofNullable;
+ 
+ public final class OrganizationAdapter implements OrganizationModel, JpaModel<OrganizationEntity> {
+ 
++    // length of the ORG.CONTACT_EMAIL column
++    private static final int MAX_CONTACT_EMAIL_LENGTH = 255;
++
+     private final KeycloakSession session;
+     private final RealmModel realm;
+     private final OrganizationEntity entity;
+@@ -130,6 +133,19 @@ public final class OrganizationAdapter implements OrganizationModel, JpaModel<Or
+         entity.setDescription(description);
+     }
+ 
++    @Override
++    public String getContactEmail() {
++        return entity.getContactEmail();
++    }
++
++    @Override
++    public void setContactEmail(String contactEmail) {
++        if (contactEmail != null && contactEmail.length() > MAX_CONTACT_EMAIL_LENGTH) {
++            throw new ModelValidationException("Organization contact email is too long (max " + MAX_CONTACT_EMAIL_LENGTH + " characters)");
++        }
++        entity.setContactEmail(contactEmail);
++    }
++
+     @Override
+     public String getRedirectUrl() {
+         return entity.getRedirectUrl();
+diff --git a/model/jpa/src/main/resources/META-INF/jpa-changelog-27.0.0.xml b/model/jpa/src/main/resources/META-INF/jpa-changelog-27.0.0.xml
+index 7d97d17..bb7a562 100644
+--- a/model/jpa/src/main/resources/META-INF/jpa-changelog-27.0.0.xml
++++ b/model/jpa/src/main/resources/META-INF/jpa-changelog-27.0.0.xml
+@@ -45,4 +45,10 @@
+         </modifySql>
+     </changeSet>
+ 
++    <changeSet author="keycloak" id="27.0.0-org-contact-email">
++        <addColumn tableName="ORG">
++            <column name="CONTACT_EMAIL" type="VARCHAR(255)"/>
++        </addColumn>
++    </changeSet>
++
+ </databaseChangeLog>
+diff --git a/server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java b/server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java
+index d2f7da9..a08382b 100644
+--- a/server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java
++++ b/server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java
+@@ -1550,6 +1550,7 @@ public class ModelToRepresentation {
+         rep.setEnabled(model.isEnabled());
+         rep.setRedirectUrl(model.getRedirectUrl());
+         rep.setDescription(model.getDescription());
++        rep.setContactEmail(model.getContactEmail());
+         rep.setDomains(model.getDomains().filter(Objects::nonNull).map(ModelToRepresentation::toRepresentation)
+                 .collect(Collectors.toSet()));
+         return rep;
+diff --git a/server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java b/server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java
+index 298892a..e58c6b3 100644
+--- a/server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java
++++ b/server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java
+@@ -1964,6 +1964,7 @@ public class RepresentationToModel {
+         model.setEnabled(rep.isEnabled());
+         model.setRedirectUrl(rep.getRedirectUrl());
+         model.setDescription(rep.getDescription());
++        model.setContactEmail(rep.getContactEmail());
+         model.setAttributes(rep.getAttributes());
+         if (rep.getDomains() != null) {
+             model.setDomains(rep.getDomains().stream()
+diff --git a/server-spi/src/main/java/org/keycloak/models/OrganizationModel.java b/server-spi/src/main/java/org/keycloak/models/OrganizationModel.java
+index e28c1e1..0cc41f6 100644
+--- a/server-spi/src/main/java/org/keycloak/models/OrganizationModel.java
++++ b/server-spi/src/main/java/org/keycloak/models/OrganizationModel.java
+@@ -118,6 +118,10 @@ public interface OrganizationModel {
+ 
+     void setDescription(String description);
+ 
++    String getContactEmail();
++
++    void setContactEmail(String contactEmail);
++
+     /**
+      * @deprecated Use {@code client_id} on invitation endpoints instead.
+      */

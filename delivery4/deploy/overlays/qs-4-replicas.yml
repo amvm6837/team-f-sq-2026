@@ -1,0 +1,14 @@
+# Táctica de QS-4: rolling upgrade. Dos instancias, y salida ordenada de la que se reemplaza.
+# El reemplazo de a una lo hace quality/qs-4/desplegar-progresivo.sh (Compose no lo trae).
+services:
+  keycloak:
+    scale: 2
+    stop_grace_period: 40s
+    environment:
+      # Al apagarse, /health/ready pasa a "no listo" y sigue atendiendo 10 s: HAProxy (chequeo cada 1 s,
+      # 2 fallos) deja de enviarle tráfico antes de que cierre. Fuente: reverseproxy.adoc, "Graceful HTTP shutdown".
+      KC_SHUTDOWN_DELAY: 10s
+      KC_SHUTDOWN_TIMEOUT: 10s
+  lb:
+    volumes:
+      - ./deploy/overlays/qs-4-haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
