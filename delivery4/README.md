@@ -9,8 +9,8 @@ Cada quien actualiza **solo su fila**. Valores: `—` pendiente · `En curso` ·
 
 | ID | Atributo | Responsable | Umbral aprobado | Prueba lista | 1.er veredicto | Diagnóstico | Táctica | Veredicto después | Evidencia escrita |
 |---|---|---|---|---|---|---|---|---|---|
-| [QS-1](requirements/REQ-01-jeyson.md) | Performance | Jeyson | Hecho (12-dic) | — | — | — | — | — | — |
-| [QS-2](requirements/REQ-01-jeyson.md) | Escalabilidad | Jeyson | Hecho (12-dic) | — | — | — | — | — | — |
+| [QS-1](requirements/REQ-01-jeyson.md) | Performance | Jeyson | Hecho (12-dic) | Hecho | [PASS](results/qs-1/20261214-091102-base/); variación 10.000: [PASS](results/qs-1/20261214-092009-usuarios-10000/) | No aplica (PASS) | No aplica; repetido con la de QS-2 | [PASS](results/qs-1/20261214-101300-cpu4/) | [Hecho](evidence/qs-1.md) |
+| [QS-2](requirements/REQ-01-jeyson.md) | Escalabilidad | Jeyson | Hecho (12-dic) | Hecho | [FAIL](results/qs-2/20261214-094440-base/) | Hecho | Hecho | [PASS](results/qs-2/20261214-095642-cpu4/) | [Hecho](evidence/qs-2.md) |
 | [QS-3](requirements/REQ-02-diana.md) | Seguridad | Diana | Hecho (12-dic) | — | — | — | — | — | — |
 | [QS-4](requirements/REQ-03-juan.md) | Deployabilidad | Juan | Hecho (12-dic) | Hecho | [FAIL](results/qs-4/20261212-123057-base-qs-4-metricas/) | Hecho | Hecho | [PASS](results/qs-4/20261212-131044-replicas-qs-4-log-json/) | [Hecho](evidence/qs-4.md) |
 | [QS-5](requirements/REQ-03-juan.md) | Integrabilidad | Juan | Hecho (12-dic) | Hecho | [FAIL](results/qs-5/20261212-132853-portal-b2b-guia/) | Hecho | Hecho | [PASS](results/qs-5/20261212-133200-facturacion-propio/) | [Hecho](evidence/qs-5.md) |

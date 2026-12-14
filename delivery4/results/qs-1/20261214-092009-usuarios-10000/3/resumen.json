@@ -1,0 +1,25 @@
+{
+  "usuarios_virtuales": 20,
+  "calentamiento_s": 30,
+  "duracion_s": 60,
+  "umbral_p95_ms": 250,
+  "p95_ms": 41.45198229999999,
+  "mediana_ms": 7.5944915,
+  "errores_servidor": 0,
+  "respuestas_incorrectas": 0,
+  "peticiones": 1180,
+  "operaciones": {
+    "login": {
+      "p95_ms": 61.01024004999999,
+      "peticiones": 240
+    },
+    "renovacion": {
+      "p95_ms": 10.48134825,
+      "peticiones": 700
+    },
+    "userinfo": {
+      "p95_ms": 3.645044799999998,
+      "peticiones": 240
+    }
+  }
+}

@@ -1,0 +1,29 @@
+ Container team-f-delivery4-k6 Creating 
+ Container team-f-delivery4-k6 Created 
+{
+  "usuarios_virtuales": 400,
+  "calentamiento_s": 30,
+  "duracion_s": 60,
+  "umbral_p95_ms": 250,
+  "p95_ms": 4555.632960149998,
+  "mediana_ms": 1141.1063425,
+  "errores_servidor": 0.4116388532306376,
+  "respuestas_incorrectas": 0,
+  "peticiones": 9348,
+  "operaciones": {
+    "login": {
+      "p95_ms": 5007.477995000002,
+      "peticiones": 4570
+    },
+    "renovacion": {
+      "p95_ms": 3815.8794154999996,
+      "peticiones": 3804
+    },
+    "userinfo": {
+      "p95_ms": 3617.872198499999,
+      "peticiones": 974
+    }
+  }
+}
+time="2026-12-14T14:55:57Z" level=error msg="thresholds on metrics 'errores_servidor{fase:medida}, http_req_duration{fase:medida}' have been crossed"
+

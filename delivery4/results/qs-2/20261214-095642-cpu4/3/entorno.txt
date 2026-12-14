@@ -1,0 +1,19 @@
+fecha=2026-12-14T10:03:12-05:00
+commit=bda313bd3dba4b453de54321d8fe94d33cc1bdd3
+cambios_sin_commit=3
+so=MINGW64_NT-10.0-26300 3.6.10-5a1665c8.x86_64
+docker=29.9.3 cpus=12 memoria_bytes=16352747520 (Docker Desktop)
+--- overlays activos, por contenedor
+/team-f-delivery4-kc-db-1 docker-compose.yml qs-2-cpu4.yml 
+/team-f-delivery4-keycloak-1 docker-compose.yml qs-2-cpu4.yml 
+/team-f-delivery4-lb-1 docker-compose.yml qs-2-cpu4.yml 
+/team-f-delivery4-mailpit-1 docker-compose.yml qs-2-cpu4.yml 
+--- contenedores: imagen, id, límites
+/team-f-delivery4-kc-db-1 postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94 sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94 nanocpus=2000000000 memoria=1073741824
+/team-f-delivery4-keycloak-1 team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 sha256:b2eeb3a9a217e784fd548bca86aa5048ab771e23fb41796a5c1a7aaa21cd553f nanocpus=4000000000 memoria=2147483648
+/team-f-delivery4-lb-1 haproxy:3.2.26-alpine@sha256:5893840576071e6217cd52ebdcc14f454c6f7a631056fa6f4e0f40d3cac4215b sha256:5893840576071e6217cd52ebdcc14f454c6f7a631056fa6f4e0f40d3cac4215b nanocpus=0 memoria=0
+/team-f-delivery4-mailpit-1 axllent/mailpit:v1.33.1@sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce sha256:aef2aacc11f075ec0fb6874275ee4a421e688e11a96ebb296134d1735c7761ce nanocpus=0 memoria=0
+--- comando de Keycloak
+/team-f-delivery4-keycloak-1 ["start","--import-realm","--http-enabled=true","--hostname-strict=false","--proxy-headers=xforwarded","--health-enabled=true"]
+--- otros contenedores encendidos en la máquina (compiten por CPU)
+ninguno
