@@ -1,3 +1,0 @@
-org.keycloak.tests.providers.federation.DummyUserFederationProviderFactory
-org.keycloak.tests.providers.federation.UserMapStorageFactory
-org.keycloak.tests.providers.federation.CountingUserStorageProviderFactory

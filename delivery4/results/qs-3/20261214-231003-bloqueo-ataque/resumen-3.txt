@@ -1,0 +1,9 @@
+results/qs-3/20261214-231003-bloqueo-ataque/1/resumen.txt:el intento con la contraseña correcta: #50 -> 400 invalid_grant 'Invalid user credentials'
+results/qs-3/20261214-231003-bloqueo-ataque/1/resumen.txt:logins exitosos del atacante: 0 (umbral 0)
+results/qs-3/20261214-231003-bloqueo-ataque/1/resumen.txt:QS-3: PASS
+results/qs-3/20261214-231003-bloqueo-ataque/2/resumen.txt:el intento con la contraseña correcta: #50 -> 400 invalid_grant 'Invalid user credentials'
+results/qs-3/20261214-231003-bloqueo-ataque/2/resumen.txt:logins exitosos del atacante: 0 (umbral 0)
+results/qs-3/20261214-231003-bloqueo-ataque/2/resumen.txt:QS-3: PASS
+results/qs-3/20261214-231003-bloqueo-ataque/3/resumen.txt:el intento con la contraseña correcta: #50 -> 400 invalid_grant 'Invalid user credentials'
+results/qs-3/20261214-231003-bloqueo-ataque/3/resumen.txt:logins exitosos del atacante: 0 (umbral 0)
+results/qs-3/20261214-231003-bloqueo-ataque/3/resumen.txt:QS-3: PASS

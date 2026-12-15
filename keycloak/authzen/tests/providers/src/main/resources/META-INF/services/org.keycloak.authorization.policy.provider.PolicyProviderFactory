@@ -1,2 +1,0 @@
-org.keycloak.tests.authzen.providers.OwnerPolicyProvider
-org.keycloak.tests.authzen.providers.ReservedAttributePolicyProvider
