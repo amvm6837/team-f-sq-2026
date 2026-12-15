@@ -13,7 +13,6 @@ pide la contraseña). Se guarda el HTML de cada respuesta. Exit: 0 no se disting
 import base64
 import hashlib
 import html
-import http.cookiejar
 import json
 import re
 import secrets
@@ -48,20 +47,27 @@ def admin(metodo, ruta, cuerpo=None):
 
 
 def primer_paso(usuario):
-    """Abre el login del realm como un navegador nuevo y envía SOLO el nombre de usuario."""
-    navegador = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    """Abre el login del realm como un navegador nuevo y envía SOLO el nombre de usuario.
+
+    Las cookies de la sesión de login se reenvían a mano: Keycloak las marca Secure/SameSite=None y el
+    CookieJar de Python no las devuelve por http, con lo que Keycloak respondía "Restart login cookie not
+    found" (primera corrida, results/qs-3/20261215-103121-herramientas: las 3 clases daban esa página).
+    """
     verificador = secrets.token_urlsafe(48)
     reto = base64.urlsafe_b64encode(hashlib.sha256(verificador.encode()).digest()).rstrip(b"=").decode()
     url = f"{BASE}/realms/team-f/protocol/openid-connect/auth?" + urllib.parse.urlencode({
         "client_id": "account-console", "redirect_uri": f"{BASE}/realms/team-f/account/",
         "response_type": "code", "scope": "openid", "code_challenge": reto, "code_challenge_method": "S256"})
-    pagina = navegador.open(url, timeout=10).read().decode()
+    r = urllib.request.urlopen(url, timeout=10)
+    cookies = "; ".join(c.split(";", 1)[0] for c in (r.headers.get_all("Set-Cookie") or []))
+    pagina = r.read().decode()
     accion = re.search(r'<form[^>]*\baction="([^"]+)"', pagina)
     if not accion:
         raise RuntimeError("no se encontró el formulario de login")
+    envio = urllib.request.Request(html.unescape(accion.group(1)), headers={"Cookie": cookies},
+                                   data=urllib.parse.urlencode({"username": usuario}).encode())
     try:
-        r = navegador.open(html.unescape(accion.group(1)), urllib.parse.urlencode({"username": usuario}).encode(),
-                           timeout=10)
+        r = urllib.request.urlopen(envio, timeout=10)
         codigo, texto = r.status, r.read().decode()
     except urllib.error.HTTPError as e:
         codigo, texto = e.code, e.read().decode()
@@ -99,6 +105,13 @@ for clase, nombre in clases.items():
     obs[clase], pagina = primer_paso(nombre)
     obs[clase]["usuario"] = nombre
     (out / f"x18-{clase}.html").write_text(pagina, encoding="utf-8")
+
+if any("cookie not found" in o["texto_visible"].lower() for o in obs.values()) or \
+        not any(o["pide_contrasena"] or o["revela_deshabilitada"] for o in obs.values()):
+    (out / "x18.json").write_text(json.dumps({"preparacion": preparacion, "observado": obs}, ensure_ascii=False,
+                                             indent=1) + "\n", encoding="utf-8")
+    print("X18: INCONCLUSO (la sonda no llegó al segundo paso del login; ver x18.json)")
+    sys.exit(3)
 
 ref, sospechoso = obs["inexistente"], obs["gestionado_org_deshabilitada"]
 distinguible = (sospechoso["revela_deshabilitada"] != ref["revela_deshabilitada"]
