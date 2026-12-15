@@ -1,0 +1,5 @@
+preparación: organización x18-96149b87 habilitada=False; x18-gestionado-96149b87 miembro MANAGED
+inexistente: código 200; pide contraseña: sí; revela 'Account is disabled': no
+habilitado: código 200; pide contraseña: sí; revela 'Account is disabled': no
+gestionado_org_deshabilitada: código 400; pide contraseña: no; revela 'Account is disabled': sí
+X18: CONFIRMADO (sin contraseña, el gestionado de una organización deshabilitada se distingue del usuario inexistente)

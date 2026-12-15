@@ -1,0 +1,3 @@
+C1 dueño tras 30 fallos del atacante: entra de inmediato: sí; queda fuera: 0 s
+C2 usuario que falla 3 veces y acierta: entra: sí
+C3 reintento rápido (2 fallos a 0,3 s) y acierta: entra de inmediato: sí; queda fuera: 0 s
