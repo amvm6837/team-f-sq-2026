@@ -1,0 +1,304 @@
+== suite s1 corrida 20261201-170104 experimento E1.10 → results/s1/20261201-170104-E1.10
+ Container team-f-delivery2-it-run-eb8e3638ab03 Creating 
+ Container team-f-delivery2-it-run-eb8e3638ab03 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 16 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [experiment], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.s1.S1FallasTest
+53 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+61 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+85 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1510 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1515 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1549 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1713 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1726 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2001 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: a4543639a46120325638ae5d9c2df08bfe95663f43c341ad735f974478661072
+2419 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.706556232S
+2425 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2425 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2426 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2449 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2449 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2450 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2450 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2624 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 7df0e12017bd81c77dcc823b9462f569cb6ea7e5d59e075229c105a84c7a3c45
+2645 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: 861d5ffe55052feaf6a4d0b8071c7fcc4e2015c0e9d18ae87617b9dda4d4aeb2
+2658 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: 5d6b2ed465781de0c13dee2f6d62f791210583947faa71e04ff7058e50e4766c
+3205 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /nervous_ishizaka: Waiting for 90 seconds for URL: http://host.docker.internal:53862/version (where port 53862 maps to container port 8474)
+3212 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /infallible_lovelace: Waiting for 90 seconds for URL: http://host.docker.internal:53875/api/v1/info (where port 53875 maps to container port 8025)
+3215 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.76577156S
+3690 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT1.240909738S
+4382 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.932630573S
+4383 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:53876/keycloak?loggerLevel=OFF)
+4511 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4586 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: e5163fa383203e22cd6ad9777b10903ab68d36988a6c59070ca9a70c5325d8a5
+4815 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /quizzical_vaughan: Waiting for 300 seconds for URL: http://host.docker.internal:53881/health/ready (where port 53881 maps to container port 9000)
+28013 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT23.501890609S
+[evidencia] entorno 's1-fallas' listo: auxiliares(pg,toxiproxy,mailpit)=1934 ms, keycloak hasta /health/ready=23502 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:53882 mailpit=http://host.docker.internal:53875 jdbc=jdbc:postgresql://host.docker.internal:53876/keycloak | experimento E1.10: [CREATE FUNCTION e110_lossy() RETURNS trigger AS $$ BEGIN NEW.name := translate(NEW.name, 'áéíóúÁÉÍÓÚñÑü✓—', 'aeiouAEIOUnNu?-'); NEW.description := translate(NEW.description, 'áéíóúÁÉÍÓÚñÑü✓—', 'aeiouAEIOUnNu?-'); RETURN NEW; END $$ LANGUAGE plpgsql, CREATE TRIGGER e110 BEFORE INSERT OR UPDATE ON org FOR EACH ROW EXECUTE FUNCTION e110_lossy()]
+[evidencia] D14 [reset_peer] con falla en K1 (Toxiproxy): POST 500 en 17 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+[evidencia]   recuperación tras quitar la falla: Recovery[ok=true, ms=71, last=200 en 35 ms []]
+[evidencia]   oráculo tras la falla: filas 'd14-reset-peer'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+[evidencia] PASS  D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales ["reset_peer"]  (239 ms)
+[evidencia] D14 [bd_caida] con falla en K1 (Toxiproxy): POST 500 en 9 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+[evidencia]   recuperación tras quitar la falla: Recovery[ok=true, ms=4105, last=200 en 30 ms []]
+[evidencia]   oráculo tras la falla: filas 'd14-bd-caida'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+[evidencia] PASS  D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales ["bd_caida"]  (4204 ms)
+[evidencia] D13 con falla en K1 (Toxiproxy): POST -1 en 35003 ms sin respuesta en 35000 ms
+[evidencia]   recuperación tras quitar la falla: Recovery[ok=true, ms=49, last=200 en 19 ms []]
+[evidencia]   oráculo tras la falla: filas 'd13'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+[evidencia] FAIL  D13 falla: la BD no responde (toxic timeout) → 5xx en ≤ 30 s; al quitarla vuelve y sin filas parciales  (35146 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 77.59 s <<< FAILURE! -- in team.f.it.s1.S1FallasTest
+[ERROR] team.f.it.s1.S1FallasTest.d13 -- Time elapsed: 36.36 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-12: se esperaba 5xx, observado -1 en 35003 ms sin respuesta en 35000 ms ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K1-12: respuesta en ≤ 30 s, observado 35003 ms ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1FallasTest.d13(S1FallasTest.java:107)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-12: se esperaba 5xx, observado -1 en 35003 ms sin respuesta en 35000 ms ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K1-12: respuesta en ≤ 30 s, observado 35003 ms ==> expected: <true> but was: <false>
+		... 2 more
+
+[INFO] Running team.f.it.s1.S1KeycloakPostgresTest
+77501 [testcontainers-lifecycle-3] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+77501 [testcontainers-lifecycle-4] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+77501 [testcontainers-lifecycle-5] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+77660 [testcontainers-lifecycle-5] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: bab7c1883d50d7e6d4a6f5dde3dd78ca815a4030101757becbf7b1e18fe541da
+77661 [testcontainers-lifecycle-4] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: b750c3efa42ca3af7880e267ff61f411d20024e949d65cbc219c5bc19f55f07c
+77671 [testcontainers-lifecycle-3] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: 825bb86ff8a19427c2c47ed43e345a0489fddd48f868dd51a21467651d7a4683
+77920 [testcontainers-lifecycle-5] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /laughing_lovelace: Waiting for 90 seconds for URL: http://host.docker.internal:56251/api/v1/info (where port 56251 maps to container port 8025)
+78250 [testcontainers-lifecycle-4] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /distracted_franklin: Waiting for 90 seconds for URL: http://host.docker.internal:56260/version (where port 56260 maps to container port 8474)
+78253 [testcontainers-lifecycle-4] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.752765007S
+78469 [testcontainers-lifecycle-5] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT0.968083082S
+79326 [testcontainers-lifecycle-3] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.825721862S
+79327 [testcontainers-lifecycle-3] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:56287/keycloak?loggerLevel=OFF)
+79333 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+79406 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 50207e925dea6c6d1ad0b30434a1a12b189a76e76ea0ea80c722a7eec74cfadf
+79647 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /friendly_matsumoto: Waiting for 300 seconds for URL: http://host.docker.internal:56290/health/ready (where port 56290 maps to container port 9000)
+100825 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT21.492311877S
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=1826 ms, keycloak hasta /health/ready=21494 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:56291 mailpit=http://host.docker.internal:56251 jdbc=jdbc:postgresql://host.docker.internal:56287/keycloak | experimento E1.10: [CREATE FUNCTION e110_lossy() RETURNS trigger AS $$ BEGIN NEW.name := translate(NEW.name, 'áéíóúÁÉÍÓÚñÑü✓—', 'aeiouAEIOUnNu?-'); NEW.description := translate(NEW.description, 'áéíóúÁÉÍÓÚñÑü✓—', 'aeiouAEIOUnNu?-'); RETURN NEW; END $$ LANGUAGE plpgsql, CREATE TRIGGER e110 BEFORE INSERT OR UPDATE ON org FOR EACH ROW EXECUTE FUNCTION e110_lossy()]
+[evidencia] D1 tablas org/org_domain/org_invitation=3, membership_type is_nullable=NO
+[evidencia] PASS  D1 conectividad: Keycloak migró el esquema de Organizations en la BD efímera  (33 ms)
+[evidencia] D2 POST 201 en 68 ms 
+[evidencia] D2 fila ORG {id=ab54622e-78f2-4f1d-91f8-fadda3278e4f, name=acme-d2, alias=acme-d2, enabled=true, realm_id=d2-03566b3a, group_id=1373a9c0-478c-477d-9c19-af8bdf4c8a21}, grupo interno tipo 1: 1
+[evidencia] PASS  D2 interfaz: crear sin alias deja ALIAS=NAME, ENABLED y un grupo interno de tipo organización  (100 ms)
+[evidencia] D3 POST nombre(255) 201 en 21 ms 
+[evidencia] PASS  D3 límite: nombre de 255 caracteres cruza K2→K1 y se almacena íntegro  (37 ms)
+[evidencia] D4 POST fuera de límite 500 en 27 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 0→0, grupos de organización 0→0
+[evidencia] FAIL  D4 límite: nombre de 256 caracteres se rechaza con 400 y sin filas nuevas  (77 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+[evidencia] D5 enviado=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; API=Organizacion Nandu ? | Descripcion - prueba ? u 日本 😀 ; BD=Organizacion Nandu ? | Descripcion - prueba ? u 日本 😀
+[evidencia] FAIL  D5 datos: texto no ASCII ida y vuelta API→BD→API sin pérdida  (62 ms)  ← MultipleFailuresError: Multiple Failures (4 failures)
+[evidencia] D6 POST 400 en 17 ms {"errorMessage":"Organization alias contains invalid characters."}
+[evidencia] PASS  D6 interfaz: nombre con espacio y sin alias se rechaza con 400 (el alias heredado es inválido)  (45 ms)
+[evidencia] D7 description(4000) 201 en 21 ms 
+[evidencia] D7 POST fuera de límite 500 en 19 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+[evidencia] FAIL  D7 límite: description de 4000 se guarda íntegra y la de 4001 se rechaza con 400 sin filas  (104 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+[evidencia] D8 redirectUrl(2048) 201 en 22 ms 
+[evidencia] D8 POST fuera de límite 500 en 16 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+[evidencia] FAIL  D8 límite: redirectUrl de 2048 se guarda íntegra y la de 2049 se rechaza con 400 sin filas  (100 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+[evidencia] D9 alias(255) 201 en 18 ms 
+[evidencia] D9 POST fuera de límite 500 en 14 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+[evidencia] FAIL  D9 límite: alias de 255 se guarda íntegro y el de 256 se rechaza con 400 sin filas  (91 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+[evidencia] D10 POST org B 400 en 17 ms {"errorMessage":"Domain d10.test is already linked to organization d10-a in realm d10-8ea809cc"}; dueños de d10.test en ORG_DOMAIN=[{org_id=9b48c5a9-1178-400c-a334-37b18e5d6453}]; filas ORG de B (observación, fuera del contrato)=0
+[evidencia] PASS  D10 datos: un dominio no se comparte entre organizaciones (regla que el esquema no impone)  (81 ms)
+[evidencia] D11 1.º 201 en 16 ms  | 2.º 409 en 8 ms {"errorMessage":"A organization with the same name already exists."} | filas=1
+[evidencia] PASS  D11 error: segundo alta con el mismo nombre responde 409 y queda 1 fila  (42 ms)
+[evidencia] D12 ronda 1: respuestas {201=1, 409=3, 500=6}, filas ORG=1
+[evidencia] D12 ronda 2: respuestas {201=1, 500=9}, filas ORG=1
+[evidencia] D12 ronda 3: respuestas {201=1, 500=9}, filas ORG=1
+[evidencia] D12 ronda 4: respuestas {201=1, 500=9}, filas ORG=1
+[evidencia] D12 ronda 5: respuestas {201=1, 500=9}, filas ORG=1
+[evidencia] FAIL  D12 concurrencia: 10 altas simultáneas del mismo nombre → 1 fila, un 201, el resto 409 (5 rondas)  (247 ms)  ← AssertionFailedError: K1-07: [ronda 1: respuestas fuera de {201,409}: {201=1, 409=3, 500=6}, ronda 2: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 3: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 4: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 5: respuestas fuera de {201,409}: {201=1, 500=9}] ==> expected: <true> but was: <false>
+[evidencia] D15 1.º 201 en 23 ms  | 2.º 409 en 14 ms {"errorMessage":"User is already a member of the organization."} | membresías=[{membership_type=UNMANAGED}]
+[evidencia] PASS  D15 interfaz: agregar un usuario existente crea 1 membresía UNMANAGED en el grupo de la org; repetir da 409  (94 ms)
+[ERROR] Tests run: 13, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 38.54 s <<< FAILURE! -- in team.f.it.s1.S1KeycloakPostgresTest
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d4 -- Time elapsed: 1.202 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 27 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d4(S1KeycloakPostgresTest.java:125)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 27 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d5 -- Time elapsed: 1.005 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (4 failures)
+	org.opentest4j.AssertionFailedError: K1-09: nombre en BD ==> expected: <Organización Ñandú ✓> but was: <Organizacion Nandu ?>
+	org.opentest4j.AssertionFailedError: K1-09: descripción en BD ==> expected: <Descripción — prueba ✓ ü 日本 😀> but was: <Descripcion - prueba ? u 日本 😀>
+	org.opentest4j.AssertionFailedError: K1-09: nombre devuelto por GET ==> expected: <Organización Ñandú ✓> but was: <Organizacion Nandu ?>
+	org.opentest4j.AssertionFailedError: K1-09: descripción devuelta por GET ==> expected: <Descripción — prueba ✓ ü 日本 😀> but was: <Descripcion - prueba ? u 日本 😀>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.d5(S1KeycloakPostgresTest.java:140)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-09: nombre en BD ==> expected: <Organización Ñandú ✓> but was: <Organizacion Nandu ?>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K1-09: descripción en BD ==> expected: <Descripción — prueba ✓ ü 日本 😀> but was: <Descripcion - prueba ? u 日本 😀>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K1-09: nombre devuelto por GET ==> expected: <Organización Ñandú ✓> but was: <Organizacion Nandu ?>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K1-09: descripción devuelta por GET ==> expected: <Descripción — prueba ✓ ü 日本 😀> but was: <Descripcion - prueba ? u 日本 😀>
+		... 2 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d7 -- Time elapsed: 1.129 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 19 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d7(S1KeycloakPostgresTest.java:166)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 19 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d8 -- Time elapsed: 1.040 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 16 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d8(S1KeycloakPostgresTest.java:177)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 16 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d9 -- Time elapsed: 1.084 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 14 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d9(S1KeycloakPostgresTest.java:188)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 14 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+
+[ERROR] team.f.it.s1.S1KeycloakPostgresTest.d12 -- Time elapsed: 1.129 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: K1-07: [ronda 1: respuestas fuera de {201,409}: {201=1, 409=3, 500=6}, ronda 2: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 3: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 4: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 5: respuestas fuera de {201,409}: {201=1, 500=9}] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at team.f.it.s1.S1KeycloakPostgresTest.d12(S1KeycloakPostgresTest.java:254)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   S1FallasTest.d13:107 Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-12: se esperaba 5xx, observado -1 en 35003 ms sin respuesta en 35000 ms ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K1-12: respuesta en ≤ 30 s, observado 35003 ms ==> expected: <true> but was: <false>
+[ERROR]   S1KeycloakPostgresTest.d12:254 K1-07: [ronda 1: respuestas fuera de {201,409}: {201=1, 409=3, 500=6}, ronda 2: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 3: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 4: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 5: respuestas fuera de {201,409}: {201=1, 500=9}] ==> expected: <true> but was: <false>
+[ERROR]   S1KeycloakPostgresTest.d4:125->assertRejectedWithoutRows:289 Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 27 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+[ERROR]   S1KeycloakPostgresTest.d5:140 Multiple Failures (4 failures)
+	org.opentest4j.AssertionFailedError: K1-09: nombre en BD ==> expected: <Organización Ñandú ✓> but was: <Organizacion Nandu ?>
+	org.opentest4j.AssertionFailedError: K1-09: descripción en BD ==> expected: <Descripción — prueba ✓ ü 日本 😀> but was: <Descripcion - prueba ? u 日本 😀>
+	org.opentest4j.AssertionFailedError: K1-09: nombre devuelto por GET ==> expected: <Organización Ñandú ✓> but was: <Organizacion Nandu ?>
+	org.opentest4j.AssertionFailedError: K1-09: descripción devuelta por GET ==> expected: <Descripción — prueba ✓ ü 日本 😀> but was: <Descripcion - prueba ? u 日本 😀>
+[ERROR]   S1KeycloakPostgresTest.d7:166->assertRejectedWithoutRows:289 Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 19 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+[ERROR]   S1KeycloakPostgresTest.d8:177->assertRejectedWithoutRows:289 Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 16 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+[ERROR]   S1KeycloakPostgresTest.d9:188->assertRejectedWithoutRows:289 Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 14 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+[INFO] 
+[ERROR] Tests run: 16, Failures: 7, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:06 min
+[INFO] Finished at: 2026-12-01T22:03:12Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project delivery2-it: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/delivery2/it/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
+-- mvn exit=1, duración 128 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/s1/20261201-170104-E1.10/veredictos.txt):
+PASS  D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales ["reset_peer"]  (239 ms)
+PASS  D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales ["bd_caida"]  (4204 ms)
+FAIL  D13 falla: la BD no responde (toxic timeout) → 5xx en ≤ 30 s; al quitarla vuelve y sin filas parciales  (35146 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+PASS  D1 conectividad: Keycloak migró el esquema de Organizations en la BD efímera  (33 ms)
+PASS  D2 interfaz: crear sin alias deja ALIAS=NAME, ENABLED y un grupo interno de tipo organización  (100 ms)
+PASS  D3 límite: nombre de 255 caracteres cruza K2→K1 y se almacena íntegro  (37 ms)
+FAIL  D4 límite: nombre de 256 caracteres se rechaza con 400 y sin filas nuevas  (77 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+FAIL  D5 datos: texto no ASCII ida y vuelta API→BD→API sin pérdida  (62 ms)  ← MultipleFailuresError: Multiple Failures (4 failures)
+PASS  D6 interfaz: nombre con espacio y sin alias se rechaza con 400 (el alias heredado es inválido)  (45 ms)
+FAIL  D7 límite: description de 4000 se guarda íntegra y la de 4001 se rechaza con 400 sin filas  (104 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+FAIL  D8 límite: redirectUrl de 2048 se guarda íntegra y la de 2049 se rechaza con 400 sin filas  (100 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+FAIL  D9 límite: alias de 255 se guarda íntegro y el de 256 se rechaza con 400 sin filas  (91 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+PASS  D10 datos: un dominio no se comparte entre organizaciones (regla que el esquema no impone)  (81 ms)
+PASS  D11 error: segundo alta con el mismo nombre responde 409 y queda 1 fila  (42 ms)
+FAIL  D12 concurrencia: 10 altas simultáneas del mismo nombre → 1 fila, un 201, el resto 409 (5 rondas)  (247 ms)  ← AssertionFailedError: K1-07: [ronda 1: respuestas fuera de {201,409}: {201=1, 409=3, 500=6}, ronda 2: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 3: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 4: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 5: respuestas fuera de {201,409}: {201=1, 500=9}] ==> expected: <true> but was: <false>
+PASS  D15 interfaz: agregar un usuario existente crea 1 membresía UNMANAGED en el grupo de la org; repetir da 409  (94 ms)

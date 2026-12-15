@@ -1,0 +1,19 @@
+-------------------------------------------------------------------------------
+Test set: team.f.it.s1.S1FallasTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 77.06 s <<< FAILURE! -- in team.f.it.s1.S1FallasTest
+team.f.it.s1.S1FallasTest.d13 -- Time elapsed: 36.30 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-12: se esperaba 5xx, observado -1 en 35003 ms sin respuesta en 35000 ms ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K1-12: respuesta en ≤ 30 s, observado 35003 ms ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1FallasTest.d13(S1FallasTest.java:107)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-12: se esperaba 5xx, observado -1 en 35003 ms sin respuesta en 35000 ms ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K1-12: respuesta en ≤ 30 s, observado 35003 ms ==> expected: <true> but was: <false>
+		... 2 more
+

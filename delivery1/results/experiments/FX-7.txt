@@ -1,0 +1,31 @@
+=== FX-7 · 2026-11-30T21:20:45-05:00
+Componente:    OrganizationsResource
+Cambio:        Se intercambian 404 y 403 en get(orgId) cuando la org no existe (lineas 210-212)
+Deben fallar:  DT-5.1 DT-5.2
+Tier/runner:   api
+
+--- APLICACIÓN
+parche aplicado: 1 reemplazo(s) en D:/PERSONAL/UN/Diplomado Arquitectura/Calidad de Software/Entregable/team-f-sq-2026/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java
+--- a/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java
+@@ -210,4 +210,4 @@ public class OrganizationsResource {
+             throw (auth.orgs().canQuery()) ?
+-                    ErrorResponse.error("Organization not found.", Response.Status.NOT_FOUND) :
+-                    new ForbiddenException();
++                    new ForbiddenException() :
++                    ErrorResponse.error("Organization not found.", Response.Status.NOT_FOUND);
+         }
+
+--- EJECUCIÓN: runner nuevo · pwsh run-tests.ps1 -Tier api
+=== Tier api : FAIL  (33 PASS, 2 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL DT-5.1 get(orgId) inexistente y el llamador puede consultar: 404 'Organization not found.'
+FAIL DT-5.2 get(orgId) inexistente y el llamador NO puede consultar: 403 (no revela si existe)
+=== RESUMEN GLOBAL: FAIL - 35 veredictos: 33 PASS, 2 FAIL, 0 ERROR - tiers: api=FAIL - exit 1
+# exit code del runner: 1  (88 s) · corrida: 20261130-212046
+
+--- VEREDICTO
+Rojo observado (FAIL o ERROR): DT-5.1 DT-5.2
+VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+
+--- REVERSIÓN (2026-11-30T21:22:13-05:00)
+producción: keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java idéntico a HEAD

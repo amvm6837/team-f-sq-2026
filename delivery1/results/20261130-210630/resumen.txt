@@ -1,0 +1,17 @@
+# Delivery 1 - Equipo F - corrida 20261130-210630 - tiers: ui
+
+=== Tier ui : FAIL  (11 PASS, 1 FAIL, 0 ERROR; exit del servicio = 1)
+PASS DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"]
+PASS DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"]
+PASS DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"]
+PASS DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"]
+PASS EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos
+PASS EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito
+PASS EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario
+FAIL EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito
+PASS ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original)
+PASS ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar
+PASS ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -> deshabilitada)
+PASS ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada
+
+=== RESUMEN GLOBAL: FAIL - 12 veredictos: 11 PASS, 1 FAIL, 0 ERROR - tiers: ui=FAIL - exit 1

@@ -1,0 +1,52 @@
+ Container d2-it-interrumpido Creating 
+ Container d2-it-interrumpido Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.smoke.Sm3PlaywrightMailpitTest
+51 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+63 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+90 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1503 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1509 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1538 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1684 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1696 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+1978 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: d4b3eaec03a259515425e9cbd06a30b75f45b4b5c38129492d3281af0c638d5c
+2449 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.764295859S
+2455 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2455 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2456 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2457 [main] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2541 [main] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: e9bac18c982d499f7e2ad367bb65c9e1c0a6449548b971ec8258c946a2aebe5a
+2781 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /fervent_hypatia: Waiting for 60 seconds for URL: http://host.docker.internal:57790/api/v1/info (where port 57790 maps to container port 8025)
+3293 [main] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT0.83612773S
+

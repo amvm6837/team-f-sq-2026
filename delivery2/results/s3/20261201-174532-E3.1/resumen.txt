@@ -1,0 +1,13 @@
+-- mvn exit=1, duración 155 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/s3/20261201-174532-E3.1/veredictos.txt):
+FAIL  M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario  (5428 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+FAIL  M2 datos: el email se normaliza (trim + minúsculas) en el destinatario real y en ORG_INVITATION  (5367 ms)  ← MultipleFailuresError: Multiple Failures (3 failures)
+FAIL  M3 interfaz: el enlace del correo es INVITE_LINK y lleva a registro (nuevo) o a confirmar (existente)  (5099 ms)  ← AssertionFailedError: se esperaba 1 correo para m3-nuevo@acme.test ==> expected: <1> but was: <0>
+FAIL  M4 negativo: invitación pendiente o ya miembro → 409 y ningún correo nuevo  (4187 ms)  ← MultipleFailuresError: Multiple Failures (3 failures)
+PASS  M5 negativo: email inválido → 400, ningún correo y ninguna fila en ORG_INVITATION  (1039 ms)
+FAIL  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["rechaza"]  (5166 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+FAIL  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["no_esta"]  (5151 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+FAIL  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["conexion_cortada"]  (5149 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+PASS  M7 falla/tiempo: SMTP que no responde → 500 en ≤ timeout del realm (2 s) + 5 s; ningún correo  (80 ms)
+PASS  M8 límite cruzado K3+K1: redirectUrl de 2048 → nunca un correo enviado sin su fila en ORG_INVITATION  (3225 ms)

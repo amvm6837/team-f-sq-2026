@@ -1,0 +1,11 @@
+# K1 · pg_stat_user_tables del entorno 'compartido' al cerrarlo (acumulado de toda la corrida, incluida la migración de Liquibase)
+tabla	insert	update	delete
+federated_identity	3	0	3
+keycloak_group	7	7	7
+org	7	0	7
+org_domain	7	0	7
+org_invitation	1	1	1
+realm	8	33	7
+redirect_uris	31	0	28
+user_entity	4	5	3
+user_group_membership	3	0	3

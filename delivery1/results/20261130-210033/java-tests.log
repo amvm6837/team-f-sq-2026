@@ -1,0 +1,14 @@
+ Container team-f-delivery1-java-tests-run-5cd938968ce9 Creating 
+ Container team-f-delivery1-java-tests-run-5cd938968ce9 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.keycloak:keycloak-services >-------------------
+[INFO] Building Keycloak REST Services 999.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-services ---
+[INFO] Copying 112 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-services ---
+

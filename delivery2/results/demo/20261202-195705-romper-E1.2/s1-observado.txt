@@ -1,0 +1,1 @@
+2026-12-03T00:58:36.466912903Z D3 POST nombre(255) 500 en 91 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}

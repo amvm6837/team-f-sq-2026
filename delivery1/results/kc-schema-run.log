@@ -1,0 +1,33 @@
+ Container team-f-delivery1-kc-db-1 Running 
+ Container team-f-delivery1-kc-schema-run-28e0ac472c22 Creating 
+ Container team-f-delivery1-kc-schema-run-28e0ac472c22 Created 
+[kc-schema] esperando a kc-db:5432 ...
+[kc-schema] kc-db acepta conexiones
+Changes detected in configuration. Updating the server image.
+Updating the configuration and installing your custom providers, if any. Please wait.
+2026-11-30 22:43:17,313 WARN  [org.keycloak.common.Profile] (build-18) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-11-30 22:43:21,791 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 6503ms
+Server configuration updated and persisted. Run the following command to review the configuration:
+
+	kc.sh show-config
+
+Next time you run the server, just add --optimized to the command to ensure this build is used.
+2026-11-30 22:43:23,188 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+2026-11-30 22:43:24,133 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: enabled
+2026-11-30 22:43:24,919 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2026-11-30 22:43:24,945 WARN  [org.keycloak.common.Profile] (main) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-11-30 22:43:25,663 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (main) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
+2026-11-30 22:43:33,991 INFO  [org.infinispan.CONTAINER] (main) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2026-11-30 22:43:34,290 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: node_834816, Site name: null, Cluster name: ISPN
+2026-11-30 22:43:34,449 INFO  [org.keycloak.services] (main) KC-SERVICES0050: Initializing master realm
+2026-11-30 22:43:35,665 INFO  [org.keycloak.services] (main) KC-SERVICES0033: Full model export requested
+2026-11-30 22:43:35,950 INFO  [org.keycloak.exportimport.dir.DirExportProvider] (main) Exporting into directory /tmp/kc-export
+2026-11-30 22:43:36,010 INFO  [org.keycloak.exportimport.dir.DirExportProvider] (main) Realm 'master' - data exported
+2026-11-30 22:43:36,015 INFO  [org.keycloak.services] (main) KC-SERVICES0035: Export finished successfully
+2026-11-30 22:43:36,030 INFO  [org.keycloak.services.resources.KeycloakApplication] (main) Bootstrap completed in 11.085000 seconds
+2026-11-30 22:43:36,040 INFO  [io.quarkus] (main) Keycloak 26.8.0 on JVM (powered by Quarkus 3.40.1) started in 14.120s. Listening on: 
+2026-11-30 22:43:36,040 INFO  [io.quarkus] (main) Profile nonserver activated. 
+2026-11-30 22:43:36,040 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-postgresql, keycloak, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, vertx]
+2026-11-30 22:43:37,057 INFO  [com.arjuna.ats.jbossatx] (main) ARJUNA032014: Stopping transaction recovery manager
+2026-11-30 22:43:37,073 INFO  [io.quarkus] (main) Keycloak stopped in 1.030s
+[kc-schema] kc.sh export terminó con código 0 en 24 s

@@ -1,0 +1,18 @@
+== corridas REQ-07/08/09 2026-12-01T17:40:47-05:00
+2026-12-01T17:41:57-05:00 suite=s3 experimento=ninguno exit=1 carpeta=results/s3/20261201-174047 veredictos:       1 FAIL       9 PASS 
+2026-12-01T17:44:06-05:00 suite=s4 experimento=ninguno exit=1 carpeta=results/s4/20261201-174157 veredictos:       2 FAIL       5 PASS 
+2026-12-01T17:45:14-05:00 suite=s2 experimento=ninguno exit=0 carpeta=results/s2/20261201-174406 veredictos:      16 PASS 
+2026-12-01T17:45:32-05:00 s2-consumidor experimento=ninguno exit=1 carpeta=results/s2-consumidor/20261201-174514 veredictos:       1 FAIL      16 PASS 
+2026-12-01T17:48:18-05:00 suite=s3 experimento=E3.1 exit=1 carpeta=results/s3/20261201-174532-E3.1 veredictos:       7 FAIL       3 PASS 
+2026-12-01T17:49:58-05:00 suite=s3 experimento=E3.2 exit=1 carpeta=results/s3/20261201-174818-E3.2 veredictos:       2 FAIL       8 PASS 
+2026-12-01T17:51:08-05:00 suite=s3 experimento=E3.3 exit=1 carpeta=results/s3/20261201-174958-E3.3 veredictos:       2 FAIL       8 PASS 
+2026-12-01T17:53:06-05:00 suite=s4 experimento=E4.1 exit=1 carpeta=results/s4/20261201-175108-E4.1 veredictos:       4 FAIL       3 PASS 
+2026-12-01T17:55:09-05:00 suite=s4 experimento=E4.2 exit=1 carpeta=results/s4/20261201-175306-E4.2 veredictos:       3 FAIL       4 PASS 
+E2.1: results\s2-experimentos\contrato-E2.1.json (interacciones cambiadas: C1b, C4, A1)
+2026-12-01T17:56:18-05:00 suite=s2 experimento=E2.1 exit=1 carpeta=results/s2/20261201-175510-E2.1 veredictos:       2 FAIL      14 PASS 
+2026-12-01T17:56:35-05:00 s2-consumidor experimento=E2.1 exit=1 carpeta=results/s2-consumidor/20261201-175618-E2.1 veredictos:       1 FAIL      16 PASS 
+E2.2: results\s2-experimentos\contrato-E2.2.json (interacciones cambiadas: C4)
+2026-12-01T17:57:42-05:00 suite=s2 experimento=E2.2 exit=1 carpeta=results/s2/20261201-175636-E2.2 veredictos:       1 FAIL      15 PASS 
+2026-12-01T17:57:59-05:00 s2-consumidor experimento=E2.2 exit=1 carpeta=results/s2-consumidor/20261201-175742-E2.2 veredictos:       1 FAIL      16 PASS 
+2026-12-01T17:58:17-05:00 s2-consumidor experimento=E2.3 exit=1 carpeta=results/s2-consumidor/20261201-175759-E2.3 veredictos:       2 FAIL      15 PASS 
+== fin 2026-12-01T17:58:17-05:00

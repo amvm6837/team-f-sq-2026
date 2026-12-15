@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="team.f.it.s1.S1FallasTest" time="89.387" tests="3" errors="0" skipped="0" failures="1">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/workspace/delivery2/it/target/test-classes:/workspace/delivery2/it/target/classes:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-launcher/6.1.3/junit-platform-launcher-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/root/.m2/repository/org/testcontainers/testcontainers/2.0.5/testcontainers-2.0.5.jar:/root/.m2/repository/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar:/root/.m2/repository/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar:/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/root/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/root/.m2/repository/org/rnorth/duct-tape/duct-tape/1.0.8/duct-tape-1.0.8.jar:/root/.m2/repository/org/jetbrains/annotations/17.0.0/annotations-17.0.0.jar:/root/.m2/repository/com/github/docker-java/docker-java-api/3.7.1/docker-java-api-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport-zerodep/3.7.1/docker-java-transport-zerodep-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport/3.7.1/docker-java-transport-3.7.1.jar:/root/.m2/repository/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar:/root/.m2/repository/org/testcontainers/testcontainers-junit-jupiter/2.0.5/testcontainers-junit-jupiter-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-postgresql/2.0.5/testcontainers-postgresql-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-jdbc/2.0.5/testcontainers-jdbc-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-database-commons/2.0.5/testcontainers-database-commons-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-toxiproxy/2.0.5/testcontainers-toxiproxy-2.0.5.jar:/root/.m2/repository/eu/rekawek/toxiproxy/toxiproxy-java/2.1.11/toxiproxy-java-2.1.11.jar:/root/.m2/repository/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar:/root/.m2/repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.20.1/jackson-databind-2.20.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.20/jackson-annotations-2.20.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.20.1/jackson-core-2.20.1.jar:/root/.m2/repository/com/microsoft/playwright/playwright/1.65.1/playwright-1.65.1.jar:/root/.m2/repository/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/com/microsoft/playwright/driver/1.65.1/driver-1.65.1.jar:/root/.m2/repository/com/microsoft/playwright/driver-bundle/1.65.1/driver-bundle-1.65.1.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar:/root/.m2/repository/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="experiment" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/opt/java/openjdk/lib"/>
+    <property name="sun.java.command" value="/workspace/delivery2/it/target/surefire/surefirebooter-20261202003628939_3.jar /workspace/delivery2/it/target/surefire 2026-12-02T00-36-28_655-jvmRun1 surefire-20261202003628939_1tmp surefire_0-20261202003628939_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/workspace/delivery2/it/target/test-classes:/workspace/delivery2/it/target/classes:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-launcher/6.1.3/junit-platform-launcher-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/root/.m2/repository/org/testcontainers/testcontainers/2.0.5/testcontainers-2.0.5.jar:/root/.m2/repository/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar:/root/.m2/repository/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar:/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/root/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/root/.m2/repository/org/rnorth/duct-tape/duct-tape/1.0.8/duct-tape-1.0.8.jar:/root/.m2/repository/org/jetbrains/annotations/17.0.0/annotations-17.0.0.jar:/root/.m2/repository/com/github/docker-java/docker-java-api/3.7.1/docker-java-api-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport-zerodep/3.7.1/docker-java-transport-zerodep-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport/3.7.1/docker-java-transport-3.7.1.jar:/root/.m2/repository/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar:/root/.m2/repository/org/testcontainers/testcontainers-junit-jupiter/2.0.5/testcontainers-junit-jupiter-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-postgresql/2.0.5/testcontainers-postgresql-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-jdbc/2.0.5/testcontainers-jdbc-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-database-commons/2.0.5/testcontainers-database-commons-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-toxiproxy/2.0.5/testcontainers-toxiproxy-2.0.5.jar:/root/.m2/repository/eu/rekawek/toxiproxy/toxiproxy-java/2.1.11/toxiproxy-java-2.1.11.jar:/root/.m2/repository/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar:/root/.m2/repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.20.1/jackson-databind-2.20.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.20/jackson-annotations-2.20.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.20.1/jackson-core-2.20.1.jar:/root/.m2/repository/com/microsoft/playwright/playwright/1.65.1/playwright-1.65.1.jar:/root/.m2/repository/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/com/microsoft/playwright/driver/1.65.1/driver-1.65.1.jar:/root/.m2/repository/com/microsoft/playwright/driver-bundle/1.65.1/driver-bundle-1.65.1.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar:/root/.m2/repository/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="contract" value="/workspace/delivery2/contracts/organizations-api.json"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="/opt/java/openjdk"/>
+    <property name="image.postgres" value="postgres:17.6-alpine"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/delivery2/it"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/workspace/delivery2/it/target/surefire/surefirebooter-20261202003628939_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.9+10-LTS"/>
+    <property name="user.name" value="root"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.6.87.2-microsoft-standard-WSL2"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="jnidispatch.path" value="/root/.cache/JNA/temp/jna1547296803863420062.tmp"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="jna.platform.library.path" value="/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu:/usr/lib64:/lib64:/usr/lib:/lib:/opt/java/openjdk/lib:/opt/java/openjdk/lib/server"/>
+    <property name="java.vendor.version" value="Temurin-21.0.9+10"/>
+    <property name="surefire.reports" value="/workspace/delivery2/results/20261201-193625/s1/surefire"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="jna.loaded" value="true"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="results.dir" value="/workspace/delivery2/results"/>
+    <property name="image.mailpit" value="axllent/mailpit:v1.33.1"/>
+    <property name="java.version" value="21.0.9"/>
+    <property name="user.dir" value="/workspace/delivery2/it"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="groups" value="s1"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="suite" value="20261201-193625"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="21.0.9+10-LTS"/>
+    <property name="run.id" value="s1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="image.toxiproxy" value="ghcr.io/shopify/toxiproxy:2.12.0"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales D14 [&quot;reset_peer&quot;]" classname="team.f.it.s1.S1FallasTest" time="3.175">
+    <system-out><![CDATA[[evidencia] entorno 's1-fallas' listo: auxiliares(pg,toxiproxy,mailpit)=1902 ms, keycloak hasta /health/ready=23518 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:50105 mailpit=http://host.docker.internal:50097 jdbc=jdbc:postgresql://host.docker.internal:50098/keycloak toxiproxy_ip=172.24.0.2
+[evidencia] D14 [reset_peer] con falla en K1 (Toxiproxy): POST 500 en 20 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+[evidencia]   recuperación tras quitar la falla: Recovery[ok=true, ms=87, last=200 en 45 ms []]
+[evidencia]   oráculo tras la falla: filas 'd14-reset-peer'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+[evidencia] PASS  D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales D14 ["reset_peer"]  (520 ms)
+]]></system-out>
+    <system-err><![CDATA[74 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+86 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+125 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1575 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1582 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1608 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1761 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1773 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2065 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: 122c9d21f1ec47713ae0ad38a5d3631fe05a3db12a8b4569bd9e3ef9230a9406
+2504 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.743397543S
+2510 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2511 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2512 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2535 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2535 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2535 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2535 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2710 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 6f4e4e1c0fbb142cc550ef95fff3944552839c3ee68ef9260bcd2da6b55ed103
+2729 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: 93379fcc037b087dd5eb7b1e5204afc6c6908dd0b883544c1530ad39f7beef9d
+2743 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: ab1e4e5beb184486fdebf94bfa4c102fda114be0c1439cfa6e282859848364f5
+3298 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /gracious_herschel: Waiting for 90 seconds for URL: http://host.docker.internal:50093/version (where port 50093 maps to container port 8474)
+3306 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /frosty_dhawan: Waiting for 90 seconds for URL: http://host.docker.internal:50097/api/v1/info (where port 50097 maps to container port 8025)
+3309 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.774368596S
+3818 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT1.282531495S
+4436 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.901116224S
+4437 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:50098/keycloak?loggerLevel=OFF)
+4574 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4648 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: d700ef1ce8fcbc9324656a7bd60e9f5f30aa70ca60663055cadce1c44c94285d
+4886 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /pedantic_blackburn: Waiting for 300 seconds for URL: http://host.docker.internal:50104/health/ready (where port 50104 maps to container port 9000)
+28090 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT23.516458916S
+]]></system-err>
+  </testcase>
+  <testcase name="D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales D14 [&quot;bd_caida&quot;]" classname="team.f.it.s1.S1FallasTest" time="5.644">
+    <system-out><![CDATA[[evidencia] D14 [bd_caida] con falla en K1 (Toxiproxy): POST 500 en 10 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."}
+[evidencia]   recuperación tras quitar la falla: Recovery[ok=true, ms=4107, last=200 en 20 ms []]
+[evidencia]   oráculo tras la falla: filas 'd14-bd-caida'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+[evidencia] PASS  D14 falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales D14 ["bd_caida"]  (4230 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="D13 falla: la BD no responde (toxic timeout) → 5xx en ≤ 30 s; al quitarla vuelve y sin filas parciales" classname="team.f.it.s1.S1FallasTest" time="36.304">
+    <failure message="Multiple Failures (2 failures)&#10;	org.opentest4j.AssertionFailedError: K1-12: se esperaba 5xx, observado -1 en 35005 ms sin respuesta en 35000 ms ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;&#10;	org.opentest4j.AssertionFailedError: K1-12: respuesta en ≤ 30 s, observado 35005 ms ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.MultipleFailuresError"><![CDATA[org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-12: se esperaba 5xx, observado -1 en 35005 ms sin respuesta en 35000 ms ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K1-12: respuesta en ≤ 30 s, observado 35005 ms ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1FallasTest.d13(S1FallasTest.java:107)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-12: se esperaba 5xx, observado -1 en 35005 ms sin respuesta en 35000 ms ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K1-12: respuesta en ≤ 30 s, observado 35005 ms ==> expected: <true> but was: <false>
+		... 2 more
+]]></failure>
+    <system-out><![CDATA[[evidencia] D13 con falla en K1 (Toxiproxy): POST -1 en 35005 ms sin respuesta en 35000 ms
+[evidencia]   recuperación tras quitar la falla: Recovery[ok=true, ms=54, last=200 en 22 ms []]
+[evidencia]   oráculo tras la falla: filas 'd13'=0, ORG sin grupo=0, grupos de organización sin ORG=0
+[evidencia] FAIL  D13 falla: la BD no responde (toxic timeout) → 5xx en ≤ 30 s; al quitarla vuelve y sin filas parciales  (35170 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+]]></system-out>
+  </testcase>
+</testsuite>

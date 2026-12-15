@@ -1,0 +1,2134 @@
+ Container d2-kc-dist Creating 
+ Container d2-kc-dist Created 
+
+### 2026-12-01T03:20:58+00:00 inicio REQ-00 build-dist (host=d5cebca2a61f, nproc=32, mem=43G)
+Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)
+Maven home: /usr/share/maven
+Java version: 21.0.9, vendor: Eclipse Adoptium, runtime: /opt/java/openjdk
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "6.6.87.2-microsoft-standard-wsl2", arch: "amd64", family: "unix"
+df: Filesystem      Size  Used Avail Use% Mounted on
+df: /dev/sdd       1007G   76G  880G   8% /build
+df: /dev/sdd       1007G   76G  880G   8% /root/.m2
+
+### 2026-12-01T03:20:58+00:00 --fresh: borrando copia previa
+
+### 2026-12-01T03:20:59+00:00 copiando /src/keycloak -> /build/keycloak (sin target/, node_modules/, .wireit/, dist/ ni lib/ de js/)
+copia: 167M, archivos=13540
+
+### 2026-12-01T03:21:38+00:00 normalizando fin de línea: CRLF -> LF en los 12560 archivos que git guarda como texto LF
+
+### 2026-12-01T03:21:39+00:00 verificando la copia contra el árbol git del commit del equipo (3bd792f5e95372bde055a605d0890370e9abf486)
+verificados=13508 distintos_o_faltantes=0 enlaces_omitidos=19
+
+### 2026-12-01T03:22:07+00:00 restaurando scripts bin/ ausentes desde upstream@d22c7c58 y verificando hash de blob
+ok 0540312daa22b5cda47f35f723b86b29e45a9e27 quarkus/dist/src/main/content/bin/kc.sh
+ok fed43b1b50a1cc54326cfa94002a2a90bdd9c78d quarkus/dist/src/main/content/bin/kc.bat
+ok b6b383a19bdc8c8a3bbd38a1c258032a5d57dd5d quarkus/dist/src/main/content/bin/federation-sssd-setup.sh
+ok 92d554686f3bea32fcd21313c7cd4eb43d025d78 integration/client-cli/admin-cli/src/main/bin/kcadm.sh
+ok 19e0310663b4254d89b9ee5eb7a522a9aa624b86 integration/client-cli/admin-cli/src/main/bin/kcadm.bat
+ok 8fd510f91325d6384766abe20026051e215fb0e4 integration/client-cli/admin-cli/src/main/bin/kcreg.sh
+ok 43e3dc750d9757cbe424610ba2b2b4eafdd00787 integration/client-cli/admin-cli/src/main/bin/kcreg.bat
+
+### 2026-12-01T03:22:08+00:00 fin de línea de los scripts de arranque en la copia
+LF ok: quarkus/dist/src/main/content/bin/kc.sh
+LF ok: integration/client-cli/admin-cli/src/main/bin/kcadm.sh
+
+### 2026-12-01T03:22:08+00:00 mvn install de quarkus/deployment + quarkus/dist con dependencias (-am), sin tests
+[INFO] Scanning for projects...
+[WARNING] Quarkus Maven extension: an explicit 'argLine' is defined in maven-surefire-plugin config, but does not contain '@{argLine}': we will not be able to inject JVM parameters automatically. Please add '@{argLine}' to the argLine configuration you have defined.
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Keycloak                                                           [pom]
+[INFO] Keycloak Common                                                    [jar]
+[INFO] Keycloak Core                                                      [jar]
+[INFO] Keycloak Server SPI                                                [jar]
+[INFO] Keycloak Server Private SPI                                        [jar]
+[INFO] Keycloak Crypto Parent                                             [pom]
+[INFO] Keycloak Crypto Default                                            [jar]
+[INFO] Keycloak SAML Core Public API                                      [jar]
+[INFO] Keycloak SAML Core                                                 [jar]
+[INFO] Keycloak Model Parent                                              [pom]
+[INFO] Keycloak Database Support                                          [jar]
+[INFO] Database Compatibilility Verifier                         [maven-plugin]
+[INFO] Keycloak Database Support - Private classes                        [jar]
+[INFO] Keycloak Quarkus Parent                                            [pom]
+[INFO] Keycloak Configuration API                                         [jar]
+[INFO] Keycloak REST Services                                             [jar]
+[INFO] Keycloak Crypto FIPS 140-2 Integration                             [jar]
+[INFO] Keycloak Administration UI                                         [pom]
+[INFO] Keycloak Admin REST API v2 Parent                                  [pom]
+[INFO] Keycloak Admin API v2 APIs                                         [jar]
+[INFO] Keycloak SCIM Core                                                 [jar]
+[INFO] Keycloak Model JPA                                                 [jar]
+[INFO] Keycloak SCIM Model                                                [jar]
+[INFO] Keycloak Admin API v2 Services                                     [jar]
+[INFO] Keycloak Theme verifier                                   [maven-plugin]
+[INFO] Keycloak JavaScript Parent                                         [pom]
+[INFO] Keycloak Admin UI                                                  [jar]
+[INFO] Keycloak Account UI                                                [jar]
+[INFO] Keycloak Themes Vendor                                             [jar]
+[INFO] Keycloak Themes                                                    [jar]
+[INFO] Keycloak Kerberos Federation                                       [jar]
+[INFO] Keycloak LDAP UserStoreProvider                                    [jar]
+[INFO] Keycloak Database Support - REST services                          [jar]
+[INFO] Keycloak Model Infinispan                                          [jar]
+[INFO] Keycloak SSSD Federation                                           [jar]
+[INFO] Keycloak Ipatuura Federation                                       [jar]
+[INFO] Keycloak Authz: Parent                                             [pom]
+[INFO] Keycloak AuthZ: Policy Provider Parent                             [pom]
+[INFO] Keycloak AuthZ: Common Policy Providers                            [jar]
+[INFO] Keycloak Integration                                               [pom]
+[INFO] Admin UI REST extensions                                           [jar]
+[INFO] Keycloak SCIM Client                                               [jar]
+[INFO] Keycloak AuthZen Services                                          [jar]
+[INFO] Keycloak SSF Core                                                  [jar]
+[INFO] Keycloak SSF Transmitter                                           [jar]
+[INFO] Keycloak SSF Services                                              [jar]
+[INFO] Keycloak Quarkus Server Extension                                  [jar]
+[INFO] Keycloak Quarkus Server Deployment                                 [jar]
+[INFO] Keycloak Quarkus Server App                                        [jar]
+[INFO] Keycloak Client CLI                                                [pom]
+[INFO] Keycloak Admin CLI                                                 [jar]
+[INFO] Keycloak Client CLI Distribution                                   [pom]
+[INFO] Keycloak Quarkus Server Distribution                               [pom]
+[INFO] 
+[INFO] --------------------< org.keycloak:keycloak-parent >--------------------
+[INFO] Building Keycloak 999.0.0-SNAPSHOT                                [1/53]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-parent ---
+[INFO] Installing /build/keycloak/pom.xml to /root/.m2/repository/org/keycloak/keycloak-parent/999.0.0-SNAPSHOT/keycloak-parent-999.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] --------------------< org.keycloak:keycloak-common >--------------------
+[INFO] Building Keycloak Common 999.0.0-SNAPSHOT                         [2/53]
+[INFO]   from common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-common ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] The encoding used to copy filtered properties files have not been set. This means that the same encoding will be used to copy filtered properties files as when copying other filtered resources. This might not be what you want! Run your build with --debug to see which files might be affected. Read more at https://maven.apache.org/plugins/maven-resources-plugin/examples/filtering-properties-files.html
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-common ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 76 source files with javac [debug release 8] to target/classes
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO] /build/keycloak/common/src/main/java/org/keycloak/common/util/Encode.java: /build/keycloak/common/src/main/java/org/keycloak/common/util/Encode.java uses or overrides a deprecated API.
+[INFO] /build/keycloak/common/src/main/java/org/keycloak/common/util/Encode.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/common/src/main/java/org/keycloak/common/util/MultivaluedMap.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/common/src/main/java/org/keycloak/common/util/MultivaluedMap.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-common ---
+[INFO] skip non existing resourceDirectory /build/keycloak/common/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-common ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 19 source files with javac [debug release 8] to target/test-classes
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO] /build/keycloak/common/src/test/java/org/keycloak/common/util/Base64DecodeTest.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/common/src/test/java/org/keycloak/common/util/Base64DecodeTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-common ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-common ---
+[INFO] Building jar: /build/keycloak/common/target/keycloak-common-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-common ---
+[INFO] Installing /build/keycloak/common/pom.xml to /root/.m2/repository/org/keycloak/keycloak-common/999.0.0-SNAPSHOT/keycloak-common-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/common/target/keycloak-common-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-common/999.0.0-SNAPSHOT/keycloak-common-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------------< org.keycloak:keycloak-core >---------------------
+[INFO] Building Keycloak Core 999.0.0-SNAPSHOT                           [3/53]
+[INFO]   from core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-core ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 355 source files with javac [debug release 8] to target/classes
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[WARNING] /build/keycloak/core/src/main/java/org/keycloak/AbstractOAuthClient.java:[131,58] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/core/src/main/java/org/keycloak/AbstractOAuthClient.java:[132,59] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/core/src/main/java/org/keycloak/representations/idm/authorization/PermissionRequest.java:[52,20] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[INFO] /build/keycloak/core/src/main/java/org/keycloak/jose/jws/crypto/ECDSAProvider.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/core/src/main/java/org/keycloak/jose/jws/crypto/ECDSAProvider.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/core/src/main/java/org/keycloak/representations/IDToken.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/core/src/main/java/org/keycloak/representations/IDToken.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (compile-java15) @ keycloak-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 15] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-core ---
+[INFO] Copying 50 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 58 source files with javac [debug release 8] to target/test-classes
+[WARNING] source value 8 is obsolete and will be removed in a future release
+[WARNING] target value 8 is obsolete and will be removed in a future release
+[WARNING] To suppress warnings about obsolete options, use -Xlint:-options.
+[INFO] /build/keycloak/core/src/test/java/org/keycloak/RSAVerifierTest.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/core/src/test/java/org/keycloak/RSAVerifierTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/core/src/test/java/org/keycloak/JsonParserTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/core/src/test/java/org/keycloak/JsonParserTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-core ---
+[INFO] Building jar: /build/keycloak/core/target/keycloak-core-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.0:test-jar (default) @ keycloak-core ---
+[INFO] Building jar: /build/keycloak/core/target/keycloak-core-999.0.0-SNAPSHOT-tests.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-core ---
+[INFO] Installing /build/keycloak/core/pom.xml to /root/.m2/repository/org/keycloak/keycloak-core/999.0.0-SNAPSHOT/keycloak-core-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/core/target/keycloak-core-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-core/999.0.0-SNAPSHOT/keycloak-core-999.0.0-SNAPSHOT.jar
+[INFO] Installing /build/keycloak/core/target/keycloak-core-999.0.0-SNAPSHOT-tests.jar to /root/.m2/repository/org/keycloak/keycloak-core/999.0.0-SNAPSHOT/keycloak-core-999.0.0-SNAPSHOT-tests.jar
+[INFO] 
+[INFO] ------------------< org.keycloak:keycloak-server-spi >------------------
+[INFO] Building Keycloak Server SPI 999.0.0-SNAPSHOT                     [4/53]
+[INFO]   from server-spi/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-server-spi ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-server-spi ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 228 source files with javac [debug release 17] to target/classes
+[WARNING] /build/keycloak/server-spi/src/main/java/org/keycloak/models/ClientModel.java:[85,10] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/server-spi/src/main/java/org/keycloak/models/credential/PasswordUserCredentialModel.java:[27,8] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/server-spi/src/main/java/org/keycloak/storage/StorageId.java:[95,26] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/server-spi/src/main/java/org/keycloak/storage/StorageId.java:[102,27] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/server-spi/src/main/java/org/keycloak/storage/StorageId.java:[109,26] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/server-spi/src/main/java/org/keycloak/storage/StorageId.java:[116,27] deprecated item is not annotated with @Deprecated
+[INFO] /build/keycloak/server-spi/src/main/java/org/keycloak/models/CibaConfig.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/server-spi/src/main/java/org/keycloak/models/CibaConfig.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/server-spi/src/main/java/org/keycloak/models/KeycloakSession.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/server-spi/src/main/java/org/keycloak/models/KeycloakSession.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-server-spi ---
+[INFO] skip non existing resourceDirectory /build/keycloak/server-spi/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-server-spi ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-server-spi ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-server-spi ---
+[INFO] Building jar: /build/keycloak/server-spi/target/keycloak-server-spi-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-server-spi ---
+[INFO] Installing /build/keycloak/server-spi/pom.xml to /root/.m2/repository/org/keycloak/keycloak-server-spi/999.0.0-SNAPSHOT/keycloak-server-spi-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/server-spi/target/keycloak-server-spi-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-server-spi/999.0.0-SNAPSHOT/keycloak-server-spi-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --------------< org.keycloak:keycloak-server-spi-private >--------------
+[INFO] Building Keycloak Server Private SPI 999.0.0-SNAPSHOT             [5/53]
+[INFO]   from server-spi-private/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-server-spi-private ---
+[INFO] Copying 6 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-server-spi-private ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 658 source files with javac [debug release 17] to target/classes
+[WARNING] /build/keycloak/server-spi-private/src/main/java/org/keycloak/events/EventStoreProvider.java:[81,10] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/server-spi-private/src/main/java/org/keycloak/models/delegate/ClientModelLazyDelegate.java:[444,29] getDynamicClientScope(java.lang.String) in org.keycloak.models.ClientModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/server-spi-private/src/main/java/org/keycloak/models/delegate/ClientModelLazyDelegate.java:[445,29] getDynamicClientScope(java.lang.String) in org.keycloak.models.ClientModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java:[1551,33] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java:[1965,14] setRedirectUrl(java.lang.String) in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[INFO] /build/keycloak/server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-server-spi-private ---
+[INFO] skip non existing resourceDirectory /build/keycloak/server-spi-private/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-server-spi-private ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 20 source files with javac [debug release 17] to target/test-classes
+[WARNING] /build/keycloak/server-spi-private/src/test/java/org/keycloak/models/KeycloakModelUtilsTest.java:[372,21] setRedirectUrl(java.lang.String) in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/server-spi-private/src/test/java/org/keycloak/models/KeycloakModelUtilsTest.java:[367,23] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[INFO] /build/keycloak/server-spi-private/src/test/java/org/keycloak/broker/provider/util/IdentityBrokerStateTestHelpers.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/server-spi-private/src/test/java/org/keycloak/broker/provider/util/IdentityBrokerStateTestHelpers.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-server-spi-private ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-server-spi-private ---
+[INFO] Building jar: /build/keycloak/server-spi-private/target/keycloak-server-spi-private-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-server-spi-private ---
+[INFO] Installing /build/keycloak/server-spi-private/pom.xml to /root/.m2/repository/org/keycloak/keycloak-server-spi-private/999.0.0-SNAPSHOT/keycloak-server-spi-private-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/server-spi-private/target/keycloak-server-spi-private-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-server-spi-private/999.0.0-SNAPSHOT/keycloak-server-spi-private-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------< org.keycloak:keycloak-crypto-parent >-----------------
+[INFO] Building Keycloak Crypto Parent 999.0.0-SNAPSHOT                  [6/53]
+[INFO]   from crypto/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-crypto-parent ---
+[INFO] Installing /build/keycloak/crypto/pom.xml to /root/.m2/repository/org/keycloak/keycloak-crypto-parent/999.0.0-SNAPSHOT/keycloak-crypto-parent-999.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ----------------< org.keycloak:keycloak-crypto-default >----------------
+[INFO] Building Keycloak Crypto Default 999.0.0-SNAPSHOT                 [7/53]
+[INFO]   from crypto/default/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-crypto-default ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-crypto-default ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 14 source files with javac [debug release 17] to target/classes
+[INFO] /build/keycloak/crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/crypto/default/src/main/java/org/keycloak/crypto/def/BCCertificateUtilsProvider.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-crypto-default ---
+[INFO] skip non existing resourceDirectory /build/keycloak/crypto/default/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-crypto-default ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 28 source files with javac [debug release 17] to target/test-classes
+[INFO] /build/keycloak/crypto/default/src/test/java/org/keycloak/crypto/def/test/CryptoPerfTest.java: /build/keycloak/crypto/default/src/test/java/org/keycloak/crypto/def/test/CryptoPerfTest.java uses or overrides a deprecated API.
+[INFO] /build/keycloak/crypto/default/src/test/java/org/keycloak/crypto/def/test/CryptoPerfTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-crypto-default ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-crypto-default ---
+[INFO] Building jar: /build/keycloak/crypto/default/target/keycloak-crypto-default-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-crypto-default ---
+[INFO] Installing /build/keycloak/crypto/default/pom.xml to /root/.m2/repository/org/keycloak/keycloak-crypto-default/999.0.0-SNAPSHOT/keycloak-crypto-default-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/crypto/default/target/keycloak-crypto-default-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-crypto-default/999.0.0-SNAPSHOT/keycloak-crypto-default-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------< org.keycloak:keycloak-saml-core-public >---------------
+[INFO] Building Keycloak SAML Core Public API 999.0.0-SNAPSHOT           [8/53]
+[INFO]   from saml-core-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-saml-core-public ---
+[INFO] skip non existing resourceDirectory /build/keycloak/saml-core-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-saml-core-public ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 273 source files with javac [debug release 11] to target/classes
+[WARNING] /build/keycloak/saml-core-api/src/main/java/org/keycloak/saml/common/constants/JBossSAMLConstants.java:[236,5] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/saml-core-api/src/main/java/org/keycloak/saml/common/constants/JBossSAMLConstants.java:[238,5] deprecated item is not annotated with @Deprecated
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-saml-core-public ---
+[INFO] skip non existing resourceDirectory /build/keycloak/saml-core-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-saml-core-public ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-saml-core-public ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-saml-core-public ---
+[INFO] Building jar: /build/keycloak/saml-core-api/target/keycloak-saml-core-public-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-saml-core-public ---
+[INFO] Installing /build/keycloak/saml-core-api/pom.xml to /root/.m2/repository/org/keycloak/keycloak-saml-core-public/999.0.0-SNAPSHOT/keycloak-saml-core-public-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/saml-core-api/target/keycloak-saml-core-public-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-saml-core-public/999.0.0-SNAPSHOT/keycloak-saml-core-public-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------< org.keycloak:keycloak-saml-core >-------------------
+[INFO] Building Keycloak SAML Core 999.0.0-SNAPSHOT                      [9/53]
+[INFO]   from saml-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-saml-core ---
+[INFO] Copying 50 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-saml-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 167 source files with javac [debug release 11] to target/classes
+[INFO] /build/keycloak/saml-core/src/main/java/org/keycloak/saml/common/PicketLinkLoggerFactory.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/saml-core/src/main/java/org/keycloak/saml/common/PicketLinkLoggerFactory.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/saml-core/src/main/java/org/keycloak/rotation/HardcodedKeyLocator.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/saml-core/src/main/java/org/keycloak/rotation/HardcodedKeyLocator.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-saml-core ---
+[INFO] Copying 65 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-saml-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 24 source files with javac [debug release 11] to target/test-classes
+[INFO] /build/keycloak/saml-core/src/test/java/org/keycloak/saml/common/util/SecurityActionsTest.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/saml-core/src/test/java/org/keycloak/saml/common/util/SecurityActionsTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/saml-core/src/test/java/org/keycloak/saml/processing/core/parsers/saml/SAMLParserTest.java: /build/keycloak/saml-core/src/test/java/org/keycloak/saml/processing/core/parsers/saml/SAMLParserTest.java uses unchecked or unsafe operations.
+[INFO] /build/keycloak/saml-core/src/test/java/org/keycloak/saml/processing/core/parsers/saml/SAMLParserTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-saml-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (without-security-manager) @ keycloak-saml-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (with-security-manager-all-permissions) @ keycloak-saml-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (with-security-manager-named-permissions) @ keycloak-saml-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-saml-core ---
+[INFO] Building jar: /build/keycloak/saml-core/target/keycloak-saml-core-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-saml-core ---
+[INFO] Installing /build/keycloak/saml-core/pom.xml to /root/.m2/repository/org/keycloak/keycloak-saml-core/999.0.0-SNAPSHOT/keycloak-saml-core-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/saml-core/target/keycloak-saml-core-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-saml-core/999.0.0-SNAPSHOT/keycloak-saml-core-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------< org.keycloak:keycloak-model-pom >-------------------
+[INFO] Building Keycloak Model Parent 999.0.0-SNAPSHOT                  [10/53]
+[INFO]   from model/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-model-pom ---
+[INFO] Installing /build/keycloak/model/pom.xml to /root/.m2/repository/org/keycloak/keycloak-model-pom/999.0.0-SNAPSHOT/keycloak-model-pom-999.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ----------------< org.keycloak:keycloak-model-storage >-----------------
+[INFO] Building Keycloak Database Support 999.0.0-SNAPSHOT              [11/53]
+[INFO]   from model/storage/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-model-storage ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-model-storage ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 39 source files with javac [debug release 17] to target/classes
+[WARNING] /build/keycloak/model/storage/src/main/java/org/keycloak/storage/adapter/AbstractUserAdapter.java:[67,24] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/model/storage/src/main/java/org/keycloak/storage/adapter/AbstractUserAdapter.java:[122,28] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/model/storage/src/main/java/org/keycloak/storage/adapter/AbstractUserAdapter.java:[155,27] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/model/storage/src/main/java/org/keycloak/storage/adapter/AbstractUserAdapter.java:[168,27] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/model/storage/src/main/java/org/keycloak/storage/adapter/AbstractUserAdapter.java:[208,27] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/model/storage/src/main/java/org/keycloak/storage/adapter/AbstractUserAdapter.java:[347,25] deprecated item is not annotated with @Deprecated
+[INFO] /build/keycloak/model/storage/src/main/java/org/keycloak/credential/UserCredentialManager.java: /build/keycloak/model/storage/src/main/java/org/keycloak/credential/UserCredentialManager.java uses or overrides a deprecated API.
+[INFO] /build/keycloak/model/storage/src/main/java/org/keycloak/credential/UserCredentialManager.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/model/storage/src/main/java/org/keycloak/storage/AbstractStorageManager.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/model/storage/src/main/java/org/keycloak/storage/AbstractStorageManager.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-model-storage ---
+[INFO] skip non existing resourceDirectory /build/keycloak/model/storage/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-model-storage ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-model-storage ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-model-storage ---
+[INFO] Building jar: /build/keycloak/model/storage/target/keycloak-model-storage-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-model-storage ---
+[INFO] Installing /build/keycloak/model/storage/pom.xml to /root/.m2/repository/org/keycloak/keycloak-model-storage/999.0.0-SNAPSHOT/keycloak-model-storage-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/model/storage/target/keycloak-model-storage-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-model-storage/999.0.0-SNAPSHOT/keycloak-model-storage-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --------< org.keycloak:db-compatibility-verifier-maven-plugin >---------
+[INFO] Building Database Compatibilility Verifier 999.0.0-SNAPSHOT      [12/53]
+[INFO]   from misc/db-compatibility-verifier/pom.xml
+[INFO] ----------------------------[ maven-plugin ]----------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ db-compatibility-verifier-maven-plugin ---
+[INFO] skip non existing resourceDirectory /build/keycloak/misc/db-compatibility-verifier/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ db-compatibility-verifier-maven-plugin ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 11 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- plugin:3.15.2:descriptor (default-descriptor) @ db-compatibility-verifier-maven-plugin ---
+[INFO] Using 'UTF-8' encoding to read mojo source files.
+[INFO] java-annotations mojo extractor found 4 mojo descriptors.
+[INFO] java-javadoc mojo extractor found 0 mojo descriptor.
+[INFO] ant mojo extractor found 0 mojo descriptor.
+[INFO] bsh mojo extractor found 0 mojo descriptor.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ db-compatibility-verifier-maven-plugin ---
+[INFO] Copying 3 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ db-compatibility-verifier-maven-plugin ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ db-compatibility-verifier-maven-plugin ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ db-compatibility-verifier-maven-plugin ---
+[INFO] Building jar: /build/keycloak/misc/db-compatibility-verifier/target/db-compatibility-verifier-maven-plugin-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ db-compatibility-verifier-maven-plugin ---
+[INFO] Installing /build/keycloak/misc/db-compatibility-verifier/pom.xml to /root/.m2/repository/org/keycloak/db-compatibility-verifier-maven-plugin/999.0.0-SNAPSHOT/db-compatibility-verifier-maven-plugin-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/misc/db-compatibility-verifier/target/db-compatibility-verifier-maven-plugin-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/db-compatibility-verifier-maven-plugin/999.0.0-SNAPSHOT/db-compatibility-verifier-maven-plugin-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------< org.keycloak:keycloak-model-storage-private >-------------
+[INFO] Building Keycloak Database Support - Private classes 999.0.0-SNAPSHOT [13/53]
+[INFO]   from model/storage-private/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-model-storage-private ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-model-storage-private ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 119 source files with javac [debug release 17] to target/classes
+[WARNING] /build/keycloak/model/storage-private/src/main/java/org/keycloak/models/session/DisabledUserSessionPersisterProvider.java:[105,17] updateLastSessionRefreshes(org.keycloak.models.RealmModel,int,java.util.Collection<java.lang.String>,boolean) in org.keycloak.models.session.UserSessionPersisterProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/storage-private/src/main/java/org/keycloak/models/session/PersistentAuthenticatedClientSessionAdapter.java:[189,17] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/storage-private/src/main/java/org/keycloak/models/session/PersistentAuthenticatedClientSessionAdapter.java:[184,16] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/storage-private/src/main/java/org/keycloak/models/session/PersistentAuthenticatedClientSessionAdapter.java:[97,41] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/storage-private/src/main/java/org/keycloak/services/scheduled/ClearExpiredUserSessions.java:[41,41] removeAllExpired() in org.keycloak.sessions.AuthenticationSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/storage-private/src/main/java/org/keycloak/services/scheduled/ClearExpiredUserSessions.java:[42,27] removeAllExpired() in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultDatastoreProviderFactory.java:[149,136] org.keycloak.services.scheduled.ClearExpiredUserSessions in org.keycloak.services.scheduled has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultDatastoreProviderFactory.java:[161,57] org.keycloak.services.scheduled.ClearExpiredRevokedTokens in org.keycloak.services.scheduled has been deprecated and marked for removal
+[INFO] /build/keycloak/model/storage-private/src/main/java/org/keycloak/exportimport/util/ExportUtils.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/model/storage-private/src/main/java/org/keycloak/exportimport/util/ExportUtils.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/model/storage-private/src/main/java/org/keycloak/migration/migrators/MigrateTo2_1_0.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/model/storage-private/src/main/java/org/keycloak/migration/migrators/MigrateTo2_1_0.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-model-storage-private ---
+[INFO] skip non existing resourceDirectory /build/keycloak/model/storage-private/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-model-storage-private ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-model-storage-private ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- db-compatibility-verifier:999.0.0-SNAPSHOT:verify (verify) @ keycloak-model-storage-private ---
+[INFO] No JSON files exist to verify
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-model-storage-private ---
+[INFO] Building jar: /build/keycloak/model/storage-private/target/keycloak-model-storage-private-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-model-storage-private ---
+[INFO] Installing /build/keycloak/model/storage-private/pom.xml to /root/.m2/repository/org/keycloak/keycloak-model-storage-private/999.0.0-SNAPSHOT/keycloak-model-storage-private-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/model/storage-private/target/keycloak-model-storage-private-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-model-storage-private/999.0.0-SNAPSHOT/keycloak-model-storage-private-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------< org.keycloak:keycloak-quarkus-parent >----------------
+[INFO] Building Keycloak Quarkus Parent 999.0.0-SNAPSHOT                [14/53]
+[INFO]   from quarkus/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-quarkus-parent ---
+[INFO] Installing /build/keycloak/quarkus/pom.xml to /root/.m2/repository/org/keycloak/keycloak-quarkus-parent/999.0.0-SNAPSHOT/keycloak-quarkus-parent-999.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ------------------< org.keycloak:keycloak-config-api >------------------
+[INFO] Building Keycloak Configuration API 999.0.0-SNAPSHOT             [15/53]
+[INFO]   from quarkus/config-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-config-api ---
+[INFO] skip non existing resourceDirectory /build/keycloak/quarkus/config-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-config-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 32 source files with javac [debug release 17] to target/classes
+[INFO] /build/keycloak/quarkus/config-api/src/main/java/org/keycloak/config/TruststoreOptions.java: /build/keycloak/quarkus/config-api/src/main/java/org/keycloak/config/TruststoreOptions.java uses or overrides a deprecated API.
+[INFO] /build/keycloak/quarkus/config-api/src/main/java/org/keycloak/config/TruststoreOptions.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-config-api ---
+[INFO] skip non existing resourceDirectory /build/keycloak/quarkus/config-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-config-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-config-api ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-config-api ---
+[INFO] Building jar: /build/keycloak/quarkus/config-api/target/keycloak-config-api-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-config-api ---
+[INFO] Installing /build/keycloak/quarkus/config-api/pom.xml to /root/.m2/repository/org/keycloak/keycloak-config-api/999.0.0-SNAPSHOT/keycloak-config-api-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/quarkus/config-api/target/keycloak-config-api-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-config-api/999.0.0-SNAPSHOT/keycloak-config-api-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -------------------< org.keycloak:keycloak-services >-------------------
+[INFO] Building Keycloak REST Services 999.0.0-SNAPSHOT                 [16/53]
+[INFO]   from services/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-services ---
+[INFO] Copying 112 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-services ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1630 source files with javac [debug release 17] to target/classes
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:[248,84] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java:[584,22] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/broker/oidc/OAuth2IdentityProviderConfig.java:[131,62] CLIENT_SECRET_BASIC_UNENCODED in org.keycloak.protocol.oidc.OIDCLoginProtocol has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/authentication/actiontoken/inviteorg/InviteOrgActionTokenHandler.java:[272,43] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/browser/PasskeysConditionalUIAuthenticatorFactory.java:[50,20] org.keycloak.authentication.authenticators.browser.PasskeysConditionalUIAuthenticator in org.keycloak.authentication.authenticators.browser has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/X509AuthenticatorConfigModel.java:[382,84] REVALIDATE_CERTIFICATE in org.keycloak.authentication.authenticators.x509.AbstractX509ClientCertificateAuthenticator has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/X509AuthenticatorConfigModel.java:[386,25] REVALIDATE_CERTIFICATE in org.keycloak.authentication.authenticators.x509.AbstractX509ClientCertificateAuthenticator has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/ValidateX509CertificateUsername.java:[90,21] validateKeyUsage(boolean) in org.keycloak.authentication.authenticators.x509.CertificateValidator has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/ValidateX509CertificateUsername.java:[91,21] validateExtendedKeyUsage(boolean) in org.keycloak.authentication.authenticators.x509.CertificateValidator has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/X509ClientCertificateAuthenticator.java:[104,26] validateKeyUsage(boolean) in org.keycloak.authentication.authenticators.x509.CertificateValidator has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/X509ClientCertificateAuthenticator.java:[105,26] validateExtendedKeyUsage(boolean) in org.keycloak.authentication.authenticators.x509.CertificateValidator has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProviderConfig.java:[143,19] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProviderConfig.java:[151,17] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProvider.java:[427,96] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:[277,64] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:[278,84] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:[283,57] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCProviderConfig.java:[110,33] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCProviderConfig.java:[116,27] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:[1455,54] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java:[162,32] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java:[167,32] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java:[176,32] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java:[181,32] deprecated item is not annotated with @Deprecated
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/protocol/oidc/grants/AuthorizationCodeGrantType.java:[148,71] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/services/managers/ClientManager.java:[112,29] onClientRemoved(org.keycloak.models.RealmModel,org.keycloak.models.ClientModel) in org.keycloak.sessions.AuthenticationSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java:[57,22] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java:[158,78] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/protocol/saml/installation/SamlSPDescriptorClientInstallation.java:[100,21] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/protocol/saml/installation/SamlSPDescriptorClientInstallation.java:[105,21] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/services/clientregistration/DefaultClientRegistrationProviderFactory.java:[33,20] org.keycloak.services.clientregistration.DefaultClientRegistrationProvider in org.keycloak.services.clientregistration has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/services/managers/UserSessionManager.java:[77,60] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/services/managers/UserSessionManager.java:[77,33] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:[952,58] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/main/java/org/keycloak/utils/ServicesUtils.java:[37,8] deprecated item is not annotated with @Deprecated
+[INFO] /build/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolService.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolService.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-services ---
+[INFO] Copying 20 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-services ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 149 source files with javac [debug release 17] to target/test-classes
+[WARNING] The following options were not recognized by any processor: '[generatedTranslationFilesPath]'
+[WARNING] /build/keycloak/services/src/test/java/org/keycloak/protocol/TestAuthenticatedClientSessionModel.java:[26,17] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/test/java/org/keycloak/protocol/TestAuthenticatedClientSessionModel.java:[21,16] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/test/java/org/keycloak/protocol/docker/mapper/TestAuthenticatedClientSessionModel.java:[26,17] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/test/java/org/keycloak/protocol/docker/mapper/TestAuthenticatedClientSessionModel.java:[21,16] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/test/java/org/keycloak/protocol/oidc/OIDCProviderConfigTest.java:[86,45] OIDCProviderConfig(org.keycloak.Config.Scope) in org.keycloak.protocol.oidc.OIDCProviderConfig has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/test/java/org/keycloak/protocol/saml/SamlEncryptionTest.java:[123,27] encryptionKeySize(int) in org.keycloak.saml.BaseSAML2BindingBuilder has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/test/java/org/keycloak/protocol/saml/SamlProtocolTest.java:[1593,21] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/services/src/test/java/org/keycloak/protocol/saml/SamlProtocolTest.java:[1588,20] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[INFO] /build/keycloak/services/src/test/java/org/keycloak/connections/httpclient/ProxyMappingsTest.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/services/src/test/java/org/keycloak/connections/httpclient/ProxyMappingsTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/services/src/test/java/org/keycloak/email/freemarker/FreeMarkerEmailTemplateProviderBackgroundDeliveryTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/services/src/test/java/org/keycloak/email/freemarker/FreeMarkerEmailTemplateProviderBackgroundDeliveryTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-services ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-services ---
+[INFO] Building jar: /build/keycloak/services/target/keycloak-services-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- jar:3.5.0:test-jar (default) @ keycloak-services ---
+[INFO] Building jar: /build/keycloak/services/target/keycloak-services-999.0.0-SNAPSHOT-tests.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-services ---
+[INFO] Installing /build/keycloak/services/pom.xml to /root/.m2/repository/org/keycloak/keycloak-services/999.0.0-SNAPSHOT/keycloak-services-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/services/target/keycloak-services-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-services/999.0.0-SNAPSHOT/keycloak-services-999.0.0-SNAPSHOT.jar
+[INFO] Installing /build/keycloak/services/target/keycloak-services-999.0.0-SNAPSHOT-tests.jar to /root/.m2/repository/org/keycloak/keycloak-services/999.0.0-SNAPSHOT/keycloak-services-999.0.0-SNAPSHOT-tests.jar
+[INFO] 
+[INFO] ---------------< org.keycloak:keycloak-crypto-fips1402 >----------------
+[INFO] Building Keycloak Crypto FIPS 140-2 Integration 999.0.0-SNAPSHOT [17/53]
+[INFO]   from crypto/fips1402/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-crypto-fips1402 ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-crypto-fips1402 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 11 source files with javac [debug release 17] to target/classes
+[INFO] /build/keycloak/crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSCertificateUtilsProvider.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSCertificateUtilsProvider.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-crypto-fips1402 ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-crypto-fips1402 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 25 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-crypto-fips1402 ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-crypto-fips1402 ---
+[INFO] Building jar: /build/keycloak/crypto/fips1402/target/keycloak-crypto-fips1402-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-crypto-fips1402 ---
+[INFO] Installing /build/keycloak/crypto/fips1402/pom.xml to /root/.m2/repository/org/keycloak/keycloak-crypto-fips1402/999.0.0-SNAPSHOT/keycloak-crypto-fips1402-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/crypto/fips1402/target/keycloak-crypto-fips1402-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-crypto-fips1402/999.0.0-SNAPSHOT/keycloak-crypto-fips1402-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------< org.keycloak:keycloak-rest-parent >------------------
+[INFO] Building Keycloak Administration UI 999.0.0-SNAPSHOT             [18/53]
+[INFO]   from rest/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-rest-parent ---
+[INFO] Installing /build/keycloak/rest/pom.xml to /root/.m2/repository/org/keycloak/keycloak-rest-parent/999.0.0-SNAPSHOT/keycloak-rest-parent-999.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ---------------< org.keycloak:keycloak-admin-v2-parent >----------------
+[INFO] Building Keycloak Admin REST API v2 Parent 999.0.0-SNAPSHOT      [19/53]
+[INFO]   from rest/admin-v2/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-admin-v2-parent ---
+[INFO] Installing /build/keycloak/rest/admin-v2/pom.xml to /root/.m2/repository/org/keycloak/keycloak-admin-v2-parent/999.0.0-SNAPSHOT/keycloak-admin-v2-parent-999.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] -----------------< org.keycloak:keycloak-admin-v2-api >-----------------
+[INFO] Building Keycloak Admin API v2 APIs 999.0.0-SNAPSHOT             [20/53]
+[INFO]   from rest/admin-v2/api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-admin-v2-api ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-admin-v2-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 23 source files with javac [debug parameters release 11] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-admin-v2-api ---
+[INFO] skip non existing resourceDirectory /build/keycloak/rest/admin-v2/api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-admin-v2-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 11] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-admin-v2-api ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-admin-v2-api ---
+[INFO] Building jar: /build/keycloak/rest/admin-v2/api/target/keycloak-admin-v2-api-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-admin-v2-api ---
+[INFO] Installing /build/keycloak/rest/admin-v2/api/pom.xml to /root/.m2/repository/org/keycloak/keycloak-admin-v2-api/999.0.0-SNAPSHOT/keycloak-admin-v2-api-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/rest/admin-v2/api/target/keycloak-admin-v2-api-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-admin-v2-api/999.0.0-SNAPSHOT/keycloak-admin-v2-api-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------< org.keycloak:keycloak-scim-core >-------------------
+[INFO] Building Keycloak SCIM Core 999.0.0-SNAPSHOT                     [21/53]
+[INFO]   from scim/core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- antlr4:4.13.2:antlr4 (default) @ keycloak-scim-core ---
+[INFO] ANTLR 4: Processing source directory /build/keycloak/scim/core/src/main/antlr4
+[INFO] Processing grammar: org/keycloak/scim/filter/ScimFilterLexer.g4
+[INFO] Processing grammar: org/keycloak/scim/filter/ScimFilterParser.g4
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-scim-core ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-scim-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 48 source files with javac [debug release 17] to target/classes
+[INFO] /build/keycloak/scim/core/src/main/java/org/keycloak/scim/resource/schema/attribute/Attribute.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/scim/core/src/main/java/org/keycloak/scim/resource/schema/attribute/Attribute.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-scim-core ---
+[INFO] skip non existing resourceDirectory /build/keycloak/scim/core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-scim-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-scim-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-scim-core ---
+[INFO] Building jar: /build/keycloak/scim/core/target/keycloak-scim-core-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-scim-core ---
+[INFO] Installing /build/keycloak/scim/core/pom.xml to /root/.m2/repository/org/keycloak/keycloak-scim-core/999.0.0-SNAPSHOT/keycloak-scim-core-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/scim/core/target/keycloak-scim-core-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-scim-core/999.0.0-SNAPSHOT/keycloak-scim-core-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------< org.keycloak:keycloak-model-jpa >-------------------
+[INFO] Building Keycloak Model JPA 999.0.0-SNAPSHOT                     [22/53]
+[INFO]   from model/jpa/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- antlr4:4.13.2:antlr4 (default) @ keycloak-model-jpa ---
+[INFO] ANTLR 4: Processing source directory /build/keycloak/model/jpa/src/main/antlr4
+[INFO] Processing grammar: org/keycloak/models/workflow/expression/BooleanConditionLexer.g4
+[INFO] Processing grammar: org/keycloak/models/workflow/expression/BooleanConditionParser.g4
+[INFO] 
+[INFO] --- build-helper:3.2.0:add-source (add-source) @ keycloak-model-jpa ---
+[INFO] Source directory: /build/keycloak/model/jpa/target/generated-sources/antlr4 added.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-model-jpa ---
+[INFO] Copying 119 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-model-jpa ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 332 source files with javac [debug release 17] to target/classes
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/authorization/jpa/store/JPAPolicyStore.java:[164,72] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/authorization/jpa/store/JPAPolicyStore.java:[169,93] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/authorization/jpa/store/JPAResourceStore.java:[174,72] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/authorization/jpa/store/JPAResourceStore.java:[177,69] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/authorization/jpa/store/JPAScopeStore.java:[148,72] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/connections/jpa/util/JpaUtils.java:[143,56] getEntities() in org.keycloak.connections.jpa.entityprovider.JpaEntityProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/events/jpa/JpaEventStoreProvider.java:[125,17] clearAdmin() in org.keycloak.events.EventStoreProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/events/jpa/JpaEventStoreProvider.java:[75,17] clear() in org.keycloak.events.EventStoreProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/models/jpa/session/JpaUserSessionPersisterProvider.java:[255,17] updateLastSessionRefreshes(org.keycloak.models.RealmModel,int,java.util.Collection<java.lang.String>,boolean) in org.keycloak.models.session.UserSessionPersisterProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/models/jpa/session/JpaUserSessionPersisterProvider.java:[154,42] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/organization/jpa/JpaOrganizationProvider.java:[529,30] getMembersStream(org.keycloak.models.OrganizationModel,java.lang.String,java.lang.Boolean,java.lang.Integer,java.lang.Integer) in org.keycloak.organization.OrganizationProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java:[139,17] setRedirectUrl(java.lang.String) in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/jpa/src/main/java/org/keycloak/organization/jpa/OrganizationAdapter.java:[134,19] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[INFO] /build/keycloak/model/jpa/src/main/java/org/keycloak/models/jpa/JpaRealmProvider.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/model/jpa/src/main/java/org/keycloak/models/jpa/JpaRealmProvider.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/model/jpa/src/main/java/org/keycloak/authorization/jpa/store/JPAPermissionTicketStore.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/model/jpa/src/main/java/org/keycloak/authorization/jpa/store/JPAPermissionTicketStore.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-model-jpa ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-model-jpa ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-model-jpa ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- db-compatibility-verifier:999.0.0-SNAPSHOT:verify (verify) @ keycloak-model-jpa ---
+[INFO] No JSON files exist to verify
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-model-jpa ---
+[INFO] Building jar: /build/keycloak/model/jpa/target/keycloak-model-jpa-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-model-jpa ---
+[INFO] Installing /build/keycloak/model/jpa/pom.xml to /root/.m2/repository/org/keycloak/keycloak-model-jpa/999.0.0-SNAPSHOT/keycloak-model-jpa-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/model/jpa/target/keycloak-model-jpa-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-model-jpa/999.0.0-SNAPSHOT/keycloak-model-jpa-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------< org.keycloak:keycloak-scim-model >------------------
+[INFO] Building Keycloak SCIM Model 999.0.0-SNAPSHOT                    [23/53]
+[INFO]   from scim/model/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-scim-model ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-scim-model ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 20 source files with javac [debug release 17] to target/classes
+[INFO] /build/keycloak/scim/model/src/main/java/org/keycloak/scim/model/filter/ScimJPAPredicateEvaluator.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/scim/model/src/main/java/org/keycloak/scim/model/filter/ScimJPAPredicateEvaluator.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-scim-model ---
+[INFO] skip non existing resourceDirectory /build/keycloak/scim/model/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-scim-model ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-scim-model ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-scim-model ---
+[INFO] Building jar: /build/keycloak/scim/model/target/keycloak-scim-model-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-scim-model ---
+[INFO] Installing /build/keycloak/scim/model/pom.xml to /root/.m2/repository/org/keycloak/keycloak-scim-model/999.0.0-SNAPSHOT/keycloak-scim-model-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/scim/model/target/keycloak-scim-model-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-scim-model/999.0.0-SNAPSHOT/keycloak-scim-model-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --------------< org.keycloak:keycloak-admin-v2-services >---------------
+[INFO] Building Keycloak Admin API v2 Services 999.0.0-SNAPSHOT         [24/53]
+[INFO]   from rest/admin-v2/services/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-admin-v2-services ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-admin-v2-services ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 39 source files with javac [debug parameters release 17] to target/classes
+[INFO] /build/keycloak/rest/admin-v2/services/src/main/java/org/keycloak/services/client/scim/ClientResourceTypeProvider.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/rest/admin-v2/services/src/main/java/org/keycloak/services/client/scim/ClientResourceTypeProvider.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/rest/admin-v2/services/src/main/java/org/keycloak/representations/admin/v2/validators/PersistedFieldResolvers.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/rest/admin-v2/services/src/main/java/org/keycloak/representations/admin/v2/validators/PersistedFieldResolvers.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- smallrye-open-api:4.3.1:generate-schema (default) @ keycloak-admin-v2-services ---
+[INFO] Wrote the schema files to /build/keycloak/rest/admin-v2/services/target
+[INFO] 
+[INFO] --- resources:3.3.1:copy-resources (copy-openapi-to-jar) @ keycloak-admin-v2-services ---
+[INFO] Copying 2 resources from target to target/classes/META-INF
+[INFO] 
+[INFO] --- resources:3.3.1:copy-resources (copy-openapi-to-js-client) @ keycloak-admin-v2-services ---
+[INFO] Copying 1 resource from target to ../../../js/libs/keycloak-admin-client
+[INFO] 
+[INFO] --- build-helper:3.2.0:add-test-source (add-generated-test-sources) @ keycloak-admin-v2-services ---
+[INFO] Test Source directory: /build/keycloak/rest/admin-v2/services/target/generated-test-sources/openapi added.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-admin-v2-services ---
+[INFO] skip non existing resourceDirectory /build/keycloak/rest/admin-v2/services/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-admin-v2-services ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-admin-v2-services ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-admin-v2-services ---
+[INFO] Building jar: /build/keycloak/rest/admin-v2/services/target/keycloak-admin-v2-services-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-admin-v2-services ---
+[INFO] Installing /build/keycloak/rest/admin-v2/services/pom.xml to /root/.m2/repository/org/keycloak/keycloak-admin-v2-services/999.0.0-SNAPSHOT/keycloak-admin-v2-services-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/rest/admin-v2/services/target/keycloak-admin-v2-services-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-admin-v2-services/999.0.0-SNAPSHOT/keycloak-admin-v2-services-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --------------< org.keycloak:theme-verifier-maven-plugin >--------------
+[INFO] Building Keycloak Theme verifier 999.0.0-SNAPSHOT                [25/53]
+[INFO]   from misc/theme-verifier/pom.xml
+[INFO] ----------------------------[ maven-plugin ]----------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ theme-verifier-maven-plugin ---
+[INFO] skip non existing resourceDirectory /build/keycloak/misc/theme-verifier/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ theme-verifier-maven-plugin ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- plugin:3.15.2:descriptor (default-descriptor) @ theme-verifier-maven-plugin ---
+[WARNING] 
+
+Some dependencies of Maven Plugins are expected to be in provided scope.
+Please make sure that dependencies listed below declared in POM
+have set '<scope>provided</scope>' as well.
+
+The following dependencies are in wrong scope:
+ * org.apache.maven:maven-model:jar:3.9.16:compile
+ * org.apache.maven:maven-artifact:jar:3.9.16:compile
+ * org.apache.maven:maven-core:jar:3.9.8:compile
+ * org.apache.maven:maven-settings:jar:3.9.16:compile
+ * org.apache.maven:maven-settings-builder:jar:3.9.16:compile
+ * org.apache.maven:maven-builder-support:jar:3.9.16:compile
+ * org.apache.maven:maven-repository-metadata:jar:3.9.16:compile
+ * org.apache.maven:maven-model-builder:jar:3.9.16:compile
+ * org.apache.maven:maven-resolver-provider:jar:3.9.16:compile
+
+
+
+[INFO] Using 'UTF-8' encoding to read mojo source files.
+[INFO] java-annotations mojo extractor found 1 mojo descriptor.
+[INFO] java-javadoc mojo extractor found 0 mojo descriptor.
+[INFO] ant mojo extractor found 0 mojo descriptor.
+[INFO] bsh mojo extractor found 0 mojo descriptor.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ theme-verifier-maven-plugin ---
+[INFO] Copying 21 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ theme-verifier-maven-plugin ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ theme-verifier-maven-plugin ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ theme-verifier-maven-plugin ---
+[INFO] Building jar: /build/keycloak/misc/theme-verifier/target/theme-verifier-maven-plugin-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ theme-verifier-maven-plugin ---
+[INFO] Installing /build/keycloak/misc/theme-verifier/pom.xml to /root/.m2/repository/org/keycloak/theme-verifier-maven-plugin/999.0.0-SNAPSHOT/theme-verifier-maven-plugin-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/misc/theme-verifier/target/theme-verifier-maven-plugin-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/theme-verifier-maven-plugin/999.0.0-SNAPSHOT/theme-verifier-maven-plugin-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------< org.keycloak:keycloak-js-parent >-------------------
+[INFO] Building Keycloak JavaScript Parent 999.0.0-SNAPSHOT             [26/53]
+[INFO]   from js/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- frontend:1.15.0:install-node-and-pnpm (default) @ keycloak-js-parent ---
+[INFO] Installing node version v24.22.2
+[INFO] Unpacking /root/.m2/repository/com/github/eirslett/node/24.22.2/node-24.22.2-linux-x64.tar.gz into /build/keycloak/js/node/tmp
+[INFO] Copying node binary from /build/keycloak/js/node/tmp/node-v24.22.2-linux-x64/bin/node to /build/keycloak/js/node/node
+[INFO] Installed node locally.
+[INFO] Installing pnpm version 11.1.1
+[INFO] Unpacking /root/.m2/repository/com/github/eirslett/pnpm/11.1.1/pnpm-11.1.1.tar.gz into /build/keycloak/js/node/node_modules
+[INFO] Installed pnpm locally.
+[INFO] No pnpm executable found, creating symbolic link to /build/keycloak/js/node/node_modules/pnpm/bin/pnpm.cjs.
+[INFO] 
+[INFO] --- antrun:1.8:run (default) @ keycloak-js-parent ---
+[INFO] Executing tasks
+
+main:
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- frontend:1.15.0:pnpm (pnpm-install) @ keycloak-js-parent ---
+[INFO] pnpm not inheriting proxy config from Maven
+[INFO] Running 'pnpm install --prefer-offline --frozen-lockfile --ignore-scripts --config.confirmModulesPurge=false' in /build/keycloak/js
+[INFO] Scope: all 8 workspace projects
+[INFO] Lockfile is up to date, resolution step is skipped
+[INFO] Progress: resolved 1, reused 0, downloaded 0, added 0
+[INFO] Packages: +913
+[INFO] ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+[INFO] Progress: resolved 913, reused 908, downloaded 0, added 913, done
+[INFO] 
+[INFO] devDependencies:
+[INFO] + @eslint/compat 2.0.0
+[INFO] + @eslint/eslintrc 3.3.5
+[INFO] + @eslint/js 9.39.4
+[INFO] + @types/node 26.1.0
+[INFO] + eslint 9.39.4
+[INFO] + eslint-config-prettier 10.1.8
+[INFO] + eslint-plugin-lodash 8.0.0
+[INFO] + eslint-plugin-playwright 2.4.0
+[INFO] + eslint-plugin-prettier 5.5.4
+[INFO] + eslint-plugin-react 7.37.5
+[INFO] + eslint-plugin-react-compiler 19.1.0-rc.2
+[INFO] + eslint-plugin-react-hooks 6.1.0
+[INFO] + husky 9.1.7
+[INFO] + lint-staged 16.4.0
+[INFO] + prettier 3.6.2
+[INFO] + tslib 2.8.1
+[INFO] + typescript 5.9.3
+[INFO] + typescript-eslint 8.42.0
+[INFO] + wireit 0.15.0
+[INFO] 
+[INFO] Done in 1.7s using pnpm v11.1.1
+[INFO] 
+[INFO] --- frontend:1.15.0:pnpm (pnpm-build) @ keycloak-js-parent ---
+[INFO] pnpm not inheriting proxy config from Maven
+[INFO] Running 'pnpm build' in /build/keycloak/js
+[INFO] $ wireit
+[INFO] Analyzing
+[INFO]   0% [0 / 7] [2 running] libs/keycloak-admin-client:generate:openapi
+[INFO]  14% [1 / 7] [1 running] libs/keycloak-admin-client:generate:openapi
+[INFO]  29% [2 / 7] [1 running] libs/keycloak-admin-client:generate:doc-examples
+[INFO]  43% [3 / 7] [1 running] libs/keycloak-admin-client:build
+[INFO]  57% [4 / 7] [1 running] libs/ui-shared:build
+[INFO]  71% [5 / 7] [2 running] apps/admin-ui:build
+[INFO]  86% [6 / 7] [1 running] apps/admin-ui:build
+[INFO] ✅ Ran 7 scripts and skipped 0 in 19s.
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-js-parent ---
+[INFO] Installing /build/keycloak/js/pom.xml to /root/.m2/repository/org/keycloak/keycloak-js-parent/999.0.0-SNAPSHOT/keycloak-js-parent-999.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] --- theme-verifier:999.0.0-SNAPSHOT:verify-theme (verify-theme) @ keycloak-js-parent ---
+[INFO] 
+[INFO] -------------------< org.keycloak:keycloak-admin-ui >-------------------
+[INFO] Building Keycloak Admin UI 999.0.0-SNAPSHOT                      [27/53]
+[INFO]   from js/apps/admin-ui/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- antrun:1.8:run (default) @ keycloak-admin-ui ---
+[INFO] Executing tasks
+
+main:
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-admin-ui ---
+[INFO] Copying 4 resources from maven-resources to target/classes
+[INFO] Copying 29 resources from maven-resources-community to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-admin-ui ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-admin-ui ---
+[INFO] skip non existing resourceDirectory /build/keycloak/js/apps/admin-ui/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-admin-ui ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-admin-ui ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-admin-ui ---
+[INFO] Building jar: /build/keycloak/js/apps/admin-ui/target/keycloak-admin-ui-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-admin-ui ---
+[INFO] Installing /build/keycloak/js/apps/admin-ui/pom.xml to /root/.m2/repository/org/keycloak/keycloak-admin-ui/999.0.0-SNAPSHOT/keycloak-admin-ui-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/js/apps/admin-ui/target/keycloak-admin-ui-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-admin-ui/999.0.0-SNAPSHOT/keycloak-admin-ui-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- theme-verifier:999.0.0-SNAPSHOT:verify-theme (verify-theme) @ keycloak-admin-ui ---
+[INFO] 
+[INFO] ------------------< org.keycloak:keycloak-account-ui >------------------
+[INFO] Building Keycloak Account UI 999.0.0-SNAPSHOT                    [28/53]
+[INFO]   from js/apps/account-ui/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- antrun:1.8:run (default) @ keycloak-account-ui ---
+[INFO] Executing tasks
+
+main:
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-account-ui ---
+[INFO] Copying 4 resources from maven-resources to target/classes
+[INFO] Copying 40 resources from maven-resources-community to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-account-ui ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-account-ui ---
+[INFO] skip non existing resourceDirectory /build/keycloak/js/apps/account-ui/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-account-ui ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-account-ui ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-account-ui ---
+[INFO] Building jar: /build/keycloak/js/apps/account-ui/target/keycloak-account-ui-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-account-ui ---
+[INFO] Installing /build/keycloak/js/apps/account-ui/pom.xml to /root/.m2/repository/org/keycloak/keycloak-account-ui/999.0.0-SNAPSHOT/keycloak-account-ui-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/js/apps/account-ui/target/keycloak-account-ui-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-account-ui/999.0.0-SNAPSHOT/keycloak-account-ui-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- theme-verifier:999.0.0-SNAPSHOT:verify-theme (verify-theme) @ keycloak-account-ui ---
+[INFO] 
+[INFO] ----------------< org.keycloak:keycloak-themes-vendor >-----------------
+[INFO] Building Keycloak Themes Vendor 999.0.0-SNAPSHOT                 [29/53]
+[INFO]   from js/themes-vendor/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- antrun:1.8:run (default) @ keycloak-themes-vendor ---
+[INFO] Executing tasks
+
+main:
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- resources:3.3.1:copy-resources (copy-rfc4648) @ keycloak-themes-vendor ---
+[INFO] Copying 1 resource from node_modules/rfc4648/lib to target/classes/theme/keycloak/common/resources/vendor/rfc4648
+[INFO] 
+[INFO] --- resources:3.3.1:copy-resources (copy-patternfly-v5) @ keycloak-themes-vendor ---
+[INFO] Copying 114 resources from node_modules/@patternfly-v5/patternfly to target/classes/theme/keycloak/common/resources/vendor/patternfly-v5
+[INFO] 
+[INFO] --- resources:3.3.1:copy-resources (copy-patternfly-v6) @ keycloak-themes-vendor ---
+[INFO] Copying 100 resources from node_modules/@patternfly-v6/patternfly to target/classes/theme/keycloak/common/resources/vendor/patternfly-v6
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-themes-vendor ---
+[INFO] skip non existing resourceDirectory /build/keycloak/js/themes-vendor/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-themes-vendor ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-themes-vendor ---
+[INFO] skip non existing resourceDirectory /build/keycloak/js/themes-vendor/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-themes-vendor ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-themes-vendor ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-themes-vendor ---
+[INFO] Building jar: /build/keycloak/js/themes-vendor/target/keycloak-themes-vendor-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-themes-vendor ---
+[INFO] Installing /build/keycloak/js/themes-vendor/pom.xml to /root/.m2/repository/org/keycloak/keycloak-themes-vendor/999.0.0-SNAPSHOT/keycloak-themes-vendor-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/js/themes-vendor/target/keycloak-themes-vendor-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-themes-vendor/999.0.0-SNAPSHOT/keycloak-themes-vendor-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- theme-verifier:999.0.0-SNAPSHOT:verify-theme (verify-theme) @ keycloak-themes-vendor ---
+[INFO] 
+[INFO] --------------------< org.keycloak:keycloak-themes >--------------------
+[INFO] Building Keycloak Themes 999.0.0-SNAPSHOT                        [30/53]
+[INFO]   from themes/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-themes ---
+[INFO] Copying 291 resources from src/main/resources to target/classes
+[INFO] Copying 183 resources from src/main/resources-community to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-themes ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-themes ---
+[INFO] skip non existing resourceDirectory /build/keycloak/themes/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-themes ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-themes ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-themes ---
+[INFO] Building jar: /build/keycloak/themes/target/keycloak-themes-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-themes ---
+[INFO] Installing /build/keycloak/themes/pom.xml to /root/.m2/repository/org/keycloak/keycloak-themes/999.0.0-SNAPSHOT/keycloak-themes-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/themes/target/keycloak-themes-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-themes/999.0.0-SNAPSHOT/keycloak-themes-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- theme-verifier:999.0.0-SNAPSHOT:verify-theme (verify-theme) @ keycloak-themes ---
+[INFO] 
+[INFO] -------------< org.keycloak:keycloak-kerberos-federation >--------------
+[INFO] Building Keycloak Kerberos Federation 999.0.0-SNAPSHOT           [31/53]
+[INFO]   from federation/kerberos/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-kerberos-federation ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-kerberos-federation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug release 17] to target/classes
+[WARNING] /build/keycloak/federation/kerberos/src/main/java/org/keycloak/federation/kerberos/KerberosFederationProviderFactory.java:[149,16] KerberosUsernamePasswordAuthenticator(org.keycloak.federation.kerberos.CommonKerberosConfig,boolean) in org.keycloak.federation.kerberos.impl.KerberosUsernamePasswordAuthenticator has been deprecated and marked for removal
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-kerberos-federation ---
+[INFO] skip non existing resourceDirectory /build/keycloak/federation/kerberos/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-kerberos-federation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-kerberos-federation ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-kerberos-federation ---
+[INFO] Building jar: /build/keycloak/federation/kerberos/target/keycloak-kerberos-federation-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-kerberos-federation ---
+[INFO] Installing /build/keycloak/federation/kerberos/pom.xml to /root/.m2/repository/org/keycloak/keycloak-kerberos-federation/999.0.0-SNAPSHOT/keycloak-kerberos-federation-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/federation/kerberos/target/keycloak-kerberos-federation-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-kerberos-federation/999.0.0-SNAPSHOT/keycloak-kerberos-federation-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------< org.keycloak:keycloak-ldap-federation >----------------
+[INFO] Building Keycloak LDAP UserStoreProvider 999.0.0-SNAPSHOT        [32/53]
+[INFO]   from federation/ldap/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-ldap-federation ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-ldap-federation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 92 source files with javac [debug release 17] to target/classes
+[WARNING] /build/keycloak/federation/ldap/src/main/java/org/keycloak/storage/ldap/LDAPStorageProviderFactory.java:[857,16] KerberosUsernamePasswordAuthenticator(org.keycloak.federation.kerberos.CommonKerberosConfig,boolean) in org.keycloak.federation.kerberos.impl.KerberosUsernamePasswordAuthenticator has been deprecated and marked for removal
+[INFO] /build/keycloak/federation/ldap/src/main/java/org/keycloak/services/resources/admin/LdapServerCapabilitiesResource.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/federation/ldap/src/main/java/org/keycloak/services/resources/admin/LdapServerCapabilitiesResource.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/federation/ldap/src/main/java/org/keycloak/storage/ldap/mappers/LDAPStorageMapperFactory.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/federation/ldap/src/main/java/org/keycloak/storage/ldap/mappers/LDAPStorageMapperFactory.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-ldap-federation ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-ldap-federation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-ldap-federation ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-ldap-federation ---
+[INFO] Building jar: /build/keycloak/federation/ldap/target/keycloak-ldap-federation-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-ldap-federation ---
+[INFO] Installing /build/keycloak/federation/ldap/pom.xml to /root/.m2/repository/org/keycloak/keycloak-ldap-federation/999.0.0-SNAPSHOT/keycloak-ldap-federation-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/federation/ldap/target/keycloak-ldap-federation-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-ldap-federation/999.0.0-SNAPSHOT/keycloak-ldap-federation-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------< org.keycloak:keycloak-model-storage-services >------------
+[INFO] Building Keycloak Database Support - REST services 999.0.0-SNAPSHOT [33/53]
+[INFO]   from model/storage-services/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-model-storage-services ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-model-storage-services ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 22 source files with javac [debug release 17] to target/classes
+[INFO] /build/keycloak/model/storage-services/src/main/java/org/keycloak/exportimport/util/ImportUtils.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/model/storage-services/src/main/java/org/keycloak/exportimport/util/ImportUtils.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/model/storage-services/src/main/java/org/keycloak/exportimport/util/MultipleStepsExportProvider.java: /build/keycloak/model/storage-services/src/main/java/org/keycloak/exportimport/util/MultipleStepsExportProvider.java uses unchecked or unsafe operations.
+[INFO] /build/keycloak/model/storage-services/src/main/java/org/keycloak/exportimport/util/MultipleStepsExportProvider.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-model-storage-services ---
+[INFO] skip non existing resourceDirectory /build/keycloak/model/storage-services/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-model-storage-services ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-model-storage-services ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-model-storage-services ---
+[INFO] Building jar: /build/keycloak/model/storage-services/target/keycloak-model-storage-services-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-model-storage-services ---
+[INFO] Installing /build/keycloak/model/storage-services/pom.xml to /root/.m2/repository/org/keycloak/keycloak-model-storage-services/999.0.0-SNAPSHOT/keycloak-model-storage-services-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/model/storage-services/target/keycloak-model-storage-services-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-model-storage-services/999.0.0-SNAPSHOT/keycloak-model-storage-services-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------< org.keycloak:keycloak-model-infinispan >---------------
+[INFO] Building Keycloak Model Infinispan 999.0.0-SNAPSHOT              [34/53]
+[INFO]   from model/infinispan/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-model-infinispan ---
+[INFO] Copying 24 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-model-infinispan ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 390 source files with javac [debug release 17] to target/classes
+Dec 01, 2026 3:22:52 AM org.infinispan.protostream.annotations.impl.ProtoMessageTypeMetadata scanMemberAnnotations
+WARN: Class org.keycloak.models.sessions.infinispan.stream.CollectionToStreamMapper does not have any @ProtoField annotated members. The class should be either annotated or it should have a custom marshaller.
+Dec 01, 2026 3:22:52 AM org.infinispan.protostream.annotations.impl.ProtoMessageTypeMetadata scanMemberAnnotations
+WARN: Class org.keycloak.models.sessions.infinispan.stream.AuthClientSessionSetMapper does not have any @ProtoField annotated members. The class should be either annotated or it should have a custom marshaller.
+Dec 01, 2026 3:22:52 AM org.infinispan.protostream.annotations.impl.ProtoMessageTypeMetadata scanMemberAnnotations
+WARN: Class org.keycloak.jgroups.certificates.ReloadCertificateFunction does not have any @ProtoField annotated members. The class should be either annotated or it should have a custom marshaller.
+Dec 01, 2026 3:22:52 AM org.infinispan.protostream.annotations.impl.ProtoMessageTypeMetadata scanMemberAnnotations
+WARN: Class org.keycloak.models.sessions.infinispan.stream.RemoveKeyConsumer does not have any @ProtoField annotated members. The class should be either annotated or it should have a custom marshaller.
+Dec 01, 2026 3:22:52 AM org.infinispan.protostream.annotations.impl.ProtoMessageTypeMetadata scanMemberAnnotations
+WARN: Class org.keycloak.models.sessions.infinispan.stream.MapEntryToKeyMapper does not have any @ProtoField annotated members. The class should be either annotated or it should have a custom marshaller.
+Dec 01, 2026 3:22:52 AM org.infinispan.protostream.annotations.impl.ProtoMessageTypeMetadata scanMemberAnnotations
+WARN: Class org.keycloak.models.sessions.infinispan.stream.GroupAndCountCollectorSupplier does not have any @ProtoField annotated members. The class should be either annotated or it should have a custom marshaller.
+Dec 01, 2026 3:22:52 AM org.infinispan.protostream.annotations.impl.ProtoMessageTypeMetadata scanMemberAnnotations
+WARN: Class org.keycloak.models.cache.infinispan.ClearCacheEvent does not have any @ProtoField annotated members. The class should be either annotated or it should have a custom marshaller.
+Dec 01, 2026 3:22:52 AM org.infinispan.protostream.annotations.impl.ProtoMessageTypeMetadata scanMemberAnnotations
+WARN: Class org.keycloak.models.sessions.infinispan.stream.SessionUnwrapMapper does not have any @ProtoField annotated members. The class should be either annotated or it should have a custom marshaller.
+Dec 01, 2026 3:22:52 AM org.infinispan.protostream.annotations.impl.ProtoMessageTypeMetadata scanMemberAnnotations
+WARN: Class org.keycloak.models.sessions.infinispan.stream.ValueIdentityBiFunction does not have any @ProtoField annotated members. The class should be either annotated or it should have a custom marshaller.
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+  reason: class file for org.hibernate.search.engine.environment.bean.BeanRetrieval not found
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+  reason: class file for org.hibernate.search.engine.environment.bean.BeanRetrieval not found
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+  reason: class file for org.hibernate.search.engine.environment.bean.BeanRetrieval not found
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+[WARNING] File for type 'org.keycloak.infinispan.module.factory.KeycloakPackageImpl' created in the last round will not be subject to annotation processing.
+[WARNING] File for type 'org.keycloak.infinispan.health.impl.KeycloakPackageImpl' created in the last round will not be subject to annotation processing.
+[WARNING] File for type 'org.keycloak.jgroups.certificates.KeycloakPackageImpl' created in the last round will not be subject to annotation processing.
+[WARNING] File for type 'org.keycloak.infinispan.module.KeycloakModuleImpl' created in the last round will not be subject to annotation processing.
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+  reason: class file for org.hibernate.search.engine.environment.bean.BeanRetrieval not found
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/InfinispanConnectionProvider.java:[175,5] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/InfinispanConnectionProvider.java:[175,5] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/InfinispanConnectionProvider.java:[175,5] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/InfinispanConnectionProvider.java:[175,5] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[69,25] getTopologyInfo() in org.keycloak.connections.infinispan.InfinispanConnectionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[40,51] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[40,51] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[40,51] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[40,51] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[40,51] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[40,51] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[40,51] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[40,51] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[69,12] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[69,12] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[69,12] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProvider.java:[69,12] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/InfinispanUtil.java:[58,19] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/InfinispanUtil.java:[58,19] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/InfinispanUtil.java:[58,19] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/InfinispanUtil.java:[58,19] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/InfinispanUtil.java:[59,71] getTopologyInfo() in org.keycloak.connections.infinispan.InfinispanConnectionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProviderFactory.java:[249,36] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProviderFactory.java:[249,32] TopologyInfo(org.infinispan.manager.EmbeddedCacheManager) in org.keycloak.connections.infinispan.TopologyInfo has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[64,25] getTopologyInfo() in org.keycloak.connections.infinispan.InfinispanConnectionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[43,50] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[43,50] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[43,50] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[43,50] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[43,50] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[43,50] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[43,50] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[43,50] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[64,12] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[64,12] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[64,12] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/connections/infinispan/remote/RemoteInfinispanConnectionProvider.java:[64,12] org.keycloak.connections.infinispan.TopologyInfo in org.keycloak.connections.infinispan has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/CachedOrganization.java:[62,40] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/InfinispanOrganizationProvider.java:[270,30] getMembersStream(org.keycloak.models.OrganizationModel,java.lang.String,java.lang.Boolean,java.lang.Integer,java.lang.Integer) in org.keycloak.organization.OrganizationProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/OrganizationAdapter.java:[138,17] setRedirectUrl(java.lang.String) in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/OrganizationAdapter.java:[132,19] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/OrganizationAdapter.java:[133,40] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/organization/OrganizationAdapter.java:[140,16] setRedirectUrl(java.lang.String) in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/AuthenticatedClientSessionAdapter.java:[135,17] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/AuthenticatedClientSessionAdapter.java:[130,16] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/AuthenticatedClientSessionAdapter.java:[273,71] CLIENT_ID_NOTE in org.keycloak.models.sessions.infinispan.entities.AuthenticatedClientSessionEntity has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/ImmutableClientSession.java:[59,17] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/ImmutableClientSession.java:[54,16] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/entities/UserSessionEntity.java:[234,33] mergeRemoteEntityWithLocalEntity(org.keycloak.models.sessions.infinispan.changes.SessionEntityWrapper) in org.keycloak.models.sessions.infinispan.entities.SessionEntity has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/util/SessionExpirationPredicates.java:[47,48] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserSessionProvider.java:[816,37] getOfflineUserSessionsStream(org.keycloak.models.RealmModel,org.keycloak.models.ClientModel,java.lang.Integer,java.lang.Integer) in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserSessionProvider.java:[449,37] getUserSessionsStream(org.keycloak.models.RealmModel,org.keycloak.models.ClientModel,java.lang.Integer,java.lang.Integer) in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserSessionProvider.java:[444,37] getUserSessionsStream(org.keycloak.models.RealmModel,org.keycloak.models.ClientModel) in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserSessionProvider.java:[159,28] getKeycloakSession() in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/InfinispanUserSessionProvider.java:[958,42] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/sessions/PersisterLastSessionRefreshStore.java:[75,30] updateLastSessionRefreshes(org.keycloak.models.RealmModel,int,java.util.Collection<java.lang.String>,boolean) in org.keycloak.models.session.UserSessionPersisterProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/ClientSessionPersistentChangelogBasedTransaction.java:[165,42] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/PersistentUserSessionProvider.java:[660,17] importUserSessions(java.util.Collection<org.keycloak.models.UserSessionModel>,boolean) in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/PersistentUserSessionProvider.java:[655,37] getOfflineUserSessionsStream(org.keycloak.models.RealmModel,org.keycloak.models.ClientModel,java.lang.Integer,java.lang.Integer) in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/PersistentUserSessionProvider.java:[343,37] getUserSessionsStream(org.keycloak.models.RealmModel,org.keycloak.models.ClientModel,java.lang.Integer,java.lang.Integer) in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/PersistentUserSessionProvider.java:[338,37] getUserSessionsStream(org.keycloak.models.RealmModel,org.keycloak.models.ClientModel) in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/PersistentUserSessionProvider.java:[147,28] getKeycloakSession() in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/JpaChangesPerformer.java:[217,45] mergeRemoteEntityWithLocalEntity(org.keycloak.models.sessions.infinispan.changes.SessionEntityWrapper) in org.keycloak.models.sessions.infinispan.entities.SessionEntity has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/JpaChangesPerformer.java:[272,25] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/JpaChangesPerformer.java:[267,24] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/remote/updater/client/AuthenticatedClientSessionUpdater.java:[138,17] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/remote/updater/client/AuthenticatedClientSessionUpdater.java:[133,16] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteUserSessionProvider.java:[257,37] getOfflineUserSessionsStream(org.keycloak.models.RealmModel,org.keycloak.models.ClientModel,java.lang.Integer,java.lang.Integer) in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteUserSessionProvider.java:[144,37] getUserSessionsStream(org.keycloak.models.RealmModel,org.keycloak.models.ClientModel,java.lang.Integer,java.lang.Integer) in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteUserSessionProvider.java:[139,37] getUserSessionsStream(org.keycloak.models.RealmModel,org.keycloak.models.ClientModel) in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/RemoteUserSessionProvider.java:[267,28] getKeycloakSession() in org.keycloak.models.UserSessionProvider has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/spi/infinispan/impl/remote/DefaultCacheRemoteConfigProviderFactory.java:[87,76] org.infinispan.client.hotrod.configuration.ExhaustedAction in org.infinispan.client.hotrod.configuration has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/spi/infinispan/impl/remote/DefaultCacheRemoteConfigProviderFactory.java:[201,34] org.infinispan.client.hotrod.configuration.ExhaustedAction in org.infinispan.client.hotrod.configuration has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/main/java/org/keycloak/spi/infinispan/impl/remote/DefaultCacheRemoteConfigProviderFactory.java:[301,40] org.infinispan.client.hotrod.configuration.ExhaustedAction in org.infinispan.client.hotrod.configuration has been deprecated and marked for removal
+[INFO] /build/keycloak/model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanNotificationManager.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/model/infinispan/src/main/java/org/keycloak/cluster/infinispan/remote/RemoteInfinispanNotificationManager.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProvider.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/model/infinispan/src/main/java/org/keycloak/cluster/infinispan/InfinispanClusterProvider.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-model-infinispan ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-model-infinispan ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 17 source files with javac [debug release 17] to target/test-classes
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+  reason: class file for org.hibernate.search.engine.environment.bean.BeanRetrieval not found
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+  reason: class file for org.hibernate.search.engine.environment.bean.BeanRetrieval not found
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+  reason: class file for org.hibernate.search.engine.environment.bean.BeanRetrieval not found
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+  reason: class file for org.hibernate.search.engine.environment.bean.BeanRetrieval not found
+[WARNING] unknown enum constant org.hibernate.search.engine.environment.bean.BeanRetrieval.CONSTRUCTOR
+[WARNING] /build/keycloak/model/infinispan/src/test/java/org/keycloak/models/sessions/infinispan/initializer/ConcurrencyVersioningTest.java:[263,43] org.infinispan.util.concurrent.IsolationLevel in org.infinispan.util.concurrent has been deprecated and marked for removal
+[WARNING] /build/keycloak/model/infinispan/src/test/java/org/keycloak/models/sessions/infinispan/initializer/ConcurrencyVersioningTest.java:[263,27] isolationLevel(org.infinispan.util.concurrent.IsolationLevel) in org.infinispan.configuration.cache.LockingConfigurationBuilder has been deprecated and marked for removal
+[INFO] /build/keycloak/model/infinispan/src/test/java/org/keycloak/jgroups/protocol/JdbcPing2Test.java: /build/keycloak/model/infinispan/src/test/java/org/keycloak/jgroups/protocol/JdbcPing2Test.java uses or overrides a deprecated API.
+[INFO] /build/keycloak/model/infinispan/src/test/java/org/keycloak/jgroups/protocol/JdbcPing2Test.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-model-infinispan ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-model-infinispan ---
+[INFO] Building jar: /build/keycloak/model/infinispan/target/keycloak-model-infinispan-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- proto-schema-compatibility:6.0.7:proto-schema-compatibility-check (default) @ keycloak-model-infinispan ---
+[INFO] Backwards compatibility check against local file '/build/keycloak/model/infinispan/proto.lock' passed.
+[INFO] Checking backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/archive/release/26.0/model/infinispan/proto.lock'
+[INFO] Backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/archive/release/26.0/model/infinispan/proto.lock' passed
+[INFO] Checking backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/archive/release/26.1/model/infinispan/proto.lock'
+[INFO] Backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/archive/release/26.1/model/infinispan/proto.lock' passed
+[INFO] Checking backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/archive/release/26.2/model/infinispan/proto.lock'
+[INFO] Backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/archive/release/26.2/model/infinispan/proto.lock' passed
+[INFO] Checking backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/archive/release/26.3/model/infinispan/proto.lock'
+[INFO] Backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/archive/release/26.3/model/infinispan/proto.lock' passed
+[INFO] Checking backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/release/26.4/model/infinispan/proto.lock'
+[INFO] Backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/release/26.4/model/infinispan/proto.lock' passed
+[INFO] Checking backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/archive/release/26.5/model/infinispan/proto.lock'
+[INFO] Backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/archive/release/26.5/model/infinispan/proto.lock' passed
+[INFO] Checking backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/release/26.6/model/infinispan/proto.lock'
+[INFO] Backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/release/26.6/model/infinispan/proto.lock' passed
+[INFO] Checking backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/archive/release/26.7/model/infinispan/proto.lock'
+[INFO] Backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/archive/release/26.7/model/infinispan/proto.lock' passed
+[INFO] Checking backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/release/26.8/model/infinispan/proto.lock'
+[INFO] Backwards compatibility check against remote file 'https://raw.githubusercontent.com/keycloak/keycloak/refs/heads/release/26.8/model/infinispan/proto.lock' passed
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-model-infinispan ---
+[INFO] Installing /build/keycloak/model/infinispan/pom.xml to /root/.m2/repository/org/keycloak/keycloak-model-infinispan/999.0.0-SNAPSHOT/keycloak-model-infinispan-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/model/infinispan/target/keycloak-model-infinispan-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-model-infinispan/999.0.0-SNAPSHOT/keycloak-model-infinispan-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------< org.keycloak:keycloak-sssd-federation >----------------
+[INFO] Building Keycloak SSSD Federation 999.0.0-SNAPSHOT               [35/53]
+[INFO]   from federation/sssd/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] Parameter 'additionalClasspathElements' is unknown for plugin 'maven-compiler-plugin:3.16.0:compile (compile-java16)'
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-sssd-federation ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-sssd-federation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 21 source files with javac [debug release 17] to target/classes
+[WARNING] /build/keycloak/federation/sssd/src/main/java/org/jvnet/libpam/PAM.java:[154,24] deprecated item is not annotated with @Deprecated
+[INFO] /build/keycloak/federation/sssd/src/main/java/org/jvnet/libpam/impl/CLibrary.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/federation/sssd/src/main/java/org/jvnet/libpam/impl/CLibrary.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/federation/sssd/src/main/java/org/jvnet/libpam/impl/CLibrary.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/federation/sssd/src/main/java/org/jvnet/libpam/impl/CLibrary.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (compile-java16) @ keycloak-sssd-federation ---
+[WARNING]  Parameter 'buildDirectory' is read-only, must not be used in configuration
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-sssd-federation ---
+[INFO] skip non existing resourceDirectory /build/keycloak/federation/sssd/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-sssd-federation ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-sssd-federation ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-sssd-federation ---
+[INFO] Building jar: /build/keycloak/federation/sssd/target/keycloak-sssd-federation-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- shade:3.4.1:shade (default) @ keycloak-sssd-federation ---
+[INFO] Including org.checkerframework:checker-qual:jar:4.4.0 in the shaded jar.
+[INFO] Including com.github.hypfvieh:dbus-java-transport-native-unixsocket:jar:5.2.0 in the shaded jar.
+[INFO] Including com.github.hypfvieh:dbus-java-core:jar:5.2.0 in the shaded jar.
+[INFO] Dependency-reduced POM written at: /build/keycloak/federation/sssd/dependency-reduced-pom.xml
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] checker-qual-4.4.0.jar, dbus-java-core-5.2.0.jar, dbus-java-transport-native-unixsocket-5.2.0.jar, keycloak-sssd-federation-999.0.0-SNAPSHOT.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] maven-shade-plugin has detected that some class files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the class is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] Replacing /build/keycloak/federation/sssd/target/keycloak-sssd-federation-999.0.0-SNAPSHOT.jar with /build/keycloak/federation/sssd/target/keycloak-sssd-federation-999.0.0-SNAPSHOT-shaded.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-sssd-federation ---
+[INFO] Installing /build/keycloak/federation/sssd/dependency-reduced-pom.xml to /root/.m2/repository/org/keycloak/keycloak-sssd-federation/999.0.0-SNAPSHOT/keycloak-sssd-federation-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/federation/sssd/target/keycloak-sssd-federation-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-sssd-federation/999.0.0-SNAPSHOT/keycloak-sssd-federation-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -------------< org.keycloak:keycloak-ipatuura-federation >--------------
+[INFO] Building Keycloak Ipatuura Federation 999.0.0-SNAPSHOT           [36/53]
+[INFO]   from federation/ipatuura/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-ipatuura-federation ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-ipatuura-federation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-ipatuura-federation ---
+[INFO] skip non existing resourceDirectory /build/keycloak/federation/ipatuura/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-ipatuura-federation ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-ipatuura-federation ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-ipatuura-federation ---
+[INFO] Building jar: /build/keycloak/federation/ipatuura/target/keycloak-ipatuura-federation-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-ipatuura-federation ---
+[INFO] Installing /build/keycloak/federation/ipatuura/pom.xml to /root/.m2/repository/org/keycloak/keycloak-ipatuura-federation/999.0.0-SNAPSHOT/keycloak-ipatuura-federation-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/federation/ipatuura/target/keycloak-ipatuura-federation-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-ipatuura-federation/999.0.0-SNAPSHOT/keycloak-ipatuura-federation-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------< org.keycloak:keycloak-authz-parent >-----------------
+[INFO] Building Keycloak Authz: Parent 999.0.0-SNAPSHOT                 [37/53]
+[INFO]   from authz/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-authz-parent ---
+[INFO] Installing /build/keycloak/authz/pom.xml to /root/.m2/repository/org/keycloak/keycloak-authz-parent/999.0.0-SNAPSHOT/keycloak-authz-parent-999.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ------------< org.keycloak:keycloak-authz-provider-parent >-------------
+[INFO] Building Keycloak AuthZ: Policy Provider Parent 999.0.0-SNAPSHOT [38/53]
+[INFO]   from authz/policy/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-authz-provider-parent ---
+[INFO] Installing /build/keycloak/authz/policy/pom.xml to /root/.m2/repository/org/keycloak/keycloak-authz-provider-parent/999.0.0-SNAPSHOT/keycloak-authz-provider-parent-999.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] -------------< org.keycloak:keycloak-authz-policy-common >--------------
+[INFO] Building Keycloak AuthZ: Common Policy Providers 999.0.0-SNAPSHOT [39/53]
+[INFO]   from authz/policy/common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-authz-policy-common ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-authz-policy-common ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 28 source files with javac [debug release 17] to target/classes
+[INFO] /build/keycloak/authz/policy/common/src/main/java/org/keycloak/authorization/policy/provider/client/ClientPolicyProviderFactory.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/authz/policy/common/src/main/java/org/keycloak/authorization/policy/provider/client/ClientPolicyProviderFactory.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-authz-policy-common ---
+[INFO] skip non existing resourceDirectory /build/keycloak/authz/policy/common/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-authz-policy-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-authz-policy-common ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-authz-policy-common ---
+[INFO] Building jar: /build/keycloak/authz/policy/common/target/keycloak-authz-policy-common-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-authz-policy-common ---
+[INFO] Installing /build/keycloak/authz/policy/common/pom.xml to /root/.m2/repository/org/keycloak/keycloak-authz-policy-common/999.0.0-SNAPSHOT/keycloak-authz-policy-common-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/authz/policy/common/target/keycloak-authz-policy-common-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-authz-policy-common/999.0.0-SNAPSHOT/keycloak-authz-policy-common-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --------------< org.keycloak:keycloak-integration-parent >--------------
+[INFO] Building Keycloak Integration 999.0.0-SNAPSHOT                   [40/53]
+[INFO]   from integration/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-integration-parent ---
+[INFO] Installing /build/keycloak/integration/pom.xml to /root/.m2/repository/org/keycloak/keycloak-integration-parent/999.0.0-SNAPSHOT/keycloak-integration-parent-999.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] --------------< org.keycloak:keycloak-rest-admin-ui-ext >---------------
+[INFO] Building Admin UI REST extensions 999.0.0-SNAPSHOT               [41/53]
+[INFO]   from rest/admin-ui-ext/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-rest-admin-ui-ext ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-rest-admin-ui-ext ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 33 source files with javac [debug release 17] to target/classes
+[INFO] /build/keycloak/rest/admin-ui-ext/src/main/java/org/keycloak/admin/ui/rest/BruteForceUsersResource.java: /build/keycloak/rest/admin-ui-ext/src/main/java/org/keycloak/admin/ui/rest/BruteForceUsersResource.java uses or overrides a deprecated API.
+[INFO] /build/keycloak/rest/admin-ui-ext/src/main/java/org/keycloak/admin/ui/rest/BruteForceUsersResource.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- smallrye-open-api:3.6.2:generate-schema (default) @ keycloak-rest-admin-ui-ext ---
+[INFO] Wrote the schema files to /build/keycloak/rest/admin-ui-ext/target/generated
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-rest-admin-ui-ext ---
+[INFO] skip non existing resourceDirectory /build/keycloak/rest/admin-ui-ext/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-rest-admin-ui-ext ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-rest-admin-ui-ext ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-rest-admin-ui-ext ---
+[INFO] Building jar: /build/keycloak/rest/admin-ui-ext/target/keycloak-rest-admin-ui-ext-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-rest-admin-ui-ext ---
+[INFO] Installing /build/keycloak/rest/admin-ui-ext/pom.xml to /root/.m2/repository/org/keycloak/keycloak-rest-admin-ui-ext/999.0.0-SNAPSHOT/keycloak-rest-admin-ui-ext-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/rest/admin-ui-ext/target/keycloak-rest-admin-ui-ext-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-rest-admin-ui-ext/999.0.0-SNAPSHOT/keycloak-rest-admin-ui-ext-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------< org.keycloak:keycloak-scim-services >-----------------
+[INFO] Building Keycloak SCIM Client 999.0.0-SNAPSHOT                   [42/53]
+[INFO]   from scim/services/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-scim-services ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-scim-services ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug release 17] to target/classes
+[INFO] /build/keycloak/scim/services/src/main/java/org/keycloak/scim/services/Error.java: /build/keycloak/scim/services/src/main/java/org/keycloak/scim/services/Error.java uses or overrides a deprecated API.
+[INFO] /build/keycloak/scim/services/src/main/java/org/keycloak/scim/services/Error.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/scim/services/src/main/java/org/keycloak/scim/services/ScimRealmResource.java: /build/keycloak/scim/services/src/main/java/org/keycloak/scim/services/ScimRealmResource.java uses unchecked or unsafe operations.
+[INFO] /build/keycloak/scim/services/src/main/java/org/keycloak/scim/services/ScimRealmResource.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-scim-services ---
+[INFO] skip non existing resourceDirectory /build/keycloak/scim/services/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-scim-services ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-scim-services ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-scim-services ---
+[INFO] Building jar: /build/keycloak/scim/services/target/keycloak-scim-services-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-scim-services ---
+[INFO] Installing /build/keycloak/scim/services/pom.xml to /root/.m2/repository/org/keycloak/keycloak-scim-services/999.0.0-SNAPSHOT/keycloak-scim-services-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/scim/services/target/keycloak-scim-services-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-scim-services/999.0.0-SNAPSHOT/keycloak-scim-services-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------< org.keycloak:keycloak-authzen-services >---------------
+[INFO] Building Keycloak AuthZen Services 999.0.0-SNAPSHOT              [43/53]
+[INFO]   from authzen/services/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-authzen-services ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-authzen-services ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-authzen-services ---
+[INFO] skip non existing resourceDirectory /build/keycloak/authzen/services/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-authzen-services ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-authzen-services ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-authzen-services ---
+[INFO] Building jar: /build/keycloak/authzen/services/target/keycloak-authzen-services-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-authzen-services ---
+[INFO] Installing /build/keycloak/authzen/services/pom.xml to /root/.m2/repository/org/keycloak/keycloak-authzen-services/999.0.0-SNAPSHOT/keycloak-authzen-services-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/authzen/services/target/keycloak-authzen-services-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-authzen-services/999.0.0-SNAPSHOT/keycloak-authzen-services-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -------------------< org.keycloak:keycloak-ssf-core >-------------------
+[INFO] Building Keycloak SSF Core 999.0.0-SNAPSHOT                      [44/53]
+[INFO]   from ssf/core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-ssf-core ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-ssf-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 66 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-ssf-core ---
+[INFO] skip non existing resourceDirectory /build/keycloak/ssf/core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-ssf-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-ssf-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-ssf-core ---
+[INFO] Building jar: /build/keycloak/ssf/core/target/keycloak-ssf-core-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-ssf-core ---
+[INFO] Installing /build/keycloak/ssf/core/pom.xml to /root/.m2/repository/org/keycloak/keycloak-ssf-core/999.0.0-SNAPSHOT/keycloak-ssf-core-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/ssf/core/target/keycloak-ssf-core-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-ssf-core/999.0.0-SNAPSHOT/keycloak-ssf-core-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------< org.keycloak:keycloak-ssf-transmitter >----------------
+[INFO] Building Keycloak SSF Transmitter 999.0.0-SNAPSHOT               [45/53]
+[INFO]   from ssf/transmitter/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-ssf-transmitter ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-ssf-transmitter ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 82 source files with javac [debug release 17] to target/classes
+[INFO] /build/keycloak/ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapper.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/delivery/SseCaepEventConverter.java: /build/keycloak/ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/delivery/SseCaepEventConverter.java uses unchecked or unsafe operations.
+[INFO] /build/keycloak/ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/delivery/SseCaepEventConverter.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-ssf-transmitter ---
+[INFO] skip non existing resourceDirectory /build/keycloak/ssf/transmitter/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-ssf-transmitter ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 13 source files with javac [debug release 17] to target/test-classes
+[INFO] /build/keycloak/ssf/transmitter/src/test/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapperTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/ssf/transmitter/src/test/java/org/keycloak/ssf/transmitter/event/SecurityEventTokenMapperTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-ssf-transmitter ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-ssf-transmitter ---
+[INFO] Building jar: /build/keycloak/ssf/transmitter/target/keycloak-ssf-transmitter-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-ssf-transmitter ---
+[INFO] Installing /build/keycloak/ssf/transmitter/pom.xml to /root/.m2/repository/org/keycloak/keycloak-ssf-transmitter/999.0.0-SNAPSHOT/keycloak-ssf-transmitter-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/ssf/transmitter/target/keycloak-ssf-transmitter-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-ssf-transmitter/999.0.0-SNAPSHOT/keycloak-ssf-transmitter-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------< org.keycloak:keycloak-ssf-services >-----------------
+[INFO] Building Keycloak SSF Services 999.0.0-SNAPSHOT                  [46/53]
+[INFO]   from ssf/services/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-ssf-services ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-ssf-services ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-ssf-services ---
+[INFO] skip non existing resourceDirectory /build/keycloak/ssf/services/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-ssf-services ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-ssf-services ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-ssf-services ---
+[INFO] Building jar: /build/keycloak/ssf/services/target/keycloak-ssf-services-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-ssf-services ---
+[INFO] Installing /build/keycloak/ssf/services/pom.xml to /root/.m2/repository/org/keycloak/keycloak-ssf-services/999.0.0-SNAPSHOT/keycloak-ssf-services-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/ssf/services/target/keycloak-ssf-services-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-ssf-services/999.0.0-SNAPSHOT/keycloak-ssf-services-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------< org.keycloak:keycloak-quarkus-server >----------------
+[INFO] Building Keycloak Quarkus Server Extension 999.0.0-SNAPSHOT      [47/53]
+[INFO]   from quarkus/runtime/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-quarkus-server ---
+[INFO] Copying 22 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-quarkus-server ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 146 source files with javac [debug release 17] to target/classes
+[WARNING] /build/keycloak/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/LoggingPropertyMappers.java:[497,29] io.quarkus.runtime.configuration.MemorySizeConverter in io.quarkus.runtime.configuration has been deprecated and marked for removal
+[INFO] /build/keycloak/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/MicroProfileConfigProvider.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/MicroProfileConfigProvider.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- quarkus-extension:3.40.1.2:extension-descriptor (default) @ keycloak-quarkus-server ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-quarkus-server ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-quarkus-server ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 21 source files with javac [debug release 17] to target/test-classes
+[INFO] /build/keycloak/quarkus/runtime/src/test/java/org/keycloak/quarkus/runtime/configuration/ConfigurationTest.java: /build/keycloak/quarkus/runtime/src/test/java/org/keycloak/quarkus/runtime/configuration/ConfigurationTest.java uses or overrides a deprecated API.
+[INFO] /build/keycloak/quarkus/runtime/src/test/java/org/keycloak/quarkus/runtime/configuration/ConfigurationTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/quarkus/runtime/src/test/java/org/keycloak/quarkus/runtime/cli/PicocliTest.java: /build/keycloak/quarkus/runtime/src/test/java/org/keycloak/quarkus/runtime/cli/PicocliTest.java uses unchecked or unsafe operations.
+[INFO] /build/keycloak/quarkus/runtime/src/test/java/org/keycloak/quarkus/runtime/cli/PicocliTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-quarkus-server ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-quarkus-server ---
+[INFO] Building jar: /build/keycloak/quarkus/runtime/target/keycloak-quarkus-server-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- failsafe:2.22.2:integration-test (default) @ keycloak-quarkus-server ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- failsafe:2.22.2:verify (default) @ keycloak-quarkus-server ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-quarkus-server ---
+[INFO] Installing /build/keycloak/quarkus/runtime/pom.xml to /root/.m2/repository/org/keycloak/keycloak-quarkus-server/999.0.0-SNAPSHOT/keycloak-quarkus-server-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/quarkus/runtime/target/keycloak-quarkus-server-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-quarkus-server/999.0.0-SNAPSHOT/keycloak-quarkus-server-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------< org.keycloak:keycloak-quarkus-server-deployment >-----------
+[INFO] Building Keycloak Quarkus Server Deployment 999.0.0-SNAPSHOT     [48/53]
+[INFO]   from quarkus/deployment/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-quarkus-server-deployment ---
+[INFO] skip non existing resourceDirectory /build/keycloak/quarkus/deployment/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-quarkus-server-deployment ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 13 source files with javac [debug release 17] to target/classes
+[WARNING] /build/keycloak/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java:[384,37] unsafeMultipleLastResources() in io.quarkus.narayana.jta.runtime.TransactionManagerBuildTimeConfig has been deprecated and marked for removal
+[INFO] /build/keycloak/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/quarkus/deployment/src/main/java/org/keycloak/quarkus/deployment/KeycloakProcessor.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-quarkus-server-deployment ---
+[INFO] skip non existing resourceDirectory /build/keycloak/quarkus/deployment/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-quarkus-server-deployment ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-quarkus-server-deployment ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-quarkus-server-deployment ---
+[INFO] Building jar: /build/keycloak/quarkus/deployment/target/keycloak-quarkus-server-deployment-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-quarkus-server-deployment ---
+[INFO] Installing /build/keycloak/quarkus/deployment/pom.xml to /root/.m2/repository/org/keycloak/keycloak-quarkus-server-deployment/999.0.0-SNAPSHOT/keycloak-quarkus-server-deployment-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/quarkus/deployment/target/keycloak-quarkus-server-deployment-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-quarkus-server-deployment/999.0.0-SNAPSHOT/keycloak-quarkus-server-deployment-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --------------< org.keycloak:keycloak-quarkus-server-app >--------------
+[INFO] Building Keycloak Quarkus Server App 999.0.0-SNAPSHOT            [49/53]
+[INFO]   from quarkus/server/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-quarkus-server-app ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-quarkus-server-app ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-quarkus-server-app ---
+[INFO] skip non existing resourceDirectory /build/keycloak/quarkus/server/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-quarkus-server-app ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-quarkus-server-app ---
+[WARNING]  Parameter 'systemProperties' is deprecated: use systemPropertyVariables instead
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-quarkus-server-app ---
+[INFO] Building jar: /build/keycloak/quarkus/server/target/keycloak.jar
+[INFO] 
+[INFO] --- quarkus:3.40.1.2:build (default) @ keycloak-quarkus-server-app ---
+[WARNING] [org.keycloak.common.Profile] Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+[INFO] [io.quarkus.deployment.QuarkusAugmentor] Quarkus augmentation completed in 3903ms
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-quarkus-server-app ---
+[INFO] Installing /build/keycloak/quarkus/server/pom.xml to /root/.m2/repository/org/keycloak/keycloak-quarkus-server-app/999.0.0-SNAPSHOT/keycloak-quarkus-server-app-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/quarkus/server/target/keycloak.jar to /root/.m2/repository/org/keycloak/keycloak-quarkus-server-app/999.0.0-SNAPSHOT/keycloak-quarkus-server-app-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --------------< org.keycloak:keycloak-client-cli-parent >---------------
+[INFO] Building Keycloak Client CLI 999.0.0-SNAPSHOT                    [50/53]
+[INFO]   from integration/client-cli/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-client-cli-parent ---
+[INFO] Installing /build/keycloak/integration/client-cli/pom.xml to /root/.m2/repository/org/keycloak/keycloak-client-cli-parent/999.0.0-SNAPSHOT/keycloak-client-cli-parent-999.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] ------------------< org.keycloak:keycloak-admin-cli >-------------------
+[INFO] Building Keycloak Admin CLI 999.0.0-SNAPSHOT                     [51/53]
+[INFO]   from integration/client-cli/admin-cli/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-admin-cli ---
+[INFO] skip non existing resourceDirectory /build/keycloak/integration/client-cli/admin-cli/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-admin-cli ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 94 source files with javac [debug release 17] to target/classes
+[WARNING] /build/keycloak/integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/util/IoUtil.java:[172,70] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/util/IoUtil.java:[184,70] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /build/keycloak/integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/util/IoUtil.java:[188,70] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[INFO] /build/keycloak/integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/util/OutputUtil.java: Some input files use or override a deprecated API.
+[INFO] /build/keycloak/integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/util/OutputUtil.java: Recompile with -Xlint:deprecation for details.
+[INFO] /build/keycloak/integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/util/HttpUtil.java: Some input files use unchecked or unsafe operations.
+[INFO] /build/keycloak/integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/util/HttpUtil.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- exec:3.0.0:java (generate-v2-descriptor) @ keycloak-admin-cli ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-admin-cli ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-admin-cli ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 14 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-admin-cli ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ keycloak-admin-cli ---
+[INFO] Building jar: /build/keycloak/integration/client-cli/admin-cli/target/keycloak-admin-cli-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- shade:3.4.1:shade (default) @ keycloak-admin-cli ---
+[INFO] Including info.picocli:picocli:jar:4.7.7 in the shaded jar.
+[INFO] Including org.keycloak:keycloak-core:jar:999.0.0-SNAPSHOT in the shaded jar.
+[INFO] Including org.keycloak:keycloak-common:jar:999.0.0-SNAPSHOT in the shaded jar.
+[INFO] Including jakarta.activation:jakarta.activation-api:jar:2.1.4 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-core:jar:2.21.8 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-databind:jar:2.21.8 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-annotations:jar:2.22 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.21.8 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.8 in the shaded jar.
+[INFO] Including org.eclipse.microprofile.openapi:microprofile-openapi-api:jar:4.1.1 in the shaded jar.
+[INFO] Including org.apache.httpcomponents:httpclient:jar:4.5.14 in the shaded jar.
+[INFO] Including org.apache.httpcomponents:httpcore:jar:4.4.16 in the shaded jar.
+[INFO] Including commons-codec:commons-codec:jar:1.22.1 in the shaded jar.
+[INFO] Including org.jboss.logging:jboss-logging:jar:3.6.3.Final in the shaded jar.
+[INFO] Including org.jboss.logging:commons-logging-jboss-logging:jar:2.0.0.Final in the shaded jar.
+[INFO] Including io.smallrye:smallrye-open-api-core:jar:4.3.5 in the shaded jar.
+[INFO] Including org.eclipse.microprofile.config:microprofile-config-api:jar:3.1.1 in the shaded jar.
+[INFO] Including io.smallrye:smallrye-open-api-model:jar:4.3.5 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:jar:2.21.8 in the shaded jar.
+[INFO] Including org.yaml:snakeyaml:jar:2.0 in the shaded jar.
+[INFO] Including io.smallrye:jandex:jar:3.6.0 in the shaded jar.
+[INFO] Including io.smallrye.common:smallrye-common-classloader:jar:2.19.0 in the shaded jar.
+[INFO] No artifact matching filter jakarta.ws.rs:jakarta.ws.rs-api
+[INFO] Dependency-reduced POM written at: /build/keycloak/integration/client-cli/admin-cli/dependency-reduced-pom.xml
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] commons-codec-1.22.1.jar, commons-logging-jboss-logging-2.0.0.Final.jar, httpclient-4.5.14.jar, httpcore-4.4.16.jar, jackson-core-2.21.8.jar, jackson-databind-2.21.8.jar, jackson-dataformat-yaml-2.21.8.jar, jackson-datatype-jdk8-2.21.8.jar, jackson-datatype-jsr310-2.21.8.jar, jakarta.activation-api-2.1.4.jar, jandex-3.6.0.jar, jboss-logging-3.6.3.Final.jar, keycloak-admin-cli-999.0.0-SNAPSHOT.jar, microprofile-config-api-3.1.1.jar, microprofile-openapi-api-4.1.1.jar, picocli-4.7.7.jar, smallrye-common-classloader-2.19.0.jar, smallrye-open-api-core-4.3.5.jar, smallrye-open-api-model-4.3.5.jar, snakeyaml-2.0.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] commons-codec-1.22.1.jar, jackson-core-2.21.8.jar, jackson-databind-2.21.8.jar, jackson-dataformat-yaml-2.21.8.jar, jackson-datatype-jdk8-2.21.8.jar, jackson-datatype-jsr310-2.21.8.jar, picocli-4.7.7.jar, snakeyaml-2.0.jar define 1 overlapping classes: 
+[WARNING]   - META-INF.versions.9.module-info
+[WARNING] httpclient-4.5.14.jar, httpcore-4.4.16.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/DEPENDENCIES
+[WARNING] httpclient-4.5.14.jar, httpcore-4.4.16.jar, jackson-core-2.21.8.jar, jackson-databind-2.21.8.jar, jackson-dataformat-yaml-2.21.8.jar, jackson-datatype-jdk8-2.21.8.jar, jackson-datatype-jsr310-2.21.8.jar, microprofile-config-api-3.1.1.jar, microprofile-openapi-api-4.1.1.jar define 2 overlapping resources: 
+[WARNING]   - META-INF/LICENSE
+[WARNING]   - META-INF/NOTICE
+[WARNING] jackson-databind-2.21.8.jar, jackson-dataformat-yaml-2.21.8.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/services/com.fasterxml.jackson.core.ObjectCodec
+[WARNING] jackson-core-2.21.8.jar, jackson-dataformat-yaml-2.21.8.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/services/com.fasterxml.jackson.core.JsonFactory
+[WARNING] jackson-datatype-jdk8-2.21.8.jar, jackson-datatype-jsr310-2.21.8.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/services/com.fasterxml.jackson.databind.Module
+[WARNING] maven-shade-plugin has detected that some class files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the class is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] Replacing /build/keycloak/integration/client-cli/admin-cli/target/keycloak-admin-cli-999.0.0-SNAPSHOT.jar with /build/keycloak/integration/client-cli/admin-cli/target/keycloak-admin-cli-999.0.0-SNAPSHOT-shaded.jar
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-admin-cli ---
+[INFO] Installing /build/keycloak/integration/client-cli/admin-cli/dependency-reduced-pom.xml to /root/.m2/repository/org/keycloak/keycloak-admin-cli/999.0.0-SNAPSHOT/keycloak-admin-cli-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/integration/client-cli/admin-cli/target/keycloak-admin-cli-999.0.0-SNAPSHOT.jar to /root/.m2/repository/org/keycloak/keycloak-admin-cli/999.0.0-SNAPSHOT/keycloak-admin-cli-999.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------< org.keycloak:keycloak-client-cli-dist >----------------
+[INFO] Building Keycloak Client CLI Distribution 999.0.0-SNAPSHOT       [52/53]
+[INFO]   from integration/client-cli/client-cli-dist/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- assembly:3.8.0:single (assemble) @ keycloak-client-cli-dist ---
+[INFO] Reading assembly descriptor: assembly.xml
+[WARNING] Cannot include project artifact: org.keycloak:keycloak-client-cli-dist:pom:999.0.0-SNAPSHOT; it doesn't have an associated file or directory.
+[WARNING] Cannot include project artifact: org.keycloak:keycloak-client-cli-dist:pom:999.0.0-SNAPSHOT; it doesn't have an associated file or directory.
+[INFO] Building zip: /build/keycloak/integration/client-cli/client-cli-dist/target/keycloak-client-cli-999.0.0-SNAPSHOT.zip
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-client-cli-dist ---
+[INFO] Installing /build/keycloak/integration/client-cli/client-cli-dist/pom.xml to /root/.m2/repository/org/keycloak/keycloak-client-cli-dist/999.0.0-SNAPSHOT/keycloak-client-cli-dist-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/integration/client-cli/client-cli-dist/target/keycloak-client-cli-999.0.0-SNAPSHOT.zip to /root/.m2/repository/org/keycloak/keycloak-client-cli-dist/999.0.0-SNAPSHOT/keycloak-client-cli-dist-999.0.0-SNAPSHOT.zip
+[INFO] 
+[INFO] -----------------< org.keycloak:keycloak-quarkus-dist >-----------------
+[INFO] Building Keycloak Quarkus Server Distribution 999.0.0-SNAPSHOT   [53/53]
+[INFO]   from quarkus/dist/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.1.2:unpack (unpack-cli) @ keycloak-quarkus-dist ---
+[INFO] Configured Artifact: org.keycloak:keycloak-client-cli-dist:?:zip
+[INFO] Configured Artifact: org.keycloak:keycloak-quarkus-server:?:jar
+[INFO] Configured Artifact: org.keycloak:keycloak-quarkus-server-app:?:jar
+[INFO] Unpacking /build/keycloak/integration/client-cli/client-cli-dist/target/keycloak-client-cli-999.0.0-SNAPSHOT.zip to /build/keycloak/quarkus/dist/target with includes "" and excludes ""
+[INFO] Unpacking /build/keycloak/quarkus/runtime/target/keycloak-quarkus-server-999.0.0-SNAPSHOT.jar to /build/keycloak/quarkus/dist/target/keycloak-quarkus-server with includes "" and excludes ""
+[INFO] Unpacking /build/keycloak/quarkus/server/target/keycloak.jar to /build/keycloak/quarkus/dist/target/keycloak-quarkus-server-app with includes "" and excludes ""
+[INFO] 
+[INFO] --- exec:3.0.0:exec (warn-on-dev-dependencies) @ keycloak-quarkus-dist ---
+[INFO] |  |  +- io.quarkus:quarkus-smallrye-health-dev:jar:3.40.1.2:compile
+[INFO] |  |  +- io.quarkus:quarkus-smallrye-openapi-dev:jar:3.40.1.2:compile
+[INFO] |  |  |  \- io.quarkus:quarkus-assistant-dev:jar:3.40.1.2:compile
+[WARNING] Detected development dependencies in the build tree.
+[INFO] 
+[INFO] --- assembly:3.8.0:single (assemble) @ keycloak-quarkus-dist ---
+[INFO] Reading assembly descriptor: assembly.xml
+[INFO] Building zip: /build/keycloak/quarkus/dist/target/keycloak-999.0.0-SNAPSHOT.zip
+[INFO] Building tar: /build/keycloak/quarkus/dist/target/keycloak-999.0.0-SNAPSHOT.tar.gz
+[INFO] 
+[INFO] --- install:3.1.2:install (default-install) @ keycloak-quarkus-dist ---
+[INFO] Installing /build/keycloak/quarkus/dist/pom.xml to /root/.m2/repository/org/keycloak/keycloak-quarkus-dist/999.0.0-SNAPSHOT/keycloak-quarkus-dist-999.0.0-SNAPSHOT.pom
+[INFO] Installing /build/keycloak/quarkus/dist/target/keycloak-999.0.0-SNAPSHOT.zip to /root/.m2/repository/org/keycloak/keycloak-quarkus-dist/999.0.0-SNAPSHOT/keycloak-quarkus-dist-999.0.0-SNAPSHOT.zip
+[INFO] Installing /build/keycloak/quarkus/dist/target/keycloak-999.0.0-SNAPSHOT.tar.gz to /root/.m2/repository/org/keycloak/keycloak-quarkus-dist/999.0.0-SNAPSHOT/keycloak-quarkus-dist-999.0.0-SNAPSHOT.tar.gz
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Keycloak 999.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Keycloak ........................................... SUCCESS [  0.053 s]
+[INFO] Keycloak Common .................................... SUCCESS [  1.874 s]
+[INFO] Keycloak Core ...................................... SUCCESS [  1.299 s]
+[INFO] Keycloak Server SPI ................................ SUCCESS [  0.471 s]
+[INFO] Keycloak Server Private SPI ........................ SUCCESS [  1.077 s]
+[INFO] Keycloak Crypto Parent ............................. SUCCESS [  0.004 s]
+[INFO] Keycloak Crypto Default ............................ SUCCESS [  0.253 s]
+[INFO] Keycloak SAML Core Public API ...................... SUCCESS [  0.280 s]
+[INFO] Keycloak SAML Core ................................. SUCCESS [  0.508 s]
+[INFO] Keycloak Model Parent .............................. SUCCESS [  0.003 s]
+[INFO] Keycloak Database Support .......................... SUCCESS [  0.167 s]
+[INFO] Database Compatibilility Verifier .................. SUCCESS [  0.565 s]
+[INFO] Keycloak Database Support - Private classes ........ SUCCESS [  0.384 s]
+[INFO] Keycloak Quarkus Parent ............................ SUCCESS [  0.001 s]
+[INFO] Keycloak Configuration API ......................... SUCCESS [  0.261 s]
+[INFO] Keycloak REST Services ............................. SUCCESS [  4.448 s]
+[INFO] Keycloak Crypto FIPS 140-2 Integration ............. SUCCESS [  0.449 s]
+[INFO] Keycloak Administration UI ......................... SUCCESS [  0.005 s]
+[INFO] Keycloak Admin REST API v2 Parent .................. SUCCESS [  0.003 s]
+[INFO] Keycloak Admin API v2 APIs ......................... SUCCESS [  0.110 s]
+[INFO] Keycloak SCIM Core ................................. SUCCESS [  0.553 s]
+[INFO] Keycloak Model JPA ................................. SUCCESS [  1.145 s]
+[INFO] Keycloak SCIM Model ................................ SUCCESS [  0.159 s]
+[INFO] Keycloak Admin API v2 Services ..................... SUCCESS [  2.749 s]
+[INFO] Keycloak Theme verifier ............................ SUCCESS [  0.212 s]
+[INFO] Keycloak JavaScript Parent ......................... SUCCESS [ 22.462 s]
+[INFO] Keycloak Admin UI .................................. SUCCESS [  1.032 s]
+[INFO] Keycloak Account UI ................................ SUCCESS [  0.175 s]
+[INFO] Keycloak Themes Vendor ............................. SUCCESS [  0.157 s]
+[INFO] Keycloak Themes .................................... SUCCESS [  0.351 s]
+[INFO] Keycloak Kerberos Federation ....................... SUCCESS [  0.079 s]
+[INFO] Keycloak LDAP UserStoreProvider .................... SUCCESS [  0.312 s]
+[INFO] Keycloak Database Support - REST services .......... SUCCESS [  0.096 s]
+[INFO] Keycloak Model Infinispan .......................... SUCCESS [  1.938 s]
+[INFO] Keycloak SSSD Federation ........................... SUCCESS [  0.179 s]
+[INFO] Keycloak Ipatuura Federation ....................... SUCCESS [  0.108 s]
+[INFO] Keycloak Authz: Parent ............................. SUCCESS [  0.002 s]
+[INFO] Keycloak AuthZ: Policy Provider Parent ............. SUCCESS [  0.001 s]
+[INFO] Keycloak AuthZ: Common Policy Providers ............ SUCCESS [  0.093 s]
+[INFO] Keycloak Integration ............................... SUCCESS [  0.003 s]
+[INFO] Admin UI REST extensions ........................... SUCCESS [  1.902 s]
+[INFO] Keycloak SCIM Client ............................... SUCCESS [  0.083 s]
+[INFO] Keycloak AuthZen Services .......................... SUCCESS [  0.070 s]
+[INFO] Keycloak SSF Core .................................. SUCCESS [  0.154 s]
+[INFO] Keycloak SSF Transmitter ........................... SUCCESS [  0.316 s]
+[INFO] Keycloak SSF Services .............................. SUCCESS [  0.079 s]
+[INFO] Keycloak Quarkus Server Extension .................. SUCCESS [  1.293 s]
+[INFO] Keycloak Quarkus Server Deployment ................. SUCCESS [  0.370 s]
+[INFO] Keycloak Quarkus Server App ........................ SUCCESS [  4.650 s]
+[INFO] Keycloak Client CLI ................................ SUCCESS [  0.004 s]
+[INFO] Keycloak Admin CLI ................................. SUCCESS [  0.833 s]
+[INFO] Keycloak Client CLI Distribution ................... SUCCESS [  0.261 s]
+[INFO] Keycloak Quarkus Server Distribution ............... SUCCESS [  6.552 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:01 min
+[INFO] Finished at: 2026-12-01T03:23:11Z
+[INFO] ------------------------------------------------------------------------
+
+### 2026-12-01T03:23:11+00:00 distribución
+-rw-r--r-- 1 root root 174373083 Dec  1 03:23 /build/out/keycloak-999.0.0-SNAPSHOT.tar.gz
+4cda18df85182a2eeef8cd11993f61ecb7a0df272c6d466367614f401d347938  /build/out/keycloak-999.0.0-SNAPSHOT.tar.gz
+keycloak-999.0.0-SNAPSHOT/version.txt
+keycloak-999.0.0-SNAPSHOT/bin/kc.sh
+keycloak-999.0.0-SNAPSHOT/lib/quarkus-run.jar
+version.txt: Keycloak - Version 999.0.0-SNAPSHOT
+
+### 2026-12-01T03:23:13+00:00 Node/pnpm usados por el build de js/ (frontend-maven-plugin)
+/build/keycloak/js/node
+node: v24.22.2
+        <node.version>v24.22.2</node.version>
+        <pnpm.version>11.1.1</pnpm.version>
+df: Filesystem      Size  Used Avail Use% Mounted on
+df: /dev/sdd       1007G   77G  880G   9% /build
+df: /dev/sdd       1007G   77G  880G   9% /root/.m2
+du: 805M	/root/.m2
+du: 1.7G	/build/keycloak
+
+### 2026-12-01T03:23:13+00:00 fin: copia+preparación 70 s; mvn 63 s; total 135 s
+### 2026-11-30T22:23:35-05:00 kc-dist exit=0 duracion_total=157 s

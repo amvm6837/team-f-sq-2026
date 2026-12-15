@@ -1,0 +1,40 @@
+# Delivery 1 - Equipo F - corrida 20261130-211224 - tiers: api
+
+=== Tier api : FAIL  (32 PASS, 3 FAIL, 0 ERROR; exit del servicio = 1)
+PASS BV-5.1 get(orgId) con orgId en blanco [null]: 400 'Id cannot be null.'
+PASS BV-5.2 get(orgId) con orgId en blanco []: 400 'Id cannot be null.'
+PASS BV-5.3 get(orgId) con orgId en blanco [   ]: 400 'Id cannot be null.'
+PASS BV-5.4 create con redirectUrl válida u omitida [null]: 201
+PASS BV-5.5 create con redirectUrl válida u omitida []: 201
+PASS BV-5.6 create con redirectUrl válida u omitida [http://acme.example]: 201
+PASS BV-5.7 create con redirectUrl válida u omitida [https://acme.example/home?x=1]: 201
+PASS BV-5.8 create con redirectUrl inválida [ftp://acme.example]: 400 'Organization redirect URL is not valid.'
+PASS BV-5.9 create con redirectUrl inválida [acme.example/home]: 400 'Organization redirect URL is not valid.'
+PASS BV-5.10 create con redirectUrl inválida [http://acme example]: 400 'Organization redirect URL is not valid.'
+PASS DT-4.1 get() devuelve la representación completa de la org y NO evalúa permisos [precondición: OrganizationsResource.get]
+PASS DT-4.2 delete() sin permiso de administrar: 403, no se elimina y no hay evento
+PASS DT-4.3 delete() con permiso y el proveedor elimina: 204, remove una vez y evento DELETE
+FAIL DT-4.4 delete() con permiso y el proveedor NO elimina: 400 'organization couldn't be deleted' y sin evento
+PASS DT-4.5 update() sin permiso de administrar: 403, no consulta duplicados, no modifica y sin evento
+PASS DT-4.6 update() renombra a un nombre que ya existe: 409 'A organization with the same name already exists.' sin modificar
+PASS DT-4.7 update() renombra a un nombre libre: consulta duplicado exacto, 204 y evento UPDATE
+PASS DT-4.8 update() sin cambiar el nombre: no consulta duplicados, 204 y evento UPDATE
+PASS DT-5.1 get(orgId) inexistente y el llamador puede consultar: 404 'Organization not found.'
+PASS DT-5.2 get(orgId) inexistente y el llamador NO puede consultar: 403 (no revela si existe)
+PASS DT-5.3 get(orgId) existente sin permiso de ver: 403 y la org no se fija en el contexto
+PASS DT-5.4 get(orgId) existente con permiso de ver: fija la org en el contexto y devuelve el recurso de ESA org
+PASS DT-5.5 create sin permiso de administrar: 403, no se crea nada y no hay evento
+PASS DT-5.6 create con nombre o alias duplicado (ModelDuplicateException): 409 con el mensaje del proveedor
+PASS DT-5.7 create válido: 201, Location termina en el id nuevo, la rep recibe el id y evento CREATE
+PASS EX-4.1 update() con redirectUrl inválida: 400 'Organization redirect URL is not valid.' sin modificar ni evento
+FAIL EX-4.2 update() con datos que el modelo rechaza (ModelValidationException): 400 con el mensaje y sin evento
+FAIL EX-4.3 update(null) lanza NullPointerException, no un 400 [caracterización; hallazgo: create() sí valida null]
+PASS EX-4.4 recurso construido sin sesión (sin proveedor): get() sigue devolviendo la representación [caracterización del guard session == null]
+PASS EX-5.1 get(orgId) con organizaciones deshabilitadas y permiso de consulta: 404 'Organizations not enabled for this realm.'
+PASS EX-5.2 get(orgId) con organizaciones deshabilitadas y sin permiso de consulta: 403
+PASS EX-5.3 create con representación null: 400 'Organization cannot be null.'
+PASS EX-5.4 create con datos que el modelo rechaza (ModelValidationException): 400 con el mensaje del modelo
+PASS EX-5.5 recurso construido sin sesión (sin proveedor): get(orgId) responde 404 'Organizations not enabled for this realm.'
+PASS EX-5.6 create con organizaciones deshabilitadas (con permiso de administrar y de consulta): 404 'Organizations not enabled for this realm.' y no se crea
+
+=== RESUMEN GLOBAL: FAIL - 35 veredictos: 32 PASS, 3 FAIL, 0 ERROR - tiers: api=FAIL - exit 1

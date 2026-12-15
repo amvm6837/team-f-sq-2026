@@ -1,0 +1,1 @@
+2026-12-01T23:06:53.286841544Z PASS  REQ-05 arnés: todos los fixtures arrancan, K1 pasa por Toxiproxy y el realm por test se limpia  (48003 ms)

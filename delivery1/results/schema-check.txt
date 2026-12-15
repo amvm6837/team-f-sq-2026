@@ -1,0 +1,101 @@
+# docker compose run --rm schema-check   (2026-11-30T17:44:12-05:00)
+ Container team-f-delivery1-kc-db-1 Running 
+ Container team-f-delivery1-kc-db-1 Waiting 
+ Container team-f-delivery1-kc-db-1 Healthy 
+ Container team-f-delivery1-schema-check-run-b65109b200af Creating 
+ Container team-f-delivery1-schema-check-run-b65109b200af Created 
+=== 1. Changesets de ORG/ORG_DOMAIN registrados en DATABASECHANGELOG ===
+                 id                  |             filename              | exectype 
+-------------------------------------+-----------------------------------+----------
+ 25.0.0-org                          | META-INF/jpa-changelog-25.0.0.xml | EXECUTED
+ 26.0.0-org-alias                    | META-INF/jpa-changelog-26.0.0.xml | EXECUTED
+ 26.0.0-org-indexes                  | META-INF/jpa-changelog-26.0.0.xml | EXECUTED
+ 26.0.0-33201-org-redirect-url       | META-INF/jpa-changelog-26.0.0.xml | EXECUTED
+ 26.8.0-org-domain-add-realm-id      | META-INF/jpa-changelog-26.8.0.xml | EXECUTED
+ 26.8.0-org-domain-realm-id-not-null | META-INF/jpa-changelog-26.8.0.xml | EXECUTED
+ 26.8.0-org-domain-add-idp-columns   | META-INF/jpa-changelog-26.8.0.xml | EXECUTED
+ 26.8.0-org-domain-add-org-fk        | META-INF/jpa-changelog-26.8.0.xml | EXECUTED
+ 26.8.0-org-domain-add-idp-fk        | META-INF/jpa-changelog-26.8.0.xml | EXECUTED
+
+=== 2. Columnas ===
+ table_name |  column_name  |     data_type     | len  | is_nullable | column_default 
+------------+---------------+-------------------+------+-------------+----------------
+ org        | id            | character varying |  255 | NO          | 
+ org        | enabled       | boolean           |      | NO          | 
+ org        | realm_id      | character varying |  255 | NO          | 
+ org        | group_id      | character varying |  255 | NO          | 
+ org        | name          | character varying |  255 | NO          | 
+ org        | description   | character varying | 4000 | YES         | 
+ org        | alias         | character varying |  255 | NO          | 
+ org        | redirect_url  | character varying | 2048 | YES         | 
+ org_domain | id            | character varying |   36 | NO          | 
+ org_domain | name          | character varying |  255 | NO          | 
+ org_domain | verified      | boolean           |      | NO          | 
+ org_domain | org_id        | character varying |  255 | NO          | 
+ org_domain | realm_id      | character varying |  255 | NO          | 
+ org_domain | idp_id        | character varying |   36 | YES         | 
+ org_domain | auto_redirect | boolean           |      | NO          | false
+
+=== 3. Restricciones ===
+   tabla    |         conname          | contype |                                    definicion                                     
+------------+--------------------------+---------+-----------------------------------------------------------------------------------
+ org        | ORG_pkey                 | p       | PRIMARY KEY (id)
+ org        | uk_org_alias             | u       | UNIQUE (realm_id, alias)
+ org        | uk_org_group             | u       | UNIQUE (group_id)
+ org        | uk_org_name              | u       | UNIQUE (realm_id, name)
+ org_domain | ORG_DOMAIN_pkey          | p       | PRIMARY KEY (id, name)
+ org_domain | fk_org_domain_idp        | f       | FOREIGN KEY (idp_id) REFERENCES identity_provider(internal_id) ON DELETE SET NULL
+ org_domain | fk_org_domain_org        | f       | FOREIGN KEY (org_id) REFERENCES org(id) ON DELETE CASCADE
+ org_domain | uk_org_domain_realm_name | u       | UNIQUE (realm_id, name)
+
+=== 4. Índices ===
+ tablename  |        indexname         |                                            indexdef                                            
+------------+--------------------------+------------------------------------------------------------------------------------------------
+ org        | ORG_pkey                 | CREATE UNIQUE INDEX "ORG_pkey" ON public.org USING btree (id)
+ org        | uk_org_alias             | CREATE UNIQUE INDEX uk_org_alias ON public.org USING btree (realm_id, alias)
+ org        | uk_org_group             | CREATE UNIQUE INDEX uk_org_group ON public.org USING btree (group_id)
+ org        | uk_org_name              | CREATE UNIQUE INDEX uk_org_name ON public.org USING btree (realm_id, name)
+ org_domain | ORG_DOMAIN_pkey          | CREATE UNIQUE INDEX "ORG_DOMAIN_pkey" ON public.org_domain USING btree (id, name)
+ org_domain | idx_org_domain_idp_id    | CREATE INDEX idx_org_domain_idp_id ON public.org_domain USING btree (idp_id)
+ org_domain | idx_org_domain_org_id    | CREATE INDEX idx_org_domain_org_id ON public.org_domain USING btree (org_id)
+ org_domain | idx_org_domain_realm     | CREATE INDEX idx_org_domain_realm ON public.org_domain USING btree (realm_id)
+ org_domain | uk_org_domain_realm_name | CREATE UNIQUE INDEX uk_org_domain_realm_name ON public.org_domain USING btree (realm_id, name)
+
+=== 5. Verificación contra el contrato de datos (fuente: changelogs locales) ===
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+INSERT 0 25
+ veredicto |                                          label                                           
+-----------+------------------------------------------------------------------------------------------
+ PASS      | ORG: PK (ID)
+ PASS      | ORG.ID NOT NULL
+ PASS      | ORG.ENABLED NOT NULL
+ PASS      | ORG.REALM_ID NOT NULL
+ PASS      | ORG.GROUP_ID NOT NULL
+ PASS      | ORG.NAME NOT NULL
+ PASS      | ORG.ALIAS NOT NULL
+ PASS      | ORG.DESCRIPTION nullable
+ PASS      | ORG.REDIRECT_URL nullable
+ PASS      | ORG: UK_ORG_NAME (REALM_ID, NAME)
+ PASS      | ORG: UK_ORG_ALIAS (REALM_ID, ALIAS)
+ PASS      | ORG: UK_ORG_GROUP (GROUP_ID)
+ PASS      | ORG_DOMAIN: PK (ID, NAME)
+ PASS      | ORG_DOMAIN.ID NOT NULL
+ PASS      | ORG_DOMAIN.NAME NOT NULL
+ PASS      | ORG_DOMAIN.VERIFIED NOT NULL
+ PASS      | ORG_DOMAIN.ORG_ID NOT NULL
+ PASS      | ORG_DOMAIN.REALM_ID NOT NULL
+ PASS      | ORG_DOMAIN.AUTO_REDIRECT NOT NULL
+ PASS      | ORG_DOMAIN.AUTO_REDIRECT DEFAULT false
+ PASS      | ORG_DOMAIN.IDP_ID nullable
+ PASS      | ORG_DOMAIN: UK_ORG_DOMAIN_REALM_NAME (REALM_ID, NAME)
+ PASS      | ORG_DOMAIN: FK_ORG_DOMAIN_ORG ORG_ID -> ORG.ID ON DELETE CASCADE
+ PASS      | ORG_DOMAIN: FK_ORG_DOMAIN_IDP IDP_ID -> IDENTITY_PROVIDER.INTERNAL_ID ON DELETE SET NULL
+ PASS      | Changesets ORG/ORG_DOMAIN ejecutados (9 de 9, EXECTYPE=EXECUTED)
+
+DO
+psql:/scripts/schema-check.sql:97: NOTICE:  SCHEMA-CHECK PASS: 25 de 25 expectativas se cumplen
+# exit code: 0

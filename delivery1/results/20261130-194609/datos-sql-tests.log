@@ -1,0 +1,10 @@
+ Container team-f-delivery1-sql-tests-run-b7ba6ee040cf Creating 
+ Container team-f-delivery1-sql-tests-run-b7ba6ee040cf Created 
+----- /tests/10-org.sql
+psql: error: could not translate host name "kc-db" to address: Try again
+SUITE FAIL /tests/10-org.sql
+----- /tests/20-org-domain.sql
+psql: error: could not translate host name "kc-db" to address: Try again
+SUITE FAIL /tests/20-org-domain.sql
+sql-tests: 0 archivo(s) PASS, 2 archivo(s) FAIL
+

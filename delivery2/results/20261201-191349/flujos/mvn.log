@@ -1,0 +1,135 @@
+ Container team-f-delivery2-it-run-b53305211500 Creating 
+ Container team-f-delivery2-it-run-b53305211500 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.flujos.FlujosTest
+55 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+63 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+88 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1494 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1498 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1526 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1678 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1690 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+1966 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: 03d550e63358db48397d6e55d417e184f90016741a671a67b598ddf67a5a67bc
+2421 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.742755055S
+2427 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2427 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2428 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2448 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2448 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2448 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2448 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2643 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: 5f9a1fdaef7a99146829173d7f041f8a52805fd06cbea7098c31a4a90fc56742
+2656 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: a35aee6c185f7d068ace1fbc20d335b9e18d88965687be608b619b87caed617d
+2671 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: 4f9b8f300e683e1a9575dca39a45bc2881e73b8ae1a6bcb88209563c66afe33a
+2951 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /competent_beaver: Waiting for 90 seconds for URL: http://host.docker.internal:49556/api/v1/info (where port 49556 maps to container port 8025)
+3320 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /priceless_jones: Waiting for 90 seconds for URL: http://host.docker.internal:49578/version (where port 49578 maps to container port 8474)
+3326 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.877809148S
+3863 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT1.414498769S
+4602 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT2.153961658S
+4602 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:49592/keycloak?loggerLevel=OFF)
+4731 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4816 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 72a4667eede5f6c1e8e51b5cee9b6f203424de9b86b9f4ad965d1fcd975b1e08
+5070 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /sweet_kare: Waiting for 300 seconds for URL: http://host.docker.internal:49595/health/ready (where port 49595 maps to container port 9000)
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=2155 ms, keycloak hasta /health/ready=22528 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:49596 mailpit=http://host.docker.internal:49556 jdbc=jdbc:postgresql://host.docker.internal:49592/keycloak
+27257 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT22.526174268S
+[evidencia] B1 invite 204 en 365 ms  | correos=1 | registro por el enlace=true | membresías=[{membership_type=MANAGED}] | invitaciones pendientes=0 | en GET …/members=true | url final=http://host.docker.internal:49596/realms/b1-1067c75f/account/?session_state=p2HoGltoV2b5T5dVSW_xreXD&iss=http%3A%2F%2Fhost.docker.internal%3A49596%2Frealms%2Fb1-1067c75f&code=fabef01c-193a-a002-8fa1-a6a3436fdb02.p2HoGltoV2b5T5dVSW_xreXD.84afaa16-b848-411a-8f11-4ae1516f1651
+[evidencia] FAIL  B1 principal: el admin invita, llega 1 correo, el usuario se registra por el enlace y queda como miembro  (1530 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+33325 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+33447 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: f12dcf278b164b9a53d7ab0af6097a48ebf5dc1a9d001a1e231726264150f86c
+33685 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /laughing_bohr: Waiting for 300 seconds for URL: http://host.docker.internal:49656/health/ready (where port 49656 maps to container port 9000)
+49819 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT16.493151473S
+[evidencia] IdP del entorno 'compartido' listo en 16494 ms: http://host.docker.internal:49655
+[evidencia] B2 revisión mostrada=true | página: B2-7E47CCB9 Update Account Information * Required fields Username * Email * Email domain does not match any domain from the organization First name * Last name * Submit | usuarios=0 | membresías=0
+[evidencia] PASS  B2 error: login por broker; en la revisión de perfil el email pasa a un dominio ajeno → rechazo visible, sin usuario ni membresía  (19050 ms)
+[evidencia] B3 invite 204 | revocar 204 | al abrir el enlace: B3-7FC43CBB Action expired. Please continue with login now. The link you clicked is no longer valid. It may have expired or already been used. | formulario de registro mostrado=false | página final: B3-7FC43CBB Action expired. Please continue with login now. The link you clicked is no longer valid. It may have expired or already been used. | usuario=null | membresías=[]
+[evidencia] PASS  B3 error alterno: el admin revoca la invitación; el enlace del correo muestra 'enlace inválido' y no hay membresía  (233 ms)
+[evidencia] B4 con SMTP sin respuesta: 500 en 2048 ms {"errorMessage":"Failed to send invite email"} | invitaciones tras el fallo=0 || reintento 204 en 26 ms  | correos=1 | registro=true | membresías=[{membership_type=MANAGED}]
+[evidencia] FAIL  B4 falla: el SMTP no responde al invitar → error al admin en ≤ 7 s sin invitación; al restaurar, el reintento y el flujo completan  (2637 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+[evidencia] B5 BD caída al enviar el registro: página en 92 ms: We are sorry... An internal server error has occurred | Keycloak volvió=true | usuarios=0 | membresías=[] | invitaciones pendientes=1
+[evidencia] PASS  B5 falla: PostgreSQL cae al enviar el registro → error visible en ≤ 30 s; al restaurar, sin usuario ni membresía a medias  (6553 ms)
+[ERROR] Tests run: 5, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 67.01 s <<< FAILURE! -- in team.f.it.flujos.FlujosTest
+[ERROR] team.f.it.flujos.FlujosTest.b1 -- Time elapsed: 4.268 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: K1-10: 1 membresía UNMANAGED ==> expected: <[{membership_type=UNMANAGED}]> but was: <[{membership_type=MANAGED}]>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.flujos.FlujosTest.b1(FlujosTest.java:139)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-10: 1 membresía UNMANAGED ==> expected: <[{membership_type=UNMANAGED}]> but was: <[{membership_type=MANAGED}]>
+		... 2 more
+
+[ERROR] team.f.it.flujos.FlujosTest.b4 -- Time elapsed: 4.098 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: K1-10: miembro al final ==> expected: <[{membership_type=UNMANAGED}]> but was: <[{membership_type=MANAGED}]>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.flujos.FlujosTest.b4(FlujosTest.java:236)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-10: miembro al final ==> expected: <[{membership_type=UNMANAGED}]> but was: <[{membership_type=MANAGED}]>
+		... 2 more
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   FlujosTest.b1:139 Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: K1-10: 1 membresía UNMANAGED ==> expected: <[{membership_type=UNMANAGED}]> but was: <[{membership_type=MANAGED}]>
+[ERROR]   FlujosTest.b4:236 Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: K1-10: miembro al final ==> expected: <[{membership_type=UNMANAGED}]> but was: <[{membership_type=MANAGED}]>
+[INFO] 
+[ERROR] Tests run: 5, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:15 min
+[INFO] Finished at: 2026-12-02T00:22:38Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project delivery2-it: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/delivery2/results/20261201-191349/flujos/surefire for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+

@@ -1,0 +1,376 @@
+ Container team-f-delivery1-ui-tests-run-38f2438c9d38 Creating 
+ Container team-f-delivery1-ui-tests-run-38f2438c9d38 Created 
+[ui-tests] node v24.22.2, pnpm 11.1.1
+$ wireit -- --reporter=verbose --reporter=junit --outputFile.junit=/results/20261130-210630/ui-junit.xml src/organizations/DetailOrganization.test.tsx
+Analyzing
+  0% [0 / 5] [1 running] ../../libs/keycloak-admin-client:generate:openapi
+ 20% [1 / 5] [1 running] ../../libs/keycloak-admin-client:generate:doc-examples
+(node:68) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ 80% [4 / 5] [1 running] test
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/workspace/keycloak/js/apps/admin-ui[39m
+
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mEP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos[32m 227[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mEX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario[32m 43[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mEP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito[32m 152[2mms[22m[39m
+ [31m×[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mEX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito[33m 1104[2mms[22m[39m
+[31m   → expected "vi.fn()" to be called with arguments: [ 'organizationSaveError', …(1) ][90m
+
+Number of calls: [1m0[22m
+[31m
+
+Ignored nodes: comments, script, style
+[36m<html>[31m
+  [36m<head />[31m
+  [36m<body>[31m
+    [36m<div>[31m
+      [36m<section[31m
+        [33mclass[31m=[32m"pf-v5-c-page__main-section pf-m-light pf-v5-u-p-0"[31m
+      [36m>[31m
+        [36m<section[31m
+          [33mclass[31m=[32m"pf-v5-c-page__main-section pf-m-light"[31m
+        [36m>[31m
+          [36m<div[31m
+            [33mclass[31m=[32m"pf-v5-l-level pf-m-gutter"[31m
+          [36m>[31m
+            [36m<div>[31m
+              [36m<div[31m
+                [33mclass[31m=[32m"pf-v5-l-level"[31m
+              [36m>[31m
+                [36m<div>[31m
+                  [36m<div[31m
+                    [33mclass[31m=[32m"pf-v5-c-content pf-v5-u-mr-sm"[31m
+                  [36m>[31m
+                    [36m<h1[31m
+                      [33mclass[31m=[32m""[31m
+                      [33mdata-ouia-component-id[31m=[32m"OUIA-Generated-Text-7"[31m
+                      [33mdata-ouia-component-type[31m=[32m"PF5/Text"[31m
+                      [33mdata-ouia-safe[31m=[32m"true"[31m
+                      [33mdata-pf-content[31m=[32m"true"[31m
+                      [33mdata-testid[31m=[32m"view-header"[31m
+                    [36m>[31m
+                      [0mAcme[0m
+                    [36m</h1>[31m
+                  [36m</div>[31m
+                [36m</div>[31m
+              [36m</div>[31m
+            [36m</div>[31m
+            [36m<div>[31m
+              [36m<div[31m
+                [33mclass[31m=[32m"pf-v5-c-toolbar pf-v5-u-p-0"[31m
+                [33mdata-ouia-component-id[31m=[32m"OUIA-Generated-Toolbar-4"[31m
+                [33mdata-ouia-component-type[31m=[32m"PF5/Toolbar"[31m
+                [33mdata-ouia-safe[31m=[32m"true"[31m
+                [33mid[31m=[32m"pf-random-id-15"[31m
+              [36m>[31m
+                [36m<div[31m
+                  [33mclass[31m=[32m"pf-v5-c-toolbar__content"[31m
+                [36m>[31m
+                  [36m<div[31m
+                    [33mclass[31m=[32m"pf-v5-c-toolbar__content-section"[31m
+                  [36m>[31m
+                    [36m<div[31m
+                      [33mclass[31m=[32m"pf-v5-c-toolbar__item pf-m-align-self-center"[31m
+                    [36m>[31m
+                      [36m<label[31m
+                        [33mclass[31m=[32m"pf-v5-c-switch pf-v5-u-mr-lg"[31m
+                        [33mdata-ouia-component-id[31m=[32m"OUIA-Generated-Switch-4"[31m
+                        [33mdata-ouia-component-type[31m=[32m"PF5/Switch"[31m
+                        [33mdata-ouia-safe[31m=[32m"true"[31m
+                        [33mfor[31m=[32m"-switch"[31m
+                      [36m>[31m
+                        [36m<input[31m
+                          [33maria-label[31m=[32m"enabled"[31m
+                          [33mchecked[31m=[32m""[31m
+                          [33mclass[31m=[32m"pf-v5-c-switch__input"[31m
+                          [33mdata-testid[31m=[32m"Acme-switch"[31m
+                          [33mid[31m=[32m"-switch"[31m
+                          [33mtype[31m=[32m"checkbox"[31m
+                        [36m/>[31m
+                        [36m<span[31m
+                          [33mclass[31m=[32m"pf-v5-c-switch__toggle"[31m
+                        [36m/>[31m
+                        [36m<span[31m
+                          [33maria-hidden[31m=[32m"true"[31m
+                          [33mclass[31m=[32m"pf-v5-c-switch__label pf-m-on"[31m
+                        [36m>[31m
+                          [0menabled[0m
+                        [36m</span>[31m
+                        [36m<span[31m
+                          [33maria-hidden[31m=[32m"true"[31m
+                          [33mclass[31m=[32m"pf-v5-c-switch__label pf-m-off"[31m
+                        [36m>[31m
+                          [0mdisabled[0m
+                        [36m</span>[31m
+                      [36m</label>[31m
+                    [36m</div>[31m
+                    [36m<div[31m
+                      [33mclass[31m=[32m"pf-v5-c-toolbar__item"[31m
+                    [36m>[31m
+                      [36m<button[31m
+                        [33maria-expanded[31m=[32m"false"[31m
+                        [33mclass[31m=[32m"pf-v5-c-menu-toggle"[31m
+                        [33mdata-ouia-component-id[31m=[32m"OUIA-Generated-MenuToggle-4"[31m
+                        [33mdata-ouia-component-type[31m=[32m"PF5/MenuToggle"[31m
+                        [33mdata-ouia-safe[31m=[32m"true"[31m
+                        [33mdata-testid[31m=[32m"action-dropdown"[31m
+                        [33mtype[31m=[32m"button"[31m
+                      [36m>[31m
+                        [36m<span[31m
+                          [33mclass[31m=[32m"pf-v5-c-menu-toggle__text"[31m
+                        [36m>[31m
+                          [0maction[0m
+                        [36m</span>[31m
+                        [36m<span[31m
+                          [33mclass[31m=[32m"pf-v5-c-menu-toggle__controls"[31m
+                        [36m>[31m
+                          [36m<span[31m
+                            [33mclass[31m=[32m"pf-v5-c-menu-toggle__toggle-icon"[31m
+                          [36m>[31m
+                            [36m<svg[31m
+                              [33maria-hidden[31m=[32m"true"[31m
+                              [33mclass[31m=[32m"pf-v5-svg"[31m
+                              [33mfill[31m=[32m"currentColor"[31m
+                              [33mheight[31m=[32m"1em"[31m
+                              [33mrole[31m=[32m"img"[31m
+                              [33mviewBox[31m=[32m"0 0 320 512"[31m
+                              [33mwidth[31m=[32m"1em"[31m
+                            [36m>[31m
+                              [36m<path[31m
+                                [33md[31m=[32m"M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"[31m
+                              [36m/>[31m
+                            [36m</svg>[31m
+                          [36m</span>[31m
+                        [36m</span>[31m
+                      [36m</button>[31m
+                    [36m</div>[31m
+                  [36m</div>[31m
+                [36m</div>[31m
+                [36m<div[31m
+                  [33mclass[31m=[32m"pf-v5-c-toolbar__content pf-m-hidden"[31m
+                  [33mhidden[31m=[32m""[31m
+                [36m>[31m
+                  [36m<div[31m
+                    [33mclass[31m=[32m"pf-v5-c-toolbar__group"[31m
+                  [36m/>[31m
+                [36m</div>[31m
+              [36m</div>[31m
+            [36m</div>[31m
+          [36m</div>[31m
+          [36m<div[31m
+            [33mclass[31m=[32m"pf-v5-c-content"[31m
+    ...[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original)[32m 141[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar[32m 71[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -> deshabilitada)[32m 98[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada[32m 108[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mDT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"][32m 71[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mDT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"][32m 67[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mDT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"][32m 67[2mms[22m[39m
+ [32m✓[39m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mDT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"][32m 65[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/organizations/DetailOrganization.test.tsx[2m > [22mDetailOrganization[2m > [22mEX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito
+[31m[1mAssertionError[22m[39m: expected "vi.fn()" to be called with arguments: [ 'organizationSaveError', …(1) ][90m
+
+Number of calls: [1m0[22m
+[39m
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33mclass[39m=[32m"pf-v5-c-page__main-section pf-m-light pf-v5-u-p-0"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"pf-v5-c-page__main-section pf-m-light"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"pf-v5-l-level pf-m-gutter"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"pf-v5-l-level"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"pf-v5-c-content pf-v5-u-mr-sm"[39m
+                  [36m>[39m
+                    [36m<h1[39m
+                      [33mclass[39m=[32m""[39m
+                      [33mdata-ouia-component-id[39m=[32m"OUIA-Generated-Text-7"[39m
+                      [33mdata-ouia-component-type[39m=[32m"PF5/Text"[39m
+                      [33mdata-ouia-safe[39m=[32m"true"[39m
+                      [33mdata-pf-content[39m=[32m"true"[39m
+                      [33mdata-testid[39m=[32m"view-header"[39m
+                    [36m>[39m
+                      [0mAcme[0m
+                    [36m</h1>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"pf-v5-c-toolbar pf-v5-u-p-0"[39m
+                [33mdata-ouia-component-id[39m=[32m"OUIA-Generated-Toolbar-4"[39m
+                [33mdata-ouia-component-type[39m=[32m"PF5/Toolbar"[39m
+                [33mdata-ouia-safe[39m=[32m"true"[39m
+                [33mid[39m=[32m"pf-random-id-15"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"pf-v5-c-toolbar__content"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"pf-v5-c-toolbar__content-section"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"pf-v5-c-toolbar__item pf-m-align-self-center"[39m
+                    [36m>[39m
+                      [36m<label[39m
+                        [33mclass[39m=[32m"pf-v5-c-switch pf-v5-u-mr-lg"[39m
+                        [33mdata-ouia-component-id[39m=[32m"OUIA-Generated-Switch-4"[39m
+                        [33mdata-ouia-component-type[39m=[32m"PF5/Switch"[39m
+                        [33mdata-ouia-safe[39m=[32m"true"[39m
+                        [33mfor[39m=[32m"-switch"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          [33maria-label[39m=[32m"enabled"[39m
+                          [33mchecked[39m=[32m""[39m
+                          [33mclass[39m=[32m"pf-v5-c-switch__input"[39m
+                          [33mdata-testid[39m=[32m"Acme-switch"[39m
+                          [33mid[39m=[32m"-switch"[39m
+                          [33mtype[39m=[32m"checkbox"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"pf-v5-c-switch__toggle"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"pf-v5-c-switch__label pf-m-on"[39m
+                        [36m>[39m
+                          [0menabled[0m
+                        [36m</span>[39m
+                        [36m<span[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"pf-v5-c-switch__label pf-m-off"[39m
+                        [36m>[39m
+                          [0mdisabled[0m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                    [36m</div>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"pf-v5-c-toolbar__item"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33maria-expanded[39m=[32m"false"[39m
+                        [33mclass[39m=[32m"pf-v5-c-menu-toggle"[39m
+                        [33mdata-ouia-component-id[39m=[32m"OUIA-Generated-MenuToggle-4"[39m
+                        [33mdata-ouia-component-type[39m=[32m"PF5/MenuToggle"[39m
+                        [33mdata-ouia-safe[39m=[32m"true"[39m
+                        [33mdata-testid[39m=[32m"action-dropdown"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"pf-v5-c-menu-toggle__text"[39m
+                        [36m>[39m
+                          [0maction[0m
+                        [36m</span>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"pf-v5-c-menu-toggle__controls"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33mclass[39m=[32m"pf-v5-c-menu-toggle__toggle-icon"[39m
+                          [36m>[39m
+                            [36m<svg[39m
+                              [33maria-hidden[39m=[32m"true"[39m
+                              [33mclass[39m=[32m"pf-v5-svg"[39m
+                              [33mfill[39m=[32m"currentColor"[39m
+                              [33mheight[39m=[32m"1em"[39m
+                              [33mrole[39m=[32m"img"[39m
+                              [33mviewBox[39m=[32m"0 0 320 512"[39m
+                              [33mwidth[39m=[32m"1em"[39m
+                            [36m>[39m
+                              [36m<path[39m
+                                [33md[39m=[32m"M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"[39m
+                              [36m/>[39m
+                            [36m</svg>[39m
+                          [36m</span>[39m
+                        [36m</span>[39m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"pf-v5-c-toolbar__content pf-m-hidden"[39m
+                  [33mhidden[39m=[32m""[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"pf-v5-c-toolbar__group"[39m
+                  [36m/>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"pf-v5-c-content"[39m
+    ...
+[36m [2m❯[22m src/organizations/DetailOrganization.test.tsx:[2m223:31[22m[39m
+    [90m221|[39m
+    [90m222|[39m     [35mawait[39m [34mwaitFor[39m(() [33m=>[39m
+    [90m223|[39m       [34mexpect[39m(alerts[33m.[39maddError)[33m.[39m[34mtoHaveBeenCalledWith[39m(
+    [90m   |[39m                               [31m^[39m
+    [90m224|[39m         [32m"organizationSaveError"[39m[33m,[39m
+    [90m225|[39m         failure[33m,[39m
+[90m [2m❯[22m runWithExpensiveErrorDiagnosticsDisabled ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2m❯[22m checkCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2m❯[22m Timeout.checkRealTimersCallback ../../node_modules/.pnpm/@testing-library+dom@10.4.1/node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Errors [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+[31m[1m
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+[31m⎯⎯⎯⎯[39m[1m[41m Unhandled Rejection [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: HTTP 409[39m
+[36m [2m❯[22m src/organizations/DetailOrganization.test.tsx:[2m213:21[22m[39m
+    [90m211|[39m
+    [90m212|[39m   it("EX-6.2 guardar falla: addError('organizationSaveError', error) y…
+    [90m213|[39m     [35mconst[39m failure [33m=[39m [35mnew[39m [33mError[39m([32m"HTTP 409"[39m)[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m214|[39m     [35mconst[39m { updateById } [33m=[39m [34mrenderDetail[39m({
+    [90m215|[39m       updateById[33m:[39m vi[33m.[39m[34mfn[39m()[33m.[39m[34mmockRejectedValue[39m(failure)[33m,[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@vitest+runner@4.1.11/node_modules/@vitest/runner/dist/chunk-artifact.js:[2m302:11[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@vitest+runner@4.1.11/node_modules/@vitest/runner/dist/chunk-artifact.js:[2m1903:26[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@vitest+runner@4.1.11/node_modules/@vitest/runner/dist/chunk-artifact.js:[2m2326:20[22m[39m
+[90m [2m❯[22m runWithCancel ../../node_modules/.pnpm/@vitest+runner@4.1.11/node_modules/@vitest/runner/dist/chunk-artifact.js:[2m2323:10[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@vitest+runner@4.1.11/node_modules/@vitest/runner/dist/chunk-artifact.js:[2m2305:20[22m[39m
+[90m [2m❯[22m runWithTimeout ../../node_modules/.pnpm/@vitest+runner@4.1.11/node_modules/@vitest/runner/dist/chunk-artifact.js:[2m2272:10[22m[39m
+[90m [2m❯[22m ../../node_modules/.pnpm/@vitest+runner@4.1.11/node_modules/@vitest/runner/dist/chunk-artifact.js:[2m2956:64[22m[39m
+
+[31mThis error originated in "[1msrc/organizations/DetailOrganization.test.tsx[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe latest test that might've caused the error is "[1mEX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito[22m". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.[39m
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m11 passed[39m[22m[90m (12)[39m
+[2m     Errors [22m [1m[31m1 error[39m[22m
+[2m   Start at [22m 02:06:38
+[2m   Duration [22m 7.86s[2m (transform 4.42s, setup 0ms, import 5.31s, tests 2.22s, environment 251ms)[22m
+
+JUNIT report written to /results/20261130-210630/ui-junit.xml
+
+❌ [test] exited with exit code 1.
+❌ 1 script failed.
+[ELIFECYCLE] Test failed. See above for more details.
+[ui-tests] 'test' terminó con código 1 en 15 s
+

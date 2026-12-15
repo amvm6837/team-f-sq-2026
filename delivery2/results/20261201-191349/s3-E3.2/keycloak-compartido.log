@@ -1,0 +1,659 @@
+Changes detected in configuration. Updating the server image.
+WARNING: With HTTPS not enabled, `proxy-headers` unset, and `hostname-strict=false`, the server is running in an insecure context. Secure contexts are required for full functionality, including cross-origin cookies. Also if you are using a proxy, requests from the proxy to the server will fail CORS checks with 403s because the wrong origin will be determined. Make sure `proxy-headers` are configured properly.
+Updating the configuration and installing your custom providers, if any. Please wait.
+2026-12-02 00:16:22,747 WARN  [org.keycloak.common.Profile] (build-40) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-02 00:16:26,996 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 6161ms
+Server configuration updated and persisted. Run the following command to review the configuration:
+
+	kc.sh show-config
+
+Next time you run the server, just add --optimized to the command to ensure this build is used.
+WARNING: With HTTPS not enabled, `proxy-headers` unset, and `hostname-strict=false`, the server is running in an insecure context. Secure contexts are required for full functionality, including cross-origin cookies. Also if you are using a proxy, requests from the proxy to the server will fail CORS checks with 403s because the wrong origin will be determined. Make sure `proxy-headers` are configured properly.
+2026-12-02 00:16:28,289 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+2026-12-02 00:16:29,268 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: enabled
+2026-12-02 00:16:29,974 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2026-12-02 00:16:30,009 WARN  [org.keycloak.common.Profile] (executor-thread-1) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-02 00:16:30,100 INFO  [io.quarkus] (main) Keycloak 999.0.0-SNAPSHOT on JVM (powered by Quarkus 3.40.1.2) started in 2.979s. Listening on: http://0.0.0.0:8080. Management interface listening on http://0.0.0.0:9000.
+2026-12-02 00:16:30,100 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-02 00:16:30,101 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-postgresql, keycloak, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+2026-12-02 00:16:30,658 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (executor-thread-1) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
+2026-12-02 00:16:31,080 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:16:32,091 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:16:33,098 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:16:34,103 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:16:35,109 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:16:36,115 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:16:37,120 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:16:38,125 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:16:38,452 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (executor-thread-1) JGroups JDBC_PING discovery enabled.
+2026-12-02 00:16:38,596 INFO  [org.keycloak.spi.infinispan.impl.embedded.JGroupsConfigurator] (executor-thread-1) JGroups Encryption enabled (mTLS).
+2026-12-02 00:16:38,812 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] (executor-thread-1) Starting JGroups certificate reload manager
+2026-12-02 00:16:39,125 INFO  [org.infinispan.CONTAINER] (executor-thread-1) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2026-12-02 00:16:39,131 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:16:39,191 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000078: Starting JGroups channel `ISPN` with stack `jdbc-ping`
+2026-12-02 00:16:39,192 INFO  [org.jgroups.JChannel] (executor-thread-1) local_addr: 00000000-0000-0000-0000-000000000001(v=16.0.15), name: 02614a8c6c80-18044
+2026-12-02 00:16:39,196 INFO  [org.jgroups.protocols.FD_SOCK2] (executor-thread-1) server listening on *:57800
+2026-12-02 00:16:39,223 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000094: Received new cluster view for channel ISPN: [02614a8c6c80-18044(v=16.0.15)|0] (1) [02614a8c6c80-18044(v=16.0.15)]
+2026-12-02 00:16:39,225 INFO  [org.keycloak.jgroups.certificates.CertificateReloadManager] () Reloading JGroups Certificate
+2026-12-02 00:16:39,263 INFO  [org.infinispan.CLUSTER] (executor-thread-1) ISPN000079: Channel `ISPN` local address is `02614a8c6c80-18044`, physical addresses are `[172.24.0.5:7800]`
+2026-12-02 00:16:39,514 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (executor-thread-1) Node name: 02614a8c6c80-18044, Site name: null, Cluster name: ISPN
+2026-12-02 00:16:39,644 INFO  [org.keycloak.models.workflow.WorkflowsEventListenerFactory] (executor-thread-1) Workflow runner task scheduled: next execution at 12:16:39, then every PT12H
+2026-12-02 00:16:39,798 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0050: Initializing master realm
+2026-12-02 00:16:40,137 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-02 00:16:40,842 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0077: Created temporary admin user with username admin
+2026-12-02 00:16:40,969 INFO  [org.keycloak.services.resources.KeycloakApplication] (executor-thread-1) Bootstrap completed in 10.961000 seconds
+2026-12-02 00:16:42,777 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:42 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-02 00:16:43,849 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:43 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:16:43,936 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:43 +0000] "POST /admin/realms/m1-4e6a663c/organizations HTTP/2" 201 -
+2026-12-02 00:16:44,288 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:44 +0000] "POST /admin/realms/m1-4e6a663c/organizations/a60ec7de-f8cd-41fc-8bfe-d239cec845d7/members/invite-user HTTP/2" 204 -
+2026-12-02 00:16:45,270 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:45 +0000] "DELETE /admin/realms/m1-4e6a663c HTTP/2" 204 -
+2026-12-02 00:16:45,829 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:45 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:16:45,855 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:45 +0000] "POST /admin/realms/m2-c8a37901/organizations HTTP/2" 201 -
+2026-12-02 00:16:45,897 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:45 +0000] "POST /admin/realms/m2-c8a37901/organizations/fa9dfa84-03a0-4567-abc2-f09af2d7a5b8/members/invite-user HTTP/2" 204 -
+2026-12-02 00:16:46,802 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:46 +0000] "DELETE /admin/realms/m2-c8a37901 HTTP/2" 204 -
+2026-12-02 00:16:47,432 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:16:47,455 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "POST /admin/realms/m3-a6f2ddf6/organizations HTTP/2" 201 -
+2026-12-02 00:16:47,495 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "POST /admin/realms/m3-a6f2ddf6/organizations/2d395f53-6725-4b58-8fa7-7d514c5c336d/members/invite-user HTTP/2" 204 -
+2026-12-02 00:16:47,546 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "POST /admin/realms/m3-a6f2ddf6/users HTTP/2" 201 -
+2026-12-02 00:16:47,577 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "POST /admin/realms/m3-a6f2ddf6/organizations/2d395f53-6725-4b58-8fa7-7d514c5c336d/members/invite-existing-user HTTP/2" 204 -
+2026-12-02 00:16:47,702 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-1) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:16:47,798 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "GET /realms/m3-a6f2ddf6/protocol/openid-connect/registrations?response_type=code&client_id=account&token=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIzOTYyY2VkNy1mNzJiLTRmNWItYTE2Mi0yMTA2OWI2ZjAyNWEifQ.eyJleHAiOjE3OTYyMTM4MDcsImlhdCI6MTc5NjE3MDYwNywianRpIjoiZDRiN2NkMTktMjI5ZS00NjNiLTk4OWItMjAzYjIxNTRlYWE2IiwiaXNzIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjUzNzg5L3JlYWxtcy9tMy1hNmYyZGRmNiIsImF1ZCI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo1Mzc4OS9yZWFsbXMvbTMtYTZmMmRkZjYiLCJ0eXAiOiJPUkdJVlQiLCJhenAiOiJhY2NvdW50Iiwibm9uY2UiOiIyODUzZDNlZC03MmYyLTQyODctZTdlNy1lMDgzY2FmMDhjZTEiLCJlbWwiOiJtMy1udWV2b0BhY21lLnRlc3QiLCJyZWR1cmkiOiJodHRwOi8vaG9zdC5kb2NrZXIuaW50ZXJuYWw6NTM3ODkvcmVhbG1zL20zLWE2ZjJkZGY2L2FjY291bnQvIiwib3JnX2lkIjoiMmQzOTVmNTMtNjcyNS00YjU4LThmYTctN2Q1MTRjNWMzMzZkIn0.bNq8DG0P4Tfd2UUDcXh6PUKJQPkrNgp-Nx3eecWI69zdC1d7sDK6LJbDZO5bu0V4s9-YW2it-kS-D8hiPO6x4w HTTP/1.1" 200 15538
+2026-12-02 00:16:47,818 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "GET /resources/1q4xs/login/keycloak.v3/js/authChecker.js HTTP/1.1" 200 1533
+2026-12-02 00:16:47,819 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "GET /resources/1q4xs/login/keycloak.v3/css/styles.css HTTP/1.1" 200 1678
+2026-12-02 00:16:47,819 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "GET /resources/1q4xs/login/keycloak.v3/js/passwordVisibility.js HTTP/1.1" 200 322
+2026-12-02 00:16:47,820 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "GET /resources/1q4xs/common/keycloak/vendor/patternfly-v6/patternfly-addons.css HTTP/1.1" 200 11884
+2026-12-02 00:16:47,840 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "GET /resources/1q4xs/common/keycloak/vendor/patternfly-v6/patternfly.min.css HTTP/1.1" 200 166672
+2026-12-02 00:16:47,866 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "GET /resources/1q4xs/login/keycloak.v3/img/keycloak-bg-darken.svg HTTP/1.1" 200 13793
+2026-12-02 00:16:47,883 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "GET /resources/1q4xs/common/keycloak/vendor/patternfly-v6/assets/fonts/webfonts/fa-solid-900.woff2 HTTP/1.1" 200 79029
+2026-12-02 00:16:47,884 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "GET /resources/1q4xs/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatText/RedHatTextVF.woff2 HTTP/1.1" 200 40090
+2026-12-02 00:16:47,884 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "GET /resources/1q4xs/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2 HTTP/1.1" 200 40695
+2026-12-02 00:16:47,885 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:16:47 +0000] "GET /resources/1q4xs/login/keycloak.v3/js/password-policy.js HTTP/1.1" 200 421
+2026-12-02 00:16:48,035 WARN  [org.keycloak.cookie.DefaultCookieProvider] (executor-thread-5) Non-secure context detected; cookies are not secured, and will not be available in cross-origin POST requests. Please review whether this direct HTTP usage is expected.
+2026-12-02 00:16:48,072 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:16:48 +0000] "GET /realms/m3-a6f2ddf6/login-actions/action-token?key=eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIzOTYyY2VkNy1mNzJiLTRmNWItYTE2Mi0yMTA2OWI2ZjAyNWEifQ.eyJleHAiOjE3OTYyMTM4MDcsImlhdCI6MTc5NjE3MDYwNywianRpIjoiYjA4NThhYmItYjAxMy00OGRjLWJkYjAtNmNmY2I2MGI0ZmNmIiwiaXNzIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjUzNzg5L3JlYWxtcy9tMy1hNmYyZGRmNiIsImF1ZCI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo1Mzc4OS9yZWFsbXMvbTMtYTZmMmRkZjYiLCJzdWIiOiJjZjc0M2JhYS1hNjljLTRlYTEtOWEyZS1iYjIzOWUzZDhkZjkiLCJ0eXAiOiJPUkdJVlQiLCJhenAiOiJhY2NvdW50Iiwibm9uY2UiOiJhNTA0Y2YxOC1mOGJlLWM3MjAtYzVlNS00NGE5MWUzZWI2MjQiLCJlbWwiOiJtMy1leGlzdGVudGVAYWNtZS50ZXN0IiwicmVkdXJpIjoiaHR0cDovL2hvc3QuZG9ja2VyLmludGVybmFsOjUzNzg5L3JlYWxtcy9tMy1hNmYyZGRmNi9hY2NvdW50LyIsIm9yZ19pZCI6IjJkMzk1ZjUzLTY3MjUtNGI1OC04ZmE3LTdkNTE0YzVjMzM2ZCJ9.6SK5SFQYSbjAQpBK2Xj_vMzayHPoOZFYFg7Dnilg2wVvjKvq6IpZKC2BLIEpGfUcxJ_HykEOiE2R52vY7dotJg HTTP/1.1" 200 5380
+2026-12-02 00:16:48,083 INFO  [org.keycloak.http.access-log] (executor-thread-3) 172.24.0.1 - - [02/Dec/2026:00:16:48 +0000] "GET /resources/1q4xs/login/keycloak.v3/css/styles.css HTTP/1.1" 200 1678
+2026-12-02 00:16:48,083 INFO  [org.keycloak.http.access-log] (executor-thread-2) 172.24.0.1 - - [02/Dec/2026:00:16:48 +0000] "GET /resources/1q4xs/login/keycloak.v3/js/authChecker.js HTTP/1.1" 200 1533
+2026-12-02 00:16:48,084 INFO  [org.keycloak.http.access-log] (executor-thread-4) 172.24.0.1 - - [02/Dec/2026:00:16:48 +0000] "GET /resources/1q4xs/login/keycloak.v3/js/passwordVisibility.js HTTP/1.1" 200 322
+2026-12-02 00:16:48,084 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:48 +0000] "GET /resources/1q4xs/common/keycloak/vendor/patternfly-v6/patternfly-addons.css HTTP/1.1" 200 11884
+2026-12-02 00:16:48,086 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:16:48 +0000] "GET /resources/1q4xs/common/keycloak/vendor/patternfly-v6/patternfly.min.css HTTP/1.1" 200 166672
+2026-12-02 00:16:48,104 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:16:48 +0000] "GET /resources/1q4xs/login/keycloak.v3/img/keycloak-bg-darken.svg HTTP/1.1" 200 13793
+2026-12-02 00:16:48,110 INFO  [org.keycloak.http.access-log] (executor-thread-5) 172.24.0.1 - - [02/Dec/2026:00:16:48 +0000] "GET /resources/1q4xs/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2 HTTP/1.1" 200 40695
+2026-12-02 00:16:48,110 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:48 +0000] "GET /resources/1q4xs/common/keycloak/vendor/patternfly-v6/assets/fonts/RedHatText/RedHatTextVF.woff2 HTTP/1.1" 200 40090
+2026-12-02 00:16:48,845 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:48 +0000] "DELETE /admin/realms/m3-a6f2ddf6 HTTP/2" 204 -
+2026-12-02 00:16:49,308 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:49 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:16:49,337 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:49 +0000] "POST /admin/realms/m4-593fa735/organizations HTTP/2" 201 -
+2026-12-02 00:16:49,383 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:49 +0000] "POST /admin/realms/m4-593fa735/organizations/4ffde6c5-ed80-4697-915d-ba371be3a21a/members/invite-user HTTP/2" 204 -
+2026-12-02 00:16:49,399 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:49 +0000] "POST /admin/realms/m4-593fa735/organizations/4ffde6c5-ed80-4697-915d-ba371be3a21a/members/invite-user HTTP/2" 409 -
+2026-12-02 00:16:51,453 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:51 +0000] "POST /admin/realms/m4-593fa735/users HTTP/2" 201 -
+2026-12-02 00:16:51,479 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:51 +0000] "POST /admin/realms/m4-593fa735/organizations/4ffde6c5-ed80-4697-915d-ba371be3a21a/members HTTP/2" 201 -
+2026-12-02 00:16:51,495 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:51 +0000] "POST /admin/realms/m4-593fa735/organizations/4ffde6c5-ed80-4697-915d-ba371be3a21a/members/invite-user HTTP/2" 409 -
+2026-12-02 00:16:54,132 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:54 +0000] "DELETE /admin/realms/m4-593fa735 HTTP/2" 204 -
+2026-12-02 00:16:54,701 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:54 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:16:54,722 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:54 +0000] "POST /admin/realms/m5-b2dbb7cd/organizations HTTP/2" 201 -
+2026-12-02 00:16:54,735 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:54 +0000] "POST /admin/realms/m5-b2dbb7cd/organizations/135dd390-8d98-4fb3-ba4b-1836264fa46b/members/invite-user HTTP/2" 400 -
+2026-12-02 00:16:56,330 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:56 +0000] "DELETE /admin/realms/m5-b2dbb7cd HTTP/2" 204 -
+2026-12-02 00:16:56,835 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:56 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:16:56,853 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:56 +0000] "POST /admin/realms/m6-5331cf3c/organizations HTTP/2" 201 -
+2026-12-02 00:16:56,888 ERROR [org.keycloak.services] (executor-thread-1) KC-SERVICES0029: Failed to send email: jakarta.mail.SendFailedException: Invalid Addresses;
+  nested exception is:
+	org.eclipse.angus.mail.smtp.SMTPAddressFailedException: 550 Chaos recipient error
+
+	at org.eclipse.angus.mail.smtp.SMTPTransport.rcptTo(SMTPTransport.java:2097)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.sendMessage(SMTPTransport.java:1291)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:101)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:77)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:341)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:328)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:319)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:306)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.sendOrgInviteEmail(FreeMarkerEmailTemplateProvider.java:211)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.sendInvitation(OrganizationInvitationResource.java:204)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.inviteUser(OrganizationInvitationResource.java:155)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource.inviteUser(OrganizationMemberResource.java:151)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource$quarkusrestinvoker$inviteUser_58b72f561bbb32b6bd9b9d9ef9483f72992b810e.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.eclipse.angus.mail.smtp.SMTPAddressFailedException: 550 Chaos recipient error
+
+	at org.eclipse.angus.mail.smtp.SMTPTransport.rcptTo(SMTPTransport.java:1930)
+	... 25 more
+
+2026-12-02 00:16:56,888 ERROR [org.keycloak.services] (executor-thread-1) KC-SERVICES0029: Failed to send email: org.keycloak.email.EmailException: Error when attempting to send the email to the server. More information is available in the server log.
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:105)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:77)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:341)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:328)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:319)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:306)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.sendOrgInviteEmail(FreeMarkerEmailTemplateProvider.java:211)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.sendInvitation(OrganizationInvitationResource.java:204)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.inviteUser(OrganizationInvitationResource.java:155)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource.inviteUser(OrganizationMemberResource.java:151)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource$quarkusrestinvoker$inviteUser_58b72f561bbb32b6bd9b9d9ef9483f72992b810e.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: jakarta.mail.SendFailedException: Invalid Addresses;
+  nested exception is:
+	org.eclipse.angus.mail.smtp.SMTPAddressFailedException: 550 Chaos recipient error
+
+	at org.eclipse.angus.mail.smtp.SMTPTransport.rcptTo(SMTPTransport.java:2097)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.sendMessage(SMTPTransport.java:1291)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:101)
+	... 23 more
+Caused by: org.eclipse.angus.mail.smtp.SMTPAddressFailedException: 550 Chaos recipient error
+
+	at org.eclipse.angus.mail.smtp.SMTPTransport.rcptTo(SMTPTransport.java:1930)
+	... 25 more
+
+2026-12-02 00:16:56,890 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:56 +0000] "POST /admin/realms/m6-5331cf3c/organizations/822ad19a-1664-4297-8ece-cd5f09a17fb4/members/invite-user HTTP/2" 500 -
+2026-12-02 00:16:56,940 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:56 +0000] "POST /admin/realms/m6-5331cf3c/organizations/822ad19a-1664-4297-8ece-cd5f09a17fb4/members/invite-user HTTP/2" 204 -
+2026-12-02 00:16:57,508 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:57 +0000] "DELETE /admin/realms/m6-5331cf3c HTTP/2" 204 -
+2026-12-02 00:16:57,963 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:57 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:16:57,982 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:57 +0000] "POST /admin/realms/m6-6ecebf17/organizations HTTP/2" 201 -
+2026-12-02 00:16:58,006 ERROR [org.keycloak.services] (executor-thread-1) KC-SERVICES0029: Failed to send email: org.keycloak.email.EmailException: Non authenticated connect failed
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:17)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:95)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:77)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:341)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:328)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:319)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:306)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.sendOrgInviteEmail(FreeMarkerEmailTemplateProvider.java:211)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.sendInvitation(OrganizationInvitationResource.java:204)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.inviteUser(OrganizationInvitationResource.java:155)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource.inviteUser(OrganizationMemberResource.java:151)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource$quarkusrestinvoker$inviteUser_58b72f561bbb32b6bd9b9d9ef9483f72992b810e.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.eclipse.angus.mail.util.MailConnectException: Couldn't connect to host, port: toxiproxy, 8667; timeout 10000;
+  nested exception is:
+	java.net.ConnectException: Connection refused (connect failed)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2243)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729)
+	at jakarta.mail.Service.connect(Service.java:342)
+	at jakarta.mail.Service.connect(Service.java:222)
+	at jakarta.mail.Service.connect(Service.java:171)
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:15)
+	... 24 more
+Caused by: java.net.ConnectException: Connection refused (connect failed)
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.eclipse.angus.mail.util.WriteTimeoutSocket.connect(WriteTimeoutSocket.java:118)
+	at org.eclipse.angus.mail.util.SocketFetcher.createSocket(SocketFetcher.java:366)
+	at org.eclipse.angus.mail.util.SocketFetcher.getSocket(SocketFetcher.java:243)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2193)
+	... 29 more
+
+2026-12-02 00:16:58,007 ERROR [org.keycloak.services] (executor-thread-1) KC-SERVICES0029: Failed to send email: org.keycloak.email.EmailException: Error when attempting to send the email to the server. More information is available in the server log.
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:105)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:77)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:341)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:328)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:319)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:306)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.sendOrgInviteEmail(FreeMarkerEmailTemplateProvider.java:211)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.sendInvitation(OrganizationInvitationResource.java:204)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.inviteUser(OrganizationInvitationResource.java:155)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource.inviteUser(OrganizationMemberResource.java:151)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource$quarkusrestinvoker$inviteUser_58b72f561bbb32b6bd9b9d9ef9483f72992b810e.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.keycloak.email.EmailException: Non authenticated connect failed
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:17)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:95)
+	... 23 more
+Caused by: org.eclipse.angus.mail.util.MailConnectException: Couldn't connect to host, port: toxiproxy, 8667; timeout 10000;
+  nested exception is:
+	java.net.ConnectException: Connection refused (connect failed)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2243)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729)
+	at jakarta.mail.Service.connect(Service.java:342)
+	at jakarta.mail.Service.connect(Service.java:222)
+	at jakarta.mail.Service.connect(Service.java:171)
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:15)
+	... 24 more
+Caused by: java.net.ConnectException: Connection refused (connect failed)
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.eclipse.angus.mail.util.WriteTimeoutSocket.connect(WriteTimeoutSocket.java:118)
+	at org.eclipse.angus.mail.util.SocketFetcher.createSocket(SocketFetcher.java:366)
+	at org.eclipse.angus.mail.util.SocketFetcher.getSocket(SocketFetcher.java:243)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2193)
+	... 29 more
+
+2026-12-02 00:16:58,008 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:58 +0000] "POST /admin/realms/m6-6ecebf17/organizations/b52edc9a-afee-432d-93c3-6641b8b5832c/members/invite-user HTTP/2" 500 -
+2026-12-02 00:16:58,063 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:58 +0000] "POST /admin/realms/m6-6ecebf17/organizations/b52edc9a-afee-432d-93c3-6641b8b5832c/members/invite-user HTTP/2" 204 -
+2026-12-02 00:16:58,624 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:58 +0000] "DELETE /admin/realms/m6-6ecebf17 HTTP/2" 204 -
+2026-12-02 00:16:59,091 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:59 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:16:59,109 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:59 +0000] "POST /admin/realms/m6-bf032dab/organizations HTTP/2" 201 -
+2026-12-02 00:16:59,147 ERROR [org.keycloak.services] (executor-thread-1) KC-SERVICES0029: Failed to send email: org.keycloak.email.EmailException: Non authenticated connect failed
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:17)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:95)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:77)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:341)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:328)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:319)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:306)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.sendOrgInviteEmail(FreeMarkerEmailTemplateProvider.java:211)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.sendInvitation(OrganizationInvitationResource.java:204)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.inviteUser(OrganizationInvitationResource.java:155)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource.inviteUser(OrganizationMemberResource.java:151)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource$quarkusrestinvoker$inviteUser_58b72f561bbb32b6bd9b9d9ef9483f72992b810e.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: jakarta.mail.MessagingException: Exception reading response;
+  nested exception is:
+	java.net.SocketException: Connection reset
+	at org.eclipse.angus.mail.smtp.SMTPTransport.readServerResponse(SMTPTransport.java:2520)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.ehlo(SMTPTransport.java:1687)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:733)
+	at jakarta.mail.Service.connect(Service.java:342)
+	at jakarta.mail.Service.connect(Service.java:222)
+	at jakarta.mail.Service.connect(Service.java:171)
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:15)
+	... 24 more
+Caused by: java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
+	at org.eclipse.angus.mail.util.TraceInputStream.read(TraceInputStream.java:107)
+	at java.base/java.io.BufferedInputStream.fill(BufferedInputStream.java:291)
+	at java.base/java.io.BufferedInputStream.implRead(BufferedInputStream.java:325)
+	at java.base/java.io.BufferedInputStream.read(BufferedInputStream.java:312)
+	at org.eclipse.angus.mail.util.LineInputStream.readLine(LineInputStream.java:104)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.readServerResponse(SMTPTransport.java:2500)
+	... 30 more
+
+2026-12-02 00:16:59,148 ERROR [org.keycloak.services] (executor-thread-1) KC-SERVICES0029: Failed to send email: org.keycloak.email.EmailException: Error when attempting to send the email to the server. More information is available in the server log.
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:105)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:77)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:341)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:328)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:319)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:306)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.sendOrgInviteEmail(FreeMarkerEmailTemplateProvider.java:211)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.sendInvitation(OrganizationInvitationResource.java:204)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.inviteUser(OrganizationInvitationResource.java:155)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource.inviteUser(OrganizationMemberResource.java:151)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource$quarkusrestinvoker$inviteUser_58b72f561bbb32b6bd9b9d9ef9483f72992b810e.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.keycloak.email.EmailException: Non authenticated connect failed
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:17)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:95)
+	... 23 more
+Caused by: jakarta.mail.MessagingException: Exception reading response;
+  nested exception is:
+	java.net.SocketException: Connection reset
+	at org.eclipse.angus.mail.smtp.SMTPTransport.readServerResponse(SMTPTransport.java:2520)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.ehlo(SMTPTransport.java:1687)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:733)
+	at jakarta.mail.Service.connect(Service.java:342)
+	at jakarta.mail.Service.connect(Service.java:222)
+	at jakarta.mail.Service.connect(Service.java:171)
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:15)
+	... 24 more
+Caused by: java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318)
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
+	at org.eclipse.angus.mail.util.TraceInputStream.read(TraceInputStream.java:107)
+	at java.base/java.io.BufferedInputStream.fill(BufferedInputStream.java:291)
+	at java.base/java.io.BufferedInputStream.implRead(BufferedInputStream.java:325)
+	at java.base/java.io.BufferedInputStream.read(BufferedInputStream.java:312)
+	at org.eclipse.angus.mail.util.LineInputStream.readLine(LineInputStream.java:104)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.readServerResponse(SMTPTransport.java:2500)
+	... 30 more
+
+2026-12-02 00:16:59,150 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:59 +0000] "POST /admin/realms/m6-bf032dab/organizations/4010d9db-f298-440a-87e7-fd2790d388c3/members/invite-user HTTP/2" 500 -
+2026-12-02 00:16:59,203 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:59 +0000] "POST /admin/realms/m6-bf032dab/organizations/4010d9db-f298-440a-87e7-fd2790d388c3/members/invite-user HTTP/2" 204 -
+2026-12-02 00:16:59,803 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:16:59 +0000] "DELETE /admin/realms/m6-bf032dab HTTP/2" 204 -
+2026-12-02 00:17:00,287 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:00 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:17:00,307 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:00 +0000] "POST /admin/realms/m7-349c3a55/organizations HTTP/2" 201 -
+2026-12-02 00:17:00,342 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:00 +0000] "PUT /admin/realms/m7-349c3a55 HTTP/2" 204 -
+2026-12-02 00:17:30,412 ERROR [org.keycloak.services] (executor-thread-1) KC-SERVICES0029: Failed to send email: org.keycloak.email.EmailException: Non authenticated connect failed
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:17)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:95)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:77)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:341)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:328)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:319)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:306)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.sendOrgInviteEmail(FreeMarkerEmailTemplateProvider.java:211)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.sendInvitation(OrganizationInvitationResource.java:204)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.inviteUser(OrganizationInvitationResource.java:155)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource.inviteUser(OrganizationMemberResource.java:151)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource$quarkusrestinvoker$inviteUser_58b72f561bbb32b6bd9b9d9ef9483f72992b810e.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: jakarta.mail.MessagingException: Exception reading response;
+  nested exception is:
+	java.net.SocketTimeoutException: Read timed out
+	at org.eclipse.angus.mail.smtp.SMTPTransport.readServerResponse(SMTPTransport.java:2520)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2205)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729)
+	at jakarta.mail.Service.connect(Service.java:342)
+	at jakarta.mail.Service.connect(Service.java:222)
+	at jakarta.mail.Service.connect(Service.java:171)
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:15)
+	... 24 more
+Caused by: java.net.SocketTimeoutException: Read timed out
+	at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:278)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:304)
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
+	at org.eclipse.angus.mail.util.TraceInputStream.read(TraceInputStream.java:107)
+	at java.base/java.io.BufferedInputStream.fill(BufferedInputStream.java:291)
+	at java.base/java.io.BufferedInputStream.implRead(BufferedInputStream.java:325)
+	at java.base/java.io.BufferedInputStream.read(BufferedInputStream.java:312)
+	at org.eclipse.angus.mail.util.LineInputStream.readLine(LineInputStream.java:104)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.readServerResponse(SMTPTransport.java:2500)
+	... 30 more
+
+2026-12-02 00:17:30,412 ERROR [org.keycloak.services] (executor-thread-1) KC-SERVICES0029: Failed to send email: org.keycloak.email.EmailException: Error when attempting to send the email to the server. More information is available in the server log.
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:105)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:77)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:341)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:328)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:319)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.send(FreeMarkerEmailTemplateProvider.java:306)
+	at org.keycloak.email.freemarker.FreeMarkerEmailTemplateProvider.sendOrgInviteEmail(FreeMarkerEmailTemplateProvider.java:211)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.sendInvitation(OrganizationInvitationResource.java:204)
+	at org.keycloak.organization.admin.resource.OrganizationInvitationResource.inviteUser(OrganizationInvitationResource.java:155)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource.inviteUser(OrganizationMemberResource.java:151)
+	at org.keycloak.organization.admin.resource.OrganizationMemberResource$quarkusrestinvoker$inviteUser_58b72f561bbb32b6bd9b9d9ef9483f72992b810e.invoke(Unknown Source)
+	at org.jboss.resteasy.reactive.server.handlers.InvocationHandler.handle(InvocationHandler.java:29)
+	at org.keycloak.quarkus.runtime.integration.resteasy.TransactionalSessionHandler.handle(TransactionalSessionHandler.java:85)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:195)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.keycloak.email.EmailException: Non authenticated connect failed
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:17)
+	at org.keycloak.email.DefaultEmailSenderProvider.send(DefaultEmailSenderProvider.java:95)
+	... 23 more
+Caused by: jakarta.mail.MessagingException: Exception reading response;
+  nested exception is:
+	java.net.SocketTimeoutException: Read timed out
+	at org.eclipse.angus.mail.smtp.SMTPTransport.readServerResponse(SMTPTransport.java:2520)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.openServer(SMTPTransport.java:2205)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.protocolConnect(SMTPTransport.java:729)
+	at jakarta.mail.Service.connect(Service.java:342)
+	at jakarta.mail.Service.connect(Service.java:222)
+	at jakarta.mail.Service.connect(Service.java:171)
+	at org.keycloak.email.DefaultEmailAuthenticator.connect(DefaultEmailAuthenticator.java:15)
+	... 24 more
+Caused by: java.net.SocketTimeoutException: Read timed out
+	at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:278)
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:304)
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346)
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796)
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1099)
+	at org.eclipse.angus.mail.util.TraceInputStream.read(TraceInputStream.java:107)
+	at java.base/java.io.BufferedInputStream.fill(BufferedInputStream.java:291)
+	at java.base/java.io.BufferedInputStream.implRead(BufferedInputStream.java:325)
+	at java.base/java.io.BufferedInputStream.read(BufferedInputStream.java:312)
+	at org.eclipse.angus.mail.util.LineInputStream.readLine(LineInputStream.java:104)
+	at org.eclipse.angus.mail.smtp.SMTPTransport.readServerResponse(SMTPTransport.java:2500)
+	... 30 more
+
+2026-12-02 00:17:30,415 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:30 +0000] "POST /admin/realms/m7-349c3a55/organizations/de8dc127-222c-4a16-83e4-17cb72973ebd/members/invite-user HTTP/2" 500 -
+2026-12-02 00:17:30,486 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:30 +0000] "POST /realms/master/protocol/openid-connect/token HTTP/2" 200 -
+2026-12-02 00:17:31,016 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:31 +0000] "DELETE /admin/realms/m7-349c3a55 HTTP/2" 204 -
+2026-12-02 00:17:31,491 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:31 +0000] "POST /admin/realms HTTP/2" 201 -
+2026-12-02 00:17:31,511 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:31 +0000] "POST /admin/realms/m8-099567dd/organizations HTTP/2" 201 -
+2026-12-02 00:17:31,527 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:31 +0000] "POST /admin/realms/m8-099567dd/organizations HTTP/2" 201 -
+2026-12-02 00:17:31,565 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:31 +0000] "GET /admin/realms/m8-099567dd/clients?clientId=account HTTP/2" 200 -
+2026-12-02 00:17:31,595 ERROR [org.keycloak.services.error.KeycloakErrorHandler] (executor-thread-1) Uncaught server error: org.keycloak.models.ModelException: Database operation failed
+	at org.keycloak.connections.jpa.support.EntityManagerProxy.convert(EntityManagerProxy.java:254)
+	at org.keycloak.connections.jpa.PersistenceExceptionConverter.convert(PersistenceExceptionConverter.java:30)
+	at org.keycloak.connections.jpa.JpaExceptionConverter.convert(JpaExceptionConverter.java:31)
+	at org.keycloak.transaction.JtaTransactionWrapper.lambda$handleException$0(JtaTransactionWrapper.java:79)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.HashMap$ValueSpliterator.forEachRemaining(HashMap.java:1787)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.keycloak.transaction.JtaTransactionWrapper.handleException(JtaTransactionWrapper.java:81)
+	at org.keycloak.transaction.JtaTransactionWrapper.commit(JtaTransactionWrapper.java:106)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.lambda$commitWithTracing$1(DefaultKeycloakTransactionManager.java:195)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:59)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:69)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.commitWithTracing(DefaultKeycloakTransactionManager.java:194)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.lambda$commit$0(DefaultKeycloakTransactionManager.java:161)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:59)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:69)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.commit(DefaultKeycloakTransactionManager.java:146)
+	at org.keycloak.services.DefaultKeycloakSession.closeTransactionManager(DefaultKeycloakSession.java:433)
+	at org.keycloak.services.DefaultKeycloakSession.close(DefaultKeycloakSession.java:398)
+	at org.keycloak.models.KeycloakBeanProducer_ProducerMethod_getKeycloakSession_tTDz_QOoPgdSCsZ1pnarMe9p64A_ClientProxy.close(Unknown Source)
+	at org.keycloak.quarkus.runtime.transaction.TransactionalSessionHandler.close(TransactionalSessionHandler.java:50)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.closeSession(CloseSessionFilter.java:79)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.filter(CloseSessionFilter.java:75)
+	at org.jboss.resteasy.reactive.server.handlers.ResourceResponseFilterHandler.handle(ResourceResponseFilterHandler.java:31)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:204)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: ERROR: value too long for type character varying(255)
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:702)
+	at org.postgresql.jdbc.PgStatement.internalExecuteBatch(PgStatement.java:940)
+	at org.postgresql.jdbc.PgStatement.executeBatch(PgStatement.java:964)
+	at org.postgresql.jdbc.PgPreparedStatement.executeBatch(PgPreparedStatement.java:1779)
+	at io.agroal.pool.wrapper.StatementWrapper.executeBatch(StatementWrapper.java:371)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.lambda$performExecution$0(BatchImpl.java:258)
+	at org.hibernate.engine.jdbc.mutation.internal.PreparedStatementGroupSingleTable.forEachStatement(PreparedStatementGroupSingleTable.java:63)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.performExecution(BatchImpl.java:247)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.execute(BatchImpl.java:226)
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.executeBatch(JdbcCoordinatorImpl.java:194)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:658)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:505)
+	at org.hibernate.event.internal.AbstractFlushingEventListener.performExecutions(AbstractFlushingEventListener.java:386)
+	at org.hibernate.event.internal.DefaultFlushEventListener.onFlush(DefaultFlushEventListener.java:40)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:138)
+	at org.hibernate.internal.SessionImpl.fireFlush(SessionImpl.java:1472)
+	at org.hibernate.internal.SessionImpl.managedFlush(SessionImpl.java:498)
+	at org.hibernate.internal.SessionImpl.flushBeforeTransactionCompletion(SessionImpl.java:2100)
+	at org.hibernate.internal.SessionImpl.beforeTransactionCompletion(SessionImpl.java:2021)
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.beforeTransactionCompletion(JdbcCoordinatorImpl.java:426)
+	at org.hibernate.resource.transaction.backend.jta.internal.JtaTransactionCoordinatorImpl.beforeCompletion(JtaTransactionCoordinatorImpl.java:323)
+	at org.hibernate.resource.transaction.backend.jta.internal.synchronization.SynchronizationCallbackCoordinatorNonTrackingImpl.beforeCompletion(SynchronizationCallbackCoordinatorNonTrackingImpl.java:38)
+	at org.hibernate.resource.transaction.backend.jta.internal.synchronization.RegisteredSynchronization.beforeCompletion(RegisteredSynchronization.java:32)
+	at com.arjuna.ats.internal.jta.resources.arjunacore.SynchronizationImple.beforeCompletion(SynchronizationImple.java:52)
+	at com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.beforeCompletion(TwoPhaseCoordinator.java:352)
+	at com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.end(TwoPhaseCoordinator.java:66)
+	at com.arjuna.ats.arjuna.AtomicAction.commit(AtomicAction.java:135)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.TransactionImple.commitAndDisassociate(TransactionImple.java:1315)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.BaseTransaction.commit(BaseTransaction.java:104)
+	at io.quarkus.narayana.jta.runtime.NotifyingTransactionManager.commit(NotifyingTransactionManager.java:70)
+	at org.keycloak.transaction.JtaTransactionWrapper.commit(JtaTransactionWrapper.java:104)
+	... 26 more
+
+2026-12-02 00:17:31,596 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:31 +0000] "PUT /admin/realms/m8-099567dd/clients/9557788d-2f89-467d-bb95-54fd5eb7c7c0 HTTP/2" 500 -
+2026-12-02 00:17:31,611 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:31 +0000] "GET /admin/realms/m8-099567dd/clients?clientId=account HTTP/2" 200 -
+2026-12-02 00:17:31,625 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:31 +0000] "PUT /admin/realms/m8-099567dd/clients/9557788d-2f89-467d-bb95-54fd5eb7c7c0 HTTP/2" 204 -
+2026-12-02 00:17:31,706 ERROR [org.keycloak.services.error.KeycloakErrorHandler] (executor-thread-1) Uncaught server error: org.keycloak.models.ModelException: Database operation failed
+	at org.keycloak.connections.jpa.support.EntityManagerProxy.convert(EntityManagerProxy.java:254)
+	at org.keycloak.connections.jpa.PersistenceExceptionConverter.convert(PersistenceExceptionConverter.java:30)
+	at org.keycloak.connections.jpa.JpaExceptionConverter.convert(JpaExceptionConverter.java:31)
+	at org.keycloak.transaction.JtaTransactionWrapper.lambda$handleException$0(JtaTransactionWrapper.java:79)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.HashMap$ValueSpliterator.forEachRemaining(HashMap.java:1787)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.keycloak.transaction.JtaTransactionWrapper.handleException(JtaTransactionWrapper.java:81)
+	at org.keycloak.transaction.JtaTransactionWrapper.commit(JtaTransactionWrapper.java:106)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.lambda$commitWithTracing$1(DefaultKeycloakTransactionManager.java:195)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:59)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:69)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.commitWithTracing(DefaultKeycloakTransactionManager.java:194)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.lambda$commit$0(DefaultKeycloakTransactionManager.java:161)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:59)
+	at org.keycloak.tracing.NoopTracingProvider.trace(NoopTracingProvider.java:69)
+	at org.keycloak.services.DefaultKeycloakTransactionManager.commit(DefaultKeycloakTransactionManager.java:146)
+	at org.keycloak.services.DefaultKeycloakSession.closeTransactionManager(DefaultKeycloakSession.java:433)
+	at org.keycloak.services.DefaultKeycloakSession.close(DefaultKeycloakSession.java:398)
+	at org.keycloak.models.KeycloakBeanProducer_ProducerMethod_getKeycloakSession_tTDz_QOoPgdSCsZ1pnarMe9p64A_ClientProxy.close(Unknown Source)
+	at org.keycloak.quarkus.runtime.transaction.TransactionalSessionHandler.close(TransactionalSessionHandler.java:50)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.closeSession(CloseSessionFilter.java:79)
+	at org.keycloak.quarkus.runtime.integration.jaxrs.CloseSessionFilter.filter(CloseSessionFilter.java:75)
+	at org.jboss.resteasy.reactive.server.handlers.ResourceResponseFilterHandler.handle(ResourceResponseFilterHandler.java:31)
+	at io.quarkus.resteasy.reactive.server.runtime.QuarkusResteasyReactiveRequestContext.invokeHandler(QuarkusResteasyReactiveRequestContext.java:204)
+	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:150)
+	at io.quarkus.vertx.core.runtime.VertxCoreRecorder$15.runWith(VertxCoreRecorder.java:695)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at org.jboss.threads.DelegatingRunnable.run(DelegatingRunnable.java:11)
+	at org.jboss.threads.ThreadLocalResettingRunnable.run(ThreadLocalResettingRunnable.java:11)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.postgresql.util.PSQLException: ERROR: value too long for type character varying(2048)
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2656)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:702)
+	at org.postgresql.jdbc.PgStatement.internalExecuteBatch(PgStatement.java:940)
+	at org.postgresql.jdbc.PgStatement.executeBatch(PgStatement.java:964)
+	at org.postgresql.jdbc.PgPreparedStatement.executeBatch(PgPreparedStatement.java:1779)
+	at io.agroal.pool.wrapper.StatementWrapper.executeBatch(StatementWrapper.java:371)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.lambda$performExecution$0(BatchImpl.java:258)
+	at org.hibernate.engine.jdbc.mutation.internal.PreparedStatementGroupSingleTable.forEachStatement(PreparedStatementGroupSingleTable.java:63)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.performExecution(BatchImpl.java:247)
+	at org.hibernate.engine.jdbc.batch.internal.BatchImpl.execute(BatchImpl.java:226)
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.executeBatch(JdbcCoordinatorImpl.java:194)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:658)
+	at org.hibernate.engine.spi.ActionQueue.executeActions(ActionQueue.java:505)
+	at org.hibernate.event.internal.AbstractFlushingEventListener.performExecutions(AbstractFlushingEventListener.java:386)
+	at org.hibernate.event.internal.DefaultFlushEventListener.onFlush(DefaultFlushEventListener.java:40)
+	at org.hibernate.event.service.internal.EventListenerGroupImpl.fireEventOnEachListener(EventListenerGroupImpl.java:138)
+	at org.hibernate.internal.SessionImpl.fireFlush(SessionImpl.java:1472)
+	at org.hibernate.internal.SessionImpl.managedFlush(SessionImpl.java:498)
+	at org.hibernate.internal.SessionImpl.flushBeforeTransactionCompletion(SessionImpl.java:2100)
+	at org.hibernate.internal.SessionImpl.beforeTransactionCompletion(SessionImpl.java:2021)
+	at org.hibernate.engine.jdbc.internal.JdbcCoordinatorImpl.beforeTransactionCompletion(JdbcCoordinatorImpl.java:426)
+	at org.hibernate.resource.transaction.backend.jta.internal.JtaTransactionCoordinatorImpl.beforeCompletion(JtaTransactionCoordinatorImpl.java:323)
+	at org.hibernate.resource.transaction.backend.jta.internal.synchronization.SynchronizationCallbackCoordinatorNonTrackingImpl.beforeCompletion(SynchronizationCallbackCoordinatorNonTrackingImpl.java:38)
+	at org.hibernate.resource.transaction.backend.jta.internal.synchronization.RegisteredSynchronization.beforeCompletion(RegisteredSynchronization.java:32)
+	at com.arjuna.ats.internal.jta.resources.arjunacore.SynchronizationImple.beforeCompletion(SynchronizationImple.java:52)
+	at com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.beforeCompletion(TwoPhaseCoordinator.java:352)
+	at com.arjuna.ats.arjuna.coordinator.TwoPhaseCoordinator.end(TwoPhaseCoordinator.java:66)
+	at com.arjuna.ats.arjuna.AtomicAction.commit(AtomicAction.java:135)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.TransactionImple.commitAndDisassociate(TransactionImple.java:1315)
+	at com.arjuna.ats.internal.jta.transaction.arjunacore.BaseTransaction.commit(BaseTransaction.java:104)
+	at io.quarkus.narayana.jta.runtime.NotifyingTransactionManager.commit(NotifyingTransactionManager.java:70)
+	at org.keycloak.transaction.JtaTransactionWrapper.commit(JtaTransactionWrapper.java:104)
+	... 26 more
+
+2026-12-02 00:17:31,707 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:31 +0000] "POST /admin/realms/m8-099567dd/organizations/4e00c3e2-ac91-4d4d-bfe4-8bf5f6a752ec/members/invite-user HTTP/2" 500 -
+2026-12-02 00:17:32,250 INFO  [org.keycloak.http.access-log] (executor-thread-1) 172.24.0.1 - - [02/Dec/2026:00:17:32 +0000] "DELETE /admin/realms/m8-099567dd HTTP/2" 204 -

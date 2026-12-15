@@ -1,0 +1,20 @@
+# Búsqueda de direcciones/puertos fijos en el arnés y su configuración (2026-11-30T22:09:47-05:00)
+# comando: grep -rnE 'localhost|127\.0\.0\.1|:8080|:5432|:1025|:8025|:3025' it/src it/pom.xml docker-compose.yml docker scripts
+it/src/test/java/team/f/it/smoke/Sm2NetworkAliasTest.java:22: * Keycloak) alcanza PostgreSQL por alias de red (`postgres:5432`, dirección INTERNA de la red
+it/src/test/java/team/f/it/smoke/Sm2NetworkAliasTest.java:52:                        + " -> postgres:5432 (alias) salida=" + client.getLogs().strip());
+docker-compose.yml:24:    # este contenedor alcanza por host.docker.internal (no por localhost, que es él mismo).
+
+# números de puerto literales en el código de test (deben ser puertos INTERNOS de contenedor):
+it/src/test/java/team/f/it/smoke/Sm1PostgresRandomPortTest.java:36:        assertNotEquals(5432, first, "el puerto del host no debe ser el 5432 fijo");
+it/src/test/java/team/f/it/smoke/Sm1PostgresRandomPortTest.java:44:            int port = pg.getMappedPort(5432); // 5432 es el puerto INTERNO del contenedor
+it/src/test/java/team/f/it/smoke/Sm2NetworkAliasTest.java:22: * Keycloak) alcanza PostgreSQL por alias de red (`postgres:5432`, dirección INTERNA de la red
+it/src/test/java/team/f/it/smoke/Sm2NetworkAliasTest.java:47:                    .withCommand("psql", "-h", "postgres", "-p", "5432", "-U", pg.getUsername(),
+it/src/test/java/team/f/it/smoke/Sm2NetworkAliasTest.java:52:                        + " -> postgres:5432 (alias) salida=" + client.getLogs().strip());
+it/src/test/java/team/f/it/smoke/Sm2NetworkAliasTest.java:62:                SmokeEvidence.append("smoke-SM2.txt", "test -> " + pg.getHost() + ":" + pg.getMappedPort(5432)
+it/src/test/java/team/f/it/smoke/Sm3PlaywrightMailpitTest.java:32:    private static final int SMTP = 1025; // puertos INTERNOS del contenedor Mailpit
+it/src/test/java/team/f/it/smoke/Sm3PlaywrightMailpitTest.java:33:    private static final int HTTP = 8025;
+
+# Interpretación: ninguna coincidencia es una dirección del host. `postgres:5432`, 1025 y 8025 son
+# puertos internos de la red/contenedor Docker (permitidos por la definición de "hecho" del README de
+# requirements); el acceso desde el test siempre es getHost() + getMappedPort(). El "localhost" del
+# compose es un comentario. Veredicto: sin direcciones/puertos del host escritos a mano.

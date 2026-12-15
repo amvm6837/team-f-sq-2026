@@ -1,0 +1,37 @@
+=== FX-13 · 2026-11-30T21:28:10-05:00
+Componente:    AbstractSimpleValidator (clase base heredada por el validador; modulo server-spi)
+Cambio:        Una lista de valores vacia ahora se valida como valor null (linea 48). Requiere reinstalar server-spi en ~/.m2 antes y despues
+Deben fallar:  BV-3.3
+Tier/runner:   logica
+
+--- APLICACIÓN
+parche aplicado: 1 reemplazo(s) en D:/PERSONAL/UN/Diplomado Arquitectura/Calidad de Software/Entregable/team-f-sq-2026/keycloak/server-spi/src/main/java/org/keycloak/validate/AbstractSimpleValidator.java
+--- a/keycloak/server-spi/src/main/java/org/keycloak/validate/AbstractSimpleValidator.java
++++ b/keycloak/server-spi/src/main/java/org/keycloak/validate/AbstractSimpleValidator.java
+@@ -47,2 +47,5 @@ public abstract class AbstractSimpleValidator implements SimpleValidator {
+ 
++            if (values.isEmpty()) {
++                doValidate(null, inputHint, context, config);
++            }
+             for (Object value : values) {
+pre-ejecución: docker compose run --rm java-tests mvn -o -q -pl server-spi install -DskipTests
+ Container team-f-delivery1-java-tests-run-1940044286b3 Creating 
+ Container team-f-delivery1-java-tests-run-1940044286b3 Created 
+[java-tests] 'mvn' terminó con código 0 en 28 s
+
+--- EJECUCIÓN: runner nuevo · pwsh run-tests.ps1 -Tier logica
+=== Tier logica : FAIL  (24 PASS, 1 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL BV-3.3 lista de valores vacía (List.of()): 0 errores, doValidate no se ejecuta [caracterización]
+=== RESUMEN GLOBAL: FAIL - 25 veredictos: 24 PASS, 1 FAIL, 0 ERROR - tiers: logica=FAIL - exit 1
+# exit code del runner: 1  (82 s) · corrida: 20261130-212838
+
+--- VEREDICTO
+Rojo observado (FAIL o ERROR): BV-3.3
+VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+
+--- REVERSIÓN (2026-11-30T21:30:00-05:00)
+producción: keycloak/server-spi/src/main/java/org/keycloak/validate/AbstractSimpleValidator.java idéntico a HEAD
+post-reversión: docker compose run --rm java-tests mvn -o -q -pl server-spi install -DskipTests && echo server-spi original reinstalado en el volumen m2-cache
+ Container team-f-delivery1-java-tests-run-17e2394be1c0 Created 
+[java-tests] 'mvn' terminó con código 0 en 26 s
+server-spi original reinstalado en el volumen m2-cache

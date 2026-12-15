@@ -1,0 +1,57 @@
+ Image team-f-delivery2/it:maven-3.9.11-temurin-21-pw-1.65.1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 713B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.16kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#6 resolve docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 0.0s done
+#6 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 568B done
+#5 DONE 0.0s
+
+#7 [2/6] COPY pw-deps/pom.xml /tmp/pw-deps/pom.xml
+#7 CACHED
+
+#8 [3/6] RUN apt-get update && apt-get install -y --no-install-recommends libatomic1  && mvn -B -q -f /tmp/pw-deps/pom.xml -Dmaven.repo.local=/tmp/pw-m2         org.codehaus.mojo:exec-maven-plugin:3.5.1:java         -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install-deps chromium"  && rm -rf /tmp/pw-deps /tmp/pw-m2 /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [4/6] RUN curl -fsSL "https://download.docker.com/linux/static/stable/x86_64/docker-27.5.1.tgz"       | tar -xz -C /usr/local/bin --strip-components=1 docker/docker  && docker --version
+#9 CACHED
+
+#10 [5/6] COPY pw-install /usr/local/bin/pw-install
+#10 DONE 0.0s
+
+#11 [6/6] RUN sed -i 's/\r$//' /usr/local/bin/pw-install && chmod +x /usr/local/bin/pw-install
+#11 DONE 0.2s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.2s done
+#12 exporting manifest sha256:8448b392e24305b56ee1c1567c34f0e57727db1ea82e98102f31359c15639b1f 0.0s done
+#12 exporting config sha256:7cbad3b64b7c49dbda0bac1e90a9571854fec21a23da122b9fc2e8ba9e03aebe 0.0s done
+#12 exporting attestation manifest sha256:97ce46538ce5923786643bdd376b513bccb83b4564c5641940dbc7e1029fe5fa 0.0s done
+#12 exporting manifest list sha256:332806b513036f77027378bcef1d9fc1fa44b5d650b572367908b93ea91aa82b 0.0s done
+#12 naming to docker.io/team-f-delivery2/it:maven-3.9.11-temurin-21-pw-1.65.1
+#12 naming to docker.io/team-f-delivery2/it:maven-3.9.11-temurin-21-pw-1.65.1 done
+#12 unpacking to docker.io/team-f-delivery2/it:maven-3.9.11-temurin-21-pw-1.65.1 0.1s done
+#12 DONE 0.4s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image team-f-delivery2/it:maven-3.9.11-temurin-21-pw-1.65.1 Built 

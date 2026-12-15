@@ -1,0 +1,169 @@
+ Container team-f-delivery1-java-tests-run-e7ac9f5e95be Creating 
+ Container team-f-delivery1-java-tests-run-e7ac9f5e95be Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.keycloak:keycloak-services >-------------------
+[INFO] Building Keycloak REST Services 999.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-services ---
+[INFO] Copying 112 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-services ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1630 source files with javac [debug release 17] to target/classes
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:[248,84] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java:[584,22] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/broker/oidc/OAuth2IdentityProviderConfig.java:[131,62] CLIENT_SECRET_BASIC_UNENCODED in org.keycloak.protocol.oidc.OIDCLoginProtocol has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/actiontoken/inviteorg/InviteOrgActionTokenHandler.java:[272,43] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/browser/PasskeysConditionalUIAuthenticatorFactory.java:[50,20] org.keycloak.authentication.authenticators.browser.PasskeysConditionalUIAuthenticator in org.keycloak.authentication.authenticators.browser has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/X509AuthenticatorConfigModel.java:[382,84] REVALIDATE_CERTIFICATE in org.keycloak.authentication.authenticators.x509.AbstractX509ClientCertificateAuthenticator has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/X509AuthenticatorConfigModel.java:[386,25] REVALIDATE_CERTIFICATE in org.keycloak.authentication.authenticators.x509.AbstractX509ClientCertificateAuthenticator has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/ValidateX509CertificateUsername.java:[90,21] validateKeyUsage(boolean) in org.keycloak.authentication.authenticators.x509.CertificateValidator has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/ValidateX509CertificateUsername.java:[91,21] validateExtendedKeyUsage(boolean) in org.keycloak.authentication.authenticators.x509.CertificateValidator has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/X509ClientCertificateAuthenticator.java:[104,26] validateKeyUsage(boolean) in org.keycloak.authentication.authenticators.x509.CertificateValidator has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/X509ClientCertificateAuthenticator.java:[105,26] validateExtendedKeyUsage(boolean) in org.keycloak.authentication.authenticators.x509.CertificateValidator has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProviderConfig.java:[143,19] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProviderConfig.java:[151,17] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProvider.java:[427,96] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:[277,64] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:[278,84] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:[283,57] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCProviderConfig.java:[110,33] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCProviderConfig.java:[116,27] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:[1455,54] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java:[162,32] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java:[167,32] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java:[176,32] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java:[181,32] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/grants/AuthorizationCodeGrantType.java:[148,71] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/managers/ClientManager.java:[112,29] onClientRemoved(org.keycloak.models.RealmModel,org.keycloak.models.ClientModel) in org.keycloak.sessions.AuthenticationSessionProvider has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java:[57,22] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java:[158,78] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/saml/installation/SamlSPDescriptorClientInstallation.java:[100,21] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/saml/installation/SamlSPDescriptorClientInstallation.java:[105,21] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/clientregistration/DefaultClientRegistrationProviderFactory.java:[33,20] org.keycloak.services.clientregistration.DefaultClientRegistrationProvider in org.keycloak.services.clientregistration has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/managers/UserSessionManager.java:[77,60] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/managers/UserSessionManager.java:[77,33] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:[952,58] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/utils/ServicesUtils.java:[37,8] deprecated item is not annotated with @Deprecated
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolService.java: Some input files use or override a deprecated API.
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolService.java: Recompile with -Xlint:deprecation for details.
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java: Some input files use unchecked or unsafe operations.
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-services ---
+[INFO] Copying 20 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-services ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 149 source files with javac [debug release 17] to target/test-classes
+[WARNING] The following options were not recognized by any processor: '[generatedTranslationFilesPath]'
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/TestAuthenticatedClientSessionModel.java:[26,17] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/TestAuthenticatedClientSessionModel.java:[21,16] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/docker/mapper/TestAuthenticatedClientSessionModel.java:[26,17] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/docker/mapper/TestAuthenticatedClientSessionModel.java:[21,16] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/oidc/OIDCProviderConfigTest.java:[86,45] OIDCProviderConfig(org.keycloak.Config.Scope) in org.keycloak.protocol.oidc.OIDCProviderConfig has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/saml/SamlEncryptionTest.java:[123,27] encryptionKeySize(int) in org.keycloak.saml.BaseSAML2BindingBuilder has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/saml/SamlProtocolTest.java:[1593,21] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/saml/SamlProtocolTest.java:[1588,20] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[INFO] /workspace/keycloak/services/src/test/java/org/keycloak/connections/httpclient/ProxyMappingsTest.java: Some input files use or override a deprecated API.
+[INFO] /workspace/keycloak/services/src/test/java/org/keycloak/connections/httpclient/ProxyMappingsTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /workspace/keycloak/services/src/test/java/org/keycloak/email/freemarker/FreeMarkerEmailTemplateProviderBackgroundDeliveryTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /workspace/keycloak/services/src/test/java/org/keycloak/email/freemarker/FreeMarkerEmailTemplateProviderBackgroundDeliveryTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-services ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.keycloak.organization.admin.resource.OrganizationResourceTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.8/byte-buddy-agent-1.18.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.244 s -- in org.keycloak.organization.admin.resource.OrganizationResourceTest
+[INFO] Running org.keycloak.organization.admin.resource.OrganizationsResourceTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.328 s -- in org.keycloak.organization.admin.resource.OrganizationsResourceTest
+[INFO] Running org.keycloak.organization.validator.OrganizationMemberValidatorTest
+[ERROR] Tests run: 24, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 0.522 s <<< FAILURE! -- in org.keycloak.organization.validator.OrganizationMemberValidatorTest
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.idpReviewDomainDoesNotMatch -- Time elapsed: 0.386 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.assertErrors(OrganizationMemberValidatorTest.java:456)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.idpReviewDomainDoesNotMatch(OrganizationMemberValidatorTest.java:328)
+
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.idpReviewDomainMatches -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[]> but was: <[organization-member-validator|email|Email domain does not match any domain from the organization]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.assertErrors(OrganizationMemberValidatorTest.java:456)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.idpReviewDomainMatches(OrganizationMemberValidatorTest.java:318)
+
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainMatches -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[]> but was: <[organization-member-validator|email|Email domain does not match any domain from the organization]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.assertErrors(OrganizationMemberValidatorTest.java:456)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainMatches(OrganizationMemberValidatorTest.java:240)
+
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedForeignDomain -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.assertErrors(OrganizationMemberValidatorTest.java:456)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedForeignDomain(OrganizationMemberValidatorTest.java:260)
+
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainOfAnotherBroker -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.assertErrors(OrganizationMemberValidatorTest.java:456)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainOfAnotherBroker(OrganizationMemberValidatorTest.java:250)
+
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainWithoutRouting -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.assertErrors(OrganizationMemberValidatorTest.java:456)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainWithoutRouting(OrganizationMemberValidatorTest.java:284)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   OrganizationMemberValidatorTest.idpReviewDomainDoesNotMatch:328->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR]   OrganizationMemberValidatorTest.idpReviewDomainMatches:318->assertErrors:456 errores del contexto de validación ==> expected: <[]> but was: <[organization-member-validator|email|Email domain does not match any domain from the organization]>
+[ERROR]   OrganizationMemberValidatorTest.managedDomainMatches:240->assertErrors:456 errores del contexto de validación ==> expected: <[]> but was: <[organization-member-validator|email|Email domain does not match any domain from the organization]>
+[ERROR]   OrganizationMemberValidatorTest.managedDomainOfAnotherBroker:250->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR]   OrganizationMemberValidatorTest.managedDomainWithoutRouting:284->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR]   OrganizationMemberValidatorTest.managedForeignDomain:260->assertErrors:456 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[INFO] 
+[ERROR] Tests run: 56, Failures: 6, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  05:04 min
+[INFO] Finished at: 2026-12-01T00:54:13Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project keycloak-services: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/keycloak/services/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[java-tests] 'test' terminó con código 1 en 305 s
+

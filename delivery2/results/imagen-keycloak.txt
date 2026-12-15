@@ -1,0 +1,18 @@
+# Imagen de Keycloak bajo prueba (REQ-00). Generado por Req00KeycloakImageTest 2026-12-01T03:26:16.184515240Z
+imagen=team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+id=sha256:737499e34b31642e234b40b4b16b4502717aefc256bbbbbfffee31b48891b328
+tamano_bytes=756936100
+creada=2026-12-01T03:25:37.073488241Z
+base_build=registry.access.redhat.com/ubi9:9.9-1796086884@sha256:d23de56b875028e6e557a45a635792feecae22f74fe7794dba41198cae0cc16b
+base_runtime=registry.access.redhat.com/ubi9-micro:9.9-1794478307@sha256:dbd325b96bcd432dd42816d31412bdf1dc0fb973b79ed310344bc23c76c068db
+construida_en_esta_corrida=false (ms=2400)
+distribucion=/build/out/keycloak-999.0.0-SNAPSHOT.tar.gz (sha256 en results/req-00/build-dist.log)
+huella_fuentes_D1=bb37ff478ad2709970b7800ac739e1c545aba231711b1336f4b6094cb89cbac8 (delivery1/results/huella-fuentes.txt)
+commit_upstream=d22c7c587818ecf3517c349e9efa199b24623bbe
+arranque_hasta_ready_ms=21524
+serverinfo.systemInfo.version=999.0.0-SNAPSHOT
+serverinfo.systemInfo.javaVersion=21.0.13.1
+serverinfo.features.ORGANIZATION=enabled=true type=DEFAULT
+GET /admin/realms/req00/organizations -> 200 []
+jdbc: tablas org/org_domain/org_invitation=3, fila realm 'req00' con organizations_enabled=1
+resultado=OK

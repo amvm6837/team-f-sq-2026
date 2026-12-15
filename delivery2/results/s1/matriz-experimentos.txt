@@ -1,0 +1,31 @@
+Veredicto de cada test (fila) en cada corrida (columna). Fuente: <carpeta>/veredictos.txt
+  intacta-1  results/s1/20261201-163320
+  intacta-2  results/s1/20261201-163730
+  E0.1       results/s1/20261201-164034-E0.1
+  E1.2       results/s1/20261201-164251-E1.2
+  E1.3       results/s1/20261201-164508-E1.3
+  E1.4       results/s1/20261201-164723-E1.4
+  E1.5       results/s1/20261201-164941-E1.5
+  E1.6       results/s1/20261201-165157-E1.6
+  E1.7       results/s1/20261201-165414-E1.7
+  E1.8       results/s1/20261201-165543-E1.8
+  E1.9       results/s1/20261201-165801-E1.9
+  E1.10      results/s1/20261201-170104-E1.10
+
+test             intacta-1 intacta-2      E0.1      E1.2      E1.3      E1.4      E1.5      E1.6      E1.7      E1.8      E1.9     E1.10
+D1                    PASS      PASS     ERROR      PASS      PASS      PASS      PASS      PASS      PASS      FAIL      PASS      PASS
+D2                    PASS      PASS     ERROR      PASS      PASS      FAIL      PASS      PASS      PASS      PASS      PASS      PASS
+D3                    PASS      PASS     ERROR      FAIL      PASS      FAIL      PASS      PASS      PASS      PASS      PASS      PASS
+D4                    FAIL      FAIL     ERROR      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL
+D5                    PASS      PASS     ERROR      PASS      PASS      PASS      PASS      PASS      PASS      PASS      PASS      FAIL
+D6                    PASS      PASS     ERROR      PASS      PASS      PASS      PASS      PASS      PASS      PASS      PASS      PASS
+D7                    FAIL      FAIL     ERROR      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL
+D8                    FAIL      FAIL     ERROR      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL
+D9                    FAIL      FAIL     ERROR      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL
+D10                   PASS      PASS     ERROR      PASS      PASS      PASS      PASS      PASS      PASS      PASS      FAIL      PASS
+D11                   PASS      PASS     ERROR      PASS      PASS      FAIL      PASS      PASS      PASS      PASS      PASS      PASS
+D12                   FAIL      FAIL     ERROR      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL
+D13                   FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      FAIL
+D14[bd_caida]         PASS      PASS      FAIL      PASS      PASS      PASS      PASS      PASS      FAIL      PASS      PASS      PASS
+D14[reset_peer]       PASS      PASS      FAIL      PASS      PASS      PASS      PASS      PASS      FAIL      PASS      PASS      PASS
+D15                   PASS      PASS     ERROR      PASS      PASS      PASS      PASS      FAIL      PASS      PASS      PASS      PASS

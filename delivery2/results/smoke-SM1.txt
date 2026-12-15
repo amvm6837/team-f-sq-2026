@@ -1,0 +1,16 @@
+2026-12-01T03:06:27.420454385Z docker_api=1.56 host_override=host.docker.internal
+2026-12-01T03:06:29.343103549Z arranque 1: jdbc=jdbc:postgresql://host.docker.internal:64007/test?loggerLevel=OFF contenedor=3356bbaea228 SELECT 1 -> 1
+2026-12-01T03:06:31.278868674Z arranque 2: jdbc=jdbc:postgresql://host.docker.internal:64011/test?loggerLevel=OFF contenedor=b4a2bb25e84a SELECT 1 -> 1
+2026-12-01T03:06:31.658683844Z OK puertos distintos: 64007 != 64011
+2026-12-01T03:07:31.246919273Z docker_api=1.56 host_override=host.docker.internal
+2026-12-01T03:07:33.084653344Z arranque 1: jdbc=jdbc:postgresql://host.docker.internal:50065/test?loggerLevel=OFF contenedor=64d4915a9934 SELECT 1 -> 1
+2026-12-01T03:07:35.128275639Z arranque 2: jdbc=jdbc:postgresql://host.docker.internal:50069/test?loggerLevel=OFF contenedor=35a4562ba4dc SELECT 1 -> 1
+2026-12-01T03:07:35.471815372Z OK puertos distintos: 50065 != 50069
+2026-12-01T03:08:00.998605204Z docker_api=1.56 host_override=host.docker.internal
+2026-12-01T03:08:02.855287253Z arranque 1: jdbc=jdbc:postgresql://host.docker.internal:50103/test?loggerLevel=OFF contenedor=2fd77f0ad556 SELECT 1 -> 1
+2026-12-01T03:08:04.790667412Z arranque 2: jdbc=jdbc:postgresql://host.docker.internal:50107/test?loggerLevel=OFF contenedor=78467630a519 SELECT 1 -> 1
+2026-12-01T03:08:05.190426177Z OK puertos distintos: 50103 != 50107
+2026-12-01T03:11:06.557695564Z docker_api=1.56 host_override=host.docker.internal
+2026-12-01T03:11:08.302487841Z arranque 1: jdbc=jdbc:postgresql://host.docker.internal:54023/test?loggerLevel=OFF contenedor=2e297b09433a SELECT 1 -> 1
+2026-12-01T03:11:10.215944227Z arranque 2: jdbc=jdbc:postgresql://host.docker.internal:54027/test?loggerLevel=OFF contenedor=2422bdae23d2 SELECT 1 -> 1
+2026-12-01T03:11:10.559775308Z OK puertos distintos: 54023 != 54027

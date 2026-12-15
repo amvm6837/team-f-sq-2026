@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="team.f.it.s1.S1KeycloakPostgresTest" time="40.445" tests="13" errors="0" skipped="0" failures="5">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/workspace/delivery2/it/target/test-classes:/workspace/delivery2/it/target/classes:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/root/.m2/repository/org/testcontainers/testcontainers/2.0.5/testcontainers-2.0.5.jar:/root/.m2/repository/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar:/root/.m2/repository/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar:/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/root/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/root/.m2/repository/org/rnorth/duct-tape/duct-tape/1.0.8/duct-tape-1.0.8.jar:/root/.m2/repository/org/jetbrains/annotations/17.0.0/annotations-17.0.0.jar:/root/.m2/repository/com/github/docker-java/docker-java-api/3.7.1/docker-java-api-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport-zerodep/3.7.1/docker-java-transport-zerodep-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport/3.7.1/docker-java-transport-3.7.1.jar:/root/.m2/repository/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar:/root/.m2/repository/org/testcontainers/testcontainers-junit-jupiter/2.0.5/testcontainers-junit-jupiter-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-postgresql/2.0.5/testcontainers-postgresql-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-jdbc/2.0.5/testcontainers-jdbc-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-database-commons/2.0.5/testcontainers-database-commons-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-toxiproxy/2.0.5/testcontainers-toxiproxy-2.0.5.jar:/root/.m2/repository/eu/rekawek/toxiproxy/toxiproxy-java/2.1.11/toxiproxy-java-2.1.11.jar:/root/.m2/repository/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar:/root/.m2/repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.20.1/jackson-databind-2.20.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.20/jackson-annotations-2.20.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.20.1/jackson-core-2.20.1.jar:/root/.m2/repository/com/microsoft/playwright/playwright/1.65.1/playwright-1.65.1.jar:/root/.m2/repository/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/com/microsoft/playwright/driver/1.65.1/driver-1.65.1.jar:/root/.m2/repository/com/microsoft/playwright/driver-bundle/1.65.1/driver-bundle-1.65.1.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar:/root/.m2/repository/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="experiment" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/opt/java/openjdk/lib"/>
+    <property name="sun.java.command" value="/workspace/delivery2/it/target/surefire/surefirebooter-20261201235604821_3.jar /workspace/delivery2/it/target/surefire 2026-12-01T23-56-04_556-jvmRun1 surefire-20261201235604821_1tmp surefire_0-20261201235604821_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/workspace/delivery2/it/target/test-classes:/workspace/delivery2/it/target/classes:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/root/.m2/repository/org/testcontainers/testcontainers/2.0.5/testcontainers-2.0.5.jar:/root/.m2/repository/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar:/root/.m2/repository/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar:/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/root/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/root/.m2/repository/org/rnorth/duct-tape/duct-tape/1.0.8/duct-tape-1.0.8.jar:/root/.m2/repository/org/jetbrains/annotations/17.0.0/annotations-17.0.0.jar:/root/.m2/repository/com/github/docker-java/docker-java-api/3.7.1/docker-java-api-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport-zerodep/3.7.1/docker-java-transport-zerodep-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport/3.7.1/docker-java-transport-3.7.1.jar:/root/.m2/repository/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar:/root/.m2/repository/org/testcontainers/testcontainers-junit-jupiter/2.0.5/testcontainers-junit-jupiter-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-postgresql/2.0.5/testcontainers-postgresql-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-jdbc/2.0.5/testcontainers-jdbc-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-database-commons/2.0.5/testcontainers-database-commons-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-toxiproxy/2.0.5/testcontainers-toxiproxy-2.0.5.jar:/root/.m2/repository/eu/rekawek/toxiproxy/toxiproxy-java/2.1.11/toxiproxy-java-2.1.11.jar:/root/.m2/repository/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar:/root/.m2/repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.20.1/jackson-databind-2.20.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.20/jackson-annotations-2.20.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.20.1/jackson-core-2.20.1.jar:/root/.m2/repository/com/microsoft/playwright/playwright/1.65.1/playwright-1.65.1.jar:/root/.m2/repository/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/com/microsoft/playwright/driver/1.65.1/driver-1.65.1.jar:/root/.m2/repository/com/microsoft/playwright/driver-bundle/1.65.1/driver-bundle-1.65.1.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar:/root/.m2/repository/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="contract" value="/workspace/delivery2/contracts/organizations-api.json"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="/opt/java/openjdk"/>
+    <property name="image.postgres" value="postgres:17.6-alpine"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/delivery2/it"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/workspace/delivery2/it/target/surefire/surefirebooter-20261201235604821_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.9+10-LTS"/>
+    <property name="user.name" value="root"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.6.87.2-microsoft-standard-WSL2"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="jnidispatch.path" value="/root/.cache/JNA/temp/jna18413494693266229328.tmp"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="jna.platform.library.path" value="/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu:/usr/lib64:/lib64:/usr/lib:/lib:/opt/java/openjdk/lib:/opt/java/openjdk/lib/server"/>
+    <property name="java.vendor.version" value="Temurin-21.0.9+10"/>
+    <property name="surefire.reports" value="/workspace/delivery2/results/20261201-185601/s1/surefire"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="jna.loaded" value="true"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="results.dir" value="/workspace/delivery2/results"/>
+    <property name="image.mailpit" value="axllent/mailpit:v1.33.1"/>
+    <property name="java.version" value="21.0.9"/>
+    <property name="user.dir" value="/workspace/delivery2/it"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="groups" value="s1"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="suite" value="20261201-185601"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="21.0.9+10-LTS"/>
+    <property name="run.id" value="s1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="image.toxiproxy" value="ghcr.io/shopify/toxiproxy:2.12.0"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="D1 conectividad: Keycloak migró el esquema de Organizations en la BD efímera" classname="team.f.it.s1.S1KeycloakPostgresTest" time="2.362">
+    <system-out><![CDATA[[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=2251 ms, keycloak hasta /health/ready=22173 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:61308 mailpit=http://host.docker.internal:61302 jdbc=jdbc:postgresql://host.docker.internal:61303/keycloak
+[evidencia] D1 tablas org/org_domain/org_invitation=3, membership_type is_nullable=NO
+[evidencia] PASS  D1 conectividad: Keycloak migró el esquema de Organizations en la BD efímera  (41 ms)
+]]></system-out>
+    <system-err><![CDATA[77479 [testcontainers-lifecycle-3] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+77479 [testcontainers-lifecycle-4] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+77480 [testcontainers-lifecycle-5] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+77638 [testcontainers-lifecycle-4] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 674fe490c35a40dab3118be0980242d2dffb5dd5ec531783068b43d5193c1ab7
+77640 [testcontainers-lifecycle-5] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: 1e63abd9ae648a3479a6674b05c44c73d2095fd22a5a1b5f6b212a25f1e5a934
+77646 [testcontainers-lifecycle-3] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: 5d1032041ffe40703132e31b4dd1a3d1380bbb13f737d99b94ac707d5fdefae7
+78228 [testcontainers-lifecycle-4] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /gifted_mclean: Waiting for 90 seconds for URL: http://host.docker.internal:61284/version (where port 61284 maps to container port 8474)
+78231 [testcontainers-lifecycle-4] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.751838515S
+78236 [testcontainers-lifecycle-5] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /beautiful_hertz: Waiting for 90 seconds for URL: http://host.docker.internal:61302/api/v1/info (where port 61302 maps to container port 8025)
+79349 [testcontainers-lifecycle-3] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.869620005S
+79349 [testcontainers-lifecycle-3] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:61303/keycloak?loggerLevel=OFF)
+79730 [testcontainers-lifecycle-5] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT2.249985917S
+79735 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+79809 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 5965cabd4ae256a04b8498b5a6148829f7d7de3369663dfde1c4d85e8a68b5f0
+80049 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /festive_lumiere: Waiting for 300 seconds for URL: http://host.docker.internal:61309/health/ready (where port 61309 maps to container port 9000)
+101907 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT22.171250408S
+]]></system-err>
+  </testcase>
+  <testcase name="D2 interfaz: crear sin alias deja ALIAS=NAME, ENABLED y un grupo interno de tipo organización" classname="team.f.it.s1.S1KeycloakPostgresTest" time="1.232">
+    <system-out><![CDATA[[evidencia] D2 POST 201 en 60 ms 
+[evidencia] D2 fila ORG {id=6ed79887-23fd-434c-83a9-c9e40ace2179, name=acme-d2, alias=acme-d2, enabled=true, realm_id=d2-4a8f9b6d, group_id=a6436e53-48bb-47df-b5e5-ab3537636f25}, grupo interno tipo 1: 1
+[evidencia] PASS  D2 interfaz: crear sin alias deja ALIAS=NAME, ENABLED y un grupo interno de tipo organización  (94 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="D3 límite: nombre de 255 caracteres cruza K2→K1 y se almacena íntegro" classname="team.f.it.s1.S1KeycloakPostgresTest" time="1.159">
+    <system-out><![CDATA[[evidencia] D3 POST nombre(255) 201 en 25 ms 
+[evidencia] PASS  D3 límite: nombre de 255 caracteres cruza K2→K1 y se almacena íntegro  (41 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="D4 límite: nombre de 256 caracteres se rechaza con 400 y sin filas nuevas" classname="team.f.it.s1.S1KeycloakPostgresTest" time="1.182">
+    <failure message="Multiple Failures (2 failures)&#10;	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 28 ms {&quot;error&quot;:&quot;unknown_error&quot;,&quot;error_description&quot;:&quot;For more on this error consult the server log.&quot;} ==&gt; expected: &lt;400&gt; but was: &lt;500&gt;&#10;	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==&gt; expected: not &lt;null&gt;" type="org.opentest4j.MultipleFailuresError"><![CDATA[org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 28 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d4(S1KeycloakPostgresTest.java:125)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 28 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+]]></failure>
+    <system-out><![CDATA[[evidencia] D4 POST fuera de límite 500 en 28 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 0→0, grupos de organización 0→0
+[evidencia] FAIL  D4 límite: nombre de 256 caracteres se rechaza con 400 y sin filas nuevas  (80 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+]]></system-out>
+  </testcase>
+  <testcase name="D5 datos: texto no ASCII ida y vuelta API→BD→API sin pérdida" classname="team.f.it.s1.S1KeycloakPostgresTest" time="1.143">
+    <system-out><![CDATA[[evidencia] D5 enviado=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; API=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀 ; BD=Organización Ñandú ✓ | Descripción — prueba ✓ ü 日本 😀
+[evidencia] PASS  D5 datos: texto no ASCII ida y vuelta API→BD→API sin pérdida  (71 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="D6 interfaz: nombre con espacio y sin alias se rechaza con 400 (el alias heredado es inválido)" classname="team.f.it.s1.S1KeycloakPostgresTest" time="1.062">
+    <system-out><![CDATA[[evidencia] D6 POST 400 en 17 ms {"errorMessage":"Organization alias contains invalid characters."}
+[evidencia] PASS  D6 interfaz: nombre con espacio y sin alias se rechaza con 400 (el alias heredado es inválido)  (45 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="D7 límite: description de 4000 se guarda íntegra y la de 4001 se rechaza con 400 sin filas" classname="team.f.it.s1.S1KeycloakPostgresTest" time="1.103">
+    <failure message="Multiple Failures (2 failures)&#10;	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 19 ms {&quot;error&quot;:&quot;unknown_error&quot;,&quot;error_description&quot;:&quot;For more on this error consult the server log.&quot;} ==&gt; expected: &lt;400&gt; but was: &lt;500&gt;&#10;	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==&gt; expected: not &lt;null&gt;" type="org.opentest4j.MultipleFailuresError"><![CDATA[org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 19 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d7(S1KeycloakPostgresTest.java:166)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 19 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+]]></failure>
+    <system-out><![CDATA[[evidencia] D7 description(4000) 201 en 22 ms 
+[evidencia] D7 POST fuera de límite 500 en 19 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+[evidencia] FAIL  D7 límite: description de 4000 se guarda íntegra y la de 4001 se rechaza con 400 sin filas  (105 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+]]></system-out>
+  </testcase>
+  <testcase name="D8 límite: redirectUrl de 2048 se guarda íntegra y la de 2049 se rechaza con 400 sin filas" classname="team.f.it.s1.S1KeycloakPostgresTest" time="1.086">
+    <failure message="Multiple Failures (2 failures)&#10;	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 16 ms {&quot;error&quot;:&quot;unknown_error&quot;,&quot;error_description&quot;:&quot;For more on this error consult the server log.&quot;} ==&gt; expected: &lt;400&gt; but was: &lt;500&gt;&#10;	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==&gt; expected: not &lt;null&gt;" type="org.opentest4j.MultipleFailuresError"><![CDATA[org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 16 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d8(S1KeycloakPostgresTest.java:177)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 16 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+]]></failure>
+    <system-out><![CDATA[[evidencia] D8 redirectUrl(2048) 201 en 22 ms 
+[evidencia] D8 POST fuera de límite 500 en 16 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+[evidencia] FAIL  D8 límite: redirectUrl de 2048 se guarda íntegra y la de 2049 se rechaza con 400 sin filas  (102 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+]]></system-out>
+  </testcase>
+  <testcase name="D9 límite: alias de 255 se guarda íntegro y el de 256 se rechaza con 400 sin filas" classname="team.f.it.s1.S1KeycloakPostgresTest" time="1.095">
+    <failure message="Multiple Failures (2 failures)&#10;	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 14 ms {&quot;error&quot;:&quot;unknown_error&quot;,&quot;error_description&quot;:&quot;For more on this error consult the server log.&quot;} ==&gt; expected: &lt;400&gt; but was: &lt;500&gt;&#10;	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==&gt; expected: not &lt;null&gt;" type="org.opentest4j.MultipleFailuresError"><![CDATA[org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 14 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d9(S1KeycloakPostgresTest.java:188)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 14 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+]]></failure>
+    <system-out><![CDATA[[evidencia] D9 alias(255) 201 en 20 ms 
+[evidencia] D9 POST fuera de límite 500 en 14 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | filas ORG 1→1, grupos de organización 1→1
+[evidencia] FAIL  D9 límite: alias de 255 se guarda íntegro y el de 256 se rechaza con 400 sin filas  (97 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+]]></system-out>
+  </testcase>
+  <testcase name="D10 datos: un dominio no se comparte entre organizaciones (regla que el esquema no impone)" classname="team.f.it.s1.S1KeycloakPostgresTest" time="1.163">
+    <system-out><![CDATA[[evidencia] D10 POST org B 400 en 20 ms {"errorMessage":"Domain d10.test is already linked to organization d10-a in realm d10-d4e7a3fe"}; dueños de d10.test en ORG_DOMAIN=[{org_id=3e20e1af-a25e-4235-afc8-d34b67343027}]; filas ORG de B (observación, fuera del contrato)=0
+[evidencia] PASS  D10 datos: un dominio no se comparte entre organizaciones (regla que el esquema no impone)  (89 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="D11 error: segundo alta con el mismo nombre responde 409 y queda 1 fila" classname="team.f.it.s1.S1KeycloakPostgresTest" time="1.072">
+    <system-out><![CDATA[[evidencia] D11 1.º 201 en 18 ms  | 2.º 409 en 8 ms {"errorMessage":"A organization with the same name already exists."} | filas=1
+[evidencia] PASS  D11 error: segundo alta con el mismo nombre responde 409 y queda 1 fila  (44 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="D12 concurrencia: 10 altas simultáneas del mismo nombre → 1 fila, un 201, el resto 409 (5 rondas)" classname="team.f.it.s1.S1KeycloakPostgresTest" time="1.313">
+    <failure message="K1-07: [ronda 1: respuestas fuera de {201,409}: {201=1, 409=2, 500=7}, ronda 2: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 3: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 4: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 5: respuestas fuera de {201,409}: {201=1, 500=9}] ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: K1-07: [ronda 1: respuestas fuera de {201,409}: {201=1, 409=2, 500=7}, ronda 2: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 3: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 4: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 5: respuestas fuera de {201,409}: {201=1, 500=9}] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at team.f.it.s1.S1KeycloakPostgresTest.d12(S1KeycloakPostgresTest.java:254)
+]]></failure>
+    <system-out><![CDATA[[evidencia] D12 ronda 1: respuestas {201=1, 409=2, 500=7}, filas ORG=1
+[evidencia] D12 ronda 2: respuestas {201=1, 500=9}, filas ORG=1
+[evidencia] D12 ronda 3: respuestas {201=1, 500=9}, filas ORG=1
+[evidencia] D12 ronda 4: respuestas {201=1, 500=9}, filas ORG=1
+[evidencia] D12 ronda 5: respuestas {201=1, 500=9}, filas ORG=1
+[evidencia] FAIL  D12 concurrencia: 10 altas simultáneas del mismo nombre → 1 fila, un 201, el resto 409 (5 rondas)  (269 ms)  ← AssertionFailedError: K1-07: [ronda 1: respuestas fuera de {201,409}: {201=1, 409=2, 500=7}, ronda 2: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 3: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 4: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 5: respuestas fuera de {201,409}: {201=1, 500=9}] ==> expected: <true> but was: <false>
+]]></system-out>
+  </testcase>
+  <testcase name="D15 interfaz: agregar un usuario existente crea 1 membresía UNMANAGED en el grupo de la org; repetir da 409" classname="team.f.it.s1.S1KeycloakPostgresTest" time="1.008">
+    <system-out><![CDATA[[evidencia] D15 1.º 201 en 26 ms  | 2.º 409 en 15 ms {"errorMessage":"User is already a member of the organization."} | membresías=[{membership_type=UNMANAGED}]
+[evidencia] PASS  D15 interfaz: agregar un usuario existente crea 1 membresía UNMANAGED en el grupo de la org; repetir da 409  (102 ms)
+]]></system-out>
+  </testcase>
+</testsuite>

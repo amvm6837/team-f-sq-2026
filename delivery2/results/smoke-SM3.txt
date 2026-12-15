@@ -1,0 +1,4 @@
+2026-12-01T03:07:02.282326152Z chromium 159.0.8154.6 abrió http://host.docker.internal:64028/ título="Mailpit - host.docker.internal" y encontró el asunto "SM-3 asunto 17239746949244" (captura smoke-SM3.png)
+2026-12-01T03:07:40.729708622Z chromium 159.0.8154.6 abrió http://host.docker.internal:50079/ título="Mailpit - host.docker.internal" y encontró el asunto "SM-3 asunto 17301228777920" (captura smoke-SM3.png)
+2026-12-01T03:08:10.513516893Z chromium 159.0.8154.6 abrió http://host.docker.internal:58849/ título="Mailpit - host.docker.internal" y encontró el asunto "SM-3 asunto 17331085391252" (captura smoke-SM3.png)
+2026-12-01T03:11:15.377766397Z chromium 159.0.8154.6 abrió http://host.docker.internal:54037/ título="Mailpit - host.docker.internal" y encontró el asunto "SM-3 asunto 17516271109548" (captura smoke-SM3.png)

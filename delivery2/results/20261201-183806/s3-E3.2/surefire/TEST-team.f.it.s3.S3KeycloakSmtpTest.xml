@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="team.f.it.s3.S3KeycloakSmtpTest" time="78.456" tests="10" errors="0" skipped="0" failures="2">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/workspace/delivery2/it/target/test-classes:/workspace/delivery2/it/target/classes:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/root/.m2/repository/org/testcontainers/testcontainers/2.0.5/testcontainers-2.0.5.jar:/root/.m2/repository/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar:/root/.m2/repository/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar:/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/root/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/root/.m2/repository/org/rnorth/duct-tape/duct-tape/1.0.8/duct-tape-1.0.8.jar:/root/.m2/repository/org/jetbrains/annotations/17.0.0/annotations-17.0.0.jar:/root/.m2/repository/com/github/docker-java/docker-java-api/3.7.1/docker-java-api-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport-zerodep/3.7.1/docker-java-transport-zerodep-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport/3.7.1/docker-java-transport-3.7.1.jar:/root/.m2/repository/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar:/root/.m2/repository/org/testcontainers/testcontainers-junit-jupiter/2.0.5/testcontainers-junit-jupiter-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-postgresql/2.0.5/testcontainers-postgresql-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-jdbc/2.0.5/testcontainers-jdbc-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-database-commons/2.0.5/testcontainers-database-commons-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-toxiproxy/2.0.5/testcontainers-toxiproxy-2.0.5.jar:/root/.m2/repository/eu/rekawek/toxiproxy/toxiproxy-java/2.1.11/toxiproxy-java-2.1.11.jar:/root/.m2/repository/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar:/root/.m2/repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.20.1/jackson-databind-2.20.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.20/jackson-annotations-2.20.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.20.1/jackson-core-2.20.1.jar:/root/.m2/repository/com/microsoft/playwright/playwright/1.65.1/playwright-1.65.1.jar:/root/.m2/repository/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/com/microsoft/playwright/driver/1.65.1/driver-1.65.1.jar:/root/.m2/repository/com/microsoft/playwright/driver-bundle/1.65.1/driver-bundle-1.65.1.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar:/root/.m2/repository/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="experiment" value="E3.2"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/opt/java/openjdk/lib"/>
+    <property name="sun.java.command" value="/workspace/delivery2/it/target/surefire/surefirebooter-20261201234026726_3.jar /workspace/delivery2/it/target/surefire 2026-12-01T23-40-26_447-jvmRun1 surefire-20261201234026726_1tmp surefire_0-20261201234026726_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/workspace/delivery2/it/target/test-classes:/workspace/delivery2/it/target/classes:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/root/.m2/repository/org/testcontainers/testcontainers/2.0.5/testcontainers-2.0.5.jar:/root/.m2/repository/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar:/root/.m2/repository/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar:/root/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/root/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/root/.m2/repository/org/rnorth/duct-tape/duct-tape/1.0.8/duct-tape-1.0.8.jar:/root/.m2/repository/org/jetbrains/annotations/17.0.0/annotations-17.0.0.jar:/root/.m2/repository/com/github/docker-java/docker-java-api/3.7.1/docker-java-api-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport-zerodep/3.7.1/docker-java-transport-zerodep-3.7.1.jar:/root/.m2/repository/com/github/docker-java/docker-java-transport/3.7.1/docker-java-transport-3.7.1.jar:/root/.m2/repository/net/java/dev/jna/jna/5.18.1/jna-5.18.1.jar:/root/.m2/repository/org/testcontainers/testcontainers-junit-jupiter/2.0.5/testcontainers-junit-jupiter-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-postgresql/2.0.5/testcontainers-postgresql-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-jdbc/2.0.5/testcontainers-jdbc-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-database-commons/2.0.5/testcontainers-database-commons-2.0.5.jar:/root/.m2/repository/org/testcontainers/testcontainers-toxiproxy/2.0.5/testcontainers-toxiproxy-2.0.5.jar:/root/.m2/repository/eu/rekawek/toxiproxy/toxiproxy-java/2.1.11/toxiproxy-java-2.1.11.jar:/root/.m2/repository/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar:/root/.m2/repository/org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.20.1/jackson-databind-2.20.1.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.20/jackson-annotations-2.20.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.20.1/jackson-core-2.20.1.jar:/root/.m2/repository/com/microsoft/playwright/playwright/1.65.1/playwright-1.65.1.jar:/root/.m2/repository/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar:/root/.m2/repository/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/com/microsoft/playwright/driver/1.65.1/driver-1.65.1.jar:/root/.m2/repository/com/microsoft/playwright/driver-bundle/1.65.1/driver-bundle-1.65.1.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar:/root/.m2/repository/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="contract" value="/workspace/delivery2/contracts/organizations-api.json"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="/opt/java/openjdk"/>
+    <property name="image.postgres" value="postgres:17.6-alpine"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/delivery2/it"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/workspace/delivery2/it/target/surefire/surefirebooter-20261201234026726_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.9+10-LTS"/>
+    <property name="user.name" value="root"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="6.6.87.2-microsoft-standard-WSL2"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="jnidispatch.path" value="/root/.cache/JNA/temp/jna11341064808782860758.tmp"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="jna.platform.library.path" value="/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu:/usr/lib64:/lib64:/usr/lib:/lib:/opt/java/openjdk/lib:/opt/java/openjdk/lib/server"/>
+    <property name="java.vendor.version" value="Temurin-21.0.9+10"/>
+    <property name="surefire.reports" value="/workspace/delivery2/results/20261201-183806/s3-E3.2/surefire"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="jna.loaded" value="true"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="results.dir" value="/workspace/delivery2/results"/>
+    <property name="image.mailpit" value="axllent/mailpit:v1.33.1"/>
+    <property name="java.version" value="21.0.9"/>
+    <property name="user.dir" value="/workspace/delivery2/it"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="groups" value="s3"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="suite" value="20261201-183806"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="21.0.9+10-LTS"/>
+    <property name="run.id" value="s3"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="image.toxiproxy" value="ghcr.io/shopify/toxiproxy:2.12.0"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario" classname="team.f.it.s3.S3KeycloakSmtpTest" time="2.803">
+    <system-out><![CDATA[[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=2293 ms, keycloak hasta /health/ready=22052 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:63307 mailpit=http://host.docker.internal:63301 jdbc=jdbc:postgresql://host.docker.internal:63300/keycloak
+[evidencia] M1 invite 204 en 357 ms  | correos para m1@acme.test=1 asunto="Invitation to join the acme organization"
+[evidencia] PASS  M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario  (370 ms)
+]]></system-out>
+    <system-err><![CDATA[62 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+72 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+100 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1572 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1576 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1603 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1749 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1762 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2041 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: b4fc2cfb218014db51c310bb6093f83645d6b4c23f700213889ec7598c234c3c
+2455 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.706284655S
+2461 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2461 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2462 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2483 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2483 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2483 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2483 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2672 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: d3ee3483ad8ec4be7adbb411d6ccc3ae240a58eb0c395ccc895251060850d2fa
+2673 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: ff3e1bb0150f4e7f21020191951c3ee4f04e568d8e8835d4522a71318d7278cf
+2680 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: fef798b48cbd634655984d51ec3a12ec1714011b6a2d09f1b7925b2af0ad8db3
+3259 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /compassionate_shaw: Waiting for 90 seconds for URL: http://host.docker.internal:63281/version (where port 63281 maps to container port 8474)
+3269 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.786631983S
+3273 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /jolly_mendeleev: Waiting for 90 seconds for URL: http://host.docker.internal:63301/api/v1/info (where port 63301 maps to container port 8025)
+4366 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.883436063S
+4367 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:63300/keycloak?loggerLevel=OFF)
+4775 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT2.291738461S
+4904 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4979 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: f8f1776e3a316c0e5f6ee76194d5d7dd65a65e0391e21bc9d92fc7c92991c81f
+5236 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /elated_elion: Waiting for 300 seconds for URL: http://host.docker.internal:63306/health/ready (where port 63306 maps to container port 9000)
+26954 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT22.049394486S
+]]></system-err>
+  </testcase>
+  <testcase name="M2 datos: el email se normaliza (trim + minúsculas) en el destinatario real y en ORG_INVITATION" classname="team.f.it.s3.S3KeycloakSmtpTest" time="1.534">
+    <system-out><![CDATA[[evidencia] M2 enviado="  M2.User@ACME.test " invite 204 en 38 ms  | destinatario real=m2.user@acme.test | ORG_INVITATION=[{email=m2.user@acme.test}] | esperado (E3.2)=m2.user@acme.test
+[evidencia] PASS  M2 datos: el email se normaliza (trim + minúsculas) en el destinatario real y en ORG_INVITATION  (293 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="M3 interfaz: el enlace del correo es INVITE_LINK y lleva a registro (nuevo) o a confirmar (existente)" classname="team.f.it.s3.S3KeycloakSmtpTest" time="1.959">
+    <system-out><![CDATA[[evidencia] M3a invite 204 en 38 ms  | enlace del correo == INVITE_LINK: true | página: M3-3832F3C9 Create an account to join the acme organization * Required fields Username * Password * Confirm password * Email * First name * Last name * Register « Back to Login
+[evidencia] M3b invite-existing-user 204 en 32 ms  | enlace del correo == INVITE_LINK: true | página: M3-3832F3C9 You are about to join organization acme By clicking on the link below, you will become a member of the acme organization: » Click here to proceed
+[evidencia] PASS  M3 interfaz: el enlace del correo es INVITE_LINK y lleva a registro (nuevo) o a confirmar (existente)  (767 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="M4 negativo: invitación pendiente o ya miembro → 409 y ningún correo nuevo" classname="team.f.it.s3.S3KeycloakSmtpTest" time="5.37">
+    <system-out><![CDATA[[evidencia] M4 1.º 204 en 39 ms  | 2.º 409 en 14 ms {"errorMessage":"User already has a pending invitation"} | correos m4=1 | agregar miembro 201 | invitar a miembro 409 en 15 ms {"errorMessage":"User already a member of the organization"} | correos miembro=0
+[evidencia] PASS  M4 negativo: invitación pendiente o ya miembro → 409 y ningún correo nuevo  (4184 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="M5 negativo: email inválido → 400, ningún correo y ninguna fila en ORG_INVITATION" classname="team.f.it.s3.S3KeycloakSmtpTest" time="2.2">
+    <system-out><![CDATA[[evidencia] M5 invite 400 en 12 ms {"errorMessage":"Invalid email format"} | correos=0 | filas=0
+[evidencia] PASS  M5 negativo: email inválido → 400, ningún correo y ninguna fila en ORG_INVITATION  (1038 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 [&quot;rechaza&quot;]" classname="team.f.it.s3.S3KeycloakSmtpTest" time="1.18">
+    <system-out><![CDATA[[evidencia] M6 [rechaza] con falla: 500 en 29 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 204 en 25 ms  | correos=1
+[evidencia] PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 ["rechaza"]  (97 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 [&quot;no_esta&quot;]" classname="team.f.it.s3.S3KeycloakSmtpTest" time="1.202">
+    <system-out><![CDATA[[evidencia] M6 [no_esta] con falla: 500 en 24 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 204 en 26 ms  | correos=1
+[evidencia] PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 ["no_esta"]  (85 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 [&quot;conexion_cortada&quot;]" classname="team.f.it.s3.S3KeycloakSmtpTest" time="1.216">
+    <system-out><![CDATA[[evidencia] M6 [conexion_cortada] con falla: 500 en 26 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 204 en 24 ms  | correos=1
+[evidencia] PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 ["conexion_cortada"]  (100 ms)
+]]></system-out>
+  </testcase>
+  <testcase name="M7 falla/tiempo: SMTP que no responde → 500 en ≤ timeout del realm (2 s) + 5 s; ningún correo" classname="team.f.it.s3.S3KeycloakSmtpTest" time="31.262">
+    <failure message="Multiple Failures (1 failure)&#10;	org.opentest4j.AssertionFailedError: K3-08: respuesta en ≤ 7000 ms, observado 30071 ms ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.MultipleFailuresError"><![CDATA[org.opentest4j.MultipleFailuresError: 
+Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: K3-08: respuesta en ≤ 7000 ms, observado 30071 ms ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s3.S3KeycloakSmtpTest.m7(S3KeycloakSmtpTest.java:259)
+	Suppressed: org.opentest4j.AssertionFailedError: K3-08: respuesta en ≤ 7000 ms, observado 30071 ms ==> expected: <true> but was: <false>
+		... 2 more
+]]></failure>
+    <system-out><![CDATA[[evidencia] M7 timeouts SMTP del realm=30000 ms, SMTP sin respuesta: invite 500 en 30071 ms {"errorMessage":"Failed to send invite email"} | límite 7000 ms | correos=0
+[evidencia] FAIL  M7 falla/tiempo: SMTP que no responde → 500 en ≤ timeout del realm (2 s) + 5 s; ningún correo  (30139 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+]]></system-out>
+  </testcase>
+  <testcase name="M8 límite cruzado K3+K1: redirectUrl de 2048 → nunca un correo enviado sin su fila en ORG_INVITATION" classname="team.f.it.s3.S3KeycloakSmtpTest" time="1.345">
+    <failure message="Multiple Failures (2 failures)&#10;	org.opentest4j.AssertionFailedError: K3-09: se envió un correo cuya invitación no quedó guardada (correos=1, filas=0, respuesta 500) ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;&#10;	org.opentest4j.AssertionFailedError: K3-09: o 204 con 1 fila y 1 correo, o rechazo sin fila ni correo; observado 500, filas=0, correos=1 ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.MultipleFailuresError"><![CDATA[org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K3-09: se envió un correo cuya invitación no quedó guardada (correos=1, filas=0, respuesta 500) ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K3-09: o 204 con 1 fila y 1 correo, o rechazo sin fila ni correo; observado 500, filas=0, correos=1 ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s3.S3KeycloakSmtpTest.m8(S3KeycloakSmtpTest.java:286)
+	Suppressed: org.opentest4j.AssertionFailedError: K3-09: se envió un correo cuya invitación no quedó guardada (correos=1, filas=0, respuesta 500) ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K3-09: o 204 con 1 fila y 1 correo, o rechazo sin fila ni correo; observado 500, filas=0, correos=1 ==> expected: <true> but was: <false>
+		... 2 more
+]]></failure>
+    <system-out><![CDATA[[evidencia] M8 registrar la redirectUrl exacta (2048) en account: 500 en 34 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | registrar el comodín https://acme.test/*: 204
+[evidencia] M8 invite 500 en 87 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | correos=1 (largo del enlace enviado=3536) | filas ORG_INVITATION=[]
+[evidencia] FAIL  M8 límite cruzado K3+K1: redirectUrl de 2048 → nunca un correo enviado sin su fila en ORG_INVITATION  (244 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+]]></system-out>
+  </testcase>
+</testsuite>

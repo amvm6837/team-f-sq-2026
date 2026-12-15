@@ -1,0 +1,11 @@
+﻿# Delivery 2 - Equipo F - corrida 20261201-182921 - suites: s1, s3
+# Docker: NO DISPONIBLE ( error during connect: Get "http://127.0.0.1:1/v1.56/info": dial tcp 127.0.0.1:1: connectex: No connection could be made because the target machine actively refused it.)
+
+=== Suite s1 : ERROR  (0 PASS, 0 FAIL, 1 ERROR; exit del servicio = -1; 0 s)
+ERROR SIN-ID SIN-ID suite: Docker no disponible ( error during connect: Get "http://127.0.0.1:1/v1.56/info": dial tcp 127.0.0.1:1: connectex: No connection could be made because the target machine actively refused it.)
+
+=== Suite s3 : ERROR  (0 PASS, 0 FAIL, 1 ERROR; exit del servicio = -1; 0 s)
+ERROR SIN-ID SIN-ID suite: Docker no disponible ( error during connect: Get "http://127.0.0.1:1/v1.56/info": dial tcp 127.0.0.1:1: connectex: No connection could be made because the target machine actively refused it.)
+
+=== RESUMEN GLOBAL: ERROR - 2 veredictos: 0 PASS, 0 FAIL, 2 ERROR - suites: s1=ERROR, s3=ERROR - 0 s - exit 2
+    [H-#] = FAIL que corresponde a un hallazgo confirmado (evidence/s1-REQ-06.md, s3-REQ-07.md, s4-REQ-08.md, s2-REQ-09.md, flujos-REQ-10.md); sigue siendo FAIL.

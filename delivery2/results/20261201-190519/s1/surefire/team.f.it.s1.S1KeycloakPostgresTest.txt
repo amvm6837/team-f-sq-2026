@@ -1,0 +1,73 @@
+-------------------------------------------------------------------------------
+Test set: team.f.it.s1.S1KeycloakPostgresTest
+-------------------------------------------------------------------------------
+Tests run: 13, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 41.96 s <<< FAILURE! -- in team.f.it.s1.S1KeycloakPostgresTest
+team.f.it.s1.S1KeycloakPostgresTest.d4 -- Time elapsed: 1.294 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 31 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d4(S1KeycloakPostgresTest.java:125)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 31 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+
+team.f.it.s1.S1KeycloakPostgresTest.d7 -- Time elapsed: 1.070 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 22 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d7(S1KeycloakPostgresTest.java:166)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 22 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+
+team.f.it.s1.S1KeycloakPostgresTest.d8 -- Time elapsed: 1.101 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 15 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d8(S1KeycloakPostgresTest.java:177)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 15 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+
+team.f.it.s1.S1KeycloakPostgresTest.d9 -- Time elapsed: 1.119 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 15 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+	org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s1.S1KeycloakPostgresTest.assertRejectedWithoutRows(S1KeycloakPostgresTest.java:289)
+	at team.f.it.s1.S1KeycloakPostgresTest.d9(S1KeycloakPostgresTest.java:188)
+	Suppressed: org.opentest4j.AssertionFailedError: K1-05: exceder el límite debe dar 400, observado 500 en 15 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <400> but was: <500>
+		... 3 more
+	Suppressed: org.opentest4j.AssertionFailedError: K2-14: cuerpo {errorMessage} ==> expected: not <null>
+		... 3 more
+
+team.f.it.s1.S1KeycloakPostgresTest.d12 -- Time elapsed: 1.288 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: K1-07: [ronda 1: respuestas fuera de {201,409}: {201=1, 409=2, 500=7}, ronda 2: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 3: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 4: respuestas fuera de {201,409}: {201=1, 500=9}, ronda 5: respuestas fuera de {201,409}: {201=1, 500=9}] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at team.f.it.s1.S1KeycloakPostgresTest.d12(S1KeycloakPostgresTest.java:254)
+

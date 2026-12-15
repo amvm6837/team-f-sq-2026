@@ -1,0 +1,132 @@
+##### R-1 tier datos: ALTER TABLE org DROP CONSTRAINT uk_org_name  (2026-11-30T19:28:25-05:00)
+ALTER TABLE
+   exit code: 1  (log: results\20261130-192825\datos-sql-tests.log)
+   exit code: 0  (log: results\20261130-192825\java-tests.log)
+   exit code: 0  (log: results\20261130-192825\ui-tests.log)
+=== Tier datos : FAIL  (38 PASS, 1 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL DT-1.1 mismo realm y mismo nombre se rechaza por UK_ORG_NAME
+=== Tier logica : PASS  (24 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier api : PASS  (32 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier ui : PASS  (10 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== RESUMEN GLOBAL: FAIL - 105 veredictos: 104 PASS, 1 FAIL, 0 ERROR - tiers: datos=FAIL, logica=PASS, api=PASS, ui=PASS - exit 1
+# exit code del runner: 1
+## revertir
+ALTER TABLE
+
+##### R-2 tier logica: E-L1 (comparación de dominio invertida)
+=== Experimento R-2 (runner): 2026-11-30T19:30:22-05:00
+archivo: keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+tests:   -
+--- mutación aplicada (git diff):
+diff --git a/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java b/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+index aa5432cd..3062bc88 100644
+--- a/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+@@ -125,3 +125,3 @@ public class OrganizationMemberValidator extends AbstractSimpleValidator impleme
+ 
+-            if (expectedDomain.equals(domain)) {
++            if (!expectedDomain.equals(domain)) {
+                 return true;
+--- ejecución:
+   exit code: 0  (log: results\20261130-193022\datos-sql-tests.log)
+   exit code: 1  (log: results\20261130-193022\java-tests.log)
+   exit code: 0  (log: results\20261130-193022\ui-tests.log)
+=== Tier datos : PASS  (39 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier logica : FAIL  (18 PASS, 6 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL DT-3.6 gestionado, dominio del email vinculado a su IdP home: 0 errores
+FAIL DT-3.7 gestionado, dominio de la org pero de OTRO IdP: exactamente 1 error de dominio
+FAIL DT-3.10 IDP_REVIEW, IdP vinculado y dominio coincide: 0 errores
+FAIL DT-3.11 IDP_REVIEW, IdP vinculado y dominio no coincide (usuario aún no miembro): 1 error de dominio
+FAIL DT-3.12 gestionado, dominio ajeno a la org: exactamente 1 error de dominio
+FAIL DT-3.16 gestionado, email en un dominio de la org SIN IdP: 1 error de dominio [caracterización; ver hallazgo]
+=== Tier api : ERROR  (32 PASS, 0 FAIL, 1 ERROR; exit del servicio = 1)
+ERROR SIN-ID el proceso termino con exit 1 sin ningun FAIL que lo explique
+=== Tier ui : PASS  (10 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== RESUMEN GLOBAL: ERROR - 106 veredictos: 99 PASS, 6 FAIL, 1 ERROR - tiers: datos=PASS, logica=FAIL, api=ERROR, ui=PASS - exit 2
+# exit code de los tests con la mutación: 2
+--- revertido: keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java idéntico a HEAD
+
+##### R-3 tier api: E-A1 (sin requireManage en delete)
+=== Experimento R-3 (runner): 2026-11-30T19:35:37-05:00
+archivo: keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java
+tests:   -
+--- mutación aplicada (git diff):
+diff --git a/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java b/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java
+index ac240ac4..63640811 100644
+--- a/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java
+@@ -99,3 +99,2 @@ public class OrganizationResource {
+     public Response delete() {
+-        auth.orgs().requireManage(organization);
+         boolean removed = provider.remove(organization);
+--- ejecución:
+   exit code: 0  (log: results\20261130-193538\datos-sql-tests.log)
+   exit code: 1  (log: results\20261130-193538\java-tests.log)
+   exit code: 0  (log: results\20261130-193538\ui-tests.log)
+=== Tier datos : PASS  (39 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier logica : ERROR  (24 PASS, 0 FAIL, 1 ERROR; exit del servicio = 1)
+ERROR SIN-ID el proceso termino con exit 1 sin ningun FAIL que lo explique
+=== Tier api : FAIL  (30 PASS, 2 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL DT-4.2 delete() sin permiso de administrar: 403, no se elimina y no hay evento
+FAIL DT-4.3 delete() con permiso y el proveedor elimina: 204, remove una vez y evento DELETE
+=== Tier ui : PASS  (10 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== RESUMEN GLOBAL: ERROR - 106 veredictos: 103 PASS, 2 FAIL, 1 ERROR - tiers: datos=PASS, logica=ERROR, api=FAIL, ui=PASS - exit 2
+# exit code de los tests con la mutación: 2
+--- revertido: keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java idéntico a HEAD
+
+##### R-4 tier ui: E-U1 (sin try/catch en save)
+=== Experimento R-4 (runner): 2026-11-30T19:40:53-05:00
+archivo: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+tests:   -
+--- mutación aplicada (git diff):
+diff --git a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+index 4054502d..d27481b1 100644
+--- a/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
++++ b/keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx
+@@ -55,9 +55,5 @@ export default function DetailOrganization() {
+   const save = async (org: OrganizationFormType) => {
+-    try {
+-      const organization = convertToOrg(org);
+-      await adminClient.organizations.updateById({ id }, organization);
+-      addAlert(t("organizationSaveSuccess"));
+-    } catch (error) {
+-      addError("organizationSaveError", error);
+-    }
++    const organization = convertToOrg(org);
++    await adminClient.organizations.updateById({ id }, organization);
++    addAlert(t("organizationSaveSuccess"));
+   };
+--- ejecución:
+   exit code: 0  (log: results\20261130-194053\datos-sql-tests.log)
+   exit code: 0  (log: results\20261130-194053\java-tests.log)
+   exit code: 1  (log: results\20261130-194053\ui-tests.log)
+=== Tier datos : PASS  (39 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier logica : PASS  (24 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier api : PASS  (32 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier ui : FAIL  (9 PASS, 1 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito
+=== RESUMEN GLOBAL: FAIL - 105 veredictos: 104 PASS, 1 FAIL, 0 ERROR - tiers: datos=PASS, logica=PASS, api=PASS, ui=FAIL - exit 1
+# exit code de los tests con la mutación: 1
+--- revertido: keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.tsx idéntico a HEAD
+
+##### R-5 kc-db apagada: docker compose stop kc-db  (2026-11-30T19:46:08-05:00)
+ Container team-f-delivery1-kc-db-1 Stopping 
+ Container team-f-delivery1-kc-db-1 Stopped 
+   exit code: 1  (log: results\20261130-194609\datos-sql-tests.log)
+   exit code: 0  (log: results\20261130-194609\java-tests.log)
+   exit code: 0  (log: results\20261130-194609\ui-tests.log)
+=== Tier datos : ERROR  (0 PASS, 0 FAIL, 2 ERROR; exit del servicio = 1)
+ERROR SIN-ID suite: psql: error: could not translate host name "kc-db" to address: Try again
+ERROR SIN-ID suite: psql: error: could not translate host name "kc-db" to address: Try again
+=== Tier logica : PASS  (24 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier api : PASS  (32 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== Tier ui : PASS  (10 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0)
+=== RESUMEN GLOBAL: ERROR - 68 veredictos: 66 PASS, 0 FAIL, 2 ERROR - tiers: datos=ERROR, logica=PASS, api=PASS, ui=PASS - exit 2
+# exit code del runner: 2
+## revertir: docker compose start kc-db
+ Container team-f-delivery1-kc-db-1 Starting 
+ Container team-f-delivery1-kc-db-1 Started 
+kc-db: healthy
+
+##### Estado final: git status del código de producción (vacío = intacto)
+(fin 2026-11-30T19:48:30-05:00)

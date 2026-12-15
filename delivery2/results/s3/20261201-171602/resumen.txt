@@ -1,0 +1,13 @@
+-- mvn exit=1, duración 62 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/s3/20261201-171602/veredictos.txt):
+PASS  M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario  (681 ms)
+PASS  M2 datos: el email se normaliza (trim + minúsculas) en el destinatario real y en ORG_INVITATION  (302 ms)
+PASS  M3 interfaz: el enlace del correo es INVITE_LINK y lleva a registro (nuevo) o a confirmar (existente)  (820 ms)
+PASS  M4 negativo: invitación pendiente o ya miembro → 409 y ningún correo nuevo  (4185 ms)
+PASS  M5 negativo: email inválido → 400, ningún correo y ninguna fila en ORG_INVITATION  (1035 ms)
+ERROR M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["rechaza"]  (-1 ms)  ← IllegalStateException: crear realm ["rechaza"]-2c9e670b: 400 en 13 ms {"error":"Character '[' not allowed."}
+ERROR M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["no_esta"]  (-1 ms)  ← IllegalStateException: crear realm ["no_esta"]-7933f696: 400 en 6 ms {"error":"Character '[' not allowed."}
+ERROR M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["conexion_cortada"]  (-1 ms)  ← IllegalStateException: crear realm ["conexion_cortada"]-19bad631: 400 en 6 ms {"error":"Character '[' not allowed."}
+PASS  M7 falla/tiempo: SMTP que no responde → 500 en ≤ timeout del realm (2 s) + 5 s; ningún correo  (2104 ms)
+FAIL  M8 límite cruzado K3+K1: redirectUrl de 2048 → nunca un correo enviado sin su fila en ORG_INVITATION  (83 ms)  ← AssertionFailedError: registrar redirect URI en account: 500 en 27 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <204> but was: <500>

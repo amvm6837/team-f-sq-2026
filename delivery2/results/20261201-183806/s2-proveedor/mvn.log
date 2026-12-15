@@ -1,0 +1,110 @@
+ Container team-f-delivery2-it-run-7b7257bda0f1 Creating 
+ Container team-f-delivery2-it-run-7b7257bda0f1 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.s2.S2ContractProviderTest
+54 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+63 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+88 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1512 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1516 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1543 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1689 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1700 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+1974 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: f4ffaa9fe81327bcccf503f113a2b977f5ec897f9e86c24340228d78a52c5fc7
+2421 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.731888022S
+2426 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2426 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2427 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2447 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2447 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2448 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2448 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2628 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: 9995e906a75f18d40f171fe9793946b7dddb0f36d5c2ea28fbaed5e01856af39
+2636 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 20555311ad1050fd99a5f500e4e4322818f9a779703101b0b1ca71feb23479c8
+2640 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: b85b6a34b089306b50b95804ec044c515dc504a6e0a70e1eaeb1c30c57b8acdd
+2921 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /trusting_chaum: Waiting for 90 seconds for URL: http://host.docker.internal:55133/api/v1/info (where port 55133 maps to container port 8025)
+3341 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /priceless_jennings: Waiting for 90 seconds for URL: http://host.docker.internal:55144/version (where port 55144 maps to container port 8474)
+3347 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.899057066S
+3439 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT0.991160462S
+4221 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.773166509S
+4221 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:55134/keycloak?loggerLevel=OFF)
+4347 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4421 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: ef830410740dc20c64c9ef1e39d2514c8241a50f04a6e6dfd8cd454dae62b873
+4667 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /relaxed_elbakyan: Waiting for 300 seconds for URL: http://host.docker.internal:55172/health/ready (where port 55172 maps to container port 9000)
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=1774 ms, keycloak hasta /health/ready=22525 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:55173 mailpit=http://host.docker.internal:55133 jdbc=jdbc:postgresql://host.docker.internal:55134/keycloak
+26870 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT22.522946042S
+[evidencia] C1 GET /admin/realms/s2-c1-9c4355/organizations/ → 200 en 39 ms []
+[evidencia] PASS  S2 proveedor "C1" "listar organizaciones de un realm sin organizaciones"  (2263 ms)
+[evidencia] C1b GET /admin/realms/s2-c1b-4e4ce1/organizations/ → 200 en 22 ms [{"id":"a6d40028-a953-4730-b5be-32b406bfbe12","name":"acme","alias":"acme","enabled":true,"domains":[{"name":"acme.test","verified":false,"autoRedirect":false}]}]
+[evidencia] PASS  S2 proveedor "C1b" "listar organizaciones con datos"  (1252 ms)
+[evidencia] C2 GET /admin/realms/s2-c2-006ca6/organizations/count → 200 en 11 ms 1
+[evidencia] PASS  S2 proveedor "C2" "contar organizaciones"  (1174 ms)
+[evidencia] C3 POST /admin/realms/s2-c3-d9275c/organizations/ → 201 en 32 ms 
+[evidencia] PASS  S2 proveedor "C3" "crear organización: 201 y Location con el id"  (1130 ms)
+[evidencia] C4 GET /admin/realms/s2-c4-890609/organizations/faba5b6d-b18d-400e-8a89-64e5f9f8a0de → 200 en 17 ms {"id":"faba5b6d-b18d-400e-8a89-64e5f9f8a0de","name":"acme","alias":"acme","enabled":true,"attributes":{},"domains":[{"name":"acme.test","verified":false,"autoRedirect":false}]}
+[evidencia] PASS  S2 proveedor "C4" "obtener una organización existente (tipos de los campos que usa la UI)"  (1225 ms)
+[evidencia] C4b GET /admin/realms/s2-c4b-6d1337/organizations/00000000-0000-0000-0000-000000000000 → 404 en 18 ms {"errorMessage":"Organization not found."}
+[evidencia] PASS  S2 proveedor "C4b" "obtener una organización inexistente: 404 y el cliente devuelve null"  (1001 ms)
+[evidencia] C5 POST /admin/realms/s2-c5-82798c/organizations/97ab1645-1e97-4af7-a0e0-e1ddd88748cf/members/invite-user → 204 en 312 ms 
+[evidencia] PASS  S2 proveedor "C5" "invitar por email con FormData (multipart) y client_id en la query"  (1326 ms)
+[evidencia] C5b POST /admin/realms/s2-c5b-919631/organizations/1d306167-eae7-4fce-9032-611b730cab3b/members/invite-existing-user → 204 en 38 ms 
+[evidencia] PASS  S2 proveedor "C5b" "invitar a un usuario existente con FormData (id)"  (1113 ms)
+[evidencia] C6 GET /admin/realms/s2-c6-0d29ec/organizations/d3924b4f-5c7d-414e-839a-1a30bafea347/invitations → 200 en 10 ms [{"id":"2aacd797-962e-487d-ae3f-ca0c7eb51372","organizationId":"d3924b4f-5c7d-414e-839a-1a30bafea347","email":"pendiente@acme.test","sentDate":1796168695,"expiresAt":1796211895,"status":"PENDING"}]
+[evidencia] PASS  S2 proveedor "C6" "listar invitaciones de una organización"  (1124 ms)
+[evidencia] C6b GET /admin/realms/s2-c6b-9997d4/orgs/544de7b8-0cb2-4ccb-81ed-45f7b03a6073/invitations → 404 en 8 ms {"error":"HTTP 404 Not Found"}
+[evidencia] PASS  S2 proveedor "C6b" "la ruta de invitaciones que cita la documentación (/orgs/…) no existe en el proveedor"  (1013 ms)
+[evidencia] C7 PUT /admin/realms/s2-c7-6a927e/organizations/fdca1661-7227-4d99-a7a5-4ed9f42e9cb0 → 204 en 16 ms 
+[evidencia] PASS  S2 proveedor "C7" "actualizar una organización"  (987 ms)
+[evidencia] C7b DELETE /admin/realms/s2-c7b-584839/organizations/96206f68-96cb-4587-ae99-0b8d12500412 → 204 en 33 ms 
+[evidencia] PASS  S2 proveedor "C7b" "borrar una organización"  (1023 ms)
+[evidencia] C8 POST /admin/realms/s2-c8-3af7a3/organizations/68b6ea58-e7ba-4500-b5f6-3e02ce8743e7/members → 201 en 21 ms 
+[evidencia] PASS  S2 proveedor "C8" "agregar un miembro: el cuerpo es el id del usuario como texto"  (949 ms)
+[evidencia] A1 POST /admin/realms/s2-a1-899992/organizations/ → 400 en 13 ms {"errorMessage":"Organization alias '*' is reserved."}
+[evidencia] PASS  S2 proveedor "A1" "crear con alias reservado '*' → 400 {errorMessage}"  (841 ms)
+[evidencia] A2 POST /admin/realms/s2-a2-fb061f/organizations/ → 409 en 7 ms {"errorMessage":"A organization with the same name already exists."}
+[evidencia] PASS  S2 proveedor "A2" "crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)"  (1194 ms)
+[evidencia] A3 PUT /admin/realms/s2-a3-715d16/organizations/f809531a-9174-4766-81cd-ac9df7259304 → 409 en 21 ms {"errorMessage":"A organization with the same name already exists."}
+[evidencia] PASS  S2 proveedor "A3" "renombrar a un nombre existente → 409 {errorMessage}"  (943 ms)
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 46.11 s -- in team.f.it.s2.S2ContractProviderTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  53.976 s
+[INFO] Finished at: 2026-12-01T23:45:07Z
+[INFO] ------------------------------------------------------------------------

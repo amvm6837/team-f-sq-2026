@@ -1,0 +1,136 @@
+# Entorno de ejecución de las suites de Delivery 1 (REQ-01). Un servicio por tier,
+# siguiendo el patrón del Laboratorio 1 (§3). Todas las imágenes tienen tag fijo.
+#
+#   docker compose up -d kc-db                 # BD (esquema persistente en volumen)
+#   docker compose run --rm kc-schema          # una sola vez: Liquibase de Keycloak crea el esquema
+#   docker compose run --rm schema-check       # verifica ORG / ORG_DOMAIN contra el catálogo
+#   docker compose run --rm sql-tests          # tier de datos   (REQ-02)
+#   docker compose run --rm java-tests         # lógica + API    (REQ-03, REQ-04)
+#   docker compose run --rm ui-tests           # UI              (REQ-05)
+#   docker compose down -v                     # limpiar todo (BD, caché Maven, node_modules)
+#
+# Las credenciales son SOLO de prueba; se pueden sobrescribir con un .env (ver .env.example).
+
+name: team-f-delivery1
+
+services:
+  kc-db:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_DB: ${KC_DB_NAME:-keycloak}
+      POSTGRES_USER: ${KC_DB_USER:-keycloak}
+      POSTGRES_PASSWORD: ${KC_DB_PASSWORD:-keycloak-test-only}
+    volumes:
+      - kc-db-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${KC_DB_PORT:-55432}:5432"
+    healthcheck:
+      # "healthy" solo cuando el esquema de Keycloak ya existe (tablas org y org_domain),
+      # no solo cuando PostgreSQL acepta conexiones.
+      test:
+        - CMD-SHELL
+        - >-
+          psql -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}" -tAc
+          "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('org','org_domain')"
+          | grep -qx 2
+      interval: 5s
+      timeout: 5s
+      retries: 120
+      start_period: 10s
+
+  # Crea el esquema con los changelogs Liquibase de Keycloak 26.8.0 (mismo DDL de ORG/ORG_DOMAIN
+  # que la copia local; ver results/changelog-diff-imagen-vs-local.txt). Arranca Keycloak en modo
+  # "export" (inicializa la BD, migra y termina) en lugar de dejar un servidor corriendo.
+  kc-schema:
+    image: quay.io/keycloak/keycloak:26.8.0
+    profiles: ["setup"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://kc-db:5432/${KC_DB_NAME:-keycloak}
+      KC_DB_USERNAME: ${KC_DB_USER:-keycloak}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:-keycloak-test-only}
+      KC_LOG_LEVEL: info
+    entrypoint: ["/bin/bash", "/scripts/create-schema.sh"]
+    volumes:
+      - ./docker/kc-schema:/scripts:ro
+    depends_on:
+      kc-db:
+        condition: service_started
+
+  # Verificación del catálogo de PostgreSQL contra las restricciones de los changelogs locales.
+  schema-check:
+    image: postgres:17.6-alpine
+    profiles: ["tests"]
+    environment:
+      PGHOST: kc-db
+      PGDATABASE: ${KC_DB_NAME:-keycloak}
+      PGUSER: ${KC_DB_USER:-keycloak}
+      PGPASSWORD: ${KC_DB_PASSWORD:-keycloak-test-only}
+    volumes:
+      - ./docker/kc-schema:/scripts:ro
+    entrypoint: ["psql", "-X", "-v", "ON_ERROR_STOP=1", "-f", "/scripts/schema-check.sql"]
+    depends_on:
+      kc-db:
+        condition: service_healthy
+
+  sql-tests:
+    image: postgres:17.6-alpine
+    profiles: ["tests"]
+    environment:
+      PGHOST: kc-db
+      PGDATABASE: ${KC_DB_NAME:-keycloak}
+      PGUSER: ${KC_DB_USER:-keycloak}
+      PGPASSWORD: ${KC_DB_PASSWORD:-keycloak-test-only}
+    volumes:
+      - ./docker/sql-tests:/scripts:ro
+      - ./tests/sql:/tests:ro
+    entrypoint: ["sh", "/scripts/run-sql.sh"]
+    depends_on:
+      kc-db:
+        condition: service_healthy
+
+  # JUnit en el módulo keycloak/services (Maven + JDK 21; Keycloak compila con release 17).
+  java-tests:
+    image: maven:3.9.11-eclipse-temurin-21
+    profiles: ["tests"]
+    working_dir: /workspace/keycloak
+    environment:
+      MAVEN_OPTS: -Xmx3g
+      MAVEN_CONFIG: /root/.m2
+    volumes:
+      - ../keycloak:/workspace/keycloak
+      - ./docker/java-tests:/scripts:ro
+      - ./results:/results
+      - m2-cache:/root/.m2
+    entrypoint: ["bash", "/scripts/run-java.sh"]
+
+  # vitest en keycloak/js/apps/admin-ui (Node y pnpm en las versiones de keycloak/js/pom.xml).
+  ui-tests:
+    # Base node:24.22.2-bookworm-slim + libssl3/libicu72 para Kiota (ver docker/ui-tests/Dockerfile).
+    build: ./docker/ui-tests
+    image: team-f-delivery1/ui-tests:node-24.22.2-pnpm-11.1.1
+    profiles: ["tests"]
+    working_dir: /workspace/keycloak/js
+    environment:
+      CI: "true"
+      HUSKY: "0"
+    volumes:
+      - ../keycloak:/workspace/keycloak
+      - ./docker/ui-tests:/scripts:ro
+      - ./results:/results
+      # node_modules en volúmenes nombrados: más rápido que el montaje de Windows y no ensucia el repo.
+      - pnpm-store:/pnpm-store
+      - nm-root:/workspace/keycloak/js/node_modules
+      - nm-admin-ui:/workspace/keycloak/js/apps/admin-ui/node_modules
+      - nm-ui-shared:/workspace/keycloak/js/libs/ui-shared/node_modules
+      - nm-admin-client:/workspace/keycloak/js/libs/keycloak-admin-client/node_modules
+    entrypoint: ["bash", "/scripts/run-ui.sh"]
+
+volumes:
+  kc-db-data:
+  m2-cache:
+  pnpm-store:
+  nm-root:
+  nm-admin-ui:
+  nm-ui-shared:
+  nm-admin-client:

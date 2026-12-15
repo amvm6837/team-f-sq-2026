@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OrganizationMemberValidator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Keycloak REST Services</a> &gt; <a href="index.source.html" class="el_package">org.keycloak.organization.validator</a> &gt; <span class="el_source">OrganizationMemberValidator.java</span></div><h1>OrganizationMemberValidator.java</h1><pre class="source lang-java linenums">/*
+ * Copyright 2024 Red Hat, Inc. and/or its affiliates
+ * and other contributors as indicated by the @author tags.
+ *
+ * Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package org.keycloak.organization.validator;
+
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import org.keycloak.Config.Scope;
+import org.keycloak.broker.provider.BrokeredIdentityContext;
+import org.keycloak.common.Profile;
+import org.keycloak.common.Profile.Feature;
+import org.keycloak.models.IdentityProviderModel;
+import org.keycloak.models.KeycloakSession;
+import org.keycloak.models.OrganizationDomainModel;
+import org.keycloak.models.OrganizationModel;
+import org.keycloak.models.UserModel;
+import org.keycloak.organization.utils.Organizations;
+import org.keycloak.provider.EnvironmentDependentProviderFactory;
+import org.keycloak.userprofile.AttributeContext;
+import org.keycloak.userprofile.UserProfileAttributeValidationContext;
+import org.keycloak.userprofile.UserProfileContext;
+import org.keycloak.utils.StringUtil;
+import org.keycloak.validate.AbstractSimpleValidator;
+import org.keycloak.validate.ValidationContext;
+import org.keycloak.validate.ValidationError;
+import org.keycloak.validate.ValidatorConfig;
+
+import static java.util.Optional.ofNullable;
+
+import static org.keycloak.organization.utils.Organizations.resolveHomeBroker;
+import static org.keycloak.validate.BuiltinValidators.emailValidator;
+
+<span class="fc" id="L49">public class OrganizationMemberValidator extends AbstractSimpleValidator implements EnvironmentDependentProviderFactory {</span>
+
+    public static final String ID = &quot;organization-member-validator&quot;;
+
+    @Override
+    public String getId() {
+<span class="nc" id="L55">        return ID;</span>
+    }
+
+    @Override
+    protected void doValidate(Object value, String inputHint, ValidationContext context, ValidatorConfig config) {
+<span class="fc" id="L60">        KeycloakSession session = context.getSession();</span>
+<span class="fc" id="L61">        UserProfileAttributeValidationContext upContext = (UserProfileAttributeValidationContext) context;</span>
+<span class="fc" id="L62">        AttributeContext attributeContext = upContext.getAttributeContext();</span>
+<span class="fc" id="L63">        UserModel user = attributeContext.getUser();</span>
+<span class="fc" id="L64">        OrganizationModel organization = Organizations.resolveOrganization(session, user);</span>
+
+        // skip validation if we are not able to resolve org, or if user is not a member and the context is not IDP_REVIEW.
+<span class="fc bfc" id="L67" title="All 8 branches covered.">        if (organization == null || (user != null &amp;&amp; !UserProfileContext.IDP_REVIEW.equals(attributeContext.getContext()) &amp;&amp; !organization.isMember(user))) {</span>
+<span class="fc" id="L68">            return;</span>
+        }
+
+<span class="fc" id="L71">        validateEmailDomain((String) value, inputHint, context, organization);</span>
+<span class="fc" id="L72">    }</span>
+
+    @Override
+    protected boolean skipValidation(Object value, ValidatorConfig config) {
+<span class="fc" id="L76">        return false;</span>
+    }
+
+    @Override
+    public boolean isSupported(Scope config) {
+<span class="fc" id="L81">        return Profile.isFeatureEnabled(Feature.ORGANIZATION);</span>
+    }
+
+    private void validateEmailDomain(String email, String inputHint, ValidationContext context, OrganizationModel organization) {
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        if (!UserModel.EMAIL.equals(inputHint)) {</span>
+<span class="fc" id="L86">            return;</span>
+        }
+
+<span class="fc bfc" id="L89" title="All 2 branches covered.">        if (StringUtil.isBlank(email)) {</span>
+<span class="fc" id="L90">            context.addError(new ValidationError(ID, inputHint, &quot;Email not set&quot;));</span>
+<span class="fc" id="L91">            return;</span>
+        }
+
+<span class="fc bfc" id="L94" title="All 2 branches covered.">        if (!emailValidator().validate(email, inputHint, context).isValid()) {</span>
+<span class="fc" id="L95">            return;</span>
+        }
+
+<span class="fc" id="L98">        UserProfileAttributeValidationContext upContext = (UserProfileAttributeValidationContext) context;</span>
+<span class="fc" id="L99">        AttributeContext attributeContext = upContext.getAttributeContext();</span>
+<span class="fc" id="L100">        UserModel user = attributeContext.getUser();</span>
+<span class="fc" id="L101">        String emailDomain = email.substring(email.indexOf('@') + 1);</span>
+
+<span class="fc bfc" id="L103" title="All 2 branches covered.">        if (UserProfileContext.IDP_REVIEW.equals(attributeContext.getContext())) {</span>
+<span class="fc" id="L104">            Set&lt;String&gt; expectedDomains = resolveExpectedDomainsWhenReviewingFederatedUserProfile(organization, attributeContext);</span>
+<span class="fc bfc" id="L105" title="All 4 branches covered.">            if (expectedDomains.isEmpty() || validateEmailDomainMatch(emailDomain, organization, expectedDomains)) {</span>
+<span class="fc" id="L106">                return;</span>
+            }
+<span class="fc bfc" id="L108" title="All 2 branches covered.">        } else if (organization.isManaged(user)) {</span>
+<span class="fc" id="L109">            Set&lt;String&gt; expectedDomains = resolveExpectedDomainsForManagedUser(organization, context, user);</span>
+<span class="fc bfc" id="L110" title="All 4 branches covered.">            if (expectedDomains.isEmpty() || validateEmailDomainMatch(emailDomain, organization, expectedDomains)) {</span>
+<span class="fc" id="L111">                return;</span>
+            }
+<span class="fc" id="L113">        } else {</span>
+            // no validation happens for unmanaged users as they are realm users linked to an organization
+<span class="fc" id="L115">            return;</span>
+        }
+
+<span class="fc" id="L118">        context.addError(new ValidationError(ID, inputHint, &quot;Email domain does not match any domain from the organization&quot;));</span>
+<span class="fc" id="L119">    }</span>
+
+    private static boolean validateEmailDomainMatch(String emailDomain, OrganizationModel organization, Set&lt;String&gt; expectedDomains) {
+        // Check if the email domain matches any expected domain with wildcard support
+<span class="fc bfc" id="L123" title="All 2 branches covered.">        for (String expectedDomain : expectedDomains) {</span>
+<span class="fc" id="L124">            String domain = ofNullable(Organizations.getMatchingDomain(emailDomain, organization)).map(OrganizationDomainModel::getName).orElse(null);</span>
+
+<span class="fc bfc" id="L126" title="All 2 branches covered.">            if (expectedDomain.equals(domain)) {</span>
+<span class="fc" id="L127">                return true;</span>
+            }
+<span class="fc" id="L129">        }</span>
+<span class="fc" id="L130">        return false;</span>
+    }
+
+    private static Set&lt;String&gt; resolveExpectedDomainsForManagedUser(OrganizationModel organization, ValidationContext context, UserModel user) {
+<span class="fc" id="L134">        List&lt;IdentityProviderModel&gt; brokers = resolveHomeBroker(context.getSession(), user);</span>
+
+<span class="fc bfc" id="L136" title="All 2 branches covered.">        if (brokers.isEmpty()) {</span>
+<span class="fc" id="L137">            return Set.of();</span>
+        }
+
+<span class="fc" id="L140">        Set&lt;String&gt; brokerAliases = brokers.stream()</span>
+<span class="fc" id="L141">                .map(IdentityProviderModel::getAlias)</span>
+<span class="fc" id="L142">                .collect(Collectors.toSet());</span>
+
+<span class="fc" id="L144">        return organization.getDomains()</span>
+<span class="fc" id="L145">                .filter(d -&gt; brokerAliases.contains(d.getIdentityProviderAlias()))</span>
+<span class="fc" id="L146">                .map(OrganizationDomainModel::getName)</span>
+<span class="fc" id="L147">                .collect(Collectors.toUnmodifiableSet());</span>
+    }
+
+    private static Set&lt;String&gt; resolveExpectedDomainsWhenReviewingFederatedUserProfile(OrganizationModel organization, AttributeContext attributeContext) {
+        // validating in the context of the brokering flow
+<span class="fc" id="L152">        KeycloakSession session = attributeContext.getSession();</span>
+<span class="fc" id="L153">        BrokeredIdentityContext brokerContext = (BrokeredIdentityContext) session.getAttribute(BrokeredIdentityContext.class.getName());</span>
+
+<span class="fc bfc" id="L155" title="All 2 branches covered.">        if (brokerContext == null) {</span>
+<span class="fc" id="L156">            return Set.of();</span>
+        }
+
+<span class="fc" id="L159">        String alias = brokerContext.getIdpConfig().getAlias();</span>
+<span class="fc" id="L160">        IdentityProviderModel broker = organization.getIdentityProviders()</span>
+<span class="fc" id="L161">                .filter((p) -&gt; p.getAlias().equals(alias))</span>
+<span class="fc" id="L162">                .findAny()</span>
+<span class="fc" id="L163">                .orElse(null);</span>
+
+<span class="fc bfc" id="L165" title="All 2 branches covered.">        if (broker == null) {</span>
+            // the broker the user is authenticating is not linked to the organization
+<span class="fc" id="L167">            return Set.of();</span>
+        }
+
+<span class="fc" id="L170">        return organization.getDomains()</span>
+<span class="fc" id="L171">                .filter(d -&gt; alias.equals(d.getIdentityProviderAlias()))</span>
+<span class="fc" id="L172">                .map(OrganizationDomainModel::getName)</span>
+<span class="fc" id="L173">                .collect(Collectors.toSet());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

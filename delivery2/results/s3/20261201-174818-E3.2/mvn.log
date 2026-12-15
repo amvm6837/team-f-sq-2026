@@ -1,0 +1,160 @@
+== suite s3 corrida 20261201-174818 experimento E3.2 → results/s3/20261201-174818-E3.2
+ Container team-f-delivery2-it-run-5c93bb4d006a Creating 
+ Container team-f-delivery2-it-run-5c93bb4d006a Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [experiment], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.s3.S3KeycloakSmtpTest
+56 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+64 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+90 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1484 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1488 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1515 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1661 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1674 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+1953 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: 088a9f06c536f230b0da6aea6f3da77e587add64cca6a2329e36d82e8d14aeb9
+2394 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.732829223S
+2400 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2400 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2401 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2421 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2421 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2422 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2422 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2594 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 185bfdb8135ccf84f3bf9bce521019674c28da094f4b0ec5aaa6139e575d8764
+2603 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: 5e6035bda60de7dd08a96299a06d6cce657a6536e3f39e0df6665d9c0dbff44f
+2613 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: d8654abd7f6c7ed8197748ca05071a2508707c70f8ac6960bcdc186170f12a06
+3181 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /peaceful_nash: Waiting for 90 seconds for URL: http://host.docker.internal:61517/version (where port 61517 maps to container port 8474)
+3194 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.772345186S
+3199 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /objective_faraday: Waiting for 90 seconds for URL: http://host.docker.internal:61535/api/v1/info (where port 61535 maps to container port 8025)
+4324 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.902909236S
+4325 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:61534/keycloak?loggerLevel=OFF)
+4724 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT2.302122965S
+4849 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4921 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 3bec1056c31a9ebedf480e093de65e87d95facd7c626a064ba91af97430ae2e3
+5173 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /optimistic_mahavira: Waiting for 300 seconds for URL: http://host.docker.internal:61541/health/ready (where port 61541 maps to container port 9000)
+27002 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT22.15283548S
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=2303 ms, keycloak hasta /health/ready=22154 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:61540 mailpit=http://host.docker.internal:61535 jdbc=jdbc:postgresql://host.docker.internal:61534/keycloak
+[evidencia] M1 invite 204 en 341 ms  | correos para m1@acme.test=1 asunto="Invitation to join the acme organization"
+[evidencia] PASS  M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario  (353 ms)
+[evidencia] M2 enviado="  M2.User@ACME.test " invite 204 en 43 ms  | destinatario real=m2.user@acme.test | ORG_INVITATION=[{email=m2.user@acme.test}] | esperado (E3.2)=m2.user@acme.test
+[evidencia] PASS  M2 datos: el email se normaliza (trim + minúsculas) en el destinatario real y en ORG_INVITATION  (299 ms)
+[evidencia] M3a invite 204 en 35 ms  | enlace del correo == INVITE_LINK: true | página: M3-667246B7 Create an account to join the acme organization * Required fields Username * Password * Confirm password * Email * First name * Last name * Register « Back to Login
+[evidencia] M3b invite-existing-user 204 en 31 ms  | enlace del correo == INVITE_LINK: true | página: M3-667246B7 You are about to join organization acme By clicking on the link below, you will become a member of the acme organization: » Click here to proceed
+[evidencia] PASS  M3 interfaz: el enlace del correo es INVITE_LINK y lleva a registro (nuevo) o a confirmar (existente)  (821 ms)
+[evidencia] M4 1.º 204 en 37 ms  | 2.º 409 en 13 ms {"errorMessage":"User already has a pending invitation"} | correos m4=1 | agregar miembro 201 | invitar a miembro 409 en 15 ms {"errorMessage":"User already a member of the organization"} | correos miembro=0
+[evidencia] PASS  M4 negativo: invitación pendiente o ya miembro → 409 y ningún correo nuevo  (4185 ms)
+[evidencia] M5 invite 400 en 12 ms {"errorMessage":"Invalid email format"} | correos=0 | filas=0
+[evidencia] PASS  M5 negativo: email inválido → 400, ningún correo y ninguna fila en ORG_INVITATION  (1037 ms)
+[evidencia] M6 [rechaza] con falla: 500 en 27 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 204 en 23 ms  | correos=1
+[evidencia] PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["rechaza"]  (90 ms)
+[evidencia] M6 [no_esta] con falla: 500 en 23 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 204 en 31 ms  | correos=1
+[evidencia] PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["no_esta"]  (88 ms)
+[evidencia] M6 [conexion_cortada] con falla: 500 en 26 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 204 en 26 ms  | correos=1
+[evidencia] PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["conexion_cortada"]  (101 ms)
+[evidencia] M7 timeouts SMTP del realm=30000 ms, SMTP sin respuesta: invite 500 en 30065 ms {"errorMessage":"Failed to send invite email"} | límite 7000 ms | correos=0
+[evidencia] FAIL  M7 falla/tiempo: SMTP que no responde → 500 en ≤ timeout del realm (2 s) + 5 s; ningún correo  (30123 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+[evidencia] M8 registrar la redirectUrl exacta (2048) en account: 500 en 30 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | registrar el comodín https://acme.test/*: 204
+[evidencia] M8 invite 500 en 75 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | correos=1 (largo del enlace enviado=3536) | filas ORG_INVITATION=[]
+[evidencia] FAIL  M8 límite cruzado K3+K1: redirectUrl de 2048 → nunca un correo enviado sin su fila en ORG_INVITATION  (223 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+[ERROR] Tests run: 10, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 78.59 s <<< FAILURE! -- in team.f.it.s3.S3KeycloakSmtpTest
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m7 -- Time elapsed: 31.29 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: K3-08: respuesta en ≤ 7000 ms, observado 30065 ms ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s3.S3KeycloakSmtpTest.m7(S3KeycloakSmtpTest.java:259)
+	Suppressed: org.opentest4j.AssertionFailedError: K3-08: respuesta en ≤ 7000 ms, observado 30065 ms ==> expected: <true> but was: <false>
+		... 2 more
+
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m8 -- Time elapsed: 1.255 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K3-09: se envió un correo cuya invitación no quedó guardada (correos=1, filas=0, respuesta 500) ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K3-09: o 204 con 1 fila y 1 correo, o rechazo sin fila ni correo; observado 500, filas=0, correos=1 ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s3.S3KeycloakSmtpTest.m8(S3KeycloakSmtpTest.java:286)
+	Suppressed: org.opentest4j.AssertionFailedError: K3-09: se envió un correo cuya invitación no quedó guardada (correos=1, filas=0, respuesta 500) ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K3-09: o 204 con 1 fila y 1 correo, o rechazo sin fila ni correo; observado 500, filas=0, correos=1 ==> expected: <true> but was: <false>
+		... 2 more
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   S3KeycloakSmtpTest.m7:259 Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: K3-08: respuesta en ≤ 7000 ms, observado 30065 ms ==> expected: <true> but was: <false>
+[ERROR]   S3KeycloakSmtpTest.m8:286 Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K3-09: se envió un correo cuya invitación no quedó guardada (correos=1, filas=0, respuesta 500) ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K3-09: o 204 con 1 fila y 1 correo, o rechazo sin fila ni correo; observado 500, filas=0, correos=1 ==> expected: <true> but was: <false>
+[INFO] 
+[ERROR] Tests run: 10, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:26 min
+[INFO] Finished at: 2026-12-01T22:49:46Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project delivery2-it: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/delivery2/it/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
+-- mvn exit=1, duración 87 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/s3/20261201-174818-E3.2/veredictos.txt):
+PASS  M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario  (353 ms)
+PASS  M2 datos: el email se normaliza (trim + minúsculas) en el destinatario real y en ORG_INVITATION  (299 ms)
+PASS  M3 interfaz: el enlace del correo es INVITE_LINK y lleva a registro (nuevo) o a confirmar (existente)  (821 ms)
+PASS  M4 negativo: invitación pendiente o ya miembro → 409 y ningún correo nuevo  (4185 ms)
+PASS  M5 negativo: email inválido → 400, ningún correo y ninguna fila en ORG_INVITATION  (1037 ms)
+PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["rechaza"]  (90 ms)
+PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["no_esta"]  (88 ms)
+PASS  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["conexion_cortada"]  (101 ms)
+FAIL  M7 falla/tiempo: SMTP que no responde → 500 en ≤ timeout del realm (2 s) + 5 s; ningún correo  (30123 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+FAIL  M8 límite cruzado K3+K1: redirectUrl de 2048 → nunca un correo enviado sin su fila en ORG_INVITATION  (223 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)

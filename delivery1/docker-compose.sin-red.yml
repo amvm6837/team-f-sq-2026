@@ -1,0 +1,7 @@
+# Override para demostrar aislamiento (REQ-04: "ningún test usa red ni base de datos").
+# java-tests corre SIN interfaz de red: no hay DNS, ni internet, ni acceso a kc-db.
+#   docker compose -f docker-compose.yml -f docker-compose.sin-red.yml run --rm java-tests test <Patrón> -o
+# (-o = Maven offline: usa solo ~/.m2, que ya debe estar poblado por "java-tests build").
+services:
+  java-tests:
+    network_mode: none

@@ -1,0 +1,30 @@
+# Delivery 1 - Equipo F - corrida 20261130-212647 - tiers: logica
+
+=== Tier logica : FAIL  (20 PASS, 5 FAIL, 0 ERROR; exit del servicio = 1)
+PASS BV-3.1 email vacío "" (longitud 0): exactamente 1 error 'Email not set'
+PASS BV-3.2 email de solo espacios "   ": exactamente 1 error 'Email not set'
+PASS BV-3.3 lista de valores vacía (List.of()): 0 errores, doValidate no se ejecuta [caracterización]
+PASS DT-3.1 org no resuelta: 0 errores y el validador de email no se invoca
+PASS DT-3.2 usuario no miembro y contexto distinto de IDP_REVIEW: 0 errores
+PASS DT-3.3 inputHint distinto de 'email': 0 errores aunque el valor sea un email de otro dominio
+PASS DT-3.4 miembro no gestionado (unmanaged): 0 errores y no se buscan sus IdP home
+FAIL DT-3.5 miembro gestionado sin IdP home: 0 errores
+PASS DT-3.6 gestionado, dominio del email vinculado a su IdP home: 0 errores
+PASS DT-3.7 gestionado, dominio de la org pero de OTRO IdP: exactamente 1 error de dominio
+FAIL DT-3.8 IDP_REVIEW sin contexto de broker en la sesión: 0 errores
+FAIL DT-3.9 IDP_REVIEW con un IdP no vinculado a la org: 0 errores
+PASS DT-3.10 IDP_REVIEW, IdP vinculado y dominio coincide: 0 errores
+PASS DT-3.11 IDP_REVIEW, IdP vinculado y dominio no coincide (usuario aún no miembro): 1 error de dominio
+PASS DT-3.12 gestionado, dominio ajeno a la org: exactamente 1 error de dominio
+FAIL DT-3.13 gestionado, IdP home sin dominios vinculados: 0 errores (sin dominios no hay restricción)
+FAIL DT-3.14 IDP_REVIEW, IdP vinculado pero sin dominios para ese IdP: 0 errores
+PASS DT-3.15 usuario null (registro), org resuelta, dominio ajeno: 0 errores (no se valida dominio)
+PASS DT-3.16 gestionado, email en un dominio de la org SIN IdP: 1 error de dominio [caracterización; ver hallazgo]
+PASS EP-3.1 email null: exactamente 1 error 'Email not set'
+PASS EP-3.2 feature ORGANIZATION deshabilitada: isSupported es false
+PASS EP-3.3 feature ORGANIZATION habilitada: isSupported es true
+PASS EP-3.4 usuario null (registro), org resuelta, email en blanco: 1 error 'Email not set'
+PASS EP-3.5 getId identifica al validador como 'organization-member-validator' (el mismo id que llevan sus errores)
+PASS EX-3.1 formato inválido: 0 errores del validador de organización; solo el del validador de email
+
+=== RESUMEN GLOBAL: FAIL - 25 veredictos: 20 PASS, 5 FAIL, 0 ERROR - tiers: logica=FAIL - exit 1

@@ -1,0 +1,60 @@
+ Container team-f-delivery2-ui-contract-run-53a8feea3e5e Creating 
+ Container team-f-delivery2-ui-contract-run-53a8feea3e5e Created 
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/workspace/delivery2/contracts/consumer[39m
+
+[90mstdout[2m | organizations.contract.test.ts[2m > [22m[2mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22m[2mC-T tiempo: si Keycloak no responde, el cliente creado como en la Admin UI reporta error en ≤ 10 s
+[22m[39m[C-T] cliente como en la Admin UI: sin respuesta en 10000 ms
+
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC1 listar organizaciones de un realm sin organizaciones[32m 16[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC1b listar organizaciones con datos[32m 2[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC2 contar organizaciones[32m 1[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC3 crear organización: 201 y Location con el id[32m 1[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC4 obtener una organización existente (tipos de los campos que usa la UI)[32m 1[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC4b obtener una organización inexistente: 404 y el cliente devuelve null[32m 1[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC5 invitar por email con FormData (multipart) y client_id en la query[32m 1[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC5b invitar a un usuario existente con FormData (id)[32m 1[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC6 listar invitaciones de una organización[32m 1[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC7 actualizar una organización[32m 1[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC7b borrar una organización[32m 0[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC8 agregar un miembro: el cuerpo es el id del usuario como texto[32m 0[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mA1 crear con alias reservado '*' → 400 {errorMessage}[32m 1[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mA2 crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)[32m 0[2mms[22m[39m
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mA3 renombrar a un nombre existente → 409 {errorMessage}[32m 1[2mms[22m[39m
+ [31m×[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC-T tiempo: si Keycloak no responde, el cliente creado como en la Admin UI reporta error en ≤ 10 s[33m 10005[2mms[22m[39m
+[31m   → K2-16: el consumidor debe reportar error en tiempo acotado: expected 'sin respuesta en 10000 ms' to match /^rechazó/[39m
+[90mstdout[2m | organizations.contract.test.ts[2m > [22m[2mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22m[2mC-T corrección propuesta (no aplicada en producción): el mismo cliente con timeout 5000 rechaza a tiempo
+[22m[39m[C-T corrección] cliente con timeout 5000: rechazó (TimeoutError)
+
+ [32m✓[39m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC-T corrección propuesta (no aplicada en producción): el mismo cliente con timeout 5000 rechaza a tiempo[33m 5002[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m organizations.contract.test.ts[2m > [22mS2 consumidor: keycloak-admin-client contra el contrato organizations-api.json[2m > [22mC-T tiempo: si Keycloak no responde, el cliente creado como en la Admin UI reporta error en ≤ 10 s
+[31m[1mAssertionError[22m: K2-16: el consumidor debe reportar error en tiempo acotado: expected 'sin respuesta en 10000 ms' to match /^rechazó/[39m
+
+[32m- Expected:[39m
+/^rechazó/
+
+[31m+ Received:[39m
+"sin respuesta en 10000 ms"
+
+[36m [2m❯[22m organizations.contract.test.ts:[2m133:83[22m[39m
+    [90m131|[39m     const outcome = await outcomeWithin(client.organizations.find(), L…
+    [90m132|[39m     console[33m.[39m[34mlog[39m([32m`[C-T] cliente como en la Admin UI: [39m[36m${[39moutcome[36m}[39m[32m`[39m)[33m;[39m
+    [90m133|[39m     expect(outcome, "K2-16: el consumidor debe reportar error en tiemp…
+    [90m   |[39m                                                                                   [31m^[39m
+    [90m134|[39m   }[33m,[39m [33mLIMIT_MS[39m [33m+[39m [34m5_000[39m)[33m;[39m
+    [90m135|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m16 passed[39m[22m[90m (17)[39m
+[2m   Start at [22m 22:45:15
+[2m   Duration [22m 16.65s[2m (transform 1.00s, setup 0ms, import 1.07s, tests 15.03s, environment 0ms)[22m
+
+JSON report written to /workspace/delivery2/results/s2-consumidor/20261201-174514/vitest.json
+
+-- vitest exit=1 | contrato=contracts/organizations-api.json

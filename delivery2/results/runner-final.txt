@@ -1,0 +1,92 @@
+# REQ-11 · Corrida completa de las 6 suites con el runner (pwsh ./run-tests.ps1)
+# Carpeta: results/20261201-190519 (copia del resumen abajo). Log del runner: results/runner-corrida-completa.log
+# Duración por suite: ver la línea '=== Suite …' (segundos al final). Exit del runner: EXIT_COMPLETA=1
+
+# Delivery 2 - Equipo F - corrida 20261201-190519 - suites: s1, s3, s4, s2-proveedor, s2-consumidor, flujos
+# Docker: servidor 29.8.2
+
+=== Suite s1 : FAIL  (10 PASS, 6 FAIL, 0 ERROR; exit del servicio = 1; 139 s)
+PASS D1 conectividad: Keycloak migró el esquema de Organizations en la BD efímera
+PASS D2 interfaz: crear sin alias deja ALIAS=NAME, ENABLED y un grupo interno de tipo organización
+PASS D3 límite: nombre de 255 caracteres cruza K2→K1 y se almacena íntegro
+FAIL D4 [H-1] límite: nombre de 256 caracteres se rechaza con 400 y sin filas nuevas
+PASS D5 datos: texto no ASCII ida y vuelta API→BD→API sin pérdida
+PASS D6 interfaz: nombre con espacio y sin alias se rechaza con 400 (el alias heredado es inválido)
+FAIL D7 [H-1] límite: description de 4000 se guarda íntegra y la de 4001 se rechaza con 400 sin filas
+FAIL D8 [H-1] límite: redirectUrl de 2048 se guarda íntegra y la de 2049 se rechaza con 400 sin filas
+FAIL D9 [H-1] límite: alias de 255 se guarda íntegro y el de 256 se rechaza con 400 sin filas
+PASS D10 datos: un dominio no se comparte entre organizaciones (regla que el esquema no impone)
+PASS D11 error: segundo alta con el mismo nombre responde 409 y queda 1 fila
+FAIL D12 [H-2] concurrencia: 10 altas simultáneas del mismo nombre → 1 fila, un 201, el resto 409 (5 rondas)
+FAIL D13 [H-3] falla: la BD no responde (toxic timeout) → 5xx en ≤ 30 s; al quitarla vuelve y sin filas parciales
+PASS D14[bd_caida] falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales D14 ["bd_caida"]
+PASS D14[reset_peer] falla: conexión cortada (reset_peer) o BD caída (proxy deshabilitado) → 5xx en ≤ 30 s y sin filas parciales D14 ["reset_peer"]
+PASS D15 interfaz: agregar un usuario existente crea 1 membresía UNMANAGED en el grupo de la org; repetir da 409
+
+=== Suite s3 : FAIL  (9 PASS, 1 FAIL, 0 ERROR; exit del servicio = 1; 72 s)
+PASS M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario
+PASS M2 datos: el email se normaliza (trim + minúsculas) en el destinatario real y en ORG_INVITATION
+PASS M3 interfaz: el enlace del correo es INVITE_LINK y lleva a registro (nuevo) o a confirmar (existente)
+PASS M4 negativo: invitación pendiente o ya miembro → 409 y ningún correo nuevo
+PASS M5 negativo: email inválido → 400, ningún correo y ninguna fila en ORG_INVITATION
+PASS M6[conexion_cortada] falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 ["conexion_cortada"]
+PASS M6[no_esta] falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 ["no_esta"]
+PASS M6[rechaza] falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega M6 ["rechaza"]
+PASS M7 falla/tiempo: SMTP que no responde → 500 en ≤ timeout del realm (2 s) + 5 s; ningún correo
+FAIL M8 [H-4,H-5] límite cruzado K3+K1: redirectUrl de 2048 → nunca un correo enviado sin su fila en ORG_INVITATION
+
+=== Suite s4 : FAIL  (5 PASS, 2 FAIL, 0 ERROR; exit del servicio = 1; 130 s)
+PASS I1 conectividad: Keycloak lee el descubrimiento del IdP por K4 y el navegador llega a su authorization_endpoint
+PASS I2 interfaz: login por broker con email del dominio, verificado → usuario creado y 1 membresía UNMANAGED
+FAIL I3 [H-6] datos: email de un dominio ajeno (review profile en 'missing') → el login termina, pero sin membresía
+PASS I4 datos: en review profile, cambiar el email a otro dominio → error de dominio, sin usuario ni membresía
+PASS I5 interfaz: email no verificado → se pide verificación por correo; la membresía aparece solo después
+PASS I6 falla: el IdP deja de responder en el back-channel → página de error en ≤ 15 s, 0 usuarios y 0 membresías
+FAIL I7 [H-7] interfaz: una invitación prevalece: invitado de dominio ajeno entra por el IdP → miembro UNMANAGED e invitación borrada
+
+=== Suite s2-proveedor : PASS  (16 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0; 67 s)
+PASS A1 crear con alias reservado '*' → 400 {errorMessage}
+PASS A2 crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)
+PASS A3 renombrar a un nombre existente → 409 {errorMessage}
+PASS C1 listar organizaciones de un realm sin organizaciones
+PASS C1b listar organizaciones con datos
+PASS C2 contar organizaciones
+PASS C3 crear organización: 201 y Location con el id
+PASS C4 obtener una organización existente (tipos de los campos que usa la UI)
+PASS C4b obtener una organización inexistente: 404 y el cliente devuelve null
+PASS C5 invitar por email con FormData (multipart) y client_id en la query
+PASS C5b invitar a un usuario existente con FormData (id)
+PASS C6 listar invitaciones de una organización
+PASS C6b la ruta de invitaciones que cita la documentación (/orgs/…) no existe en el proveedor
+PASS C7 actualizar una organización
+PASS C7b borrar una organización
+PASS C8 agregar un miembro: el cuerpo es el id del usuario como texto
+
+=== Suite s2-consumidor : FAIL  (16 PASS, 1 FAIL, 0 ERROR; exit del servicio = 1; 17 s)
+PASS A1 crear con alias reservado '*' → 400 {errorMessage}
+PASS A2 crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)
+PASS A3 renombrar a un nombre existente → 409 {errorMessage}
+PASS C1 listar organizaciones de un realm sin organizaciones
+PASS C1b listar organizaciones con datos
+PASS C2 contar organizaciones
+PASS C3 crear organización: 201 y Location con el id
+PASS C4 obtener una organización existente (tipos de los campos que usa la UI)
+PASS C4b obtener una organización inexistente: 404 y el cliente devuelve null
+PASS C5 invitar por email con FormData (multipart) y client_id en la query
+PASS C5b invitar a un usuario existente con FormData (id)
+PASS C6 listar invitaciones de una organización
+PASS C7 actualizar una organización
+PASS C7b borrar una organización
+PASS C8 agregar un miembro: el cuerpo es el id del usuario como texto
+FAIL C-T [H-8] tiempo: si Keycloak no responde, el cliente creado como en la Admin UI reporta error en ≤ 10 s
+PASS C-T.fix corrección propuesta (no aplicada en producción): el mismo cliente con timeout 5000 rechaza a tiempo
+
+=== Suite flujos : FAIL  (3 PASS, 2 FAIL, 0 ERROR; exit del servicio = 1; 83 s)
+FAIL B1 [H-9] principal: el admin invita, llega 1 correo, el usuario se registra por el enlace y queda como miembro
+PASS B2 error: login por broker; en la revisión de perfil el email pasa a un dominio ajeno → rechazo visible, sin usuario ni membresía
+PASS B3 error alterno: el admin revoca la invitación; el enlace del correo muestra 'enlace inválido' y no hay membresía
+FAIL B4 [H-9] falla: el SMTP no responde al invitar → error al admin en ≤ 7 s sin invitación; al restaurar, el reintento y el flujo completan
+PASS B5 falla: PostgreSQL cae al enviar el registro → error visible en ≤ 30 s; al restaurar, sin usuario ni membresía a medias
+
+=== RESUMEN GLOBAL: FAIL - 71 veredictos: 59 PASS, 12 FAIL, 0 ERROR - suites: s1=FAIL, s3=FAIL, s4=FAIL, s2-proveedor=PASS, s2-consumidor=FAIL, flujos=FAIL - 508 s - exit 1
+    [H-#] = FAIL que corresponde a un hallazgo confirmado (evidence/s1-REQ-06.md, s3-REQ-07.md, s4-REQ-08.md, s2-REQ-09.md, flujos-REQ-10.md); sigue siendo FAIL.

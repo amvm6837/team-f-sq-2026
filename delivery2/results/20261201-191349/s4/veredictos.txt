@@ -1,0 +1,7 @@
+2026-12-02T00:18:43.034931379Z PASS  I1 conectividad: Keycloak lee el descubrimiento del IdP por K4 y el navegador llega a su authorization_endpoint  (933 ms)
+2026-12-02T00:18:46.186714999Z PASS  I2 interfaz: login por broker con email del dominio, verificado → usuario creado y 1 membresía UNMANAGED  (1588 ms)
+2026-12-02T00:19:08.318161298Z FAIL  I3 datos: email de un dominio ajeno (review profile en 'missing') → el login termina, pero sin membresía  (20777 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+2026-12-02T00:19:10.557002230Z PASS  I4 datos: en review profile, cambiar el email a otro dominio → error de dominio, sin usuario ni membresía  (794 ms)
+2026-12-02T00:19:12.699859702Z PASS  I5 interfaz: email no verificado → se pide verificación por correo; la membresía aparece solo después  (803 ms)
+2026-12-02T00:19:34.870386886Z FAIL  I7 interfaz: una invitación prevalece: invitado de dominio ajeno entra por el IdP → miembro UNMANAGED e invitación borrada  (20976 ms)  ← MultipleFailuresError: Multiple Failures (3 failures)
+2026-12-02T00:19:41.739106734Z PASS  I6 falla: el IdP deja de responder en el back-channel → página de error en ≤ 15 s, 0 usuarios y 0 membresías  (5658 ms)

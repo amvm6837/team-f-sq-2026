@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Descarga Chromium de Playwright (versión fijada en /workspace/delivery2/it/pom.xml) al volumen
+# PLAYWRIGHT_BROWSERS_PATH. Idempotente: si ya está, Playwright no lo vuelve a bajar.
+set -euo pipefail
+cd /workspace/delivery2/it
+unset PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD
+exec mvn -B -q org.codehaus.mojo:exec-maven-plugin:3.5.1:java \
+  -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium" \
+  -Dexec.classpathScope=test

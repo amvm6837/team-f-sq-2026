@@ -1,0 +1,53 @@
+=== FX-9 · 2026-11-30T21:22:31-05:00
+Componente:    Runner (causa raiz de la nota 2.0)
+Cambio:        Con FX-4 aplicado se ejecuta el runner ANTIGUO (tests/run-all-tests.sh de la entrega original) y luego el nuevo
+Deben fallar:  DT-3.6 DT-3.7 DT-3.10 DT-3.11
+Tier/runner:   logica
+
+--- APLICACIÓN
+parche aplicado: 1 reemplazo(s) en D:/PERSONAL/UN/Diplomado Arquitectura/Calidad de Software/Entregable/team-f-sq-2026/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+--- a/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java
+@@ -125,3 +125,3 @@ public class OrganizationMemberValidator extends AbstractSimpleValidator impleme
+ 
+-            if (expectedDomain.equals(domain)) {
++            if (!expectedDomain.equals(domain)) {
+                 return true;
+
+--- EJECUCIÓN 1: runner ANTIGUO (tests/run-all-tests.sh de la entrega original, extraído de git HEAD)
+Tier: Data (SQL)
+TIER VERDICT: Data (SQL) -> PASS
+Tier: Logic (JUnit 5)
+Command: echo 'Logic tests compiled; run with: mvn test -pl delivery1/tests/java'
+Logic tests compiled; run with: mvn test -pl delivery1/tests/java
+TIER VERDICT: Logic (JUnit 5) -> PASS
+Tier: UI (vitest)
+Command: echo 'UI tests compiled; run with: vitest run delivery1/tests/ui'
+UI tests compiled; run with: vitest run delivery1/tests/ui
+TIER VERDICT: UI (vitest) -> PASS
+Tier: API (JAX-RS)
+Command: echo 'API tests compiled; run with: mvn test -pl delivery1/tests/java'
+API tests compiled; run with: mvn test -pl delivery1/tests/java
+TIER VERDICT: API (JAX-RS) -> PASS
+Tiers passed: 4/4
+Tiers failed: 0/4
+# exit code del runner antiguo: 0  (3 s)
+
+--- EJECUCIÓN 2: runner nuevo · pwsh run-tests.ps1 -Tier logica
+=== Tier logica : FAIL  (19 PASS, 6 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL DT-3.6 gestionado, dominio del email vinculado a su IdP home: 0 errores
+FAIL DT-3.7 gestionado, dominio de la org pero de OTRO IdP: exactamente 1 error de dominio
+FAIL DT-3.10 IDP_REVIEW, IdP vinculado y dominio coincide: 0 errores
+FAIL DT-3.11 IDP_REVIEW, IdP vinculado y dominio no coincide (usuario aún no miembro): 1 error de dominio
+FAIL DT-3.12 gestionado, dominio ajeno a la org: exactamente 1 error de dominio
+FAIL DT-3.16 gestionado, email en un dominio de la org SIN IdP: 1 error de dominio [caracterización; ver hallazgo]
+=== RESUMEN GLOBAL: FAIL - 25 veredictos: 19 PASS, 6 FAIL, 0 ERROR - tiers: logica=FAIL - exit 1
+# exit code del runner: 1  (86 s) · corrida: 20261130-212234
+
+--- VEREDICTO
+Rojo observado (FAIL o ERROR): DT-3.10 DT-3.11 DT-3.12 DT-3.16 DT-3.6 DT-3.7
+Runner antiguo, tier Logic: PASS (con la falla aplicada)
+VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+
+--- REVERSIÓN (2026-11-30T21:24:00-05:00)
+producción: keycloak/services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java idéntico a HEAD

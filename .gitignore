@@ -1,0 +1,10 @@
+# Salidas de build generadas por los contenedores de delivery1 (REQ-01). No son fuentes.
+keycloak/**/target/
+keycloak/js/**/node_modules/
+keycloak/js/**/dist/
+keycloak/js/**/lib/
+keycloak/js/**/.wireit/
+keycloak/js/**/coverage/
+# Variables locales con credenciales: solo se versiona .env.example
+delivery1/.env
+keycloak/js/**/.kiota/

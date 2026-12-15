@@ -1,0 +1,192 @@
+== suite s3 corrida 20261201-171602  → results/s3/20261201-171602
+ Container team-f-delivery2-it-run-15a178398bd0 Creating 
+ Container team-f-delivery2-it-run-15a178398bd0 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 17 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.s3.S3KeycloakSmtpTest
+61 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+69 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+96 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1585 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1589 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1615 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1760 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1772 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2035 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: 92b0164a3f8670c6fba4f215db2649da660eeedd56051997bd076279063da858
+2439 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.679110047S
+2446 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2446 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2447 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2466 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2466 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2467 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2467 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2648 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 41ea9f853779ea546bfd9557b1184f6016318e7f98f1b4936cbf31f6c0ef42ce
+2648 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: 2bbe550a4db8c2d0bb18db3b25849f68c89a8cadda91db2096b320065ef74007
+2656 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: f2d6a508491a528ee7ebdf44a731225ecf14711b26c0a098733a5de482074db2
+2948 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /stoic_rhodes: Waiting for 90 seconds for URL: http://host.docker.internal:64774/api/v1/info (where port 64774 maps to container port 8025)
+3330 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /stupefied_goodall: Waiting for 90 seconds for URL: http://host.docker.internal:64790/version (where port 64790 maps to container port 8474)
+3335 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.868976252S
+3463 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT0.996232389S
+4895 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT2.429272143S
+4896 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:64775/keycloak?loggerLevel=OFF)
+5025 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+5128 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: c2a25340d5d8a2c6d312583f31ca4d09cfaa78532d1a48ae2de84652527210d1
+5379 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /jolly_heyrovsky: Waiting for 300 seconds for URL: http://host.docker.internal:64814/health/ready (where port 64814 maps to container port 9000)
+29575 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT24.549855399S
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=2430 ms, keycloak hasta /health/ready=24550 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:64815 mailpit=http://host.docker.internal:64774 jdbc=jdbc:postgresql://host.docker.internal:64775/keycloak
+[evidencia] M1 invite 204 en 363 ms  | correos para m1@acme.test=1 asunto="Invitation to join the acme organization"
+[evidencia] PASS  M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario  (681 ms)
+[evidencia] M2 enviado="  M2.User@ACME.test " invite 204 en 38 ms  | destinatario real=m2.user@acme.test | ORG_INVITATION=[{email=m2.user@acme.test}]
+[evidencia] PASS  M2 datos: el email se normaliza (trim + minúsculas) en el destinatario real y en ORG_INVITATION  (302 ms)
+[evidencia] M3a invite 204 en 37 ms  | enlace del correo == INVITE_LINK: true | página: M3-B75B0E5E Create an account to join the acme organization * Required fields Username * Password * Confirm password * Email * First name * Last name * Register « Back to Login
+[evidencia] M3b invite-existing-user 204 en 30 ms  | enlace del correo == INVITE_LINK: true | página: M3-B75B0E5E You are about to join organization acme By clicking on the link below, you will become a member of the acme organization: » Click here to proceed
+[evidencia] PASS  M3 interfaz: el enlace del correo es INVITE_LINK y lleva a registro (nuevo) o a confirmar (existente)  (820 ms)
+[evidencia] M4 1.º 204 en 43 ms  | 2.º 409 en 13 ms {"errorMessage":"User already has a pending invitation"} | correos m4=1 | agregar miembro 201 | invitar a miembro 409 en 13 ms {"errorMessage":"User already a member of the organization"} | correos miembro=0
+[evidencia] PASS  M4 negativo: invitación pendiente o ya miembro → 409 y ningún correo nuevo  (4185 ms)
+[evidencia] M5 invite 400 en 11 ms {"errorMessage":"Invalid email format"} | correos=0 | filas=0
+[evidencia] PASS  M5 negativo: email inválido → 400, ningún correo y ninguna fila en ORG_INVITATION  (1035 ms)
+[evidencia] ERROR M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["rechaza"]  (-1 ms)  ← IllegalStateException: crear realm ["rechaza"]-2c9e670b: 400 en 13 ms {"error":"Character '[' not allowed."}
+[evidencia] ERROR M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["no_esta"]  (-1 ms)  ← IllegalStateException: crear realm ["no_esta"]-7933f696: 400 en 6 ms {"error":"Character '[' not allowed."}
+[evidencia] ERROR M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["conexion_cortada"]  (-1 ms)  ← IllegalStateException: crear realm ["conexion_cortada"]-19bad631: 400 en 6 ms {"error":"Character '[' not allowed."}
+[evidencia] M7 timeouts SMTP del realm=2000 ms, SMTP sin respuesta: invite 500 en 2042 ms {"errorMessage":"Failed to send invite email"} | límite 7000 ms | correos=0
+[evidencia] PASS  M7 falla/tiempo: SMTP que no responde → 500 en ≤ timeout del realm (2 s) + 5 s; ningún correo  (2104 ms)
+[evidencia] FAIL  M8 límite cruzado K3+K1: redirectUrl de 2048 → nunca un correo enviado sin su fila en ORG_INVITATION  (83 ms)  ← AssertionFailedError: registrar redirect URI en account: 500 en 27 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <204> but was: <500>
+[ERROR] Tests run: 10, Failures: 1, Errors: 3, Skipped: 0, Time elapsed: 49.83 s <<< FAILURE! -- in team.f.it.s3.S3KeycloakSmtpTest
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m6(String)[1] -- Time elapsed: 0.067 s <<< ERROR!
+java.lang.IllegalStateException: crear realm ["rechaza"]-2c9e670b: 400 en 13 ms {"error":"Character '[' not allowed."}
+	at team.f.it.support.KcAdmin.createRealm(KcAdmin.java:146)
+	at team.f.it.s3.S3KeycloakSmtpTest.realm(S3KeycloakSmtpTest.java:93)
+	Suppressed: java.lang.IllegalArgumentException: Illegal character in path at index 47: http://host.docker.internal:64815/admin/realms/["rechaza"]-2c9e670b
+		at java.base/java.net.URI.create(URI.java:932)
+		at team.f.it.support.KcAdmin.send(KcAdmin.java:115)
+		at team.f.it.support.KcAdmin.delete(KcAdmin.java:110)
+		at team.f.it.support.KcAdmin.deleteRealm(KcAdmin.java:150)
+		at team.f.it.s3.S3KeycloakSmtpTest.cleanup(S3KeycloakSmtpTest.java:102)
+	Caused by: java.net.URISyntaxException: Illegal character in path at index 47: http://host.docker.internal:64815/admin/realms/["rechaza"]-2c9e670b
+		at java.base/java.net.URI$Parser.fail(URI.java:2995)
+		at java.base/java.net.URI$Parser.checkChars(URI.java:3166)
+		at java.base/java.net.URI$Parser.parseHierarchical(URI.java:3248)
+		at java.base/java.net.URI$Parser.parse(URI.java:3196)
+		at java.base/java.net.URI.<init>(URI.java:645)
+		at java.base/java.net.URI.create(URI.java:930)
+		... 4 more
+
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m6(String)[2] -- Time elapsed: 0.054 s <<< ERROR!
+java.lang.IllegalStateException: crear realm ["no_esta"]-7933f696: 400 en 6 ms {"error":"Character '[' not allowed."}
+	at team.f.it.support.KcAdmin.createRealm(KcAdmin.java:146)
+	at team.f.it.s3.S3KeycloakSmtpTest.realm(S3KeycloakSmtpTest.java:93)
+	Suppressed: java.lang.IllegalArgumentException: Illegal character in path at index 47: http://host.docker.internal:64815/admin/realms/["no_esta"]-7933f696
+		at java.base/java.net.URI.create(URI.java:932)
+		at team.f.it.support.KcAdmin.send(KcAdmin.java:115)
+		at team.f.it.support.KcAdmin.delete(KcAdmin.java:110)
+		at team.f.it.support.KcAdmin.deleteRealm(KcAdmin.java:150)
+		at team.f.it.s3.S3KeycloakSmtpTest.cleanup(S3KeycloakSmtpTest.java:102)
+	Caused by: java.net.URISyntaxException: Illegal character in path at index 47: http://host.docker.internal:64815/admin/realms/["no_esta"]-7933f696
+		at java.base/java.net.URI$Parser.fail(URI.java:2995)
+		at java.base/java.net.URI$Parser.checkChars(URI.java:3166)
+		at java.base/java.net.URI$Parser.parseHierarchical(URI.java:3248)
+		at java.base/java.net.URI$Parser.parse(URI.java:3196)
+		at java.base/java.net.URI.<init>(URI.java:645)
+		at java.base/java.net.URI.create(URI.java:930)
+		... 4 more
+
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m6(String)[3] -- Time elapsed: 0.053 s <<< ERROR!
+java.lang.IllegalStateException: crear realm ["conexion_cortada"]-19bad631: 400 en 6 ms {"error":"Character '[' not allowed."}
+	at team.f.it.support.KcAdmin.createRealm(KcAdmin.java:146)
+	at team.f.it.s3.S3KeycloakSmtpTest.realm(S3KeycloakSmtpTest.java:93)
+	Suppressed: java.lang.IllegalArgumentException: Illegal character in path at index 47: http://host.docker.internal:64815/admin/realms/["conexion_cortada"]-19bad631
+		at java.base/java.net.URI.create(URI.java:932)
+		at team.f.it.support.KcAdmin.send(KcAdmin.java:115)
+		at team.f.it.support.KcAdmin.delete(KcAdmin.java:110)
+		at team.f.it.support.KcAdmin.deleteRealm(KcAdmin.java:150)
+		at team.f.it.s3.S3KeycloakSmtpTest.cleanup(S3KeycloakSmtpTest.java:102)
+	Caused by: java.net.URISyntaxException: Illegal character in path at index 47: http://host.docker.internal:64815/admin/realms/["conexion_cortada"]-19bad631
+		at java.base/java.net.URI$Parser.fail(URI.java:2995)
+		at java.base/java.net.URI$Parser.checkChars(URI.java:3166)
+		at java.base/java.net.URI$Parser.parseHierarchical(URI.java:3248)
+		at java.base/java.net.URI$Parser.parse(URI.java:3196)
+		at java.base/java.net.URI.<init>(URI.java:645)
+		at java.base/java.net.URI.create(URI.java:930)
+		... 4 more
+
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m8 -- Time elapsed: 1.157 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: registrar redirect URI en account: 500 en 27 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <204> but was: <500>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:601)
+	at team.f.it.s3.S3KeycloakSmtpTest.allowRedirectOnAccountClient(S3KeycloakSmtpTest.java:316)
+	at team.f.it.s3.S3KeycloakSmtpTest.m8(S3KeycloakSmtpTest.java:272)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   S3KeycloakSmtpTest.m8:272->allowRedirectOnAccountClient:316 registrar redirect URI en account: 500 en 27 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <204> but was: <500>
+[ERROR] Errors: 
+[ERROR]   S3KeycloakSmtpTest.realm:93 » IllegalState crear realm ["rechaza"]-2c9e670b: 400 en 13 ms {"error":"Character '[' not allowed."}
+[ERROR]   S3KeycloakSmtpTest.realm:93 » IllegalState crear realm ["no_esta"]-7933f696: 400 en 6 ms {"error":"Character '[' not allowed."}
+[ERROR]   S3KeycloakSmtpTest.realm:93 » IllegalState crear realm ["conexion_cortada"]-19bad631: 400 en 6 ms {"error":"Character '[' not allowed."}
+[INFO] 
+[ERROR] Tests run: 10, Failures: 1, Errors: 3, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:00 min
+[INFO] Finished at: 2026-12-01T22:17:04Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project delivery2-it: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/delivery2/it/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
+-- mvn exit=1, duración 62 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/s3/20261201-171602/veredictos.txt):
+PASS  M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario  (681 ms)
+PASS  M2 datos: el email se normaliza (trim + minúsculas) en el destinatario real y en ORG_INVITATION  (302 ms)
+PASS  M3 interfaz: el enlace del correo es INVITE_LINK y lleva a registro (nuevo) o a confirmar (existente)  (820 ms)
+PASS  M4 negativo: invitación pendiente o ya miembro → 409 y ningún correo nuevo  (4185 ms)
+PASS  M5 negativo: email inválido → 400, ningún correo y ninguna fila en ORG_INVITATION  (1035 ms)
+ERROR M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["rechaza"]  (-1 ms)  ← IllegalStateException: crear realm ["rechaza"]-2c9e670b: 400 en 13 ms {"error":"Character '[' not allowed."}
+ERROR M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["no_esta"]  (-1 ms)  ← IllegalStateException: crear realm ["no_esta"]-7933f696: 400 en 6 ms {"error":"Character '[' not allowed."}
+ERROR M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["conexion_cortada"]  (-1 ms)  ← IllegalStateException: crear realm ["conexion_cortada"]-19bad631: 400 en 6 ms {"error":"Character '[' not allowed."}
+PASS  M7 falla/tiempo: SMTP que no responde → 500 en ≤ timeout del realm (2 s) + 5 s; ningún correo  (2104 ms)
+FAIL  M8 límite cruzado K3+K1: redirectUrl de 2048 → nunca un correo enviado sin su fila en ORG_INVITATION  (83 ms)  ← AssertionFailedError: registrar redirect URI en account: 500 en 27 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} ==> expected: <204> but was: <500>

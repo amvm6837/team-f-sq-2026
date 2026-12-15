@@ -1,0 +1,104 @@
+# Entorno de ejecución de Delivery 2 (REQ-01). A diferencia de D1, Compose NO levanta
+# dependencias (ni PostgreSQL, ni Keycloak, ni SMTP): solo aloja los runners. PostgreSQL,
+# Keycloak, Mailpit, Toxiproxy y el IdP los crea Testcontainers en cada corrida, en red propia y
+# con puertos aleatorios (PDF §3.4; lab §3.2 "There is no docker-compose.yml").
+#
+#   docker compose build it                               # imagen del runner (una vez)
+#   docker compose run --rm it pw-install                 # descarga Chromium al volumen (una vez)
+#   docker compose run --rm it mvn -B test -Dgroups=smoke # smoke tests SM-1..SM-3
+#   bash scripts/smoke.sh                                 # SM-1..SM-4 con salida en results/
+#   docker compose --profile build run --rm kc-dist      # REQ-00: copia + build de la distribución
+#   docker compose down -v                                # limpiar volúmenes de D2
+#
+# Nombre de proyecto propio: no choca con team-f-delivery1 ni usa sus volúmenes.
+
+name: team-f-delivery2
+
+x-it-common: &it-common
+  build: ./docker/it
+  image: team-f-delivery2/it:maven-3.9.11-temurin-21-pw-1.65.1
+  environment:
+    MAVEN_CONFIG: /root/.m2
+    MAVEN_OPTS: -Xmx2g
+    # Testcontainers corre dentro de un contenedor y habla con el Docker de Docker Desktop por el
+    # socket montado. Los puertos que publica Testcontainers quedan en la VM de Docker Desktop, que
+    # este contenedor alcanza por host.docker.internal (no por localhost, que es él mismo).
+    TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+    # Ruta del socket que Testcontainers monta en Ryuk (el reaper). Debe ser la ruta del lado del
+    # demonio; con Docker Desktop es la misma.
+    TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE: /var/run/docker.sock
+    TESTCONTAINERS_RYUK_DISABLED: "false"
+    PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    # Sin esto, Playwright.create() descarga Chromium+Firefox+WebKit en la primera corrida.
+    # Solo `pw-install` descarga navegadores, y solo Chromium.
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  extra_hosts:
+    # En Docker Desktop ya existe; en Linux (plan B AWS) lo crea esta línea.
+    - "host.docker.internal:host-gateway"
+  volumes:
+    # Fuentes de Keycloak en SOLO LECTURA: REQ-00 copia la carpeta a un volumen propio antes de
+    # compilar; nunca se compila sobre la carpeta montada.
+    - ../keycloak:/workspace/keycloak:ro
+    - ./it:/workspace/delivery2/it
+    - ./contracts:/workspace/delivery2/contracts
+    - ./results:/workspace/delivery2/results
+    - /var/run/docker.sock:/var/run/docker.sock
+    # Caché Maven propia de D2 (no se comparte la de D1: ver README §Decisiones).
+    - m2-cache:/root/.m2
+    - pw-browsers:/ms-playwright
+    # Copia de compilación de Keycloak y su distribución (REQ-00), solo lectura para los tests:
+    # el arnés toma de aquí el tar para construir la imagen team-f/keycloak.
+    - kc-build:/build:ro
+  working_dir: /workspace/delivery2/it
+
+services:
+  it:
+    <<: *it-common
+
+  # REQ-00: compila la distribución de Keycloak desde una COPIA de ../keycloak en el volumen
+  # kc-build, con una caché Maven exclusiva (m2-kc-build). ../keycloak se monta solo lectura.
+  kc-dist:
+    <<: *it-common
+    profiles: ["build"]
+    environment:
+      MAVEN_CONFIG: /root/.m2
+      MAVEN_OPTS: -Xmx6g -XX:+UseParallelGC
+    volumes:
+      - ../keycloak:/src/keycloak:ro
+      - ./docker/kc-dist:/scripts:ro
+      - ./results:/workspace/delivery2/results
+      - kc-build:/build
+      - m2-kc-build:/root/.m2
+    working_dir: /build
+    entrypoint: ["bash", "/scripts/build-dist.sh"]
+
+  # Lado consumidor del contrato K2 (REQ-09): vitest en keycloak/js/apps/admin-ui.
+  # Copia del patrón ui-tests de D1 (Node 24.22.2 + pnpm 11.1.1), con volúmenes propios.
+  ui-contract:
+    build: ./docker/ui-contract
+    image: team-f-delivery2/ui-contract:node-24.22.2-pnpm-11.1.1
+    profiles: ["contract"]
+    working_dir: /workspace/keycloak/js
+    environment:
+      CI: "true"
+      HUSKY: "0"
+    volumes:
+      - ../keycloak:/workspace/keycloak
+      - ./contracts:/workspace/delivery2/contracts
+      - ./results:/workspace/delivery2/results
+      - pnpm-store:/pnpm-store
+      - nm-root:/workspace/keycloak/js/node_modules
+      - nm-admin-ui:/workspace/keycloak/js/apps/admin-ui/node_modules
+      - nm-ui-shared:/workspace/keycloak/js/libs/ui-shared/node_modules
+      - nm-admin-client:/workspace/keycloak/js/libs/keycloak-admin-client/node_modules
+
+volumes:
+  m2-cache:
+  kc-build:
+  m2-kc-build:
+  pw-browsers:
+  pnpm-store:
+  nm-root:
+  nm-admin-ui:
+  nm-ui-shared:
+  nm-admin-client:

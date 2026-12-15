@@ -1,0 +1,92 @@
+# docker compose run --rm java-tests compile   (compilación con caché ~/.m2 poblada, solo módulo services)
+# inicio: 2026-11-30T18:00:03-05:00
+ Container team-f-delivery1-java-tests-run-d263075465e9 Creating 
+ Container team-f-delivery1-java-tests-run-d263075465e9 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.keycloak:keycloak-services >-------------------
+[INFO] Building Keycloak REST Services 999.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-services ---
+[INFO] Copying 112 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-services ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1630 source files with javac [debug release 17] to target/classes
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java:[248,84] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java:[584,22] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/broker/oidc/OAuth2IdentityProviderConfig.java:[131,62] CLIENT_SECRET_BASIC_UNENCODED in org.keycloak.protocol.oidc.OIDCLoginProtocol has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/actiontoken/inviteorg/InviteOrgActionTokenHandler.java:[272,43] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/browser/PasskeysConditionalUIAuthenticatorFactory.java:[50,20] org.keycloak.authentication.authenticators.browser.PasskeysConditionalUIAuthenticator in org.keycloak.authentication.authenticators.browser has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/X509AuthenticatorConfigModel.java:[382,84] REVALIDATE_CERTIFICATE in org.keycloak.authentication.authenticators.x509.AbstractX509ClientCertificateAuthenticator has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/X509AuthenticatorConfigModel.java:[386,25] REVALIDATE_CERTIFICATE in org.keycloak.authentication.authenticators.x509.AbstractX509ClientCertificateAuthenticator has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/ValidateX509CertificateUsername.java:[90,21] validateKeyUsage(boolean) in org.keycloak.authentication.authenticators.x509.CertificateValidator has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/ValidateX509CertificateUsername.java:[91,21] validateExtendedKeyUsage(boolean) in org.keycloak.authentication.authenticators.x509.CertificateValidator has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/X509ClientCertificateAuthenticator.java:[104,26] validateKeyUsage(boolean) in org.keycloak.authentication.authenticators.x509.CertificateValidator has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/authenticators/x509/X509ClientCertificateAuthenticator.java:[105,26] validateExtendedKeyUsage(boolean) in org.keycloak.authentication.authenticators.x509.CertificateValidator has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProviderConfig.java:[143,19] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProviderConfig.java:[151,17] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/broker/saml/SAMLIdentityProvider.java:[427,96] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:[277,64] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:[278,84] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationInvitationResource.java:[283,57] getRedirectUrl() in org.keycloak.models.OrganizationModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCProviderConfig.java:[110,33] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCProviderConfig.java:[116,27] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/resources/admin/UserResource.java:[1455,54] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java:[162,32] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java:[167,32] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java:[176,32] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java:[181,32] deprecated item is not annotated with @Deprecated
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/grants/AuthorizationCodeGrantType.java:[148,71] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.Object for a varargs call
+  cast to java.lang.Object[] for a non-varargs call and to suppress this warning
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/managers/ClientManager.java:[112,29] onClientRemoved(org.keycloak.models.RealmModel,org.keycloak.models.ClientModel) in org.keycloak.sessions.AuthenticationSessionProvider has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java:[57,22] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/refresh/DefaultRefreshTokenProvider.java:[158,78] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/saml/installation/SamlSPDescriptorClientInstallation.java:[100,21] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/saml/installation/SamlSPDescriptorClientInstallation.java:[105,21] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to java.lang.String for a varargs call
+  cast to java.lang.String[] for a non-varargs call and to suppress this warning
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/clientregistration/DefaultClientRegistrationProviderFactory.java:[33,20] org.keycloak.services.clientregistration.DefaultClientRegistrationProvider in org.keycloak.services.clientregistration has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/managers/UserSessionManager.java:[77,60] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/managers/UserSessionManager.java:[77,33] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/services/resources/admin/ClientResource.java:[952,58] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/main/java/org/keycloak/utils/ServicesUtils.java:[37,8] deprecated item is not annotated with @Deprecated
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolService.java: Some input files use or override a deprecated API.
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolService.java: Recompile with -Xlint:deprecation for details.
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java: Some input files use unchecked or unsafe operations.
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-services ---
+[INFO] Copying 20 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-services ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 145 source files with javac [debug release 17] to target/test-classes
+[WARNING] The following options were not recognized by any processor: '[generatedTranslationFilesPath]'
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/TestAuthenticatedClientSessionModel.java:[26,17] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/TestAuthenticatedClientSessionModel.java:[21,16] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/docker/mapper/TestAuthenticatedClientSessionModel.java:[26,17] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/docker/mapper/TestAuthenticatedClientSessionModel.java:[21,16] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/oidc/OIDCProviderConfigTest.java:[86,45] OIDCProviderConfig(org.keycloak.Config.Scope) in org.keycloak.protocol.oidc.OIDCProviderConfig has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/saml/SamlEncryptionTest.java:[123,27] encryptionKeySize(int) in org.keycloak.saml.BaseSAML2BindingBuilder has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/saml/SamlProtocolTest.java:[1593,21] setTimestamp(int) in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[WARNING] /workspace/keycloak/services/src/test/java/org/keycloak/protocol/saml/SamlProtocolTest.java:[1588,20] getTimestamp() in org.keycloak.models.AuthenticatedClientSessionModel has been deprecated and marked for removal
+[INFO] /workspace/keycloak/services/src/test/java/org/keycloak/connections/httpclient/ProxyMappingsTest.java: Some input files use or override a deprecated API.
+[INFO] /workspace/keycloak/services/src/test/java/org/keycloak/connections/httpclient/ProxyMappingsTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /workspace/keycloak/services/src/test/java/org/keycloak/email/freemarker/FreeMarkerEmailTemplateProviderBackgroundDeliveryTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /workspace/keycloak/services/src/test/java/org/keycloak/email/freemarker/FreeMarkerEmailTemplateProviderBackgroundDeliveryTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  04:34 min
+[INFO] Finished at: 2026-11-30T23:04:39Z
+[INFO] ------------------------------------------------------------------------
+[java-tests] 'compile' terminó con código 0 en 275 s
+# fin: 2026-11-30T18:04:40-05:00  exit code: 0  duración_total_s: 277

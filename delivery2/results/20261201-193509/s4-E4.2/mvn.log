@@ -1,0 +1,55 @@
+ Container team-f-delivery2-it-run-a45264b02d8f Creating 
+ Container team-f-delivery2-it-run-a45264b02d8f Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug release 21] to target/test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Env.java:[257,23] unclosed string literal
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Env.java:[258,15] ';' expected
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Env.java:[259,1] unclosed string literal
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Env.java:[264,78] illegal line end in character literal
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Env.java:[265,1] unclosed character literal
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Mailpit.java:[52,123] illegal line end in character literal
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Mailpit.java:[53,1] unclosed character literal
+[INFO] 7 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.446 s
+[INFO] Finished at: 2026-12-02T00:35:13Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:testCompile (default-testCompile) on project delivery2-it: Compilation failure: Compilation failure: 
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Env.java:[257,23] unclosed string literal
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Env.java:[258,15] ';' expected
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Env.java:[259,1] unclosed string literal
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Env.java:[264,78] illegal line end in character literal
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Env.java:[265,1] unclosed character literal
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Mailpit.java:[52,123] illegal line end in character literal
+[ERROR] /workspace/delivery2/it/src/test/java/team/f/it/support/Mailpit.java:[53,1] unclosed character literal
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+

@@ -1,0 +1,33 @@
+=== FX-15 · 2026-11-30T21:31:53-05:00
+Componente:    OrganizationsResource
+Cambio:        Dos cambios, uno por caso: (a) el duplicado responde 400 en vez de 409 [DT-5.6]; (b) create deja de capturar ModelValidationException [EX-5.4]
+Deben fallar:  DT-5.6 EX-5.4
+Tier/runner:   api
+
+--- APLICACIÓN
+parche aplicado: 2 reemplazo(s) en D:/PERSONAL/UN/Diplomado Arquitectura/Calidad de Software/Entregable/team-f-sq-2026/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java
+--- a/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java
++++ b/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java
+@@ -118,6 +118,6 @@ public class OrganizationsResource {
+             return Response.created(session.getContext().getUri().getAbsolutePathBuilder().path(model.getId()).build()).build();
+-        } catch (ModelValidationException | OrganizationValidationException ex) {
++        } catch (OrganizationValidationException ex) {
+             throw ErrorResponse.error(ex.getMessage(), Response.Status.BAD_REQUEST);
+         } catch (ModelDuplicateException mde) {
+-            throw ErrorResponse.error(mde.getMessage(), Status.CONFLICT);
++            throw ErrorResponse.error(mde.getMessage(), Status.BAD_REQUEST);
+         }
+
+--- EJECUCIÓN: runner nuevo · pwsh run-tests.ps1 -Tier api
+=== Tier api : FAIL  (33 PASS, 2 FAIL, 0 ERROR; exit del servicio = 1)
+FAIL DT-5.6 create con nombre o alias duplicado (ModelDuplicateException): 409 con el mensaje del proveedor
+FAIL EX-5.4 create con datos que el modelo rechaza (ModelValidationException): 400 con el mensaje del modelo
+=== RESUMEN GLOBAL: FAIL - 35 veredictos: 33 PASS, 2 FAIL, 0 ERROR - tiers: api=FAIL - exit 1
+# exit code del runner: 1  (87 s) · corrida: 20261130-213154
+
+--- VEREDICTO
+Rojo observado (FAIL o ERROR): DT-5.6 EX-5.4
+VEREDICTO DEL EXPERIMENTO: CONFIRMADO
+
+--- REVERSIÓN (2026-11-30T21:33:20-05:00)
+producción: keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java idéntico a HEAD

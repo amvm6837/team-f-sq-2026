@@ -1,0 +1,2 @@
+2026-12-01T22:23:04.842834181Z PASS  I1 conectividad: Keycloak lee el descubrimiento del IdP por K4 y el navegador llega a su authorization_endpoint  (1060 ms)
+2026-12-01T22:23:27.679876309Z FAIL  I2 interfaz: login por broker con email del dominio, verificado → usuario creado y 1 membresía UNMANAGED  (21296 ms)  ← MultipleFailuresError: Multiple Failures (4 failures)

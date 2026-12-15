@@ -1,0 +1,41 @@
+# REQ-07 · cobertura v8 de vitest (después de agregar ST-6.3/ST-6.4)  (2026-11-30T20:11:08-05:00)
+[ui-tests] node v24.22.2, pnpm 11.1.1
+$ wireit -- --reporter=verbose --coverage.enabled=true --coverage.provider=v8 --coverage.include=src/organizations/DetailOrganization.tsx --coverage.reporter=text --coverage.reporter=html --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory=/results/cobertura-ui-despues src/organizations/DetailOrganization.test.tsx
+Analyzing
+  0% [0 / 5] [1 running] ../../libs/keycloak-admin-client:generate:openapi
+ 20% [1 / 5] [1 running] ../../libs/keycloak-admin-client:generate:doc-examples
+(node:68) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ 80% [4 / 5] [1 running] test
+
+ RUN  v4.1.11 /workspace/keycloak/js/apps/admin-ui
+      Coverage enabled with v8
+
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos 304ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.1 la org no existe: el usuario ve el error 'notFound' en lugar del formulario 66ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito 241ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > EX-6.2 guardar falla: addError('organizationSaveError', error) y ninguna alerta de éxito 224ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -> original) 284ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar 120ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -> deshabilitada) 180ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada 203ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.1 eventos de admin habilitados=true y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders","adminEvents"] 132ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 123ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.3 eventos de admin habilitados=false y permisos=["view-events"]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 121ms
+ ✓ src/organizations/DetailOrganization.test.tsx > DetailOrganization > DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles ["settings","domains","attributes","members","groups","identityProviders"] 120ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  01:11:17
+   Duration  8.26s (transform 4.59s, setup 0ms, import 5.63s, tests 2.12s, environment 284ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   93.93 |      100 |   77.77 |   93.75 |                   
+ ...ganization.tsx |   93.93 |      100 |   77.77 |   93.75 | 165-206           
+-------------------|---------|----------|---------|---------|-------------------
+✅ Ran 3 scripts and skipped 2 in 15.8s.
+[ui-tests] 'test' terminó con código 0 en 17 s
+# exit code: 0

@@ -1,0 +1,6 @@
+2026-12-01T23:06:33.128171475Z conexiones de Keycloak a PostgreSQL desde [172.24.0.4]; IP de Toxiproxy 172.24.0.4
+2026-12-01T23:06:35.040501785Z realms distintos de master tras la limpieza: 0
+2026-12-01T23:06:35.084311904Z mailpit v1.33.1 en http://host.docker.internal:53813, buzón vacío
+2026-12-01T23:06:51.874309165Z IdP en http://host.docker.internal:53904 emite token de admin
+2026-12-01T23:06:53.224048722Z chromium 159.0.8154.6 abrió el login de Keycloak: http://host.docker.internal:53857/realms/master/protocol/openid-connect/auth?client_id=account-console&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A53857%2Frealms%2Fmaster%2Faccount&state=bc2373cb-d7d9-48a8-8032-8f418b0b2814&response_mode=query&response_type=code&scope=openid&nonce=f6625a49-2ccb-4dd3-94d0-fe21f3037adc&code_challenge=Qa2eoSz250G7_d_l0I5uVzZxczSKRplQzhZuKa_LUI0&code_challenge_method=S256
+2026-12-01T23:06:53.274143177Z contenedores del entorno: [postgres:17.6-alpine, ghcr.io/shopify/toxiproxy:2.12.0, axllent/mailpit:v1.33.1, team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58, team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58]

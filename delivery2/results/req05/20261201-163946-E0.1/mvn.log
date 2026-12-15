@@ -1,0 +1,117 @@
+== suite req05 corrida 20261201-163946 experimento E0.1 → results/req05/20261201-163946-E0.1
+ Container team-f-delivery2-it-run-fd4a984b483c Creating 
+ Container team-f-delivery2-it-run-fd4a984b483c Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [experiment], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.req05.Req05HarnessTest
+53 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+61 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+86 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1464 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1469 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1495 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1637 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1649 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+1921 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: e97fdeb8601f34a84e7410388b23ffcb1088c072b67d5f37cbcfe8cd86136876
+2311 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.67435429S
+2317 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2317 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2318 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2337 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2338 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2338 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2338 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2516 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 549ec87a09b3b287bec7b27e75bf419871ec128cf9f2466eeb528f67f527b138
+2519 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: 34cf12cf3f49c6ba1f44d7c51d222b9aad963c015ca1564df6c49254faee921c
+2535 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: 716d2f1f0565dcafb0cadcf0c3ce352f3e828706a367aa0d17407989dd885c56
+3085 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /funny_raman: Waiting for 90 seconds for URL: http://host.docker.internal:56411/version (where port 56411 maps to container port 8474)
+3094 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /happy_swirles: Waiting for 90 seconds for URL: http://host.docker.internal:56443/api/v1/info (where port 56443 maps to container port 8025)
+3096 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.758112046S
+3595 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT1.257693494S
+4207 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.869828669S
+4208 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:56444/keycloak?loggerLevel=OFF)
+4335 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4404 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: ce2fe05a78871f724038cd27d6bd5f3ef6894e24374162b22070da4509b03354
+4640 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /confident_hamilton: Waiting for 300 seconds for URL: http://host.docker.internal:56449/health/ready (where port 56449 maps to container port 9000)
+25819 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT21.484546457S
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=1871 ms, keycloak hasta /health/ready=21486 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:56450 mailpit=http://host.docker.internal:56443 jdbc=jdbc:postgresql://host.docker.internal:5432/keycloak
+[evidencia] ERROR REQ-05 arnés: todos los fixtures arrancan, K1 pasa por Toxiproxy y el realm por test se limpia  (26815 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT DISTINCT host(client_addr) AS ip FROM pg_stat_activity WHERE usename = 'kc' AND client_addr IS NOT NULL AND pid <> pg_backend_pid()
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 26.87 s <<< FAILURE! -- in team.f.it.req05.Req05HarnessTest
+[ERROR] team.f.it.req05.Req05HarnessTest.harness -- Time elapsed: 26.84 s <<< ERROR!
+java.lang.IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT DISTINCT host(client_addr) AS ip FROM pg_stat_activity WHERE usename = 'kc' AND client_addr IS NOT NULL AND pid <> pg_backend_pid()
+	at team.f.it.support.Db.rows(Db.java:78)
+	at team.f.it.req05.Req05HarnessTest.harness(Req05HarnessTest.java:45)
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "kc"
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:845)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:316)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:374)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:230)
+	at team.f.it.support.Db.connect(Db.java:93)
+	at team.f.it.support.Db.rows(Db.java:65)
+	... 1 more
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   Req05HarnessTest.harness:45 » IllegalState Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT DISTINCT host(client_addr) AS ip FROM pg_stat_activity WHERE usename = 'kc' AND client_addr IS NOT NULL AND pid <> pg_backend_pid()
+[INFO] 
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  34.188 s
+[INFO] Finished at: 2026-12-01T21:40:23Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project delivery2-it: 
+[ERROR] 
+[ERROR] See /workspace/delivery2/it/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
+-- mvn exit=1, duración 36 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/req05/20261201-163946-E0.1/veredictos.txt):
+ERROR REQ-05 arnés: todos los fixtures arrancan, K1 pasa por Toxiproxy y el realm por test se limpia  (26815 ms)  ← IllegalStateException: Oráculo JDBC (jdbc:postgresql://host.docker.internal:5432/keycloak): FATAL: password authentication failed for user "kc" | SQL: SELECT DISTINCT host(client_addr) AS ip FROM pg_stat_activity WHERE usename = 'kc' AND client_addr IS NOT NULL AND pid <> pg_backend_pid()

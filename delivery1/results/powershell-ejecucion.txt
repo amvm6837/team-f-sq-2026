@@ -1,0 +1,12 @@
+# PowerShell 7.7.0 en D:\PERSONAL\UN\Diplomado Arquitectura\Calidad de Software\Entregable\team-f-sq-2026\delivery1  (2026-11-30T18:11:04.4512605-05:00)
+## docker compose run --rm schema-check
+ Container team-f-delivery1-schema-check-run-8d579e1be4ab Creating 
+ Container team-f-delivery1-schema-check-run-8d579e1be4ab Created 
+psql:/scripts/schema-check.sql:97: NOTICE:  SCHEMA-CHECK PASS: 25 de 25 expectativas se cumplen
+# exit code: 0
+## docker compose run --rm ui-tests test src/organizations/OrganizationForm.test.tsx
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Duration  3.14s (transform 1.34s, setup 0ms, import 2.56s, tests 3ms, environment 475ms)
+[ui-tests] 'test' terminó con código 0 en 11 s
+# exit code: 0

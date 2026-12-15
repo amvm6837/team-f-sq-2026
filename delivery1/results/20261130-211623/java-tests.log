@@ -1,0 +1,106 @@
+ Container team-f-delivery1-java-tests-run-29a093c072e2 Creating 
+ Container team-f-delivery1-java-tests-run-29a093c072e2 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.keycloak:keycloak-services >-------------------
+[INFO] Building Keycloak REST Services 999.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ keycloak-services ---
+[INFO] Copying 112 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ keycloak-services ---
+[INFO] Compiling 2 source files with javac [debug release 17] to target/classes
+[WARNING] The following options were not recognized by any processor: '[generatedTranslationFilesPath]'
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java: /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java uses or overrides a deprecated API.
+[INFO] /workspace/keycloak/services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ keycloak-services ---
+[INFO] Copying 20 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ keycloak-services ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ keycloak-services ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.keycloak.organization.validator.OrganizationMemberValidatorTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.8/byte-buddy-agent-1.18.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[ERROR] Tests run: 25, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 4.433 s <<< FAILURE! -- in org.keycloak.organization.validator.OrganizationMemberValidatorTest
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.idpReviewDomainDoesNotMatch -- Time elapsed: 4.074 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.assertErrors(OrganizationMemberValidatorTest.java:463)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.idpReviewDomainDoesNotMatch(OrganizationMemberValidatorTest.java:328)
+
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.idpReviewDomainMatches -- Time elapsed: 0.020 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[]> but was: <[organization-member-validator|email|Email domain does not match any domain from the organization]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.assertErrors(OrganizationMemberValidatorTest.java:463)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.idpReviewDomainMatches(OrganizationMemberValidatorTest.java:318)
+
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainMatches -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[]> but was: <[organization-member-validator|email|Email domain does not match any domain from the organization]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.assertErrors(OrganizationMemberValidatorTest.java:463)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainMatches(OrganizationMemberValidatorTest.java:240)
+
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedForeignDomain -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.assertErrors(OrganizationMemberValidatorTest.java:463)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedForeignDomain(OrganizationMemberValidatorTest.java:260)
+
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainOfAnotherBroker -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.assertErrors(OrganizationMemberValidatorTest.java:463)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainOfAnotherBroker(OrganizationMemberValidatorTest.java:250)
+
+[ERROR] org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainWithoutRouting -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.assertErrors(OrganizationMemberValidatorTest.java:463)
+	at org.keycloak.organization.validator.OrganizationMemberValidatorTest.managedDomainWithoutRouting(OrganizationMemberValidatorTest.java:284)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   OrganizationMemberValidatorTest.idpReviewDomainDoesNotMatch:328->assertErrors:463 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR]   OrganizationMemberValidatorTest.idpReviewDomainMatches:318->assertErrors:463 errores del contexto de validación ==> expected: <[]> but was: <[organization-member-validator|email|Email domain does not match any domain from the organization]>
+[ERROR]   OrganizationMemberValidatorTest.managedDomainMatches:240->assertErrors:463 errores del contexto de validación ==> expected: <[]> but was: <[organization-member-validator|email|Email domain does not match any domain from the organization]>
+[ERROR]   OrganizationMemberValidatorTest.managedDomainOfAnotherBroker:250->assertErrors:463 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR]   OrganizationMemberValidatorTest.managedDomainWithoutRouting:284->assertErrors:463 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[ERROR]   OrganizationMemberValidatorTest.managedForeignDomain:260->assertErrors:463 errores del contexto de validación ==> expected: <[organization-member-validator|email|Email domain does not match any domain from the organization]> but was: <[]>
+[INFO] 
+[ERROR] Tests run: 25, Failures: 6, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:25 min
+[INFO] Finished at: 2026-12-01T02:17:50Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project keycloak-services: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/keycloak/services/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[java-tests] 'test' terminó con código 1 en 87 s
+

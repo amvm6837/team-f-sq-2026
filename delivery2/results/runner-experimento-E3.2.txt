@@ -1,0 +1,16 @@
+# REQ-11 · Inyección de una falla en UNA suite: pwsh ./run-tests.ps1 -Experiment E3.2 -ExperimentSuite s3
+# Base: results/20261201-190519  ·  Con E3.2: results/20261201-191349  ·  EXIT_E3.2=1
+# Diferencias de veredicto (diff de las líneas 'VEREDICTO ID' de ambos resumen.txt):
+11a12
+> FAIL M7
+71d71
+< PASS M7
+
+# Resumen por suite con E3.2:
+=== Suite s1 : FAIL  (10 PASS, 6 FAIL, 0 ERROR; exit del servicio = 1; 140 s)
+=== Suite s3 : FAIL  (8 PASS, 2 FAIL, 0 ERROR; exit del servicio = 1; 98 s)
+=== Suite s4 : FAIL  (5 PASS, 2 FAIL, 0 ERROR; exit del servicio = 1; 130 s)
+=== Suite s2-proveedor : PASS  (16 PASS, 0 FAIL, 0 ERROR; exit del servicio = 0; 67 s)
+=== Suite s2-consumidor : FAIL  (16 PASS, 1 FAIL, 0 ERROR; exit del servicio = 1; 17 s)
+=== Suite flujos : FAIL  (3 PASS, 2 FAIL, 0 ERROR; exit del servicio = 1; 87 s)
+=== RESUMEN GLOBAL: FAIL - 71 veredictos: 58 PASS, 13 FAIL, 0 ERROR - suites: s1=FAIL, s3=FAIL, s4=FAIL, s2-proveedor=PASS, s2-consumidor=FAIL, flujos=FAIL - 539 s - exit 1

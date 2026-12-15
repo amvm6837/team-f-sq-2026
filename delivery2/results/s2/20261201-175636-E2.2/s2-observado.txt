@@ -1,0 +1,16 @@
+2026-12-01T22:57:08.706615962Z C1 GET /admin/realms/s2-c1-1f72dc/organizations/ → 200 en 34 ms []
+2026-12-01T22:57:10.349064276Z C1b GET /admin/realms/s2-c1b-31a938/organizations/ → 200 en 18 ms [{"id":"1ff1554b-55e4-4637-9d11-bd7714da6a49","name":"acme","alias":"acme","enabled":true,"domains":[{"name":"acme.test","verified":false,"autoRedirect":false}]}]
+2026-12-01T22:57:11.418530349Z C2 GET /admin/realms/s2-c2-e91ee5/organizations/count → 200 en 12 ms 1
+2026-12-01T22:57:12.575238565Z C3 POST /admin/realms/s2-c3-c9be11/organizations/ → 201 en 29 ms 
+2026-12-01T22:57:13.627733334Z C4 GET /admin/realms/s2-c4-b65d1d/organizations/d5921d62-1420-4cb9-b082-61cb07c7c677 → 200 en 16 ms {"id":"d5921d62-1420-4cb9-b082-61cb07c7c677","name":"acme","alias":"acme","enabled":true,"attributes":{},"domains":[{"name":"acme.test","verified":false,"autoRedirect":false}]} | DISCREPANCIAS [$.domains[0].verified: "false" no cumple ^true$]
+2026-12-01T22:57:14.660158516Z C4b GET /admin/realms/s2-c4b-ca949c/organizations/00000000-0000-0000-0000-000000000000 → 404 en 17 ms {"errorMessage":"Organization not found."}
+2026-12-01T22:57:15.941026137Z C5 POST /admin/realms/s2-c5-c87904/organizations/5a67c8a8-bc66-492e-92c8-b27992e9b98f/members/invite-user → 204 en 287 ms 
+2026-12-01T22:57:17.233695590Z C5b POST /admin/realms/s2-c5b-ffd34a/organizations/5473ee4a-835d-4f40-b877-85659c8726b4/members/invite-existing-user → 204 en 35 ms 
+2026-12-01T22:57:18.292120892Z C6 GET /admin/realms/s2-c6-b3664b/organizations/e526ee4c-f3dc-4fb7-aafe-e38f84b8cbb3/invitations → 200 en 10 ms [{"id":"248fda2b-6e1e-4398-87e7-84b75ac1818f","organizationId":"e526ee4c-f3dc-4fb7-aafe-e38f84b8cbb3","email":"pendiente@acme.test","sentDate":1796165838,"expiresAt":1796209038,"status":"PENDING"}]
+2026-12-01T22:57:19.310991343Z C6b GET /admin/realms/s2-c6b-a7488b/orgs/27f7ec41-4190-413e-9882-ba37ab5b775a/invitations → 404 en 8 ms {"error":"HTTP 404 Not Found"}
+2026-12-01T22:57:20.222983820Z C7 PUT /admin/realms/s2-c7-e10aea/organizations/0cf2ddb5-ab88-4aa1-9601-64bc1859ef5d → 204 en 16 ms 
+2026-12-01T22:57:21.463141115Z C7b DELETE /admin/realms/s2-c7b-009655/organizations/31a39be0-0c89-4da0-acbf-8eba3380cbfd → 204 en 38 ms 
+2026-12-01T22:57:22.461656964Z C8 POST /admin/realms/s2-c8-95aee0/organizations/8c510488-853b-479c-8939-68f2df2e6db5/members → 201 en 23 ms 
+2026-12-01T22:57:23.355446739Z A1 POST /admin/realms/s2-a1-78ccc8/organizations/ → 400 en 12 ms {"errorMessage":"Organization alias '*' is reserved."}
+2026-12-01T22:57:24.370749144Z A2 POST /admin/realms/s2-a2-6e6757/organizations/ → 409 en 8 ms {"errorMessage":"A organization with the same name already exists."}
+2026-12-01T22:57:25.297902348Z A3 PUT /admin/realms/s2-a3-e300f6/organizations/dabf01a0-c775-4001-bb18-76cddccea816 → 409 en 13 ms {"errorMessage":"A organization with the same name already exists."}

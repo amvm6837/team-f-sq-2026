@@ -1,0 +1,156 @@
+== suite s2 corrida 20261201-175510 experimento E2.1 → results/s2/20261201-175510-E2.1
+ Container team-f-delivery2-it-run-2bc672ff3057 Creating 
+ Container team-f-delivery2-it-run-2bc672ff3057 Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [experiment], [run.id], [contract] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.s2.S2ContractProviderTest
+55 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+63 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+87 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1509 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1515 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1543 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1693 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1705 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+1986 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: c015c2e2fb04ede3ec1a32a21ad7edf99a93e081c78065b077a349db0e176123
+2416 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.723306276S
+2422 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2422 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2423 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2443 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2443 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2444 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2444 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2643 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 519c73f71bb01bd9e1761a55195ce01eb7da333f1d1a4fd03b5ed1d519dbeaf2
+2650 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: 55826c5fd17f09d7d40d72bebc87f873fe925e2b875d2813e2b3ca5ca34e4987
+2666 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: 278e57758872054f21e720424e3b5db8fbb89a5a3ed313c3a67fb3c216ce0de1
+3251 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /modest_satoshi: Waiting for 90 seconds for URL: http://host.docker.internal:59834/version (where port 59834 maps to container port 8474)
+3262 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.818203458S
+3267 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /admiring_curie: Waiting for 90 seconds for URL: http://host.docker.internal:59850/api/v1/info (where port 59850 maps to container port 8025)
+4383 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.939296873S
+4383 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:59849/keycloak?loggerLevel=OFF)
+4768 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT2.324327663S
+4900 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4973 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 6c144c75f8a09ea18c7ae6116de9b1b567d289ad71ddad00577359b6f4789c5d
+5205 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /zen_elbakyan: Waiting for 300 seconds for URL: http://host.docker.internal:59855/health/ready (where port 59855 maps to container port 9000)
+28965 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT24.064272929S
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=2325 ms, keycloak hasta /health/ready=24066 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:59856 mailpit=http://host.docker.internal:59850 jdbc=jdbc:postgresql://host.docker.internal:59849/keycloak
+[evidencia] C1 GET /admin/realms/s2-c1-f0de61/organizations/ → 200 en 36 ms []
+[evidencia] PASS  S2 proveedor "C1" "listar organizaciones de un realm sin organizaciones"  (2308 ms)
+[evidencia] C1b GET /admin/realms/s2-c1b-b250dc/organizations/ → 200 en 19 ms [{"id":"b648b48b-9cfc-47f9-b18b-5fa64119a08c","name":"acme","alias":"acme","enabled":true,"domains":[{"name":"acme.test","verified":false,"autoRedirect":false}]}] | DISCREPANCIAS [$[0].slug: falta (se esperaba string), $[0].slug: falta (regla ^acme$)]
+[evidencia] FAIL  S2 proveedor "C1b" "listar organizaciones con datos"  (1235 ms)  ← AssertionFailedError: Contrato C1b (listar organizaciones con datos): [$[0].slug: falta (se esperaba string), $[0].slug: falta (regla ^acme$)] ==> expected: <true> but was: <false>
+[evidencia] C2 GET /admin/realms/s2-c2-2a2b09/organizations/count → 200 en 10 ms 1
+[evidencia] PASS  S2 proveedor "C2" "contar organizaciones"  (1117 ms)
+[evidencia] C3 POST /admin/realms/s2-c3-86e36e/organizations/ → 201 en 28 ms 
+[evidencia] PASS  S2 proveedor "C3" "crear organización: 201 y Location con el id"  (1142 ms)
+[evidencia] C4 GET /admin/realms/s2-c4-5af197/organizations/cd5b0a00-d3d3-48dd-a051-4104983fe3ec → 200 en 17 ms {"id":"cd5b0a00-d3d3-48dd-a051-4104983fe3ec","name":"acme","alias":"acme","enabled":true,"attributes":{},"domains":[{"name":"acme.test","verified":false,"autoRedirect":false}]} | DISCREPANCIAS [$.slug: falta (se esperaba string), $.slug: falta (regla ^acme$)]
+[evidencia] FAIL  S2 proveedor "C4" "obtener una organización existente (tipos de los campos que usa la UI)"  (987 ms)  ← AssertionFailedError: Contrato C4 (obtener una organización existente (tipos de los campos que usa la UI)): [$.slug: falta (se esperaba string), $.slug: falta (regla ^acme$)] ==> expected: <true> but was: <false>
+[evidencia] C4b GET /admin/realms/s2-c4b-11ec90/organizations/00000000-0000-0000-0000-000000000000 → 404 en 16 ms {"errorMessage":"Organization not found."}
+[evidencia] PASS  S2 proveedor "C4b" "obtener una organización inexistente: 404 y el cliente devuelve null"  (973 ms)
+[evidencia] C5 POST /admin/realms/s2-c5-dab6d7/organizations/62dd8ea6-5e07-40df-865e-c1c01e8e8dd9/members/invite-user → 204 en 251 ms 
+[evidencia] PASS  S2 proveedor "C5" "invitar por email con FormData (multipart) y client_id en la query"  (1331 ms)
+[evidencia] C5b POST /admin/realms/s2-c5b-02d22d/organizations/2dc2516c-2ec2-4d28-a33b-5adafe605f3d/members/invite-existing-user → 204 en 38 ms 
+[evidencia] PASS  S2 proveedor "C5b" "invitar a un usuario existente con FormData (id)"  (1090 ms)
+[evidencia] C6 GET /admin/realms/s2-c6-e5127f/organizations/257ce7dd-acdb-4540-bff5-904313bba58e/invitations → 200 en 10 ms [{"id":"170ec577-dff0-4f80-a3e5-943c6d087ed5","organizationId":"257ce7dd-acdb-4540-bff5-904313bba58e","email":"pendiente@acme.test","sentDate":1796165754,"expiresAt":1796208954,"status":"PENDING"}]
+[evidencia] PASS  S2 proveedor "C6" "listar invitaciones de una organización"  (1054 ms)
+[evidencia] C6b GET /admin/realms/s2-c6b-d4b3fe/orgs/3b99a59e-78bc-4175-8789-131c0264cc51/invitations → 404 en 7 ms {"error":"HTTP 404 Not Found"}
+[evidencia] PASS  S2 proveedor "C6b" "la ruta de invitaciones que cita la documentación (/orgs/…) no existe en el proveedor"  (1043 ms)
+[evidencia] C7 PUT /admin/realms/s2-c7-b34b93/organizations/cd11c3d3-1683-4881-89f9-9f7b625ecf64 → 204 en 18 ms 
+[evidencia] PASS  S2 proveedor "C7" "actualizar una organización"  (935 ms)
+[evidencia] C7b DELETE /admin/realms/s2-c7b-75aeae/organizations/5077d88e-f564-4d45-bd92-9a5a2b50b81b → 204 en 44 ms 
+[evidencia] PASS  S2 proveedor "C7b" "borrar una organización"  (1050 ms)
+[evidencia] C8 POST /admin/realms/s2-c8-2c1732/organizations/10f3c073-db3b-43eb-8722-b1a6e6e1ae86/members → 201 en 22 ms 
+[evidencia] PASS  S2 proveedor "C8" "agregar un miembro: el cuerpo es el id del usuario como texto"  (931 ms)
+[evidencia] A1 POST /admin/realms/s2-a1-8600da/organizations/ → 400 en 13 ms {"errorMessage":"Organization alias '*' is reserved."}
+[evidencia] PASS  S2 proveedor "A1" "crear con alias reservado '*' → 400 {errorMessage}"  (890 ms)
+[evidencia] A2 POST /admin/realms/s2-a2-d53f91/organizations/ → 409 en 7 ms {"errorMessage":"A organization with the same name already exists."}
+[evidencia] PASS  S2 proveedor "A2" "crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)"  (1005 ms)
+[evidencia] A3 PUT /admin/realms/s2-a3-5cd614/organizations/197e5925-006b-4962-bef4-a4499a3968f8 → 409 en 13 ms {"errorMessage":"A organization with the same name already exists."}
+[evidencia] PASS  S2 proveedor "A3" "renombrar a un nombre existente → 409 {errorMessage}"  (930 ms)
+[ERROR] Tests run: 16, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 47.66 s <<< FAILURE! -- in team.f.it.s2.S2ContractProviderTest
+[ERROR] team.f.it.s2.S2ContractProviderTest.provider(String, String, JsonNode)[2] -- Time elapsed: 1.240 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Contrato C1b (listar organizaciones con datos): [$[0].slug: falta (se esperaba string), $[0].slug: falta (regla ^acme$)] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at team.f.it.s2.S2ContractProviderTest.provider(S2ContractProviderTest.java:79)
+
+[ERROR] team.f.it.s2.S2ContractProviderTest.provider(String, String, JsonNode)[5] -- Time elapsed: 0.994 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Contrato C4 (obtener una organización existente (tipos de los campos que usa la UI)): [$.slug: falta (se esperaba string), $.slug: falta (regla ^acme$)] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at team.f.it.s2.S2ContractProviderTest.provider(S2ContractProviderTest.java:79)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   S2ContractProviderTest.provider:79 Contrato C1b (listar organizaciones con datos): [$[0].slug: falta (se esperaba string), $[0].slug: falta (regla ^acme$)] ==> expected: <true> but was: <false>
+[ERROR]   S2ContractProviderTest.provider:79 Contrato C4 (obtener una organización existente (tipos de los campos que usa la UI)): [$.slug: falta (se esperaba string), $.slug: falta (regla ^acme$)] ==> expected: <true> but was: <false>
+[INFO] 
+[ERROR] Tests run: 16, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  55.202 s
+[INFO] Finished at: 2026-12-01T22:56:06Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project delivery2-it: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/delivery2/it/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
+-- mvn exit=1, duración 57 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/s2/20261201-175510-E2.1/veredictos.txt):
+PASS  S2 proveedor "C1" "listar organizaciones de un realm sin organizaciones"  (2308 ms)
+FAIL  S2 proveedor "C1b" "listar organizaciones con datos"  (1235 ms)  ← AssertionFailedError: Contrato C1b (listar organizaciones con datos): [$[0].slug: falta (se esperaba string), $[0].slug: falta (regla ^acme$)] ==> expected: <true> but was: <false>
+PASS  S2 proveedor "C2" "contar organizaciones"  (1117 ms)
+PASS  S2 proveedor "C3" "crear organización: 201 y Location con el id"  (1142 ms)
+FAIL  S2 proveedor "C4" "obtener una organización existente (tipos de los campos que usa la UI)"  (987 ms)  ← AssertionFailedError: Contrato C4 (obtener una organización existente (tipos de los campos que usa la UI)): [$.slug: falta (se esperaba string), $.slug: falta (regla ^acme$)] ==> expected: <true> but was: <false>
+PASS  S2 proveedor "C4b" "obtener una organización inexistente: 404 y el cliente devuelve null"  (973 ms)
+PASS  S2 proveedor "C5" "invitar por email con FormData (multipart) y client_id en la query"  (1331 ms)
+PASS  S2 proveedor "C5b" "invitar a un usuario existente con FormData (id)"  (1090 ms)
+PASS  S2 proveedor "C6" "listar invitaciones de una organización"  (1054 ms)
+PASS  S2 proveedor "C6b" "la ruta de invitaciones que cita la documentación (/orgs/…) no existe en el proveedor"  (1043 ms)
+PASS  S2 proveedor "C7" "actualizar una organización"  (935 ms)
+PASS  S2 proveedor "C7b" "borrar una organización"  (1050 ms)
+PASS  S2 proveedor "C8" "agregar un miembro: el cuerpo es el id del usuario como texto"  (931 ms)
+PASS  S2 proveedor "A1" "crear con alias reservado '*' → 400 {errorMessage}"  (890 ms)
+PASS  S2 proveedor "A2" "crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)"  (1005 ms)
+PASS  S2 proveedor "A3" "renombrar a un nombre existente → 409 {errorMessage}"  (930 ms)

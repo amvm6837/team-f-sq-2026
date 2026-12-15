@@ -1,0 +1,37 @@
+-------------------------------------------------------------------------------
+Test set: team.f.it.s4.S4KeycloakIdpTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 111.7 s <<< FAILURE! -- in team.f.it.s4.S4KeycloakIdpTest
+team.f.it.s4.S4KeycloakIdpTest.i3 -- Time elapsed: 22.15 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K4-03: el login termina: http://host.docker.internal:60278/realms/i3-986f2b2e/login-actions/first-broker-login?execution=d32d7d8b-717a-4c06-882d-bbf1ab792ddf&client_id=app&tab_id=L1SQxlfwVME&client_data=eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MDI3OC9yZWFsbXMvaTMtOTg2ZjJiMmUvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0 ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K4-03: el usuario existe ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s4.S4KeycloakIdpTest.i3(S4KeycloakIdpTest.java:187)
+	Suppressed: org.opentest4j.AssertionFailedError: K4-03: el login termina: http://host.docker.internal:60278/realms/i3-986f2b2e/login-actions/first-broker-login?execution=d32d7d8b-717a-4c06-882d-bbf1ab792ddf&client_id=app&tab_id=L1SQxlfwVME&client_data=eyJydSI6Imh0dHA6Ly9ob3N0LmRvY2tlci5pbnRlcm5hbDo2MDI3OC9yZWFsbXMvaTMtOTg2ZjJiMmUvYXBwLWNhbGxiYWNrIiwicnQiOiJjb2RlIn0 ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K4-03: el usuario existe ==> expected: <true> but was: <false>
+		... 2 more
+
+team.f.it.s4.S4KeycloakIdpTest.i7 -- Time elapsed: 22.16 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (3 failures)
+	org.opentest4j.AssertionFailedError: K4-06: el login por el IdP termina: http://host.docker.internal:60278/realms/i7-25691ccb/login-actions/first-broker-login?execution=e502cf84-5e28-46cd-9134-21936565124c&client_id=account&tab_id=7yIbRdavwpY&client_data=eyJydSI6Ii9yZWFsbXMvaTctMjU2OTFjY2IvYWNjb3VudCIsInJ0IjoiY29kZSJ9 ==> expected: <true> but was: <false>
+	org.opentest4j.AssertionFailedError: K4-06: miembro UNMANAGED pese al dominio ajeno ==> expected: <[{membership_type=UNMANAGED}]> but was: <[]>
+	org.opentest4j.AssertionFailedError: K1-11: la invitación aceptada se borra ==> expected: <0> but was: <1>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s4.S4KeycloakIdpTest.i7(S4KeycloakIdpTest.java:265)
+	Suppressed: org.opentest4j.AssertionFailedError: K4-06: el login por el IdP termina: http://host.docker.internal:60278/realms/i7-25691ccb/login-actions/first-broker-login?execution=e502cf84-5e28-46cd-9134-21936565124c&client_id=account&tab_id=7yIbRdavwpY&client_data=eyJydSI6Ii9yZWFsbXMvaTctMjU2OTFjY2IvYWNjb3VudCIsInJ0IjoiY29kZSJ9 ==> expected: <true> but was: <false>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K4-06: miembro UNMANAGED pese al dominio ajeno ==> expected: <[{membership_type=UNMANAGED}]> but was: <[]>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K1-11: la invitación aceptada se borra ==> expected: <0> but was: <1>
+		... 2 more
+

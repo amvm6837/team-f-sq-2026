@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="12" failures="0" errors="0" time="1.209743891">
+    <testsuite name="src/organizations/DetailOrganization.test.tsx" timestamp="2026-12-01T02:35:43.143Z" hostname="67e9712c3de7" tests="12" failures="0" errors="0" skipped="0" time="1.209743891">
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; EP-6.1 la org carga: findOne con el id de la ruta y el formulario muestra sus datos" time="0.218282381">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; EX-6.1 la org no existe: el usuario ve el error &apos;notFound&apos; en lugar del formulario" time="0.043261424">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; EP-6.2 guardar con éxito: updateById una vez con el id y la org convertida, y alerta de éxito" time="0.151971756">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; EX-6.2 guardar falla: addError(&apos;organizationSaveError&apos;, error) y ninguna alerta de éxito" time="0.119033261">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; ST-6.1 reset tras editar: el formulario vuelve a los valores cargados (editado -&gt; original)" time="0.153308676">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; ST-6.2 recién cargado (sin cambios): el botón save está deshabilitado y no se puede guardar" time="0.065061215">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; ST-6.3 deshabilitar desde la cabecera y confirmar: guarda la org con enabled=false (habilitada -&gt; deshabilitada)" time="0.095649772">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; ST-6.4 deshabilitar desde la cabecera y cancelar: no se guarda y la org sigue habilitada" time="0.095549938">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; DT-6.1 eventos de admin habilitados=true y permisos=[&quot;view-events&quot;]: pestañas visibles [&quot;settings&quot;,&quot;domains&quot;,&quot;attributes&quot;,&quot;members&quot;,&quot;groups&quot;,&quot;identityProviders&quot;,&quot;adminEvents&quot;]" time="0.070049392">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; DT-6.2 eventos de admin habilitados=true y permisos=[]: pestañas visibles [&quot;settings&quot;,&quot;domains&quot;,&quot;attributes&quot;,&quot;members&quot;,&quot;groups&quot;,&quot;identityProviders&quot;]" time="0.067865427">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; DT-6.3 eventos de admin habilitados=false y permisos=[&quot;view-events&quot;]: pestañas visibles [&quot;settings&quot;,&quot;domains&quot;,&quot;attributes&quot;,&quot;members&quot;,&quot;groups&quot;,&quot;identityProviders&quot;]" time="0.063759444">
+        </testcase>
+        <testcase classname="src/organizations/DetailOrganization.test.tsx" name="DetailOrganization &gt; DT-6.4 eventos de admin habilitados=false y permisos=[]: pestañas visibles [&quot;settings&quot;,&quot;domains&quot;,&quot;attributes&quot;,&quot;members&quot;,&quot;groups&quot;,&quot;identityProviders&quot;]" time="0.064651308">
+        </testcase>
+    </testsuite>
+</testsuites>

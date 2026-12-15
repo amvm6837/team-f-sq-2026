@@ -1,0 +1,2 @@
+2026-12-01T22:59:58.190239838Z entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=1975 ms, keycloak hasta /health/ready=22538 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:58030 mailpit=http://host.docker.internal:57991 jdbc=jdbc:postgresql://host.docker.internal:58027/keycloak
+2026-12-01T23:00:18.317389135Z IdP del entorno 'compartido' listo en 19793 ms: http://host.docker.internal:59710

@@ -1,0 +1,73 @@
+# Frecuencia de cambio upstream (keycloak/keycloak main, desde 2026-06-01 hasta d22c7c58), sin el commit raíz del clon superficial
+# git log --since=2026-06-01 d22c7c58 -- <ruta>   (2026-11-30T20:43:15-05:00)
+== model/jpa/src/main/resources/META-INF/jpa-changelog-26.8.0.xml : 10 commits
+   3e5160ad 2026-11-19 fix: correcting comments, and ensuring migrations check state correctly
+   9da3ba79 2026-11-11 fix: addressing manual migration issues due to TEST (#54580)
+   4217c271 2026-09-29 Add session bucket and coarse-grained timestamp to ROOT_AUTH_SESSION
+   4d3a4de5 2026-09-15 IdP mapper organization resolution when the IdP is shared across multiple organizations
+   df86bde1 2026-09-01 Backfill `KEYCLOAK_GROUP.ORG_ID` for existing organizations
+   8fb918b2 2026-08-25 Multi-IdP for orgs: Data Model
+   a671e1d5 2026-08-26 Avoid updates to IDX_USER_SESSION_EXPIRATION_LAST_REFRESH on every token refresh
+   0fb6a036 2026-08-20 Optimizing index sizes for offline session
+   d5d5922e 2026-08-20 Adding session buckets to avoid contention on the index on some databases (#51852)
+   412f8bb2 2026-08-18 Invalidate in progress authentication sessions on credential reset (#50702)
+== services/src/main/java/org/keycloak/organization/validator/OrganizationMemberValidator.java : 1 commits
+   8fb918b2 2026-08-25 Multi-IdP for orgs: Data Model
+== services/src/main/java/org/keycloak/organization/admin/resource/OrganizationResource.java : 1 commits
+   aa5623e2 2026-06-03 Organization member read endpoints should document parent-gated org-level authorization contract
+== services/src/main/java/org/keycloak/organization/admin/resource/OrganizationsResource.java : 3 commits
+   fff5ffb4 2026-10-01 Allow OAuth scope characters in organization alias
+   69c29218 2026-09-24 Addresing copilot's comments
+   8a1b47c5 2026-09-15 UI and Rest endpoinds for IDP org group mapper selection
+== js/apps/admin-ui/src/organizations/DetailOrganization.tsx : 1 commits
+   ffc54c60 2026-09-09 Multi-idp for orgs: Admin UI - Shared IdP Management and Per-Association Config
+== services/src/main/java/org/keycloak/organization/ : 49 commits
+   65bdda1e 2026-11-15 Record the ID of a new organization group in its create admin event
+   49ade26b 2026-11-13 Record admin events for organization identity provider links
+   1316705d 2026-11-05 [CVE-2026-116468] Privilege escalation: delegated admin to realm-admin via group move (incomplete fix of CVE-2026-94000)
+   f5ae5f07 2026-10-28 Do not force email as login hint when redirecting managed member with a single broker
+   ebaf01d2 2026-10-16 Make sure client-requested org have precedence over an org selected via kc.org param
+   00c10911 2026-10-14 Reject moving a group under itself or one of its descendants in the Admin API
+   77b0ffa8 2026-10-14 Unverified broker email can satisfy an organization domain gate (#53858)
+   eb6d2dde 2026-10-08 Organizations: Invitation link can be used by multiple users due to missing single-use check
+   4c746a54 2026-10-05 Organization invitation redirectUrl is not validated against the account client allowlist, leaking a new user's authorization code
+   4ea09610 2026-09-30 Organizations: return null from getByDomainName() for a malformed domain
+   1f1a6071 2026-10-05 Organization Group Membership mapper takes the organization from the client session on token refresh
+   fff5ffb4 2026-10-01 Allow OAuth scope characters in organization alias
+   b84fb15b 2026-09-30 Prevent privilege escalation via group membership to admin-role groups
+   f906286d 2026-09-25 Keeping existing validations and more test coverage
+   9df47ce0 2026-09-11 Do not leak organization/account existence during identity-first login
+   ddbad3e7 2026-09-29 Organization group representations leak client/realm role metadata to unauthorized admins
+   3fd90f2d 2026-09-30 Filter organization links when caller cannot view the org
+   577eae25 2026-09-24 Single-valued organization mapper emits an attacker-selected non-member organization
+   57afd692 2026-09-28 Fix prompt=none failing with login_required when org domain has autoRedirect enabled
+   96a415cd 2026-09-23 Treat a malformed username domain as no matching organization
+   734de062 2026-09-24 Enforce manage organization for org group mapper
+   f4d8e336 2026-09-16 Disabled organization set on session context during broker login callback
+   69c29218 2026-09-24 Addresing copilot's comments
+   8a1b47c5 2026-09-15 UI and Rest endpoinds for IDP org group mapper selection
+   4d3a4de5 2026-09-15 IdP mapper organization resolution when the IdP is shared across multiple organizations
+   8b78facb 2026-09-11 Mutli-idp for orgs: Broker Login Flow - membership
+   cbdd0bda 2026-08-28 Keep the organization invitation through broker login
+   61a4555f 2026-09-10 Organization group: Error response when removing non-member from org group
+   32b207e1 2026-09-03 Multi-idp for orgs: REST API
+   2c0fd93c 2026-09-03 Introduce a capability allowing to change current membershipType for existing organization members
+   932cee43 2026-09-02 JpaOrganizationProvider and IdentityProviderStorageProvider support for idp-org relationship
+   8fb918b2 2026-08-25 Multi-IdP for orgs: Data Model
+   80d099b6 2026-07-29 Add briefRepresentation parameter for organization group-by-path endpoint
+   11458a31 2026-08-24 feat(org): add client_id param to invite-user endpoint (#48535)
+   60967c8c 2026-07-21 [CVE-2026-16072] Organization managers can create managed members through stored registration links without manage-users
+   6f00db38 2026-08-07 Fix organization creation when domain field is empty
+   0e728be8 2026-08-10 Closes #50903, added length check for username (#51129)
+   7f858c03 2026-07-21 Generic identity-provider creation can bind brokers to organizations without manage-organizations
+   df72322b 2026-05-01 Fix missing representation and detail in organization invitation admin events
+   539f81ed 2026-06-22 Fix StackOverflowError with FGAP + Organizations on user lookup
+   86391a50 2026-06-18 Full user representation when querying organization members
+   05edeb5d 2026-06-16 Eliminate OrganizationProvider.count() calls and full-table-scans when existence check is enough
+   23690eb9 2026-06-10 Add idp admin role check for linking/unlinking IdP to/from an org
+   45bfe0a6 2026-06-10 Save Remember Me authNote when an organization scope is set
+   aa5623e2 2026-06-03 Organization member read endpoints should document parent-gated org-level authorization contract
+   f19e1f2b 2026-06-04 [CVE-2026-9791] Organization data exposed in tokens and account API when Organizations feature is disabled at realm level (#49541)
+   269365f3 2026-06-02 Member's organizations endpoint missing per-org FGAP filtering
+   237b20f5 2026-06-02 Organization group members endpoint does not check Users permission
+   10edb765 2026-06-02 Rename 'Dynamic scopes' feature to 'Parameterized scopes' (#49015)

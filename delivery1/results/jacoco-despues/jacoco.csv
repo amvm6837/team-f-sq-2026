@@ -1,0 +1,4 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Keycloak REST Services,org.keycloak.organization.admin.resource,OrganizationResource,48,123,0,8,4,24,4,8,4,4
+Keycloak REST Services,org.keycloak.organization.admin.resource,OrganizationsResource,182,155,20,10,31,32,17,9,7,4
+Keycloak REST Services,org.keycloak.organization.validator,OrganizationMemberValidator,0,253,0,36,0,67,0,30,0,12

@@ -1,0 +1,408 @@
+== suite s4 corrida 20261201-175923 experimento E4.4 → results/s4/20261201-175923-E4.4
+ Container team-f-delivery2-it-run-2fdac2a8261a Creating 
+ Container team-f-delivery2-it-run-2fdac2a8261a Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 20 source files with javac [debug release 21] to target/test-classes
+[INFO] /workspace/delivery2/it/src/test/java/team/f/it/s2/ContractMatcher.java: Some input files use or override a deprecated API.
+[INFO] /workspace/delivery2/it/src/test/java/team/f/it/s2/ContractMatcher.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [experiment], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.s4.S4KeycloakIdpTest
+52 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+60 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+85 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1444 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1449 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1476 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1623 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1634 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+1902 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: c106df0faea632fd1049df06c953abdaa7afada94f29c11fe056668bed1e76af
+2314 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.690608934S
+2319 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2319 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2320 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2340 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2340 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2340 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2340 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2521 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: 54ff96837a08e7efa676141786c9284cfd17875884d2525673d5e5e026f596b9
+2521 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: ea6b2310e56b62ae883adc01348bcee275a2c81073ee18ad081d295c71d98e6b
+2530 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: be5d38731c86b51d1d37ece2bcd2723e01fb67c9941d9f8db90a7d13ede4283d
+2820 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /pedantic_brahmagupta: Waiting for 90 seconds for URL: http://host.docker.internal:57991/api/v1/info (where port 57991 maps to container port 8025)
+3148 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /vigorous_feynman: Waiting for 90 seconds for URL: http://host.docker.internal:58008/version (where port 58008 maps to container port 8474)
+3154 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.814132724S
+3372 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT1.031995619S
+4313 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.973525291S
+4314 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:58027/keycloak?loggerLevel=OFF)
+4445 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4521 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 7e02eb9f93e28715d100b912f8cbe71154906e1d25031900e1bebd662d63d82a
+4782 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /ecstatic_bhaskara: Waiting for 300 seconds for URL: http://host.docker.internal:58031/health/ready (where port 58031 maps to container port 9000)
+26981 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT22.536685589S
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=1975 ms, keycloak hasta /health/ready=22538 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:58030 mailpit=http://host.docker.internal:57991 jdbc=jdbc:postgresql://host.docker.internal:58027/keycloak
+27328 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+27401 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 4c3d0a24278689364d984123e028a37844e480d9f01aed128e635c26b373bc9c
+27639 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /romantic_hodgkin: Waiting for 300 seconds for URL: http://host.docker.internal:59709/health/ready (where port 59709 maps to container port 9000)
+47120 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT19.791244658S
+[evidencia] IdP del entorno 'compartido' listo en 19793 ms: http://host.docker.internal:59710
+[evidencia] I1 import-config (descubrimiento por back-channel) 200 tokenUrl=http://toxiproxy:8668/realms/corp/protocol/openid-connect/token | el navegador aterrizó en about:blank (Error {)
+[evidencia] FAIL  I1 conectividad: Keycloak lee el descubrimiento del IdP por K4 y el navegador llega a su authorization_endpoint  (8515 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+[evidencia] ERROR I2 interfaz: login por broker con email del dominio, verificado → usuario creado y 1 membresía UNMANAGED  (4102 ms)  ← PlaywrightException: Error {
+[evidencia] ERROR I3 datos: email de un dominio ajeno (review profile en 'missing') → el login termina, pero sin membresía  (4182 ms)  ← PlaywrightException: Error {
+[evidencia] ERROR I4 datos: en review profile, cambiar el email a otro dominio → error de dominio, sin usuario ni membresía  (8210 ms)  ← PlaywrightException: Error {
+[evidencia] ERROR I5 interfaz: email no verificado → se pide verificación por correo; la membresía aparece solo después  (4035 ms)  ← PlaywrightException: Error {
+[evidencia] ERROR I7 interfaz: una invitación prevalece: invitado de dominio ajeno entra por el IdP → miembro UNMANAGED e invitación borrada  (24814 ms)  ← TimeoutError: Error {
+[evidencia] ERROR I6 falla: el IdP deja de responder en el back-channel → página de error en ≤ 15 s, 0 usuarios y 0 membresías  (8212 ms)  ← PlaywrightException: Error {
+[ERROR] Tests run: 7, Failures: 1, Errors: 6, Skipped: 0, Time elapsed: 121.0 s <<< FAILURE! -- in team.f.it.s4.S4KeycloakIdpTest
+[ERROR] team.f.it.s4.S4KeycloakIdpTest.i1 -- Time elapsed: 10.92 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: K4-01: el navegador debe llegar al authorization_endpoint del host del IdP: about:blank (Error {) ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s4.S4KeycloakIdpTest.i1(S4KeycloakIdpTest.java:154)
+	Suppressed: org.opentest4j.AssertionFailedError: K4-01: el navegador debe llegar al authorization_endpoint del host del IdP: about:blank (Error {) ==> expected: <true> but was: <false>
+		... 2 more
+
+[ERROR] team.f.it.s4.S4KeycloakIdpTest.i2 -- Time elapsed: 5.404 s <<< ERROR!
+com.microsoft.playwright.PlaywrightException: 
+Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i2-dfd21104/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi2-dfd21104%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i2-dfd21104/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi2-dfd21104%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i2-dfd21104/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi2-dfd21104%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:58)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:167)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:142)
+	at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:434)
+	at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:980)
+	at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:41)
+	at com.microsoft.playwright.Page.navigate(Page.java:5805)
+	at team.f.it.s4.S4KeycloakIdpTest.login(S4KeycloakIdpTest.java:397)
+	at team.f.it.s4.S4KeycloakIdpTest.i2(S4KeycloakIdpTest.java:169)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i2-dfd21104/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi2-dfd21104%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i2-dfd21104/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi2-dfd21104%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i2-dfd21104/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi2-dfd21104%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:310)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:261)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:162)
+	... 7 more
+
+[ERROR] team.f.it.s4.S4KeycloakIdpTest.i3 -- Time elapsed: 5.545 s <<< ERROR!
+com.microsoft.playwright.PlaywrightException: 
+Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i3-c525c435/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi3-c525c435%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i3-c525c435/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi3-c525c435%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i3-c525c435/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi3-c525c435%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:58)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:167)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:142)
+	at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:434)
+	at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:980)
+	at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:41)
+	at com.microsoft.playwright.Page.navigate(Page.java:5805)
+	at team.f.it.s4.S4KeycloakIdpTest.login(S4KeycloakIdpTest.java:397)
+	at team.f.it.s4.S4KeycloakIdpTest.i3(S4KeycloakIdpTest.java:190)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i3-c525c435/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi3-c525c435%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i3-c525c435/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi3-c525c435%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i3-c525c435/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi3-c525c435%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:310)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:261)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:162)
+	... 7 more
+
+[ERROR] team.f.it.s4.S4KeycloakIdpTest.i4 -- Time elapsed: 9.506 s <<< ERROR!
+com.microsoft.playwright.PlaywrightException: 
+Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i4-8e4d315f/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi4-8e4d315f%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i4-8e4d315f/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi4-8e4d315f%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i4-8e4d315f/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi4-8e4d315f%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:58)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:167)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:142)
+	at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:434)
+	at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:980)
+	at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:41)
+	at com.microsoft.playwright.Page.navigate(Page.java:5805)
+	at team.f.it.s4.S4KeycloakIdpTest.login(S4KeycloakIdpTest.java:397)
+	at team.f.it.s4.S4KeycloakIdpTest.i4(S4KeycloakIdpTest.java:210)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i4-8e4d315f/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi4-8e4d315f%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i4-8e4d315f/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi4-8e4d315f%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i4-8e4d315f/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi4-8e4d315f%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:310)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:261)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:162)
+	... 7 more
+
+[ERROR] team.f.it.s4.S4KeycloakIdpTest.i5 -- Time elapsed: 5.133 s <<< ERROR!
+com.microsoft.playwright.PlaywrightException: 
+Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i5-36cbff3b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi5-36cbff3b%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i5-36cbff3b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi5-36cbff3b%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i5-36cbff3b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi5-36cbff3b%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:58)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:167)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:142)
+	at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:434)
+	at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:980)
+	at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:41)
+	at com.microsoft.playwright.Page.navigate(Page.java:5805)
+	at team.f.it.s4.S4KeycloakIdpTest.login(S4KeycloakIdpTest.java:397)
+	at team.f.it.s4.S4KeycloakIdpTest.i5(S4KeycloakIdpTest.java:232)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i5-36cbff3b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi5-36cbff3b%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i5-36cbff3b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi5-36cbff3b%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i5-36cbff3b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi5-36cbff3b%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:310)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:261)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:162)
+	... 7 more
+
+[ERROR] team.f.it.s4.S4KeycloakIdpTest.i7 -- Time elapsed: 25.91 s <<< ERROR!
+com.microsoft.playwright.TimeoutError: 
+Error {
+  message='Timeout 20000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 20000ms exceeded.
+    at _ProgressController.run (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:13324:32)
+    at DispatcherConnection.dispatch (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:20521:44)
+}
+Call log:
+-   - waiting for locator("#username")
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:167)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:142)
+	at com.microsoft.playwright.impl.FrameImpl.fill(FrameImpl.java:315)
+	at com.microsoft.playwright.impl.LocatorImpl.fill(LocatorImpl.java:280)
+	at com.microsoft.playwright.Locator.fill(Locator.java:3513)
+	at team.f.it.s4.S4KeycloakIdpTest.fillIdpLogin(S4KeycloakIdpTest.java:402)
+	at team.f.it.s4.S4KeycloakIdpTest.i7(S4KeycloakIdpTest.java:267)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 20000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 20000ms exceeded.
+    at _ProgressController.run (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:13324:32)
+    at DispatcherConnection.dispatch (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:20521:44)
+}
+Call log:
+-   - waiting for locator("#username")
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:306)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:261)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:162)
+	... 6 more
+
+[ERROR] team.f.it.s4.S4KeycloakIdpTest.i6 -- Time elapsed: 9.451 s <<< ERROR!
+com.microsoft.playwright.PlaywrightException: 
+Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i6-02abf58b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi6-02abf58b%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i6-02abf58b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi6-02abf58b%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i6-02abf58b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi6-02abf58b%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+	at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:58)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:167)
+	at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:142)
+	at com.microsoft.playwright.impl.FrameImpl.navigateImpl(FrameImpl.java:434)
+	at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:980)
+	at com.microsoft.playwright.impl.PageImpl.navigate(PageImpl.java:41)
+	at com.microsoft.playwright.Page.navigate(Page.java:5805)
+	at team.f.it.s4.S4KeycloakIdpTest.i6(S4KeycloakIdpTest.java:290)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i6-02abf58b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi6-02abf58b%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i6-02abf58b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi6-02abf58b%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i6-02abf58b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi6-02abf58b%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+	at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:310)
+	at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:261)
+	at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:162)
+	... 6 more
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   S4KeycloakIdpTest.i1:154 Multiple Failures (1 failure)
+	org.opentest4j.AssertionFailedError: K4-01: el navegador debe llegar al authorization_endpoint del host del IdP: about:blank (Error {) ==> expected: <true> but was: <false>
+[ERROR] Errors: 
+[ERROR]   S4KeycloakIdpTest.i2:169->login:397 » Playwright Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i2-dfd21104/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi2-dfd21104%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i2-dfd21104/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi2-dfd21104%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i2-dfd21104/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi2-dfd21104%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+[ERROR]   S4KeycloakIdpTest.i3:190->login:397 » Playwright Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i3-c525c435/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi3-c525c435%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i3-c525c435/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi3-c525c435%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i3-c525c435/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi3-c525c435%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+[ERROR]   S4KeycloakIdpTest.i4:210->login:397 » Playwright Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i4-8e4d315f/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi4-8e4d315f%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i4-8e4d315f/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi4-8e4d315f%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i4-8e4d315f/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi4-8e4d315f%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+[ERROR]   S4KeycloakIdpTest.i5:232->login:397 » Playwright Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i5-36cbff3b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi5-36cbff3b%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i5-36cbff3b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi5-36cbff3b%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i5-36cbff3b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi5-36cbff3b%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+[ERROR]   S4KeycloakIdpTest.i6:290 » Playwright Error {
+  message='net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i6-02abf58b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi6-02abf58b%2Fapp-callback&kc_idp_hint=corp
+  name='Error
+  stack='Error: net::ERR_NAME_NOT_RESOLVED at http://host.docker.internal:58030/realms/i6-02abf58b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi6-02abf58b%2Fapp-callback&kc_idp_hint=corp
+    at _FrameSession._navigate (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:39475:17)
+    at async _Frame2.gotoImpl (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:25259:28)
+}
+Call log:
+-   - navigating to "http://host.docker.internal:58030/realms/i6-02abf58b/protocol/openid-connect/auth?client_id=app&response_type=code&scope=openid&redirect_uri=http%3A%2F%2Fhost.docker.internal%3A58030%2Frealms%2Fi6-02abf58b%2Fapp-callback&kc_idp_hint=corp", waiting until "load"
+
+[ERROR]   S4KeycloakIdpTest.i7:267->fillIdpLogin:402 » Timeout Error {
+  message='Timeout 20000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 20000ms exceeded.
+    at _ProgressController.run (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:13324:32)
+    at DispatcherConnection.dispatch (/tmp/playwright-java-8562153193096367659/package/lib/coreBundle.js:20521:44)
+}
+Call log:
+-   - waiting for locator("#username")
+
+[INFO] 
+[ERROR] Tests run: 7, Failures: 1, Errors: 6, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:12 min
+[INFO] Finished at: 2026-12-01T23:01:37Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project delivery2-it: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/delivery2/it/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
+-- mvn exit=1, duración 134 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/s4/20261201-175923-E4.4/veredictos.txt):
+FAIL  I1 conectividad: Keycloak lee el descubrimiento del IdP por K4 y el navegador llega a su authorization_endpoint  (8515 ms)  ← MultipleFailuresError: Multiple Failures (1 failure)
+ERROR I2 interfaz: login por broker con email del dominio, verificado → usuario creado y 1 membresía UNMANAGED  (4102 ms)  ← PlaywrightException: Error {
+ERROR I3 datos: email de un dominio ajeno (review profile en 'missing') → el login termina, pero sin membresía  (4182 ms)  ← PlaywrightException: Error {
+ERROR I4 datos: en review profile, cambiar el email a otro dominio → error de dominio, sin usuario ni membresía  (8210 ms)  ← PlaywrightException: Error {
+ERROR I5 interfaz: email no verificado → se pide verificación por correo; la membresía aparece solo después  (4035 ms)  ← PlaywrightException: Error {
+ERROR I7 interfaz: una invitación prevalece: invitado de dominio ajeno entra por el IdP → miembro UNMANAGED e invitación borrada  (24814 ms)  ← TimeoutError: Error {
+ERROR I6 falla: el IdP deja de responder en el back-channel → página de error en ≤ 15 s, 0 usuarios y 0 membresías  (8212 ms)  ← PlaywrightException: Error {

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="17" failures="1" errors="0" time="15.0323913">
+    <testsuite name="organizations.contract.test.ts" timestamp="2026-12-02T00:35:03.000Z" hostname="67117768aa0e" tests="17" failures="1" errors="0" skipped="0" time="15.0323913">
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C1 listar organizaciones de un realm sin organizaciones" time="0.014806894">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C1b listar organizaciones con datos" time="0.001300843">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C2 contar organizaciones" time="0.000527617">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C3 crear organización: 201 y Location con el id" time="0.000809035">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C4 obtener una organización existente (tipos de los campos que usa la UI)" time="0.000665295">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C4b obtener una organización inexistente: 404 y el cliente devuelve null" time="0.000686917">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C5 invitar por email con FormData (multipart) y client_id en la query" time="0.000878">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C5b invitar a un usuario existente con FormData (id)" time="0.000603585">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C6 listar invitaciones de una organización" time="0.001028763">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C7 actualizar una organización" time="0.000680595">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C7b borrar una organización" time="0.000326796">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C8 agregar un miembro: el cuerpo es el id del usuario como texto" time="0.000302238">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; A1 crear con alias reservado &apos;*&apos; → 400 {errorMessage}" time="0.001104169">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; A2 crear con nombre duplicado → 409 {errorMessage} (no declarado en @APIResponses, PC-1)" time="0.00043131">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; A3 renombrar a un nombre existente → 409 {errorMessage}" time="0.000745411">
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C-T tiempo: si Keycloak no responde, el cliente creado como en la Admin UI reporta error en ≤ 10 s" time="10.004475177">
+            <system-out>
+[C-T] cliente como en la Admin UI: sin respuesta en 10000 ms
+
+            </system-out>
+            <failure message="K2-16: el consumidor debe reportar error en tiempo acotado: expected &apos;sin respuesta en 10000 ms&apos; to match /^rechazó/" type="AssertionError">
+AssertionError: K2-16: el consumidor debe reportar error en tiempo acotado: expected &apos;sin respuesta en 10000 ms&apos; to match /^rechazó/
+
+- Expected:
+/^rechazó/
+
++ Received:
+&quot;sin respuesta en 10000 ms&quot;
+
+ ❯ organizations.contract.test.ts:133:83
+            </failure>
+        </testcase>
+        <testcase classname="organizations.contract.test.ts" name="S2 consumidor: keycloak-admin-client contra el contrato organizations-api.json &gt; C-T.fix corrección propuesta (no aplicada en producción): el mismo cliente con timeout 5000 rechaza a tiempo" time="5.001879248">
+            <system-out>
+[C-T corrección] cliente con timeout 5000: rechazó (TimeoutError)
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>

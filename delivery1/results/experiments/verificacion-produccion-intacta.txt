@@ -1,0 +1,12 @@
+# REQ-08 · verificación final: cambios en keycloak/**/src/main tras todos los experimentos (2026-11-30T21:42:24-05:00)
+# git status --porcelain keycloak | grep '/src/main/'
+(líneas: 0)
+# git diff --stat HEAD -- 'keycloak/*/src/main' 'keycloak/js/apps/admin-ui/src'  (sin contar tests)
+ 3 files changed, 251 insertions(+), 4 deletions(-)
+# Cambios fuera de src/main en keycloak/ (todos de test o build):
+ M keycloak/js/apps/admin-ui/package.json
+ M keycloak/js/pnpm-lock.yaml
+ M keycloak/services/pom.xml
+?? keycloak/js/apps/admin-ui/src/organizations/DetailOrganization.test.tsx
+?? keycloak/services/src/test/java/org/keycloak/organization/admin/
+?? keycloak/services/src/test/java/org/keycloak/organization/validator/

@@ -1,0 +1,5 @@
+# Scripts que se ejecutan DENTRO de contenedores Linux: siempre LF, aunque core.autocrlf=true en Windows.
+*.sh        text eol=lf
+*.sql       text eol=lf
+Dockerfile  text eol=lf
+*.yml       text eol=lf

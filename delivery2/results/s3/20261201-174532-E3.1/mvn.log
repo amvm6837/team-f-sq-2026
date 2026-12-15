@@ -1,0 +1,249 @@
+== suite s3 corrida 20261201-174532 experimento E3.1 → results/s3/20261201-174532-E3.1
+ Container team-f-delivery2-it-run-e562bb0d4fdb Creating 
+ Container team-f-delivery2-it-run-e562bb0d4fdb Created 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< team.f:delivery2-it >-------------------------
+[INFO] Building delivery2-it 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ delivery2-it ---
+[INFO] skip non existing resourceDirectory /workspace/delivery2/it/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ delivery2-it ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ delivery2-it ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ delivery2-it ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ delivery2-it ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [suite], [experiment], [run.id] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running team.f.it.s3.S3KeycloakSmtpTest
+56 [main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+64 [main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+91 [main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 2.0.5
+1472 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+1477 [main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is host.docker.internal
+1504 [main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 29.8.2
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 44668 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+1651 [main] INFO tc.testcontainers/ryuk:0.14.0 - Creating container for image: testcontainers/ryuk:0.14.0
+1662 [main] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.14.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+1927 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 is starting: e7c4e077c9c6ecb1c79e0b156a8ba58e16fd571e632071fa083fa3d28f2f0c6f
+2345 [main] INFO tc.testcontainers/ryuk:0.14.0 - Container testcontainers/ryuk:0.14.0 started in PT0.694181744S
+2351 [main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2351 [main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+2352 [main] INFO org.testcontainers.DockerClientFactory - ✔︎ Docker server version should be at least 1.6.0
+2372 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Creating container for image: postgres:17.6-alpine
+2372 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Creating container for image: ghcr.io/shopify/toxiproxy:2.12.0
+2372 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Creating container for image: axllent/mailpit:v1.33.1
+2372 [testcontainers-lifecycle-1] INFO org.testcontainers.utility.RegistryAuthLocator - Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: ghcr.io/shopify/toxiproxy:2.12.0, configFile: /root/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /root/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+2556 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 is starting: 6de41c8570fe9cbde1f98582e792cf9a09460adfd9533d7948654f9b8bfcc851
+2556 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 is starting: 1deb908c38548613adf8c17a9654be82666374ce6c8defe3f4d35f6bb1699e58
+2564 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine is starting: 2e9d3158ef88510c068a7c15b92f6b66623b09194e97a144e0ab574d831875bf
+3167 [testcontainers-lifecycle-1] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /brave_curran: Waiting for 90 seconds for URL: http://host.docker.internal:58526/version (where port 58526 maps to container port 8474)
+3180 [testcontainers-lifecycle-1] INFO tc.ghcr.io/shopify/toxiproxy:2.12.0 - Container ghcr.io/shopify/toxiproxy:2.12.0 started in PT0.807221648S
+3184 [testcontainers-lifecycle-2] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /wonderful_kapitsa: Waiting for 90 seconds for URL: http://host.docker.internal:58548/api/v1/info (where port 58548 maps to container port 8025)
+4314 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container postgres:17.6-alpine started in PT1.941503881S
+4314 [testcontainers-lifecycle-0] INFO tc.postgres:17.6-alpine - Container is started (JDBC URL: jdbc:postgresql://host.docker.internal:58547/keycloak?loggerLevel=OFF)
+4692 [testcontainers-lifecycle-2] INFO tc.axllent/mailpit:v1.33.1 - Container axllent/mailpit:v1.33.1 started in PT2.319608109S
+4821 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Creating container for image: team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58
+4892 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 is starting: 00445f99f5ee853acb6d89bbf74159fdf4ebb3135f5a701331f2503fb54cce00
+5137 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /keen_lichterman: Waiting for 300 seconds for URL: http://host.docker.internal:58553/health/ready (where port 58553 maps to container port 9000)
+92104 [main] INFO tc.team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 - Container team-f/keycloak:999.0.0-SNAPSHOT-d22c7c58 started in PT1M27.283241738S
+[evidencia] entorno 'compartido' listo: auxiliares(pg,toxiproxy,mailpit)=2322 ms, keycloak hasta /health/ready=87285 ms (límite 300 s) | K1 vía toxiproxy:8666 | keycloak=http://host.docker.internal:58554 mailpit=http://host.docker.internal:58548 jdbc=jdbc:postgresql://host.docker.internal:58547/keycloak
+[evidencia] M1 invite 500 en 333 ms {"errorMessage":"Failed to send invite email"} | correos para m1@acme.test=0
+[evidencia] FAIL  M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario  (5428 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+[evidencia] M2 enviado="  M2.User@ACME.test " invite 500 en 32 ms {"errorMessage":"Failed to send invite email"} | destinatario real=null | ORG_INVITATION=[] | esperado (E3.1)=m2.user@acme.test
+[evidencia] FAIL  M2 datos: el email se normaliza (trim + minúsculas) en el destinatario real y en ORG_INVITATION  (5367 ms)  ← MultipleFailuresError: Multiple Failures (3 failures)
+[evidencia] FAIL  M3 interfaz: el enlace del correo es INVITE_LINK y lleva a registro (nuevo) o a confirmar (existente)  (5099 ms)  ← AssertionFailedError: se esperaba 1 correo para m3-nuevo@acme.test ==> expected: <1> but was: <0>
+[evidencia] M4 1.º 500 en 28 ms {"errorMessage":"Failed to send invite email"} | 2.º 500 en 17 ms {"errorMessage":"Failed to send invite email"} | correos m4=0 | agregar miembro 201 | invitar a miembro 409 en 16 ms {"errorMessage":"User already a member of the organization"} | correos miembro=0
+[evidencia] FAIL  M4 negativo: invitación pendiente o ya miembro → 409 y ningún correo nuevo  (4187 ms)  ← MultipleFailuresError: Multiple Failures (3 failures)
+[evidencia] M5 invite 400 en 10 ms {"errorMessage":"Invalid email format"} | correos=0 | filas=0
+[evidencia] PASS  M5 negativo: email inválido → 400, ningún correo y ninguna fila en ORG_INVITATION  (1039 ms)
+[evidencia] M6 [rechaza] con falla: 500 en 29 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 500 en 16 ms {"errorMessage":"Failed to send invite email"} | correos=0
+[evidencia] FAIL  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["rechaza"]  (5166 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+[evidencia] M6 [no_esta] con falla: 500 en 29 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 500 en 16 ms {"errorMessage":"Failed to send invite email"} | correos=0
+[evidencia] FAIL  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["no_esta"]  (5151 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+[evidencia] M6 [conexion_cortada] con falla: 500 en 20 ms {"errorMessage":"Failed to send invite email"} | filas ORG_INVITATION tras el 500=0 | correos=0 || reintento sano: 500 en 14 ms {"errorMessage":"Failed to send invite email"} | correos=0
+[evidencia] FAIL  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["conexion_cortada"]  (5149 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+[evidencia] M7 timeouts SMTP del realm=2000 ms, SMTP sin respuesta: invite 500 en 35 ms {"errorMessage":"Failed to send invite email"} | límite 7000 ms | correos=0
+[evidencia] PASS  M7 falla/tiempo: SMTP que no responde → 500 en ≤ timeout del realm (2 s) + 5 s; ningún correo  (80 ms)
+[evidencia] M8 registrar la redirectUrl exacta (2048) en account: 500 en 34 ms {"error":"unknown_error","error_description":"For more on this error consult the server log."} | registrar el comodín https://acme.test/*: 204
+[evidencia] M8 invite 500 en 25 ms {"errorMessage":"Failed to send invite email"} | correos=0 (largo del enlace enviado=-) | filas ORG_INVITATION=[]
+[evidencia] PASS  M8 límite cruzado K3+K1: redirectUrl de 2048 → nunca un correo enviado sin su fila en ORG_INVITATION  (3225 ms)
+[ERROR] Tests run: 10, Failures: 7, Errors: 0, Skipped: 0, Time elapsed: 145.5 s <<< FAILURE! -- in team.f.it.s3.S3KeycloakSmtpTest
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m1 -- Time elapsed: 7.804 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K3-01/K2-10: 500 en 333 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-01: exactamente un correo ==> expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s3.S3KeycloakSmtpTest.m1(S3KeycloakSmtpTest.java:115)
+	Suppressed: org.opentest4j.AssertionFailedError: K3-01/K2-10: 500 en 333 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K3-01: exactamente un correo ==> expected: <1> but was: <0>
+		... 2 more
+
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m2 -- Time elapsed: 6.557 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (3 failures)
+	org.opentest4j.AssertionFailedError: K3-02: 500 en 32 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-02: destinatario real en el buzón ==> expected: <m2.user@acme.test> but was: <null>
+	org.opentest4j.AssertionFailedError: K3-02/K1-11: ORG_INVITATION.EMAIL ==> expected: <[{email=m2.user@acme.test}]> but was: <[]>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s3.S3KeycloakSmtpTest.m2(S3KeycloakSmtpTest.java:134)
+	Suppressed: org.opentest4j.AssertionFailedError: K3-02: 500 en 32 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K3-02: destinatario real en el buzón ==> expected: <m2.user@acme.test> but was: <null>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K3-02/K1-11: ORG_INVITATION.EMAIL ==> expected: <[{email=m2.user@acme.test}]> but was: <[]>
+		... 2 more
+
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m3 -- Time elapsed: 6.214 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: se esperaba 1 correo para m3-nuevo@acme.test ==> expected: <1> but was: <0>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:601)
+	at team.f.it.s3.S3KeycloakSmtpTest.onlyLink(S3KeycloakSmtpTest.java:327)
+	at team.f.it.s3.S3KeycloakSmtpTest.m3(S3KeycloakSmtpTest.java:145)
+
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m4 -- Time elapsed: 5.306 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (3 failures)
+	org.opentest4j.AssertionFailedError: expected: <204> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-04: invitación pendiente → 409: 500 en 17 ms {"errorMessage":"Failed to send invite email"} ==> expected: <409> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-04: sin correo nuevo por la 2.ª invitación ==> expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s3.S3KeycloakSmtpTest.m4(S3KeycloakSmtpTest.java:194)
+	Suppressed: org.opentest4j.AssertionFailedError: expected: <204> but was: <500>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K3-04: invitación pendiente → 409: 500 en 17 ms {"errorMessage":"Failed to send invite email"} ==> expected: <409> but was: <500>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K3-04: sin correo nuevo por la 2.ª invitación ==> expected: <1> but was: <0>
+		... 2 more
+
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m6(String)[1] -- Time elapsed: 6.205 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K3-07: el reintento con el SMTP sano debe dar 204 (no 409): 500 en 16 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-07: el reintento entrega el correo ==> expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s3.S3KeycloakSmtpTest.m6(S3KeycloakSmtpTest.java:238)
+	Suppressed: org.opentest4j.AssertionFailedError: K3-07: el reintento con el SMTP sano debe dar 204 (no 409): 500 en 16 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K3-07: el reintento entrega el correo ==> expected: <1> but was: <0>
+		... 2 more
+
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m6(String)[2] -- Time elapsed: 6.144 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K3-07: el reintento con el SMTP sano debe dar 204 (no 409): 500 en 16 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-07: el reintento entrega el correo ==> expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s3.S3KeycloakSmtpTest.m6(S3KeycloakSmtpTest.java:238)
+	Suppressed: org.opentest4j.AssertionFailedError: K3-07: el reintento con el SMTP sano debe dar 204 (no 409): 500 en 16 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K3-07: el reintento entrega el correo ==> expected: <1> but was: <0>
+		... 2 more
+
+[ERROR] team.f.it.s3.S3KeycloakSmtpTest.m6(String)[3] -- Time elapsed: 6.166 s <<< FAILURE!
+org.opentest4j.MultipleFailuresError: 
+Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K3-07: el reintento con el SMTP sano debe dar 204 (no 409): 500 en 14 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-07: el reintento entrega el correo ==> expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
+	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:38)
+	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:3048)
+	at team.f.it.s3.S3KeycloakSmtpTest.m6(S3KeycloakSmtpTest.java:238)
+	Suppressed: org.opentest4j.AssertionFailedError: K3-07: el reintento con el SMTP sano debe dar 204 (no 409): 500 en 14 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+		... 2 more
+	Suppressed: org.opentest4j.AssertionFailedError: K3-07: el reintento entrega el correo ==> expected: <1> but was: <0>
+		... 2 more
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   S3KeycloakSmtpTest.m1:115 Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K3-01/K2-10: 500 en 333 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-01: exactamente un correo ==> expected: <1> but was: <0>
+[ERROR]   S3KeycloakSmtpTest.m2:134 Multiple Failures (3 failures)
+	org.opentest4j.AssertionFailedError: K3-02: 500 en 32 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-02: destinatario real en el buzón ==> expected: <m2.user@acme.test> but was: <null>
+	org.opentest4j.AssertionFailedError: K3-02/K1-11: ORG_INVITATION.EMAIL ==> expected: <[{email=m2.user@acme.test}]> but was: <[]>
+[ERROR]   S3KeycloakSmtpTest.m3:145->onlyLink:327 se esperaba 1 correo para m3-nuevo@acme.test ==> expected: <1> but was: <0>
+[ERROR]   S3KeycloakSmtpTest.m4:194 Multiple Failures (3 failures)
+	org.opentest4j.AssertionFailedError: expected: <204> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-04: invitación pendiente → 409: 500 en 17 ms {"errorMessage":"Failed to send invite email"} ==> expected: <409> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-04: sin correo nuevo por la 2.ª invitación ==> expected: <1> but was: <0>
+[ERROR]   S3KeycloakSmtpTest.m6:238 Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K3-07: el reintento con el SMTP sano debe dar 204 (no 409): 500 en 16 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-07: el reintento entrega el correo ==> expected: <1> but was: <0>
+[ERROR]   S3KeycloakSmtpTest.m6:238 Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K3-07: el reintento con el SMTP sano debe dar 204 (no 409): 500 en 16 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-07: el reintento entrega el correo ==> expected: <1> but was: <0>
+[ERROR]   S3KeycloakSmtpTest.m6:238 Multiple Failures (2 failures)
+	org.opentest4j.AssertionFailedError: K3-07: el reintento con el SMTP sano debe dar 204 (no 409): 500 en 14 ms {"errorMessage":"Failed to send invite email"} ==> expected: <204> but was: <500>
+	org.opentest4j.AssertionFailedError: K3-07: el reintento entrega el correo ==> expected: <1> but was: <0>
+[INFO] 
+[ERROR] Tests run: 10, Failures: 7, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:33 min
+[INFO] Finished at: 2026-12-01T22:48:07Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.4:test (default-test) on project delivery2-it: There are test failures.
+[ERROR] 
+[ERROR] See /workspace/delivery2/it/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
+-- mvn exit=1, duración 155 s
+LIMPIEZA PASS: ningún contenedor con org.testcontainers=true
+-- veredictos (results/s3/20261201-174532-E3.1/veredictos.txt):
+FAIL  M1 conectividad: invitar entrega exactamente un correo al buzón del destinatario  (5428 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+FAIL  M2 datos: el email se normaliza (trim + minúsculas) en el destinatario real y en ORG_INVITATION  (5367 ms)  ← MultipleFailuresError: Multiple Failures (3 failures)
+FAIL  M3 interfaz: el enlace del correo es INVITE_LINK y lleva a registro (nuevo) o a confirmar (existente)  (5099 ms)  ← AssertionFailedError: se esperaba 1 correo para m3-nuevo@acme.test ==> expected: <1> but was: <0>
+FAIL  M4 negativo: invitación pendiente o ya miembro → 409 y ningún correo nuevo  (4187 ms)  ← MultipleFailuresError: Multiple Failures (3 failures)
+PASS  M5 negativo: email inválido → 400, ningún correo y ninguna fila en ORG_INVITATION  (1039 ms)
+FAIL  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["rechaza"]  (5166 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+FAIL  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["no_esta"]  (5151 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+FAIL  M6 falla: SMTP rechaza / no está / corta la conexión → 500 sin invitación pendiente; el reintento entrega ["conexion_cortada"]  (5149 ms)  ← MultipleFailuresError: Multiple Failures (2 failures)
+PASS  M7 falla/tiempo: SMTP que no responde → 500 en ≤ timeout del realm (2 s) + 5 s; ningún correo  (80 ms)
+PASS  M8 límite cruzado K3+K1: redirectUrl de 2048 → nunca un correo enviado sin su fila en ORG_INVITATION  (3225 ms)
