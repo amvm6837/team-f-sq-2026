@@ -43,12 +43,13 @@ Archivos propios: `quality/qs-3/`, `results/qs-3/`, `evidence/qs-3.md` y `deploy
 
 **Tareas**
 - [x] Aprobar o ajustar el estímulo y el umbral antes de correr. *(12-dic)*
-- [ ] Script del ataque y veredicto (3 corridas).
-- [ ] Diagnóstico, táctica y la misma prueba otra vez.
-- [ ] Medir el costo: durante el bloqueo, ¿entra el dueño de la cuenta? Un usuario que falla 3 veces y acierta, ¿entra?
-- [ ] Variación (cambia el estímulo): con bloqueo **temporal**, la cuenta vuelve a aceptar intentos al vencer el plazo. Probar con la contraseña correcta justo después. Muestra cuánto frena la táctica, no solo si frena.
-- [ ] `evidence/qs-3.md`.
+- [x] Script del ataque y veredicto (3 corridas): **FAIL**, *token* en el intento 50, 3/3. *(14-dic)*
+- [x] Diagnóstico (`bruteForceProtected=false`), táctica (bloqueo temporal, `deploy/overlays/qs-3-bloqueo.yml`) y la misma prueba otra vez: **PASS** 3/3. *(14-dic)*
+- [x] Medir el costo *(15-dic: el dueño queda fuera 61 s; 3 fallos y acierto entra; 2 fallos rápidos lo bloquean 61 s)*: durante el bloqueo, ¿entra el dueño de la cuenta? Un usuario que falla 3 veces y acierta, ¿entra?
+- [x] *(14-dic: **FAIL** 3/3, entra en el intento 31 tras esperar 65 s)* Variación (cambia el estímulo): con bloqueo **temporal**, la cuenta vuelve a aceptar intentos al vencer el plazo. Probar con la contraseña correcta justo después. Muestra cuánto frena la táctica, no solo si frena.
+- [x] [`evidence/qs-3.md`](../evidence/qs-3.md), con el triage de ZAP, Trivy y `D3:X18` (confirmado). *(15-dic)*
 
 **Limitación que hay que declarar.** Un PASS dice que *este* ataque no funcionó. No cubre probar una contraseña contra muchas cuentas, ni un ataque distribuido.
 
 ## Bitácora
+- **2026-12-14/15** — Hecho en la máquina de Diana (4 CPU, 6 GB, imagen `737499e34b31…`). Detalle y carpetas en [`evidence/qs-3.md`](../evidence/qs-3.md). La primera corrida con la táctica (`20261214-230347-bloqueo-ataque`) quedó INCONCLUSA porque faltaba el overlay; no es un resultado.

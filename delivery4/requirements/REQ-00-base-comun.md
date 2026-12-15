@@ -16,7 +16,7 @@ Un solo comando levanta el mismo sistema, con los mismos datos, en la máquina d
 8. `scripts/entorno.sh`: escribe `entorno.txt` (CPU, RAM, versión de Docker, límites, imágenes con su id, overlays activos, commit).
 
 ## Criterios de aceptación
-- [ ] Dos integrantes despliegan en máquinas distintas con el mismo comando. **Pendiente**: solo se ha probado en la de Juan.
+- [x] Dos integrantes despliegan en máquinas distintas con el mismo comando. Juan; Diana con la misma imagen (`results/regresion/20261215-112305/entorno.txt`, `sha256:737499e34b31…`); Jeyson con otra construcción de la imagen (ver REQ-01).
 - [x] Después de reiniciar hay exactamente 1.000 usuarios y 100 organizaciones.
 - [x] La suite de D3 da el resultado de referencia (56 PASS, FAIL en T24). Cualquier diferencia se explica antes de seguir.
 - [x] Los comandos están en `../README.md`.
@@ -27,3 +27,4 @@ Un solo comando levanta el mismo sistema, con los mismos datos, en la máquina d
   - HAProxy: con `init-addr libc`, dos réplicas ocupaban los cuatro puestos y el reparto quedaba sesgado. Con `init-addr none` reparte parejo.
   - Datos: importar 10.000 miembros tardaba 14 min. Primero se culpó al hash de las contraseñas; era la búsqueda de cada miembro en una transacción cada vez más grande. Se fijaron los miembros en 1.000 (D-10).
   - Una contraseña mala da **400**, no 401: cambió en Keycloak 26.6 (`changes-26_6_0.adoc:213-215`). Importa para el script de QS-3.
+- **2026-12-15** — Criterio de la segunda máquina cumplido: Jeyson (14-dic, 12 CPU) y Diana (14-dic, 4 CPU y 6 GB) desplegaron con el mismo comando y pasaron `base/verificar.js`; la suite de D3 dio la referencia en la de Diana.

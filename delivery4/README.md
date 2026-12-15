@@ -2,7 +2,7 @@
 
 **Entrega: viernes 18-dic-2026, 23:59**, PDF `team-F-p4`. Reglas y decisiones: [`CLAUDE.md`](CLAUDE.md). Historias: [`requirements/`](requirements/README.md).
 
-> **Estado al 2026-12-12:** base común lista. QS-4, QS-5 y QS-6 terminados, con táctica y segunda verificación. Faltan QS-1, QS-2 y QS-3.
+> **Estado al 2026-12-15:** los seis escenarios tienen primer veredicto, táctica y segunda verificación, con cifras de la máquina de cada responsable. Falta REQ-04 (regresión cruzada en la máquina de Juan, que da también las cifras del PDF) y REQ-05.
 
 ## Tablero
 Cada quien actualiza **solo su fila**. Valores: `—` pendiente · `En curso` · `Hecho`. En veredictos: `PASS`, `FAIL` o `INCONCLUSO`, con enlace a `results/`.
@@ -11,14 +11,14 @@ Cada quien actualiza **solo su fila**. Valores: `—` pendiente · `En curso` ·
 |---|---|---|---|---|---|---|---|---|---|
 | [QS-1](requirements/REQ-01-jeyson.md) | Performance | Jeyson | Hecho (12-dic) | Hecho | [PASS](results/qs-1/20261214-091102-base/); variación 10.000: [PASS](results/qs-1/20261214-092009-usuarios-10000/) | No aplica (PASS) | No aplica; repetido con la de QS-2 | [PASS](results/qs-1/20261214-101300-cpu4/) | [Hecho](evidence/qs-1.md) |
 | [QS-2](requirements/REQ-01-jeyson.md) | Escalabilidad | Jeyson | Hecho (12-dic) | Hecho | [FAIL](results/qs-2/20261214-094440-base/) | Hecho | Hecho | [PASS](results/qs-2/20261214-095642-cpu4/) | [Hecho](evidence/qs-2.md) |
-| [QS-3](requirements/REQ-02-diana.md) | Seguridad | Diana | Hecho (12-dic) | — | — | — | — | — | — |
+| [QS-3](requirements/REQ-02-diana.md) | Seguridad | Diana | Hecho (12-dic) | Hecho | [FAIL](results/qs-3/20261214-223443-base-ataque/) | Hecho | Hecho (bloqueo temporal) | [PASS](results/qs-3/20261214-231003-bloqueo-ataque/); variación: [FAIL](results/qs-3/20261214-233156-bloqueo-variacion/) | [Hecho](evidence/qs-3.md) |
 | [QS-4](requirements/REQ-03-juan.md) | Deployabilidad | Juan | Hecho (12-dic) | Hecho | [FAIL](results/qs-4/20261212-123057-base-qs-4-metricas/) | Hecho | Hecho | [PASS](results/qs-4/20261212-131044-replicas-qs-4-log-json/) | [Hecho](evidence/qs-4.md) |
 | [QS-5](requirements/REQ-03-juan.md) | Integrabilidad | Juan | Hecho (12-dic) | Hecho | [FAIL](results/qs-5/20261212-132853-portal-b2b-guia/) | Hecho | Hecho | [PASS](results/qs-5/20261212-133200-facturacion-propio/) | [Hecho](evidence/qs-5.md) |
 | [QS-6](requirements/REQ-03-juan.md) | Modificabilidad | Juan | Hecho (12-dic) | Hecho | [PASS](results/qs-6/20261212-122227-ensayo-1/); variación QS-6b: [FAIL](results/qs-6/20261212-122826-ensayo-2-bd-nueva/) | Hecho | Hecho | [PASS](results/qs-6/20261212-123049-tactica/) | [Hecho](evidence/qs-6.md) |
 
 | Trabajo común | Responsable | Estado |
 |---|---|---|
-| [REQ-00](requirements/REQ-00-base-comun.md) Base común | Juan | Hecho; falta que otro integrante la despliegue en su máquina |
+| [REQ-00](requirements/REQ-00-base-comun.md) Base común | Juan | Hecho; desplegada también en las máquinas de Jeyson y Diana |
 | [REQ-04](requirements/REQ-04-regresion-cruzada.md) Regresión cruzada | Participan todos; se mide en la máquina de Juan | — |
 | [REQ-05](requirements/REQ-05-documento-final.md) Documento y entrega | Juan | — |
 
@@ -35,8 +35,8 @@ Cada quien actualiza **solo su fila**. Valores: `—` pendiente · `En curso` ·
 - [x] 6 escenarios especificados con sus seis elementos
 - [x] ≥ 2 de ejecución (QS-1, QS-2, QS-3) y ≥ 2 de diseño (QS-4, QS-5, QS-6)
 - [x] Despliegue con un solo comando
-- [ ] ≥ 3 repeticiones por escenario medido, con datos reiniciados y calentamiento
-- [ ] Hallazgos de seguridad confirmados con un exploit, o descartados
+- [x] ≥ 3 repeticiones por escenario medido, con datos reiniciados y calentamiento (QS-1 a QS-4; QS-5 y QS-6 con tabla de medidas)
+- [x] Hallazgos de seguridad confirmados con un exploit, o descartados ([triage de QS-3](evidence/qs-3.md))
 - [x] ≥ 2 escenarios o variaciones que fallan, con táctica y segunda verificación (QS-4, QS-5 y QS-6b)
 - [ ] Los demás escenarios repetidos tras cada táctica
 - [ ] PDF de 7 secciones entregado

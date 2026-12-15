@@ -39,7 +39,7 @@ Orden sugerido: HU-6 (no necesita la base), HU-4 (Jeyson puede necesitar su over
 - [x] Aprobar o ajustar el umbral antes de correr. *(12-dic)*
 - [x] Cliente observador y script de despliegue en `quality/qs-4/`. *(12-dic)*
 - [x] Veredicto (**FAIL**), diagnóstico, overlay `qs-4-replicas.yml` y segunda verificación (**PASS**). *(12-dic)*
-- [ ] Avisar a Jeyson cuando el overlay esté listo.
+- [x] Avisar a Jeyson cuando el overlay esté listo. *(No lo usó: eligió 4 vCPU para QS-2.)*
 - [x] [`evidence/qs-4.md`](../evidence/qs-4.md). *(12-dic)*
 
 ---

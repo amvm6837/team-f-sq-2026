@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Táctica de QS-4: despliega un cambio sin cortar el servicio (rolling upgrade, "primero entra, luego sale").
-#   bash quality/qs-4/desplegar-progresivo.sh deploy/overlays/<cambio>.yml
+#   bash quality/qs-4/desplegar-progresivo.sh deploy/overlays/<cambio>.yml [overlays de otras tácticas]
 # Por cada instancia vieja: arranca una nueva con el cambio, espera a que esté sana y retira la vieja.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 cambio=${1:?uso: desplegar-progresivo.sh <overlay con el cambio>}
 antes=(docker compose -f docker-compose.yml -f deploy/overlays/qs-4-replicas.yml)
+for overlay in "${@:2}"; do antes+=(-f "$overlay"); done
 nuevo=("${antes[@]}" -f "$cambio")
 
 # 1. ¿Keycloak admite que convivan la configuración vieja y la nueva? exit 0 = sí (update-compatibility.adoc)

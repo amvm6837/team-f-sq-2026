@@ -2,13 +2,16 @@
 # QS-4: 3 repeticiones, cada una desde un despliegue limpio.
 #   bash quality/qs-4/correr.sh base                       # 1 instancia; el cambio se aplica con un "up"
 #   bash quality/qs-4/correr.sh replicas [overlay-cambio]  # táctica: 2 instancias, de a una
+#   bash quality/qs-4/correr.sh base qs-4-metricas deploy/overlays/qs-2-cpu4.yml   # con tácticas de otros (REQ-04)
 # Exit: 0 si las 3 pasan · 1 si alguna falla · 3 si alguna es inconclusa.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 modo=${1:?base | replicas}
 cambio=${2:-qs-4-metricas}
+shift $(( $# < 2 ? $# : 2 ))
 BASE=(-f docker-compose.yml)
 [[ $modo == replicas ]] && BASE+=(-f deploy/overlays/qs-4-replicas.yml)
+for overlay in "$@"; do BASE+=(-f "$overlay"); done
 OUT="results/qs-4/$(date +%Y%m%d-%H%M%S)-$modo-$cambio"
 final=0
 for i in 1 2 3; do
@@ -18,7 +21,7 @@ for i in 1 2 3; do
   if [[ $modo == base ]]; then
     despliegue=(docker compose "${BASE[@]}" -f "deploy/overlays/$cambio.yml" up -d --wait)
   else
-    despliegue=(bash quality/qs-4/desplegar-progresivo.sh "deploy/overlays/$cambio.yml")
+    despliegue=(bash quality/qs-4/desplegar-progresivo.sh "deploy/overlays/$cambio.yml" "$@")
   fi
   echo "== $modo, repetición $i: ${despliegue[*]}"
   python quality/qs-4/observador.py "$OUT/$i" -- "${despliegue[@]}"; rc=$?

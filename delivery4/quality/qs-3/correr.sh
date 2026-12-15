@@ -3,6 +3,7 @@
 #   bash quality/qs-3/correr.sh base                  # configuración por defecto: primer veredicto
 #   bash quality/qs-3/correr.sh bloqueo               # táctica: overlay qs-3-bloqueo.yml, MISMO estímulo
 #   bash quality/qs-3/correr.sh bloqueo variacion     # variación: 30 fallos, pausa de 65 s y la correcta
+#   bash quality/qs-3/correr.sh base ataque deploy/overlays/qs-2-cpu4.yml   # con tácticas de otros (REQ-04)
 # Por repetición: down -v, up, control (la contraseña correcta entra), down -v, up, entorno, ataque.
 # El control deja un login exitoso; por eso se vuelve a desplegar antes del ataque (REQ-02).
 # Exit: 0 si las 3 pasan · 1 si alguna falla · 3 si alguna es inconclusa.
@@ -10,6 +11,7 @@ set -uo pipefail
 cd "$(dirname "$0")/../.."
 modo=${1:?base | bloqueo}
 estimulo=${2:-ataque}
+shift $(( $# < 2 ? $# : 2 ))
 COMPOSE=(-f docker-compose.yml)
 if [[ $modo == bloqueo ]]; then
   python quality/qs-3/realm-bloqueo.py || exit 3
@@ -17,6 +19,7 @@ if [[ $modo == bloqueo ]]; then
 elif [[ $modo != base ]]; then
   echo "modo desconocido: $modo (base | bloqueo)"; exit 2
 fi
+for overlay in "$@"; do COMPOSE+=(-f "$overlay"); done
 case $estimulo in
   ataque)    ARGS=(--intentos 100 --correcta 50 --ritmo 1.5) ;;               # el estímulo de QS-3
   variacion) ARGS=(--intentos 31 --correcta 31 --ritmo 1.5 --pausa 31:65) ;;  # vuelve al vencer el bloqueo (60 s)

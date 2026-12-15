@@ -84,9 +84,9 @@ Son exactamente seis: 3 de ejecución y 3 de diseño (el enunciado pide ≥ 2 y 
 ## Plan
 Detalle en `requirements/README.md`; avance en el tablero de `README.md`.
 - [x] Especificar los seis escenarios con umbral y fuente *(2026-12-12; Jeyson y Diana aprobaron sus umbrales)*
-- [x] REQ-00 Base común: despliegue, datos, herramientas *(2026-12-12; falta probarla en una segunda máquina)*
-- [ ] REQ-01 Jeyson: QS-1, QS-2
-- [ ] REQ-02 Diana: QS-3
+- [x] REQ-00 Base común: despliegue, datos, herramientas *(2026-12-12; desplegada también por Jeyson y Diana el 14-dic)*
+- [x] REQ-01 Jeyson: QS-1, QS-2 *(2026-12-14; cifras de su máquina, imagen `b2eeb3a9…`: se repiten en REQ-04)*
+- [x] REQ-02 Diana: QS-3 *(2026-12-15; cifras de su máquina: se repiten en REQ-04)*
 - [x] REQ-03 Juan: QS-4, QS-5, QS-6 *(2026-12-12; falta repetirlos junto con QS-1, QS-2 y QS-3 en REQ-04)*
 - [ ] REQ-04 Regresión cruzada con las tácticas combinadas
 - [ ] REQ-05 Documento final `team-F-p4`
