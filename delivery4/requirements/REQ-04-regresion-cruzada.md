@@ -62,3 +62,4 @@ VUS=400 REPETICIONES=1 bash quality/qs-1/correr.sh qs-2 lb-400-replicas deploy/o
   - Por qué 400: con 2 vCPU la CPU de Keycloak ya está frenada el 100 % de los periodos, y es la misma población de la corrida con réplicas (`results/qs-2/20261215-163834-lb-400-replicas`).
   - **Hipótesis (no es un resultado):** base → FAIL; con `qs-2-cpu4.yml` → PASS.
   - Comandos: `VUS=400 bash quality/qs-1/correr.sh qs-2 qs-2b-400-base` y `VUS=400 bash quality/qs-1/correr.sh qs-2 qs-2b-400-cpu4 deploy/overlays/qs-2-cpu4.yml`.
+  - **Resultado (15-dic): la hipótesis se cumplió.** Base, 2 vCPU: p95 1.085,9 · 1.024,7 · 917,9 ms → mediana **1.024,7 (FAIL)**, 0 % errores, Keycloak frenado el 100 % de los periodos (`results/qs-2/20261215-203304-qs-2b-400-base`). Con 4 vCPU: 19,1 · 20,8 · 19,6 ms → mediana **19,6 (PASS)**, 0 % errores, frenado 1–2 % (`results/qs-2/20261215-204055-qs-2b-400-cpu4`). Con la misma carga, 2 réplicas de 2 vCPU dieron 1.222 ms (FAIL, una corrida).
