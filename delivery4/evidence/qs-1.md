@@ -1,6 +1,6 @@
 # QS-1 · Performance — evidencia
 
-Especificación: [`REQ-01-jeyson.md`](../requirements/REQ-01-jeyson.md), HU-1. Responsable: Jeyson. Desarrollo: 2026-12-14 (máquina de Jeyson). Cifras del documento: 2026-12-15 (máquina de referencia; actualizado por Juan en nombre de Jeyson).
+Especificación: [`REQ-01-jeyson.md`](../requirements/REQ-01-jeyson.md), HU-1. Responsable: Jeyson. Desarrollo: 2026-12-14 (máquina de Jeyson). Cifras del documento: 2026-12-15 (máquina de referencia; actualizado por Juan en nombre de Jeyson y aprobado por él).
 
 **En una frase.** Con 20 usuarios concurrentes, el sistema responde con un p95 de 29 ms frente a un umbral de 250 ms, y sin errores. Con 10 veces más usuarios en el realm no cambia (variación medida en la máquina de Jeyson).
 

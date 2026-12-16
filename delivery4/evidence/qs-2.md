@@ -1,6 +1,6 @@
 # QS-2 · Escalabilidad — evidencia
 
-Especificación: [`REQ-01-jeyson.md`](../requirements/REQ-01-jeyson.md), HU-2. Responsable: Jeyson. Desarrollo: 2026-12-14 (máquina de Jeyson). Cifras del documento: 2026-12-15 (máquina de referencia, la de Juan; actualizado por Juan en nombre de Jeyson).
+Especificación: [`REQ-01-jeyson.md`](../requirements/REQ-01-jeyson.md), HU-2. Responsable: Jeyson. Desarrollo: 2026-12-14 (máquina de Jeyson). Cifras del documento: 2026-12-15 (máquina de referencia, la de Juan; actualizado por Juan en nombre de Jeyson y aprobado por él).
 
 **En una frase.** En la máquina de referencia, 200 usuarios a la vez caben en 2 vCPU (p95 de 20 ms, PASS). Con 400 (variación QS-2b), 2 vCPU no alcanzan (p95 de 1,0 s, FAIL). Con 4 vCPU, el p95 baja a 20 ms, a cambio del doble de CPU reservada.
 

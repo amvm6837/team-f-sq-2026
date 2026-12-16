@@ -183,4 +183,4 @@ Mismo estímulo, entorno y umbral. Carpeta: `results/qs-2/20261214-095642-cpu4`.
 - Knee point (`results/qs-2/knee-point-ref-base.txt`): quiebre de 2 vCPU entre 200 y 300 usuarios; a 600, el balanceador vuelve a responder 503.
 - **Variación QS-2b, 400 usuarios** (fijada antes de correrla, en la bitácora de REQ-04): **FAIL** con 2 vCPU (1.024,7 ms) y **PASS** con 4 vCPU (19,6 ms). Misma táctica y mismo diagnóstico que en desarrollo.
 - Réplicas (2 × 2 vCPU) a 400 usuarios: 1.222 ms, FAIL. Confirma con datos el descarte de las réplicas.
-- Detalle: [`evidence/qs-2.md`](../evidence/qs-2.md). **Pendiente de Jeyson:** revisar y dar el visto bueno.
+- Detalle: [`evidence/qs-2.md`](../evidence/qs-2.md). Revisado y aprobado por Jeyson.
