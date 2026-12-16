@@ -1,0 +1,8 @@
+fila=qs-4 overlays=deploy/overlays/qs-4-replicas.yml
+qs-1 | PASS | results/qs-1/20261215-152219-cruzada-qs-4
+qs-2 | PASS | results/qs-2/20261215-153127-cruzada-qs-4
+qs-3 | FAIL | results/qs-3/20261215-154012-base-ataque
+qs-4 | PASS | results/qs-4/20261215-155433-replicas-qs-4-metricas
+qs-5 | PASS | results/qs-5/20261215-160325-cruzada-qs-4
+qs-6 | PASS | results/qs-6/20261215-160427-cruzada-qs-4
+suite | INCONCLUSO | results/regresion/20261215-160715

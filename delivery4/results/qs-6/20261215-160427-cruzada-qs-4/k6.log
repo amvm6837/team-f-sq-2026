@@ -1,0 +1,57 @@
+ Container team-f-delivery4-k6-run-a556e1cc443e Creating 
+ Container team-f-delivery4-k6-run-a556e1cc443e Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: qs-6/campo-nuevo.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+time="2026-12-15T21:05:53Z" level=info msg="crear: 201 " source=console
+time="2026-12-15T21:05:54Z" level=info msg="editar: 204 " source=console
+time="2026-12-15T21:05:54Z" level=info msg="editar con 256: 400 {\"errorMessage\":\"Attribute value must not exceed 255 characters\"}" source=console
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4       6.587161/s
+    checks_succeeded...: 100.00% 4 out of 4
+    checks_failed......: 0.00%   0 out of 4
+
+    ✓ crear con el dato: 201
+    ✓ leer devuelve lo creado
+    ✓ editar el dato: 204 y guardado
+    ✓ 256 caracteres: 400 con mensaje y sin cambios
+
+    HTTP
+    http_req_duration..............: avg=75.41ms  min=13.69ms  med=46.88ms  max=197.21ms p(90)=195.33ms p(95)=196.27ms
+      { expected_response:true }...: avg=83.92ms  min=13.69ms  med=62.19ms  max=197.21ms p(90)=195.6ms  p(95)=196.4ms 
+    http_req_failed................: 12.50% 1 out of 8
+    http_reqs......................: 8      13.174323/s
+
+    EXECUTION
+    iteration_duration.............: avg=607.17ms min=607.17ms med=607.17ms max=607.17ms p(90)=607.17ms p(95)=607.17ms
+    iterations.....................: 1      1.64679/s
+
+    NETWORK
+    data_received..................: 4.4 kB 7.2 kB/s
+    data_sent......................: 7.9 kB 13 kB/s
+
+
+
+
+running (00m00.6s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.6s/10m0s  1/1 shared iters

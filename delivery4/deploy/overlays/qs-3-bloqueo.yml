@@ -7,3 +7,6 @@ services:
   keycloak:
     volumes:
       - ./deploy/overlays/qs-3-realm:/opt/keycloak/data/import:ro
+  k6:
+    environment:
+      FUERZA_BRUTA: "true"   # base/verificar.js comprueba que la táctica esté activa

@@ -1,0 +1,7 @@
+veredicto=PASS (3 repeticiones)
+p95_ms: 32.5, 33.7, 33.4 -> mediana 33.361
+errores_servidor_%: 0.000, 0.000, 0.000 -> mediana 0.000
+peticiones_por_s: 19.7, 19.7, 19.7 -> mediana 19.667
+p95_login_ms: 38.1, 36.5, 37.3 -> mediana 37.281
+p95_renovacion_ms: 17.7, 18.0, 20.3 -> mediana 18.029
+p95_userinfo_ms: 9.0, 5.7, 7.7 -> mediana 7.690

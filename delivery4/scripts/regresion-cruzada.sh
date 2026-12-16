@@ -71,7 +71,10 @@ for e in $ESCENARIOS; do
         anotar qs-6 $rc "$out"
       else anotar qs-6 3 "no arrancó"; fi ;;
     suite)
-      if desplegar; then correr suite bash scripts/regresion.sh; else anotar suite 3 "no arrancó"; fi ;;
+      # verificar.js antes de la suite: comprueba la base y calienta (sin él, la primera petición de la suite pasó de 5 s)
+      if desplegar && docker compose run --rm -T k6 run --quiet base/verificar.js >/dev/null 2>&1; then
+        correr suite bash scripts/regresion.sh
+      else anotar suite 3 "no arrancó o la base no es la esperada"; fi ;;
     *) echo "escenario desconocido: $e"; exit 2 ;;
   esac
 done

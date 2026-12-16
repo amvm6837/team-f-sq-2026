@@ -1,0 +1,8 @@
+fila=todas overlays=deploy/overlays/qs-2-cpu4.yml deploy/overlays/qs-3-bloqueo.yml deploy/overlays/qs-4-replicas.yml
+qs-1 | INCONCLUSO | 
+qs-2 | INCONCLUSO | 
+qs-3 | PASS | results/qs-3/20261215-161002-bloqueo-ataque
+qs-4 | PASS | results/qs-4/20261215-162527-replicas-qs-4-metricas
+qs-5 | PASS | results/qs-5/20261215-163421-cruzada-todas
+qs-6 | PASS | results/qs-6/20261215-163533-cruzada-todas
+suite | INCONCLUSO | results/regresion/20261215-163811

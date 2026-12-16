@@ -24,7 +24,10 @@ export default function () {
   check(get(`/organizations/${org.id}/members/count`), {
     "org-001 tiene 10 miembros": (r) => r.json() === 10 });
   check(get(`/organizations/${org.id}`), { "org-001 tiene plan=premium": (r) => r.json("attributes.plan.0") === "premium" });
-  check(get(""), { "fuerza bruta sin proteger (valor por defecto, QS-3)": (r) => r.json("bruteForceProtected") === false });
+  // FUERZA_BRUTA=true lo pone el overlay de la táctica de QS-3: entonces se comprueba que esté activa.
+  const protegida = __ENV.FUERZA_BRUTA === "true";
+  check(get(""), { [`fuerza bruta ${protegida ? "protegida (táctica de QS-3)" : "sin proteger (valor por defecto)"}`]:
+    (r) => r.json("bruteForceProtected") === protegida });
 
   const login = token("team-f", { client_id: "sq-login", username: "miembro-00001", password: "Secreta-123",
     scope: "openid organization" });

@@ -1,0 +1,12 @@
+results/qs-4/20261215-145018-base-qs-4-metricas/1/resumen.txt:logins fallidos desde el cambio: 25 (umbral 0) {'503': 25}
+results/qs-4/20261215-145018-base-qs-4-metricas/1/resumen.txt:ventana con fallos: 12.5 s
+results/qs-4/20261215-145018-base-qs-4-metricas/1/resumen.txt:duración del despliegue: 18.7 s (umbral 300 s); exit del despliegue: 0
+results/qs-4/20261215-145018-base-qs-4-metricas/1/resumen.txt:QS-4: FAIL
+results/qs-4/20261215-145018-base-qs-4-metricas/2/resumen.txt:logins fallidos desde el cambio: 24 (umbral 0) {'503': 24}
+results/qs-4/20261215-145018-base-qs-4-metricas/2/resumen.txt:ventana con fallos: 12.0 s
+results/qs-4/20261215-145018-base-qs-4-metricas/2/resumen.txt:duración del despliegue: 18.7 s (umbral 300 s); exit del despliegue: 0
+results/qs-4/20261215-145018-base-qs-4-metricas/2/resumen.txt:QS-4: FAIL
+results/qs-4/20261215-145018-base-qs-4-metricas/3/resumen.txt:logins fallidos desde el cambio: 23 (umbral 0) {'503': 23}
+results/qs-4/20261215-145018-base-qs-4-metricas/3/resumen.txt:ventana con fallos: 11.5 s
+results/qs-4/20261215-145018-base-qs-4-metricas/3/resumen.txt:duración del despliegue: 18.6 s (umbral 300 s); exit del despliegue: 0
+results/qs-4/20261215-145018-base-qs-4-metricas/3/resumen.txt:QS-4: FAIL

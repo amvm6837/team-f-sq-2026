@@ -1,0 +1,6 @@
+aplicación: facturacion; forma de integrar: propio; scope que pide: organization; tiempo de las llamadas: 0.05 s
+datos del contrato: 3 de 3 {'alias': True, 'id': True, 'domain': True}
+misma imagen y sin reinicios: sí
+objetos creados o modificados: 2 (umbral 3) ['cliente facturacion', 'mapper organizacion-facturacion (cliente facturacion)']
+cambios en el token de sq-login: 0 (umbral 0)
+QS-5: PASS
