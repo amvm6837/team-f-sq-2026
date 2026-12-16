@@ -1,0 +1,5 @@
+usuarios | p95 ms | errores % | peticiones/s | logins/s | CPU media Keycloak | CPU media k6 | carpeta
+200 | 18.4 | 0.000 | 198.6/s | 39.7 | 110 % | 13 % | results/qs-2/20261215-200755-knee-point-ref-base-200
+300 | 898.8 | 0.000 | 271.1/s | 53.7 | 171 % | 19 % | results/qs-2/20261215-201030-knee-point-ref-base-300
+400 | 1107.7 | 0.000 | 309.3/s | 61.8 | 196 % | 19 % | results/qs-2/20261215-201306-knee-point-ref-base-400
+600 | 3168.6 | 23.968 | 286.3/s | 106.0 | 195 % | 19 % | results/qs-2/20261215-201538-knee-point-ref-base-600
