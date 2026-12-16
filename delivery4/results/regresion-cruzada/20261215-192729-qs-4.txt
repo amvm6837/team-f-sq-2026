@@ -1,0 +1,2 @@
+fila=qs-4 overlays=deploy/overlays/qs-4-replicas.yml
+suite | PASS | results/regresion/20261215-192832

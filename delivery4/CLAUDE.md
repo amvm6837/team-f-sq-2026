@@ -88,5 +88,5 @@ Detalle en `requirements/README.md`; avance en el tablero de `README.md`.
 - [x] REQ-01 Jeyson: QS-1, QS-2 *(2026-12-14; cifras de su máquina, imagen `b2eeb3a9…`: se repiten en REQ-04)*
 - [x] REQ-02 Diana: QS-3 *(2026-12-15; cifras de su máquina: se repiten en REQ-04)*
 - [x] REQ-03 Juan: QS-4, QS-5, QS-6 *(2026-12-12; falta repetirlos junto con QS-1, QS-2 y QS-3 en REQ-04)*
-- [ ] REQ-04 Regresión cruzada con las tácticas combinadas
+- [x] REQ-04 Regresión cruzada con las tácticas combinadas *(2026-12-15; QS-2 pasa en la base en la máquina de referencia: decide Jeyson)*
 - [ ] REQ-05 Documento final `team-F-p4`

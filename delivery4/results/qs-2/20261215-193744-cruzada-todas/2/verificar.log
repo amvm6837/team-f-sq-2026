@@ -1,0 +1,67 @@
+ Container team-f-delivery4-k6-run-23cfb4fa4978 Creating 
+ Container team-f-delivery4-k6-run-23cfb4fa4978 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: base/verificar.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+default   [   0% ] 1 VUs  00m01.0s/10m0s  0/1 shared iters
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 12      11.53119/s
+    checks_succeeded...: 100.00% 12 out of 12
+    checks_failed......: 0.00%   0 out of 12
+
+    ✓ el admin inicia sesión
+    ✓ hay exactamente 1000 usuarios
+    ✓ hay exactamente 100 organizaciones
+    ✓ org-001 tiene 10 miembros
+    ✓ org-001 tiene plan=premium
+    ✓ fuerza bruta protegida (táctica de QS-3)
+    ✓ un miembro inicia sesión
+    ✓ el emisor es el punto de entrada
+    ✓ el token trae su organización
+    ✓ userinfo responde
+    ✓ el token se renueva
+    ✓ una contraseña mala se rechaza
+
+    HTTP
+    http_req_duration..............: avg=94.29ms min=17.26ms med=54.04ms max=318.98ms p(90)=195.08ms p(95)=257.03ms
+      { expected_response:true }...: avg=99.03ms min=17.26ms med=71.05ms max=318.98ms p(90)=207.47ms p(95)=263.22ms
+    http_req_failed................: 9.09%  1 out of 11
+    http_reqs......................: 11     10.570257/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.04s   min=1.04s   med=1.04s   max=1.04s    p(90)=1.04s    p(95)=1.04s   
+    iterations.....................: 1      0.960932/s
+    vus............................: 1      min=1       max=1
+    vus_max........................: 1      min=1       max=1
+
+    NETWORK
+    data_received..................: 17 kB  16 kB/s
+    data_sent......................: 9.0 kB 8.6 kB/s
+
+
+
+
+running (00m01.0s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m01.0s/10m0s  1/1 shared iters

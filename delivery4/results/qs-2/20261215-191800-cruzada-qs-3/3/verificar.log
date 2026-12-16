@@ -1,0 +1,62 @@
+ Container team-f-delivery4-k6-run-59faa623404f Creating 
+ Container team-f-delivery4-k6-run-59faa623404f Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: base/verificar.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 12      21.229727/s
+    checks_succeeded...: 100.00% 12 out of 12
+    checks_failed......: 0.00%   0 out of 12
+
+    ✓ el admin inicia sesión
+    ✓ hay exactamente 1000 usuarios
+    ✓ hay exactamente 100 organizaciones
+    ✓ org-001 tiene 10 miembros
+    ✓ org-001 tiene plan=premium
+    ✓ fuerza bruta protegida (táctica de QS-3)
+    ✓ un miembro inicia sesión
+    ✓ el emisor es el punto de entrada
+    ✓ el token trae su organización
+    ✓ userinfo responde
+    ✓ el token se renueva
+    ✓ una contraseña mala se rechaza
+
+    HTTP
+    http_req_duration..............: avg=51.06ms  min=8.35ms   med=25.03ms  max=222.91ms p(90)=99.97ms  p(95)=161.44ms
+      { expected_response:true }...: avg=50.32ms  min=8.35ms   med=23.22ms  max=222.91ms p(90)=112.27ms p(95)=167.59ms
+    http_req_failed................: 9.09%  1 out of 11
+    http_reqs......................: 11     19.460583/s
+
+    EXECUTION
+    iteration_duration.............: avg=565.11ms min=565.11ms med=565.11ms max=565.11ms p(90)=565.11ms p(95)=565.11ms
+    iterations.....................: 1      1.769144/s
+
+    NETWORK
+    data_received..................: 17 kB  30 kB/s
+    data_sent......................: 9.0 kB 16 kB/s
+
+
+
+
+running (00m00.6s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.6s/10m0s  1/1 shared iters

@@ -19,7 +19,7 @@ Cada quien actualiza **solo su fila**. Valores: `—` pendiente · `En curso` ·
 | Trabajo común | Responsable | Estado |
 |---|---|---|
 | [REQ-00](requirements/REQ-00-base-comun.md) Base común | Juan | Hecho; desplegada también en las máquinas de Jeyson y Diana |
-| [REQ-04](requirements/REQ-04-regresion-cruzada.md) Regresión cruzada | Participan todos; se mide en la máquina de Juan | — |
+| [REQ-04](requirements/REQ-04-regresion-cruzada.md) Regresión cruzada | Participan todos; se mide en la máquina de Juan | Hecho (15-dic); pendiente la decisión de Jeyson sobre QS-2 |
 | [REQ-05](requirements/REQ-05-documento-final.md) Documento y entrega | Juan | — |
 
 ## Calendario propuesto
@@ -38,7 +38,7 @@ Cada quien actualiza **solo su fila**. Valores: `—` pendiente · `En curso` ·
 - [x] ≥ 3 repeticiones por escenario medido, con datos reiniciados y calentamiento (QS-1 a QS-4; QS-5 y QS-6 con tabla de medidas)
 - [x] Hallazgos de seguridad confirmados con un exploit, o descartados ([triage de QS-3](evidence/qs-3.md))
 - [x] ≥ 2 escenarios o variaciones que fallan, con táctica y segunda verificación (QS-4, QS-5 y QS-6b)
-- [ ] Los demás escenarios repetidos tras cada táctica
+- [x] Los demás escenarios repetidos tras cada táctica ([matriz de REQ-04](requirements/REQ-04-regresion-cruzada.md))
 - [ ] PDF de 7 secciones entregado
 
 ## Cómo trabajar
