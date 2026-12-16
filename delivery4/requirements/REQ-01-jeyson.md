@@ -65,7 +65,8 @@ Archivos propios: `quality/qs-1/` (el script, que también usa QS-2), `results/q
 - [x] Tabla del knee point y veredicto de QS-2 (3 corridas). *(14-dic)*
 - [x] Diagnóstico con evidencia de consumo. *(14-dic)*
 - [x] Táctica en `deploy/overlays/qs-2-<tactica>.yml`; repetir QS-2 con el mismo estímulo y umbral, y luego QS-1. *(14-dic)*
-- [x] `evidence/qs-1.md` y `evidence/qs-2.md`. *(14-dic)*
+- [x] `evidence/qs-1.md` y `evidence/qs-2.md`. *(14-dic; actualizados el 15-dic con las cifras de la máquina de referencia)*
+- [x] Repetir en la máquina de referencia (REQ-04) y, como QS-2 pasó allí, variación QS-2b de 400 usuarios: FAIL → táctica → PASS. *(15-dic, Juan)*
 
 **Limitación que hay que declarar.** El generador comparte máquina con el sistema. Las cifras sirven para comparar configuraciones, no para prometer capacidad en producción.
 
@@ -175,3 +176,11 @@ Mismo estímulo, entorno y umbral. Carpeta: `results/qs-2/20261214-095642-cpu4`.
 **Limitaciones.** El generador comparte máquina con el sistema (por eso se midió su CPU): las cifras comparan configuraciones, no prometen capacidad. Corridas de 60 s medidas en el cliente, no 30 días en el servidor. El knee point tiene una sola corrida por punto. Todos los usuarios de prueba comparten sal y contraseña.
 
 **Fallo propio durante la sesión.** El primer intento del knee point no corrió: se redirigió la salida a una carpeta que no existía. No dejó resultados; se relanzó.
+
+### 2026-12-15 — Máquina de referencia (Juan, en nombre de Jeyson)
+- **QS-1: PASS**, p95 28,8 ms (`results/qs-1/20261215-135223-cruzada-base`).
+- **QS-2 a 200 usuarios: PASS** con 2 vCPU, p95 19,8 ms (`results/qs-2/20261215-140008-cruzada-base`). Keycloak usa 1,17 CPU y casi no se frena: los núcleos de esta máquina rinden ≈ el doble. El FAIL de desarrollo no se reproduce.
+- Knee point (`results/qs-2/knee-point-ref-base.txt`): quiebre de 2 vCPU entre 200 y 300 usuarios; a 600, el balanceador vuelve a responder 503.
+- **Variación QS-2b, 400 usuarios** (fijada antes de correrla, en la bitácora de REQ-04): **FAIL** con 2 vCPU (1.024,7 ms) y **PASS** con 4 vCPU (19,6 ms). Misma táctica y mismo diagnóstico que en desarrollo.
+- Réplicas (2 × 2 vCPU) a 400 usuarios: 1.222 ms, FAIL. Confirma con datos el descarte de las réplicas.
+- Detalle: [`evidence/qs-2.md`](../evidence/qs-2.md). **Pendiente de Jeyson:** revisar y dar el visto bueno.
