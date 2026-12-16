@@ -19,9 +19,11 @@ Un documento con las 7 secciones del PDF §4.1, entregado como `team-F-p4.pdf` p
 2. El PDF se explica solo: la evidencia va como enlaces a GitHub, sin rutas internas ni ID sin explicar.
 
 ## Criterios de aceptación
-- [ ] Los seis escenarios tienen los seis elementos, el umbral y su fuente. El que no los tenga no se publica.
-- [ ] Toda cifra enlaza a su corrida.
-- [ ] Cada responsable revisó sus secciones.
+- [x] Los seis escenarios tienen los seis elementos, el umbral y su fuente. El que no los tenga no se publica.
+- [x] Toda cifra enlaza a su corrida.
+- [x] Cada responsable revisó sus secciones. *(16-dic: Jeyson y Diana, sin cambios)*
 - [ ] Entregado en Classroom.
 
 ## Bitácora
+- **2026-12-16** — Borrador completo: `evidence/team-F-p4-es.md` → `scripts/generar-pdf.py` (copia del de D3) → `team-F-p4.pdf`, 12 páginas con portada (límite: 15). Tablas de apoyo en anexos: A *knee point*, B corridas de desarrollo, C triage de seguridad y sondas de costo. Los 69 enlaces a `results/` existen en la rama. Falta: la entrega.
+- **2026-12-16** — Jeyson (QS-1, QS-2, Anexos A y B) y Diana (QS-3, Anexo C) revisaron el documento y lo aprobaron sin cambios.

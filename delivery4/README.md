@@ -20,7 +20,7 @@ Cada quien actualiza **solo su fila**. Valores: `—` pendiente · `En curso` ·
 |---|---|---|
 | [REQ-00](requirements/REQ-00-base-comun.md) Base común | Juan | Hecho; desplegada también en las máquinas de Jeyson y Diana |
 | [REQ-04](requirements/REQ-04-regresion-cruzada.md) Regresión cruzada | Participan todos; se mide en la máquina de Juan | Hecho (15-dic) |
-| [REQ-05](requirements/REQ-05-documento-final.md) Documento y entrega | Juan | — |
+| [REQ-05](requirements/REQ-05-documento-final.md) Documento y entrega | Juan | Documento revisado y aprobado por el equipo (16-dic); falta subirlo a Classroom |
 
 ## Calendario propuesto
 | Fecha | Meta |
