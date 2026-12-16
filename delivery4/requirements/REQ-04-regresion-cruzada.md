@@ -21,7 +21,7 @@ Filas de QS-5 y QS-6 quitadas por análisis (ver abajo). Cifras: p95 mediana de 
 
 Se borran las filas de las tácticas que no se apliquen.
 
-**Filas que se quitan, por análisis** *(propuesta del 15-dic; confirmar en equipo)*:
+**Filas que se quitan, por análisis** *(propuesta el 15-dic; confirmada por el equipo)*:
 - **Táctica de QS-5**: es un *scope* o *mapper* por cliente que se crea en tiempo de ejecución; no cambia el despliegue y su medida ya comprueba que el *token* de `sq-login` no cambia.
 - **Táctica de QS-6**: usa atributos con la imagen sin cambios; el sistema desplegado es idéntico a la base.
 

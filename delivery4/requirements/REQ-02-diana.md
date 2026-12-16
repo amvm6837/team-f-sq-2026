@@ -29,9 +29,9 @@ Archivos propios: `quality/qs-3/`, `results/qs-3/`, `evidence/qs-3.md` y `deploy
 - 3 corridas, con datos reiniciados.
 
 **Herramientas: dan candidatos, no veredictos**
-- [ ] ZAP *baseline* contra el punto de entrada, y Trivy sobre la imagen de Keycloak.
-- [ ] Triage en una tabla: hallazgo, herramienta, confirmado o falso positivo, razón.
-- [ ] Candidato propio: `D3:X18`. El login de un miembro gestionado de una organización deshabilitada revela "Account is disabled" antes de pedir la contraseña. Confirmarlo con un exploit reproducible.
+- [x] ZAP *baseline* contra el punto de entrada, y Trivy sobre la imagen de Keycloak. *(15-dic, `results/qs-3/20261215-103121-herramientas`)*
+- [x] *(15-dic, `evidence/qs-3.md` §4)* Triage en una tabla: hallazgo, herramienta, confirmado o falso positivo, razón.
+- [x] *(15-dic: **confirmado** con `x18.py`)* Candidato propio: `D3:X18`. El login de un miembro gestionado de una organización deshabilitada revela "Account is disabled" antes de pedir la contraseña. Confirmarlo con un exploit reproducible.
 
 **Tácticas candidatas** (decide Diana, después del diagnóstico)
 

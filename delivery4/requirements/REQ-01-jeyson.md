@@ -171,7 +171,7 @@ Mismo estímulo, entorno y umbral. Carpeta: `results/qs-2/20261214-095642-cpu4`.
 **Regresión con la táctica**
 - QS-1: **PASS**, p95 mediana 38,3 ms frente a 43,8 (`results/qs-1/20261214-101300-cpu4`). La diferencia es pequeña frente a la variación entre corridas.
 - Suite funcional de D3: **igual a su referencia**, 56 PASS y el FAIL conocido T24 (`results/regresion/20261214-102220`).
-- **Pendiente**: QS-3 (aún sin prueba) y QS-4, QS-5, QS-6 con esta táctica; son de REQ-04. Aviso para REQ-04: `quality/qs-4/correr.sh` no acepta un overlay adicional de base.
+- **Pendiente** *(resuelto el 15-dic en la matriz de REQ-04)*: QS-3 (aún sin prueba) y QS-4, QS-5, QS-6 con esta táctica; son de REQ-04. Aviso para REQ-04: `quality/qs-4/correr.sh` no acepta un overlay adicional de base.
 
 **Limitaciones.** El generador comparte máquina con el sistema (por eso se midió su CPU): las cifras comparan configuraciones, no prometen capacidad. Corridas de 60 s medidas en el cliente, no 30 días en el servidor. El knee point tiene una sola corrida por punto. Todos los usuarios de prueba comparten sal y contraseña.
 
