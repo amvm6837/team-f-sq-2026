@@ -1,0 +1,8 @@
+fila=qs-3 overlays=deploy/overlays/qs-3-bloqueo.yml
+qs-1 | INCONCLUSO | 
+qs-2 | INCONCLUSO | 
+qs-3 | PASS | results/qs-3/20261215-150045-bloqueo-ataque
+qs-4 | FAIL | results/qs-4/20261215-151400-base-qs-4-metricas
+qs-5 | PASS | results/qs-5/20261215-151907-cruzada-qs-3
+qs-6 | PASS | results/qs-6/20261215-152004-cruzada-qs-3
+suite | INCONCLUSO | results/regresion/20261215-152207

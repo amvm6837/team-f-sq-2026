@@ -1,0 +1,6 @@
+# Táctica candidata de QS-2: aumentar recursos (Bass et al., performance: gestionar recursos).
+# Solo cambia el límite de CPU de Keycloak, de 2 a 4 vCPU; memoria, hash y realm quedan igual.
+#   bash quality/qs-1/correr.sh qs-2 cpu4 deploy/overlays/qs-2-cpu4.yml
+services:
+  keycloak:
+    cpus: 4

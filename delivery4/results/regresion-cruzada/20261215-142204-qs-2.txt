@@ -1,0 +1,8 @@
+fila=qs-2 overlays=deploy/overlays/qs-2-cpu4.yml
+qs-1 | PASS | results/qs-1/20261215-142204-cruzada-qs-2
+qs-2 | PASS | results/qs-2/20261215-142937-cruzada-qs-2
+qs-3 | FAIL | results/qs-3/20261215-143713-base-ataque
+qs-4 | FAIL | results/qs-4/20261215-145018-base-qs-4-metricas
+qs-5 | PASS | results/qs-5/20261215-145512-cruzada-qs-2
+qs-6 | PASS | results/qs-6/20261215-145603-cruzada-qs-2
+suite | PASS | results/regresion/20261215-145806

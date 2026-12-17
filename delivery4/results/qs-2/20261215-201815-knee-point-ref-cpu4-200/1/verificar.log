@@ -1,0 +1,62 @@
+ Container team-f-delivery4-k6-run-0ba2c9e89fc1 Creating 
+ Container team-f-delivery4-k6-run-0ba2c9e89fc1 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: base/verificar.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 12      29.295394/s
+    checks_succeeded...: 100.00% 12 out of 12
+    checks_failed......: 0.00%   0 out of 12
+
+    ✓ el admin inicia sesión
+    ✓ hay exactamente 1000 usuarios
+    ✓ hay exactamente 100 organizaciones
+    ✓ org-001 tiene 10 miembros
+    ✓ org-001 tiene plan=premium
+    ✓ fuerza bruta sin proteger (valor por defecto)
+    ✓ un miembro inicia sesión
+    ✓ el emisor es el punto de entrada
+    ✓ el token trae su organización
+    ✓ userinfo responde
+    ✓ el token se renueva
+    ✓ una contraseña mala se rechaza
+
+    HTTP
+    http_req_duration..............: avg=36.86ms min=6.7ms   med=15.53ms max=172.92ms p(90)=81.72ms p(95)=127.32ms
+      { expected_response:true }...: avg=38.72ms min=6.7ms   med=13.53ms max=172.92ms p(90)=90.84ms p(95)=131.88ms
+    http_req_failed................: 9.09%  1 out of 11
+    http_reqs......................: 11     26.854111/s
+
+    EXECUTION
+    iteration_duration.............: avg=409.5ms min=409.5ms med=409.5ms max=409.5ms  p(90)=409.5ms p(95)=409.5ms 
+    iterations.....................: 1      2.441283/s
+
+    NETWORK
+    data_received..................: 17 kB  42 kB/s
+    data_sent......................: 9.0 kB 22 kB/s
+
+
+
+
+running (00m00.4s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.4s/10m0s  1/1 shared iters

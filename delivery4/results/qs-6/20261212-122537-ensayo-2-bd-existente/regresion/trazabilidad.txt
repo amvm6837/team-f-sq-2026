@@ -1,0 +1,11 @@
+FR-01   2 tests  2 failed   failed: T01 T02
+FR-02   3 tests  3 failed   failed: T03 T04 T05
+FR-03  11 tests  11 failed   failed: T01 T06 T07 T08 T09 T10 T11 T12 T13 T14 T15
+FR-04   2 tests  2 failed   failed: T16 T17
+FR-05   2 tests  2 failed   failed: T17 T18
+FR-06   8 tests  8 failed   failed: T19 T20 T21 T22 T23 T24 T24b T24c
+FR-10   5 tests  5 failed   failed: T33 T34 T34b T37 T44
+FR-11   3 tests  3 failed   failed: T35 T36 U5
+FR-12   1 tests  1 failed   failed: U6
+FR-13   7 tests  7 failed   failed: T38 T39 T40 T41 T42 T43 T44
+FR-14   4 tests  4 failed   failed: T45 T46 T47 T48

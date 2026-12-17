@@ -1,0 +1,101 @@
+ Container team-f-delivery4-keycloak-run-fe70a5edccb6 Creating 
+ Container team-f-delivery4-keycloak-run-fe70a5edccb6 Created 
+Changes detected in configuration. Updating the server image.
+Updating the configuration and installing your custom providers, if any. Please wait.
+2026-12-15 15:58:51,976 WARN  [org.keycloak.common.Profile] (build-7) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-15 15:58:57,973 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 7907ms
+Server configuration updated and persisted. Run the following command to review the configuration:
+
+	kc.sh show-config
+
+Next time you run the server, just add --optimized to the command to ensure this build is used.
+[cacheEmbedded] Provider is compatible.
+[cacheRemote] Provider is compatible.
+[database] Provider is compatible.
+[feature-compatibility] Provider is compatible.
+[jgroupsMtls] Provider is compatible.
+[keycloak] Provider is compatible.
+[OK] Rolling Update is available.
+ Container team-f-delivery4-mailpit-1 Running 
+ Container team-f-delivery4-keycloak-1 Running 
+ Container team-f-delivery4-keycloak-2 Running 
+ Container team-f-delivery4-lb-1 Running 
+ Container team-f-delivery4-kc-db-1 Running 
+ Container team-f-delivery4-keycloak-3 Creating 
+ Container team-f-delivery4-keycloak-3 Created 
+ Container team-f-delivery4-kc-db-1 Waiting 
+ Container team-f-delivery4-kc-db-1 Healthy 
+ Container team-f-delivery4-keycloak-3 Starting 
+ Container team-f-delivery4-keycloak-3 Started 
+ Container team-f-delivery4-keycloak-3 Waiting 
+ Container team-f-delivery4-keycloak-1 Waiting 
+ Container team-f-delivery4-keycloak-2 Waiting 
+ Container team-f-delivery4-keycloak-3 Healthy 
+ Container team-f-delivery4-keycloak-1 Healthy 
+ Container team-f-delivery4-keycloak-2 Healthy 
+ Container team-f-delivery4-kc-db-1 Waiting 
+ Container team-f-delivery4-mailpit-1 Waiting 
+ Container team-f-delivery4-keycloak-3 Waiting 
+ Container team-f-delivery4-keycloak-1 Waiting 
+ Container team-f-delivery4-keycloak-2 Waiting 
+ Container team-f-delivery4-lb-1 Waiting 
+ Container team-f-delivery4-kc-db-1 Healthy 
+ Container team-f-delivery4-lb-1 Healthy 
+ Container team-f-delivery4-mailpit-1 Healthy 
+ Container team-f-delivery4-keycloak-3 Healthy 
+ Container team-f-delivery4-keycloak-1 Healthy 
+ Container team-f-delivery4-keycloak-2 Healthy 
+af6c4533c5b2da139e11a938c99d6f66d7d87f1d4c628018a2fb506dc7426ce2
+af6c4533c5b2da139e11a938c99d6f66d7d87f1d4c628018a2fb506dc7426ce2
+ Container team-f-delivery4-kc-db-1 Running 
+ Container team-f-delivery4-mailpit-1 Running 
+ Container team-f-delivery4-keycloak-2 Running 
+ Container team-f-delivery4-keycloak-3 Running 
+ Container team-f-delivery4-lb-1 Running 
+ Container team-f-delivery4-keycloak-4 Creating 
+ Container team-f-delivery4-keycloak-4 Created 
+ Container team-f-delivery4-kc-db-1 Waiting 
+ Container team-f-delivery4-kc-db-1 Healthy 
+ Container team-f-delivery4-keycloak-4 Starting 
+ Container team-f-delivery4-keycloak-4 Started 
+ Container team-f-delivery4-keycloak-4 Waiting 
+ Container team-f-delivery4-keycloak-3 Waiting 
+ Container team-f-delivery4-keycloak-2 Waiting 
+ Container team-f-delivery4-keycloak-4 Healthy 
+ Container team-f-delivery4-keycloak-3 Healthy 
+ Container team-f-delivery4-keycloak-2 Healthy 
+ Container team-f-delivery4-mailpit-1 Waiting 
+ Container team-f-delivery4-keycloak-4 Waiting 
+ Container team-f-delivery4-keycloak-3 Waiting 
+ Container team-f-delivery4-keycloak-2 Waiting 
+ Container team-f-delivery4-lb-1 Waiting 
+ Container team-f-delivery4-kc-db-1 Waiting 
+ Container team-f-delivery4-mailpit-1 Healthy 
+ Container team-f-delivery4-lb-1 Healthy 
+ Container team-f-delivery4-kc-db-1 Healthy 
+ Container team-f-delivery4-keycloak-4 Healthy 
+ Container team-f-delivery4-keycloak-3 Healthy 
+ Container team-f-delivery4-keycloak-2 Healthy 
+679f78ff47fb42d4848b8c3cd76395a28dd4eb450fdd7a1945346501d5612b9a
+679f78ff47fb42d4848b8c3cd76395a28dd4eb450fdd7a1945346501d5612b9a
+ Container team-f-delivery4-kc-db-1 Running 
+ Container team-f-delivery4-mailpit-1 Running 
+ Container team-f-delivery4-keycloak-3 Running 
+ Container team-f-delivery4-keycloak-4 Running 
+ Container team-f-delivery4-lb-1 Running 
+ Container team-f-delivery4-kc-db-1 Waiting 
+ Container team-f-delivery4-kc-db-1 Healthy 
+ Container team-f-delivery4-keycloak-4 Waiting 
+ Container team-f-delivery4-keycloak-3 Waiting 
+ Container team-f-delivery4-keycloak-4 Healthy 
+ Container team-f-delivery4-keycloak-3 Healthy 
+ Container team-f-delivery4-lb-1 Waiting 
+ Container team-f-delivery4-kc-db-1 Waiting 
+ Container team-f-delivery4-mailpit-1 Waiting 
+ Container team-f-delivery4-keycloak-4 Waiting 
+ Container team-f-delivery4-keycloak-3 Waiting 
+ Container team-f-delivery4-mailpit-1 Healthy 
+ Container team-f-delivery4-kc-db-1 Healthy 
+ Container team-f-delivery4-lb-1 Healthy 
+ Container team-f-delivery4-keycloak-4 Healthy 
+ Container team-f-delivery4-keycloak-3 Healthy 

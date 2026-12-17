@@ -1,0 +1,12 @@
+# Táctica de QS-3: detección de fuerza bruta con bloqueo temporal de la cuenta.
+# Categoría (Bass et al.): Reaccionar a ataques -> restringir el login (bloquear la cuenta).
+# Antes de usarlo: python quality/qs-3/realm-bloqueo.py (genera deploy/overlays/qs-3-realm/).
+#   docker compose -f docker-compose.yml -f deploy/overlays/qs-3-bloqueo.yml up -d --wait
+# Solo cambia qué realm se importa; Compose fusiona los volúmenes por ruta de destino.
+services:
+  keycloak:
+    volumes:
+      - ./deploy/overlays/qs-3-realm:/opt/keycloak/data/import:ro
+  k6:
+    environment:
+      FUERZA_BRUTA: "true"   # base/verificar.js comprueba que la táctica esté activa

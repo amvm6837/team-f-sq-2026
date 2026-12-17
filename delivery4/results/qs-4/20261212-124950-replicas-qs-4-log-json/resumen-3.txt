@@ -1,0 +1,12 @@
+results/qs-4/20261212-124950-replicas-qs-4-log-json/1/resumen.txt:logins fallidos desde el cambio: 0 (umbral 0) 
+results/qs-4/20261212-124950-replicas-qs-4-log-json/1/resumen.txt:ventana con fallos: 0 s
+results/qs-4/20261212-124950-replicas-qs-4-log-json/1/resumen.txt:duración del despliegue: 79.5 s (umbral 300 s); exit del despliegue: 0
+results/qs-4/20261212-124950-replicas-qs-4-log-json/1/resumen.txt:QS-4: PASS
+results/qs-4/20261212-124950-replicas-qs-4-log-json/2/resumen.txt:logins fallidos desde el cambio: 0 (umbral 0) 
+results/qs-4/20261212-124950-replicas-qs-4-log-json/2/resumen.txt:ventana con fallos: 0 s
+results/qs-4/20261212-124950-replicas-qs-4-log-json/2/resumen.txt:duración del despliegue: 80.3 s (umbral 300 s); exit del despliegue: 0
+results/qs-4/20261212-124950-replicas-qs-4-log-json/2/resumen.txt:QS-4: PASS
+results/qs-4/20261212-124950-replicas-qs-4-log-json/3/resumen.txt:logins fallidos desde el cambio: 0 (umbral 0) 
+results/qs-4/20261212-124950-replicas-qs-4-log-json/3/resumen.txt:ventana con fallos: 0 s
+results/qs-4/20261212-124950-replicas-qs-4-log-json/3/resumen.txt:duración del despliegue: 79.8 s (umbral 300 s); exit del despliegue: 0
+results/qs-4/20261212-124950-replicas-qs-4-log-json/3/resumen.txt:QS-4: PASS

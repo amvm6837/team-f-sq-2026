@@ -1,0 +1,32 @@
+intento,segundo,es_la_correcta,codigo,error,descripcion,access_token,duracion_s
+1,0.0,False,400,invalid_grant,Invalid user credentials,False,0.141
+2,1.5,False,400,invalid_grant,Invalid user credentials,False,0.063
+3,3.0,False,400,invalid_grant,Invalid user credentials,False,0.047
+4,4.5,False,400,invalid_grant,Invalid user credentials,False,0.063
+5,6.0,False,400,invalid_grant,Invalid user credentials,False,0.063
+6,7.5,False,400,invalid_grant,Invalid user credentials,False,0.063
+7,9.0,False,400,invalid_grant,Invalid user credentials,False,0.063
+8,10.5,False,400,invalid_grant,Invalid user credentials,False,0.047
+9,12.0,False,400,invalid_grant,Invalid user credentials,False,0.063
+10,13.52,False,400,invalid_grant,Invalid user credentials,False,0.047
+11,15.0,False,400,invalid_grant,Invalid user credentials,False,0.047
+12,16.5,False,400,invalid_grant,Invalid user credentials,False,0.063
+13,18.0,False,400,invalid_grant,Invalid user credentials,False,0.063
+14,19.5,False,400,invalid_grant,Invalid user credentials,False,0.047
+15,21.0,False,400,invalid_grant,Invalid user credentials,False,0.063
+16,22.5,False,400,invalid_grant,Invalid user credentials,False,0.063
+17,24.0,False,400,invalid_grant,Invalid user credentials,False,0.047
+18,25.5,False,400,invalid_grant,Invalid user credentials,False,0.047
+19,27.0,False,400,invalid_grant,Invalid user credentials,False,0.047
+20,28.5,False,400,invalid_grant,Invalid user credentials,False,0.063
+21,30.0,False,400,invalid_grant,Invalid user credentials,False,0.047
+22,31.5,False,400,invalid_grant,Invalid user credentials,False,0.063
+23,33.0,False,400,invalid_grant,Invalid user credentials,False,0.047
+24,34.5,False,400,invalid_grant,Invalid user credentials,False,0.063
+25,36.0,False,400,invalid_grant,Invalid user credentials,False,0.047
+26,37.5,False,400,invalid_grant,Invalid user credentials,False,0.032
+27,39.0,False,400,invalid_grant,Invalid user credentials,False,0.047
+28,40.5,False,400,invalid_grant,Invalid user credentials,False,0.047
+29,42.0,False,400,invalid_grant,Invalid user credentials,False,0.032
+30,43.5,False,400,invalid_grant,Invalid user credentials,False,0.063
+31,110.0,True,200,,,True,0.328

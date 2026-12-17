@@ -1,0 +1,5 @@
+2026-12-15T18:53:10.382756713Z Server keycloak/kc1 ('keycloak') is UP/READY (resolves again).
+2026-12-15T18:53:10.382783295Z [WARNING]  (8) : Server keycloak/kc1 ('keycloak') is UP/READY (resolves again).
+--- peticiones por código HTTP (incluye base/verificar.js y el calentamiento)
+   1424 200
+      1 400

@@ -1,0 +1,7 @@
+veredicto=FAIL (1 repeticiones)
+p95_ms: 4555.6 -> mediana 4555.633
+errores_servidor_%: 41.164 -> mediana 41.164
+peticiones_por_s: 155.8 -> mediana 155.800
+p95_login_ms: 5007.5 -> mediana 5007.478
+p95_renovacion_ms: 3815.9 -> mediana 3815.879
+p95_userinfo_ms: 3617.9 -> mediana 3617.872

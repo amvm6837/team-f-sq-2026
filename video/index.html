@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipo F · Resumen de las entregas 1 a 4 · Keycloak Organizations</title>
+<style>
+  :root{
+    --bg:#0f1720; --panel:#16212d; --panel2:#1c2a39; --line:#2a3b4f;
+    --ink:#e8eef5; --muted:#9fb0c3; --accent:#4fa3ff; --pass:#2fbf71; --fail:#ef5350; --warn:#f2b33d;
+    --d1:#7c8cff; --d2:#29b6c9; --d3:#f2a541; --d4:#4fd08a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+  header{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px;background:#0b1118;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header .brand{font-weight:700;margin-right:10px;color:var(--muted);font-size:13px;letter-spacing:.08em}
+  nav{display:flex;gap:4px;flex-wrap:wrap}
+  nav button{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:8px;padding:5px 8px;font:inherit;font-size:13px;cursor:pointer}
+  nav button:hover{color:var(--ink);background:var(--panel)}
+  nav button[aria-selected=true]{color:var(--ink);background:var(--panel2);border-color:var(--line)}
+  nav .sep{width:1px;background:var(--line);margin:0 6px}
+  nav button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .timer{margin-left:auto;font:600 14px ui-monospace,Consolas,monospace;color:var(--muted);display:flex;gap:12px;align-items:center}
+  .timer b{color:var(--ink)} .timer .over{color:var(--warn)}
+  main{flex:1;overflow:auto}
+  section.slide{display:none;max-width:1280px;margin:0 auto;padding:26px 34px 40px}
+  section.slide.on{display:block}
+  .tag{display:inline-block;font:700 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.1em;padding:5px 8px;border-radius:6px;background:var(--panel2);color:var(--muted);margin-bottom:10px}
+  h1{font-size:34px;margin:0 0 6px;line-height:1.15}
+  h2{font-size:26px;margin:0 0 14px;line-height:1.2}
+  h3{font-size:16px;margin:0 0 8px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+  p{margin:0 0 10px}
+  .lead{color:var(--muted);font-size:18px;margin-bottom:18px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .g-shot{grid-template-columns:1.05fr 1fr}
+  @media (max-width:900px){.g2,.g3,.g4,.g-shot{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card ul{margin:0;padding-left:18px} .card li{margin:3px 0}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .v{font-size:30px;font-weight:700;line-height:1.1}
+  .kpi .l{color:var(--muted);font-size:14px}
+  .take{margin-top:16px;border-left:4px solid var(--accent);background:var(--panel2);padding:12px 16px;border-radius:0 10px 10px 0;font-size:17px}
+  .pass{color:var(--pass);font-weight:700} .fail{color:var(--fail);font-weight:700} .warn{color:var(--warn);font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;background:var(--panel2)}
+  td.c,th.c{text-align:center}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font:700 12px ui-monospace,Consolas,monospace}
+  .pill.p{background:rgba(47,191,113,.15);color:var(--pass)} .pill.f{background:rgba(239,83,80,.15);color:var(--fail)}
+  figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  figure img{display:block;width:100%;height:auto;cursor:zoom-in;background:#fff}
+  figure figcaption{font-size:12.5px;color:var(--muted);padding:7px 10px;font-family:ui-monospace,Consolas,monospace}
+  pre.term{margin:0;background:#05090d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:13px/1.5 ui-monospace,Consolas,monospace;color:#cfe3d6;white-space:pre-wrap;overflow:auto}
+  pre.term .h{color:#7f93a8} pre.term .ok{color:var(--pass)} pre.term .ko{color:var(--fail)}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:6px 0 16px}
+  .flow span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+  .flow i{color:var(--muted);font-style:normal}
+  .member{display:flex;gap:10px;align-items:flex-start}
+  .avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--panel2);border:1px solid var(--line)}
+  .notes{display:none;margin-top:18px;border:1px dashed var(--warn);border-radius:10px;padding:10px 14px;color:#f7dca0;font-size:15px}
+  body.show-notes .notes{display:block}
+  .bar{height:12px;border-radius:6px;background:var(--panel2);overflow:hidden;position:relative}
+  .bar>span{position:absolute;inset:0 auto 0 0;border-radius:6px}
+  .hint{position:fixed;right:12px;bottom:10px;font-size:12px;color:#5d7186}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out;padding:20px}
+  #lb img{max-width:96vw;max-height:92vh;background:#fff;border-radius:8px}
+  #lb.on{display:flex}
+  .cover{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+  .cover h1{font-size:46px}
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .timeline .card{border-top:4px solid}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">EQUIPO F · SQ 2026-II</span>
+  <nav id="tabs" role="tablist"></nav>
+  <div class="timer" title="Tiempo en esta pestaña / tiempo objetivo · total">
+    <span><b id="tSlide">0:00</b>/<span id="tTarget">0:00</span></span>
+    <span>Σ <b id="tTotal">0:00</b>/7:00</span>
+  </div>
+</header>
+<main id="main">
+
+<!-- ============ PORTADA ============ -->
+<section class="slide" data-title="Inicio" data-sec="10" data-color="#9fb0c3">
+  <div class="cover">
+    <span class="tag">SOFTWARE QUALITY 2026-II · EQUIPO F</span>
+    <h1>De componente a atributos de calidad:<br>cuatro entregas verificando Keycloak Organizations</h1>
+    <p class="lead">Misma versión bajo prueba en las cuatro entregas: Keycloak <code>999.0.0-SNAPSHOT</code>, commit <code>main@d22c7c58</code>, imagen <code>team-f/keycloak</code> construida por el equipo en la entrega 2.</p>
+    <p>Jeyson Steven Amado Aguillon · Sergio Arévalo · Juan David Carranza Sánchez · Luis Hernán Gómez Banoy · Diana Fernanda Reyes Marciales · Andrés Mauricio Velandia Moya</p>
+    <div class="timeline">
+      <div class="card" style="border-top-color:var(--d1)"><h3 style="color:var(--d1)">Entrega 1</h3>Componente<br><span class="pass">114/114 PASS</span></div>
+      <div class="card" style="border-top-color:var(--d2)"><h3 style="color:var(--d2)">Entrega 2</h3>Integración<br><b>9 defectos</b> en las costuras</div>
+      <div class="card" style="border-top-color:var(--d3)"><h3 style="color:var(--d3)">Entrega 3</h3>Sistema, funcional<br><b>56 PASS · 1 FAIL real</b></div>
+      <div class="card" style="border-top-color:var(--d4)"><h3 style="color:var(--d4)">Entrega 4</h3>Sistema, no funcional<br><b>6 atributos · 5 tácticas</b></div>
+    </div>
+  </div>
+  <div class="notes">10 s. "Somos el equipo F. En cuatro entregas verificamos la feature Organizations de Keycloak, siempre la misma versión, subiendo de nivel: componente, integración, sistema funcional y, por último, atributos de calidad."</div>
+</section>
+
+<!-- ============ ENTREGA 1 ============ -->
+<section class="slide" data-title="E1 · Componente" data-sec="35" data-color="var(--d1)">
+  <span class="tag" style="color:var(--d1)">ENTREGA 1 · VERIFICACIÓN DE COMPONENTE</span>
+  <h2>Seis componentes en cuatro tiers, cada uno probado en aislamiento</h2>
+  <div class="grid g-shot">
+    <div>
+      <div class="grid g2" style="margin-bottom:14px">
+        <div class="kpi"><div class="v pass">114/114</div><div class="l">PASS con un solo comando, en 4 tiers (datos, lógica, API, UI)</div></div>
+        <div class="kpi"><div class="v">114/114</div><div class="l">tests puestos en rojo a propósito inyectando la falla que su contrato prohíbe</div></div>
+        <div class="kpi"><div class="v">97–100 %</div><div class="l">mutación (PIT) en validador y recursos REST, después del fortalecimiento</div></div>
+        <div class="kpi"><div class="v">3 defectos</div><div class="l">p. ej. <code>update</code> con cuerpo nulo → 500 en vez de 400 (H-A1)</div></div>
+      </div>
+      <div class="card"><h3>Qué se logró</h3><ul>
+        <li>Tablas <code>ORG</code>/<code>ORG_DOMAIN</code> (PostgreSQL real con <code>ROLLBACK</code>), <code>OrganizationMemberValidator</code>, recursos REST y la vista <code>DetailOrganization</code>.</li>
+        <li>Tests Java en un contenedor <b>sin red</b>; UI con dobles en los contextos de React.</li>
+        <li>Se demostró por qué el runner anterior daba "todo verde": sus tiers eran <code>echo</code> (FX-9).</li>
+      </ul></div>
+    </div>
+    <div class="grid" style="gap:10px">
+      <figure><img src="img/d1-pit.png" alt="Reporte PIT: 61 de 62 mutantes cubiertos muertos"><figcaption>delivery1/results/pit-despues/index.html · PIT 1.30.2</figcaption></figure>
+      <pre class="term"><span class="h"># delivery1/results/runner-final.txt</span>
+=== RESUMEN GLOBAL: <span class="ok">PASS</span> - 114 veredictos: 114 PASS, 0 FAIL, 0 ERROR
+    tiers: datos=PASS, logica=PASS, api=PASS, ui=PASS - exit 0</pre>
+    </div>
+  </div>
+  <div class="take">Respuesta al feedback inicial ("las pruebas no se ejecutaron"): ahora todo se ejecuta, cada test puede fallar y la adecuación se mide con cobertura y mutación.</div>
+  <div class="notes">35 s. Énfasis: aislamiento demostrado y "romper a propósito". Mencionar el defecto H-A1 (cuerpo nulo → 500).</div>
+</section>
+
+<!-- ============ ENTREGA 2 ============ -->
+<section class="slide" data-title="E2 · Integración" data-sec="40" data-color="var(--d2)">
+  <span class="tag" style="color:var(--d2)">ENTREGA 2 · VERIFICACIÓN DE INTEGRACIÓN</span>
+  <h2>Cuatro conectores reales; el oráculo mira al otro lado del conector</h2>
+  <div class="grid g-shot">
+    <div>
+      <figure style="margin-bottom:12px"><img src="img/d2-diagrama.png" alt="Diagrama de componentes y conectores K1 a K5"><figcaption>delivery2/evidence/diagramas/componentes-conectores.png</figcaption></figure>
+      <pre class="term"><span class="h"># corrida de referencia results/20261201-193625/</span>
+Global: 71 veredictos: 59 PASS, <span class="ko">12 FAIL</span>, 0 ERROR, exit 1  (576 s)
+<span class="h"># los 12 FAIL son hallazgos confirmados H-1 … H-9</span></pre>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px"><h3>Sub-estructuras por riesgo</h3><ul>
+        <li><b>S1</b> Keycloak ↔ PostgreSQL (JDBC), con Toxiproxy</li>
+        <li><b>S2</b> admin-client ↔ Admin REST, <b>por contrato</b> en ambos lados</li>
+        <li><b>S3</b> Keycloak ↔ SMTP (Mailpit)</li>
+        <li><b>S4</b> Keycloak ↔ IdP OIDC (2.º Keycloak), con Playwright</li>
+      </ul></div>
+      <figure><img src="img/d2-i4.png" alt="Pantalla de revisión de perfil con error de dominio"><figcaption>s4/I4-error-dominio.png · Playwright</figcaption></figure>
+    </div>
+  </div>
+  <div class="take">9 defectos, todos en las costuras: el límite de longitud solo existe en la BD (256 caracteres → 500, H-1), una carrera de duplicados da 500 (H-2) y un correo sale sin su invitación guardada (H-4).</div>
+  <div class="notes">40 s. Entorno efímero con Testcontainers y puertos aleatorios. Lección: el oráculo en el conector (BD, buzón, log del IdP) hizo visibles H-1, H-4 y H-9.</div>
+</section>
+
+<!-- ============ ENTREGA 3 ============ -->
+<section class="slide" data-title="E3 · Sistema" data-sec="35" data-color="var(--d3)">
+  <span class="tag" style="color:var(--d3)">ENTREGA 3 · VERIFICACIÓN FUNCIONAL DE SISTEMA</span>
+  <h2>Caja negra: 14 requisitos, 57 casos, un despliegue de un comando</h2>
+  <div class="grid g-shot">
+    <div>
+      <div class="grid g3" style="margin-bottom:12px">
+        <div class="kpi"><div class="v">6</div><div class="l">funcionalidades elegidas por riesgo</div></div>
+        <div class="kpi"><div class="v">51 + 6</div><div class="l">casos por API + escenarios de UI (Selenium, Page Object)</div></div>
+        <div class="kpi"><div class="v">31 s</div><div class="l"><code>docker compose up -d --wait</code></div></div>
+      </div>
+      <div class="card" style="margin-bottom:12px"><h3>Cuatro técnicas</h3>
+        Partición de equivalencia · valores límite · transición de estados · tabla de decisión. Más una sesión exploratoria.</div>
+      <pre class="term"><span class="h"># results/20261207-191148-referencia/veredictos.txt</span>
+56 PASS
+<span class="ko">FAIL</span> T24 FR-06 test_domain_shape_rules[T24]
+  'p0.p1.p2.p3.p4.p5.p6.p7.p8.dbe4a3f24.test' debía rechazarse: <span class="ko">&lt;201&gt;</span>
+<span class="h"># FR-06: 8 tests, 7 passed, 1 failed  → defecto real H-1</span></pre>
+    </div>
+    <div>
+      <figure><img src="img/d3-e21-u4.png" alt="Error Invalid parameter redirect_uri en el experimento E2.1"><figcaption>results/20261207-190323-E2.1 · cliente mal configurado: solo falla la UI</figcaption></figure>
+    </div>
+  </div>
+  <div class="take">"Romper a propósito": con Keycloak detenido, 57 INCONCLUSO y 0 FAIL; con el cliente mal configurado, solo fallan los escenarios de UI. La API y la UI ven defectos distintos.</div>
+  <div class="notes">35 s. El único FAIL es real: un dominio de 11 partes se acepta aunque la documentación dice máximo 10. La exploratoria encontró H-2: un nombre de 256 caracteres da 500 (lo retomamos en QS-6).</div>
+</section>
+
+<!-- ============ ENTREGA 4 · VISIÓN ============ -->
+<section class="slide" data-title="E4 · Enfoque" data-sec="40" data-color="var(--d4)">
+  <span class="tag" style="color:var(--d4)">ENTREGA 4 · VERIFICACIÓN NO FUNCIONAL DE SISTEMA</span>
+  <h2>Seis atributos de calidad, uno por escenario, con la misma cadena</h2>
+  <div class="flow"><span>Escenario (6 elementos)</span><i>→</i><span>Modelo del estímulo</span><i>→</i><span>Prueba</span><i>→</i><span>Veredicto vs. umbral</span><i>→</i><span>Diagnóstico</span><i>→</i><span>Táctica</span><i>→</i><span>La misma prueba otra vez</span><i>→</i><span>Regresión de los demás</span></div>
+  <div class="grid g2">
+    <div class="card"><h3>Ejecución (caja negra, por el punto de entrada)</h3>
+      <table><tr><th>ID</th><th>Atributo</th><th>Riesgo</th></tr>
+      <tr><td>QS-1</td><td>Performance</td><td>Todas las aplicaciones dependen del login</td></tr>
+      <tr><td>QS-2</td><td>Escalabilidad</td><td>Pico de inicio de jornada; el hash cuesta CPU</td></tr>
+      <tr><td>QS-3</td><td>Seguridad</td><td>Fuerza bruta: la protección viene desactivada</td></tr></table></div>
+    <div class="card"><h3>Diseño (ensayo de cambio)</h3>
+      <table><tr><th>ID</th><th>Atributo</th><th>Riesgo</th></tr>
+      <tr><td>QS-4</td><td>Deployabilidad</td><td>Si Keycloak cae al desplegar, nadie entra</td></tr>
+      <tr><td>QS-5</td><td>Integrabilidad</td><td>Cada app nueva repite la integración</td></tr>
+      <tr><td>QS-6</td><td>Modificabilidad</td><td>D3:H-2 sigue abierto (256 caracteres → 500)</td></tr></table></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><b>Despliegue</b><br><code>cliente → HAProxy → Keycloak ×1 (hasta 4) → PostgreSQL</code>; Keycloak limitado a 2 vCPU y 2 GB.</div>
+    <div class="card"><b>Datos</b><br>Realm generado por script: 1.000 usuarios, 100 organizaciones de 10 miembros.</div>
+    <div class="card"><b>Validez</b><br>Umbrales fijados el 12-dic <b>antes</b> de correr; datos reiniciados; calentamiento; ≥ 3 repeticiones; una sola máquina de referencia.</div>
+  </div>
+  <div class="notes">40 s. Regla del equipo: un escenario sin sus seis elementos (fuente, estímulo, artefacto, entorno, respuesta, medida con umbral y fuente del umbral) no existe. Los umbrales de QS-1/QS-2 vienen de los SLO de ejemplo de Keycloak: p95 &lt; 250 ms y errores &lt; 0,1 %.</div>
+</section>
+
+<!-- ============ ENTREGA 4 · EQUIPO ============ -->
+<section class="slide" data-title="E4 · Equipo" data-sec="45" data-color="var(--d4)">
+  <span class="tag" style="color:var(--d4)">ENTREGA 4 · TRABAJO EN EQUIPO</span>
+  <h2>Tres frentes en paralelo sin pisarnos, integrados en una sola máquina</h2>
+  <div class="grid g3">
+    <div class="card member"><div class="avatar">JA</div><div><b>Jeyson Amado</b><br><span class="lead" style="font-size:14px">QS-1 Performance · QS-2 Escalabilidad</span><br>Carga con k6, <i>knee point</i>, variación QS-2b y táctica de 4 vCPU.</div></div>
+    <div class="card member"><div class="avatar">DR</div><div><b>Diana Reyes</b><br><span class="lead" style="font-size:14px">QS-3 Seguridad</span><br>Modelo de ataque, exploit propio, ZAP y Trivy con triage, X18 confirmado, costo del bloqueo.</div></div>
+    <div class="card member"><div class="avatar">JC</div><div><b>Juan Carranza</b><br><span class="lead" style="font-size:14px">QS-4 · QS-5 · QS-6 · base común</span><br>Despliegue base, regresión cruzada en la máquina de referencia y documento.</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Reglas de colaboración</h3><ul>
+      <li><b>Un dueño por archivo</b>: <code>quality/qs-N</code>, <code>results/qs-N</code>, <code>evidence/qs-N.md</code> son del responsable.</li>
+      <li><b>Una táctica es un <i>overlay</i></b>, nunca una edición de la base: se combina con las demás y se revierte quitando un <code>-f</code>.</li>
+      <li>Ramas <code>d4/jeyson</code>, <code>d4/diana</code>, <code>d4/juan</code> → PR a <code>entregable-4</code>.</li>
+      <li>Si una táctica cambia algo que otro mide (réplicas, CPU, realm), <b>se avisa antes</b>.</li>
+      <li><b>Nunca dos mediciones a la vez</b> en la misma máquina.</li>
+    </ul></div>
+    <div class="card"><h3>Puntos de acuerdo del equipo</h3><ul>
+      <li>12-dic: umbrales de los seis escenarios aprobados <b>antes</b> de la primera corrida.</li>
+      <li>La base común se desplegó en las máquinas de Jeyson y Diana; la imagen se compartió con <code>docker save</code>.</li>
+      <li>QS-2 pasó en la máquina de referencia y falló en la de desarrollo: en vez de mover el umbral, Jeyson aprobó la variación QS-2b (400 usuarios).</li>
+      <li>Tablero en el README: cada quien actualiza <b>solo su fila</b>.</li>
+      <li>16-dic: documento revisado y aprobado por el equipo.</li>
+    </ul></div>
+  </div>
+  <div class="take">Cada quien probó en su máquina; las cifras de "antes" y "después" del documento salen de <b>una sola máquina de referencia</b>, con todas las tácticas integradas.</div>
+  <div class="notes">45 s. Este es el punto central de la entrega: tres responsables trabajando en paralelo y una regresión cruzada en la que participan todos. Las reglas "un dueño por archivo" y "táctica = overlay" son las que permitieron combinar las cinco tácticas sin conflictos.</div>
+</section>
+
+<!-- ============ ENTREGA 4 · EJECUCIÓN ============ -->
+<section class="slide" data-title="E4 · QS-1 a QS-3" data-sec="60" data-color="var(--d4)">
+  <span class="tag" style="color:var(--d4)">ENTREGA 4 · ESCENARIOS DE EJECUCIÓN</span>
+  <h2>Performance, escalabilidad y seguridad, medidos como caja negra</h2>
+  <div class="grid g2">
+    <div>
+      <div class="card" style="margin-bottom:12px"><h3>QS-1 y QS-2 · k6, mezcla 20 % login / 60 % renovación / 20 % userinfo</h3>
+        <table>
+          <tr><th>Escenario</th><th>Config.</th><th class="c">p95 mediana</th><th class="c">Veredicto</th></tr>
+          <tr><td>QS-1 (20 usuarios)</td><td>2 vCPU</td><td class="c">28,8 ms</td><td class="c"><span class="pill p">PASS</span></td></tr>
+          <tr><td>QS-2 (200)</td><td>2 vCPU</td><td class="c">19,8 ms</td><td class="c"><span class="pill p">PASS</span></td></tr>
+          <tr><td><b>QS-2b (400)</b></td><td>2 vCPU</td><td class="c"><b>1.024,7 ms</b></td><td class="c"><span class="pill f">FAIL</span></td></tr>
+          <tr><td><b>QS-2b (400)</b></td><td>4 vCPU</td><td class="c"><b>19,6 ms</b></td><td class="c"><span class="pill p">PASS</span></td></tr>
+        </table>
+        <p style="margin-top:10px;font-size:14px;color:var(--muted)">Umbral: p95 &lt; 250 ms y errores &lt; 0,1 % (SLO de ejemplo de Keycloak). <i>Knee point</i> con 2 vCPU entre 200 y 300 usuarios.</p>
+      </div>
+      <pre class="term"><span class="h"># results/qs-2/20261215-203304-qs-2b-400-base/resumen-3.txt</span>
+veredicto=<span class="ko">FAIL</span> (3 repeticiones)
+p95_ms: 1085.9, 1024.7, 917.9 -> mediana 1024.688
+p95_login_ms: 1309.5, 1309.1, 1286.3
+<span class="h"># results/qs-2/20261215-204055-qs-2b-400-cpu4/resumen-3.txt</span>
+veredicto=<span class="ok">PASS</span> (3 repeticiones)
+p95_ms: 19.1, 20.8, 19.6 -> mediana 19.556</pre>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px"><h3>QS-3 · diccionario de 100 contraseñas, la correcta en la #50</h3>
+        <pre class="term" style="margin-bottom:8px"><span class="h"># base: bruteForceProtected=false</span>
+el intento con la contraseña correcta: #50 -> 200 con access_token
+logins exitosos del atacante: 1 (umbral 0)   QS-3: <span class="ko">FAIL</span>  (3/3)
+<span class="h"># táctica: bloqueo temporal</span>
+#50 -> 400 invalid_grant 'Invalid user credentials'
+logins exitosos del atacante: 0 (umbral 0)   QS-3: <span class="ok">PASS</span>  (3/3)</pre>
+        <p style="font-size:14px;color:var(--muted);margin:0">QS-3v: con 30 fallos, 65 s de espera y la correcta, el atacante entra en la #31 → la táctica <b>frena, no impide</b>.</p>
+      </div>
+      <div class="grid g2" style="gap:10px">
+        <figure><img src="img/d4-zap.png" alt="Reporte ZAP: 0 High, 4 Medium"><figcaption>ZAP 2.16.1 · 0 High; triage: endurecimiento</figcaption></figure>
+        <figure><img src="img/d4-x18.png" alt="Account is disabled antes de pedir la contraseña"><figcaption>x18.py · enumeración de cuentas (CWE-204)</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="notes">60 s. QS-1 pasa con margen. QS-2 pasó en la máquina de referencia, así que se buscó la carga que lo hace fallar: QS-2b con 400 usuarios. Diagnóstico: Keycloak frenado por su límite de CPU el 100 % del tiempo (hash argon2). Seguridad: la evidencia es un exploit reproducible, no el reporte de la herramienta; ZAP y Trivy solo dan candidatos.</div>
+</section>
+
+<!-- ============ ENTREGA 4 · DISEÑO ============ -->
+<section class="slide" data-title="E4 · QS-4 a QS-6" data-sec="55" data-color="var(--d4)">
+  <span class="tag" style="color:var(--d4)">ENTREGA 4 · ESCENARIOS DE DISEÑO</span>
+  <h2>Desplegar, integrar y cambiar: cuánto cuesta y qué se rompe</h2>
+  <div class="grid g3">
+    <div class="card"><h3>QS-4 · Deployabilidad</h3>
+      <p>Activar métricas con un cliente que inicia sesión cada 500 ms. Umbral: <b>0 logins fallidos</b>, 1 comando, ≤ 5 min.</p>
+      <pre class="term"><span class="h"># base, 1 instancia</span>
+logins fallidos: 30 {'503': 30}
+ventana con fallos: 15.0 s   <span class="ko">FAIL</span>
+<span class="h"># rolling upgrade v2</span>
+logins fallidos: 0
+duración: 80.2 s             <span class="ok">PASS</span></pre>
+      <p style="font-size:14px;color:var(--muted);margin-top:8px">La v1 de la táctica falló 1 vez: HAProxy daba por sana una instancia antes de su primer chequeo. Se corrigió con <code>init-state down</code>.</p></div>
+    <div class="card"><h3>QS-5 · Integrabilidad</h3>
+      <p>Integrar "Portal B2B" por OIDC con alias, id y <code>plan</code> en el token, <b>sin cambiar a los clientes existentes</b>.</p>
+      <pre class="term"><span class="h"># vía de la guía de Keycloak</span>
+datos del contrato: 3 de 3
+cambios en el token de sq-login: 2 (umbral 0)
+  organization: ["org-001"] -&gt;
+  {"org-001": {"plan": ["premium"], ...}}
+QS-5: <span class="ko">FAIL</span></pre>
+      <p style="font-size:14px;color:var(--muted);margin-top:8px">Táctica: <i>mapper</i> propio por cliente (encapsular) → <span class="pass">PASS</span> con otra app.</p></div>
+    <div class="card"><h3>QS-6 · Modificabilidad</h3>
+      <p>Umbral: ≤ 2 archivos en 1 módulo, 0 pruebas existentes tocadas, 4 de 4 casos.</p>
+      <table>
+        <tr><th>Cambio</th><th class="c">Archivos · módulos</th><th class="c"></th></tr>
+        <tr><td>Regla de 255 en <code>name</code></td><td class="c">1 · 1</td><td class="c"><span class="pill p">PASS</span></td></tr>
+        <tr><td>QS-6b: campo <code>contactEmail</code></td><td class="c"><b>9 · 5</b></td><td class="c"><span class="pill f">FAIL</span></td></tr>
+        <tr><td>Táctica: atributo</td><td class="c">0 · 0</td><td class="c"><span class="pill p">PASS</span></td></tr>
+      </table>
+      <p style="font-size:14px;color:var(--muted);margin-top:8px">La organización está escrita campo por campo en cada capa. Diferir el enlace: el dato es un atributo en ejecución.</p></div>
+  </div>
+  <div class="notes">55 s. En los escenarios de diseño, la segunda verificación se hace con otro cambio de la misma clase: registros en JSON (QS-4), otra aplicación "facturación" (QS-5) y otro campo "telefonoContacto" (QS-6). QS-6 ensayo 1 corrige D3:H-2 con 6 líneas en un archivo.</div>
+</section>
+
+<!-- ============ ENTREGA 4 · TÁCTICAS + REGRESIÓN ============ -->
+<section class="slide" data-title="E4 · Tácticas" data-sec="60" data-color="var(--d4)">
+  <span class="tag" style="color:var(--d4)">ENTREGA 4 · TÁCTICAS Y REGRESIÓN CRUZADA</span>
+  <h2>Cinco FAIL, cinco tácticas, y ninguna rompe a las demás</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Diagnóstico → táctica (Bass et al.) → costo</h3>
+      <table>
+        <tr><th>QS</th><th>Táctica</th><th>Costo</th></tr>
+        <tr><td>2b</td><td>Aumentar recursos: 2 → 4 vCPU</td><td>Doble de CPU; sigue el punto único de falla</td></tr>
+        <tr><td>3</td><td>Reaccionar al ataque: bloqueo temporal</td><td>El atacante puede dejar fuera al dueño 61 s</td></tr>
+        <tr><td>4</td><td><i>Rolling upgrade</i> con 2 réplicas</td><td>Doble de memoria; despliegue de 18 → 80 s</td></tr>
+        <tr><td>5</td><td>Encapsular: <i>mapper</i> por cliente</td><td>1–2 objetos más por aplicación</td></tr>
+        <tr><td>6b</td><td>Diferir el enlace: atributos</td><td>Sin tipo ni validación propia</td></tr>
+      </table>
+    </div>
+    <div class="card"><h3>Regresión cruzada (máquina de referencia)</h3>
+      <table id="matrix">
+        <tr><th>Táctica</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">D3</th></tr>
+      </table>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:8px">QS-1 = p95 mediana en ms. D3 = suite funcional de la entrega 3 igual a la referencia (56 PASS, FAIL conocido T24).</p>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><b>Réplicas × performance</b><br>El p95 de QS-1 sube de 28,8 a 33,4 ms: costo de la caché en clúster, lejos del umbral.</div>
+    <div class="card"><b>Réplicas × fuerza bruta</b><br>Hipótesis: cada réplica cuenta sus fallos y el atacante entra. Resultado: <span class="pass">PASS 3/3</span>, el contador se comparte. La hipótesis era falsa.</div>
+    <div class="card"><b>Escalar arriba vs. afuera</b><br>Con la misma CPU, 2 réplicas de 2 vCPU: p95 1.222 ms; 1 instancia de 4 vCPU: 19,6 ms.</div>
+  </div>
+  <div class="notes">60 s. Esta es la parte de equipo más visible: tras cada táctica se repitieron los seis escenarios y la suite de la entrega 3, combinando overlays de tres personas. Ningún PASS pasó a FAIL; los FAIL que quedan son escenarios medidos sin su propia táctica.</div>
+</section>
+
+<!-- ============ ENTREGA 4 · HALLAZGOS Y CIERRE ============ -->
+<section class="slide" data-title="E4 · Hallazgos y cierre" data-sec="40" data-color="var(--d4)">
+  <span class="tag" style="color:var(--d4)">ENTREGA 4 · HALLAZGOS Y CIERRE</span>
+  <h2>Lo que encontramos y lo que no prometemos</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Hallazgos</h3><ul>
+      <li><b>H-1</b> El chequeo de salud agrava la saturación: con 600 usuarios y 2 vCPU, HAProxy saca la instancia y responde 503 a todo (24 % de errores).</li>
+      <li><b>H-2</b> Seguir la guía de Keycloak para los <i>claims</i> cambia el token de <b>todos</b> los clientes.</li>
+      <li><b>H-3</b> Enumeración de cuentas: "Account is disabled" antes de pedir la contraseña (D3:X18 confirmado).</li>
+      <li><b>H-4</b> Una columna nueva no se crea al redesplegar una compilación propia con la misma versión.</li>
+    </ul></div>
+    <div class="card"><h3>Lo que no vale en producción</h3><ul>
+      <li>El veredicto de QS-2 depende del hardware: falla con 12 CPU y pasa con 32, con el mismo límite de 2 vCPU.</li>
+      <li>Generador y sistema en la misma máquina: las cifras <b>comparan configuraciones</b>, no prometen capacidad.</li>
+      <li>El bloqueo frena este ataque, no uno distribuido ni el robo de la base de contraseñas.</li>
+    </ul></div>
+  </div>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="kpi"><div class="v">6</div><div class="l">escenarios con sus seis elementos</div></div>
+    <div class="kpi"><div class="v">5</div><div class="l">FAIL diagnosticados y corregidos con táctica</div></div>
+    <div class="kpi"><div class="v">5 × 7</div><div class="l">configuraciones × verificaciones en la regresión cruzada</div></div>
+    <div class="kpi"><div class="v">1</div><div class="l">comando para desplegar y uno por escenario</div></div>
+  </div>
+  <div class="take">Hilo de las cuatro entregas: nada se reporta sin haberse ejecutado, el esperado se fija antes de correr y cada prueba se pone en rojo a propósito para confiar en su verde.</div>
+  <div class="notes">40 s. Cerrar con el hilo común y agradecer. "Gracias."</div>
+</section>
+
+</main>
+<div id="lb"><img alt=""></div>
+<div class="hint">← → cambiar pestaña · N notas · R reiniciar cronómetro</div>
+
+<script>
+// Matriz de regresión cruzada (team-F-p4-es.md §6.2)
+const M = [
+  ["Ninguna (base)", "P 28,8","P","F","F","F","F","Ref."],
+  ["QS-2: 4 vCPU",   "P 29,4","P","F","F","P","P","Ref."],
+  ["QS-3: bloqueo",  "P 29,7","P","P","F","P","P","Ref."],
+  ["QS-4: réplicas", "P 33,4","P","F","P","P","P","Ref."],
+  ["Todas",          "P 34,8","P","P","P","P","P","Ref."],
+];
+const mt = document.getElementById("matrix");
+for (const row of M) {
+  const tr = mt.insertRow();
+  row.forEach((v, i) => {
+    const td = tr.insertCell();
+    if (i === 0) { td.textContent = v; td.style.whiteSpace = "nowrap"; if (v === "Todas") td.style.fontWeight = 700; return; }
+    td.className = "c";
+    if (v.startsWith("P")) td.innerHTML = `<span class="pill p">${v.length > 1 ? v.slice(2) : "PASS"}</span>`;
+    else if (v === "F") td.innerHTML = `<span class="pill f">FAIL</span>`;
+    else td.textContent = v;
+  });
+}
+
+const slides = [...document.querySelectorAll("section.slide")];
+const nav = document.getElementById("tabs");
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+slides.forEach((s, i) => {
+  if (i === 1 || i === 4) nav.insertAdjacentHTML("beforeend", '<span class="sep"></span>');
+  const b = document.createElement("button");
+  b.setAttribute("role", "tab");
+  b.innerHTML = `<span class="dot" style="background:${s.dataset.color}"></span>${s.dataset.title}`;
+  b.title = `Objetivo: ${fmt(+s.dataset.sec)}`;
+  b.onclick = () => go(i);
+  nav.appendChild(b);
+});
+const tabs = [...nav.querySelectorAll("button")];
+const total = slides.reduce((a, s) => a + +s.dataset.sec, 0);
+console.assert(total === 420, "la suma de tiempos objetivo debe ser 7:00, es " + fmt(total));
+
+let cur = 0, slideStart = Date.now(), totalStart = null;
+function go(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => s.classList.toggle("on", k === cur));
+  tabs.forEach((b, k) => b.setAttribute("aria-selected", k === cur));
+  document.getElementById("tTarget").textContent = fmt(+slides[cur].dataset.sec);
+  document.getElementById("main").scrollTop = 0;
+  slideStart = Date.now();
+  if (totalStart === null && cur > 0) totalStart = Date.now();
+  location.hash = cur;
+}
+setInterval(() => {
+  const el = (Date.now() - slideStart) / 1000;
+  const t = document.getElementById("tSlide");
+  t.textContent = fmt(el);
+  t.className = el > +slides[cur].dataset.sec ? "over" : "";
+  document.getElementById("tTotal").textContent = fmt(totalStart ? (Date.now() - totalStart) / 1000 : 0);
+}, 250);
+
+document.addEventListener("keydown", e => {
+  if (lb.classList.contains("on")) { if (e.key === "Escape") lb.classList.remove("on"); return; }
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === "n" || e.key === "N") document.body.classList.toggle("show-notes");
+  else if (e.key === "r" || e.key === "R") { totalStart = Date.now(); slideStart = Date.now(); }
+  else if (/^[0-9]$/.test(e.key)) go(+e.key);
+});
+
+const lb = document.getElementById("lb");
+document.querySelectorAll("figure img").forEach(img => img.onclick = () => { lb.firstElementChild.src = img.src; lb.classList.add("on"); });
+lb.onclick = () => lb.classList.remove("on");
+
+go(+location.hash.slice(1) || 0);
+</script>
+</body>
+</html>

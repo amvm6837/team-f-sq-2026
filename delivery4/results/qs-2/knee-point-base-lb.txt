@@ -1,0 +1,2 @@
+usuarios | p95 ms | errores % | peticiones/s | logins/s | CPU media Keycloak | CPU media k6 | carpeta
+400 | 4555.6 | 41.164 | 155.8/s | 76.2 | 199 % | 12 % | results/qs-2/20261214-095314-knee-point-base-lb-400

@@ -1,0 +1,65 @@
+ Container team-f-delivery4-k6-run-08d936cb329a Creating 
+ Container team-f-delivery4-k6-run-08d936cb329a Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: base/verificar.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✗ 'rate==1' rate=91.66%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 12     24.411564/s
+    checks_succeeded...: 91.66% 11 out of 12
+    checks_failed......: 8.33%  1 out of 12
+
+    ✓ el admin inicia sesión
+    ✓ hay exactamente 1000 usuarios
+    ✓ hay exactamente 100 organizaciones
+    ✓ org-001 tiene 10 miembros
+    ✓ org-001 tiene plan=premium
+    ✗ fuerza bruta sin proteger (valor por defecto, QS-3)
+      ↳  0% — ✓ 0 / ✗ 1
+    ✓ un miembro inicia sesión
+    ✓ el emisor es el punto de entrada
+    ✓ el token trae su organización
+    ✓ userinfo responde
+    ✓ el token se renueva
+    ✓ una contraseña mala se rechaza
+
+    HTTP
+    http_req_duration..............: avg=44.38ms  min=7ms      med=19.18ms  max=193.33ms p(90)=94.6ms   p(95)=143.97ms
+      { expected_response:true }...: avg=44.16ms  min=7ms      med=18.39ms  max=193.33ms p(90)=104.47ms p(95)=148.9ms 
+    http_req_failed................: 9.09%  1 out of 11
+    http_reqs......................: 11     22.377267/s
+
+    EXECUTION
+    iteration_duration.............: avg=491.48ms min=491.48ms med=491.48ms max=491.48ms p(90)=491.48ms p(95)=491.48ms
+    iterations.....................: 1      2.034297/s
+
+    NETWORK
+    data_received..................: 17 kB  35 kB/s
+    data_sent......................: 9.0 kB 18 kB/s
+
+
+
+
+running (00m00.5s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.5s/10m0s  1/1 shared iters
+time="2026-12-15T19:59:49Z" level=error msg="thresholds on metrics 'checks' have been crossed"
+

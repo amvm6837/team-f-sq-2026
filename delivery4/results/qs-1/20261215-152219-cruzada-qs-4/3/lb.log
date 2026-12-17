@@ -1,0 +1,11 @@
+2026-12-15T20:29:25.900016742Z [WARNING]  (8) : Server keycloak/kc1 ('keycloak') is DOWN/READY (resolves again).
+2026-12-15T20:29:25.900018285Z [WARNING]  (8) : Server keycloak/kc2 ('keycloak') is DOWN/READY (resolves again).
+2026-12-15T20:29:25.900026320Z Server keycloak/kc1 ('keycloak') is DOWN/READY (resolves again).
+2026-12-15T20:29:25.900027693Z Server keycloak/kc2 ('keycloak') is DOWN/READY (resolves again).
+2026-12-15T20:29:26.107776247Z [WARNING]  (8) : Server keycloak/kc2 is UP, reason: Layer7 check passed, code: 200, check duration: 17ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-15T20:29:26.107779513Z Server keycloak/kc2 is UP, reason: Layer7 check passed, code: 200, check duration: 17ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-15T20:29:26.861135781Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 20ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-15T20:29:26.861148240Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 20ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+--- peticiones por código HTTP (incluye base/verificar.js y el calentamiento)
+   1620 200
+      1 400

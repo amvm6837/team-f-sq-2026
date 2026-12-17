@@ -1,0 +1,62 @@
+ Container team-f-delivery4-k6-run-7eaf1d6c5951 Creating 
+ Container team-f-delivery4-k6-run-7eaf1d6c5951 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: base/verificar.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 12      24.052731/s
+    checks_succeeded...: 100.00% 12 out of 12
+    checks_failed......: 0.00%   0 out of 12
+
+    ✓ el admin inicia sesión
+    ✓ hay exactamente 1000 usuarios
+    ✓ hay exactamente 100 organizaciones
+    ✓ org-001 tiene 10 miembros
+    ✓ org-001 tiene plan=premium
+    ✓ fuerza bruta sin proteger (valor por defecto, QS-3)
+    ✓ un miembro inicia sesión
+    ✓ el emisor es el punto de entrada
+    ✓ el token trae su organización
+    ✓ userinfo responde
+    ✓ el token se renueva
+    ✓ una contraseña mala se rechaza
+
+    HTTP
+    http_req_duration..............: avg=45.02ms  min=7.68ms   med=17.13ms  max=231.09ms p(90)=78.74ms  p(95)=154.92ms
+      { expected_response:true }...: avg=47.47ms  min=7.68ms   med=15.76ms  max=231.09ms p(90)=93.98ms  p(95)=162.53ms
+    http_req_failed................: 9.09%  1 out of 11
+    http_reqs......................: 11     22.048337/s
+
+    EXECUTION
+    iteration_duration.............: avg=498.84ms min=498.84ms med=498.84ms max=498.84ms p(90)=498.84ms p(95)=498.84ms
+    iterations.....................: 1      2.004394/s
+
+    NETWORK
+    data_received..................: 17 kB  34 kB/s
+    data_sent......................: 9.0 kB 18 kB/s
+
+
+
+
+running (00m00.5s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.5s/10m0s  1/1 shared iters

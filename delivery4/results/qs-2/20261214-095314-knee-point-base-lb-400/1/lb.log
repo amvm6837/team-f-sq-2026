@@ -1,0 +1,78 @@
+2026-12-14T14:54:16.929105107Z [WARNING]  (8) : Server keycloak/kc1 ('keycloak') is UP/READY (resolves again).
+2026-12-14T14:54:16.929166986Z Server keycloak/kc1 ('keycloak') is UP/READY (resolves again).
+2026-12-14T14:54:37.333644290Z Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1000ms. 0 active and 0 backup servers left. 183 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:54:37.333657866Z backend keycloak has no server available!
+2026-12-14T14:54:37.333651705Z [WARNING]  (8) : Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1000ms. 0 active and 0 backup servers left. 183 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:54:37.333707267Z [ALERT]    (8) : backend 'keycloak' has no server available!
+2026-12-14T14:54:39.024324897Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 689ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:54:39.024357476Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 689ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:54:43.029538059Z [WARNING]  (8) : Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1000ms. 0 active and 0 backup servers left. 328 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:54:43.029564690Z [ALERT]    (8) : backend 'keycloak' has no server available!
+2026-12-14T14:54:43.029538119Z Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1000ms. 0 active and 0 backup servers left. 328 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:54:43.029614747Z backend keycloak has no server available!
+2026-12-14T14:54:48.036537680Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 2ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:54:48.036566084Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 2ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:54:52.040682053Z Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 350 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:54:52.040713133Z backend keycloak has no server available!
+2026-12-14T14:54:52.040733111Z [WARNING]  (8) : Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 350 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:54:52.040740185Z [ALERT]    (8) : backend 'keycloak' has no server available!
+2026-12-14T14:54:57.048254432Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 1ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:54:57.048276646Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 1ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:01.052789843Z [WARNING]  (8) : Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 342 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:01.052835231Z [ALERT]    (8) : backend 'keycloak' has no server available!
+2026-12-14T14:55:01.052805253Z Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 342 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:01.052845521Z backend keycloak has no server available!
+2026-12-14T14:55:04.622855612Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 566ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:04.622875270Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 566ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:08.629159606Z Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 341 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:08.629185486Z backend keycloak has no server available!
+2026-12-14T14:55:08.629202544Z [WARNING]  (8) : Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 341 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:08.629209427Z [ALERT]    (8) : backend 'keycloak' has no server available!
+2026-12-14T14:55:11.634079666Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 2ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:11.634123721Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 2ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:15.637709820Z Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1000ms. 0 active and 0 backup servers left. 349 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:15.637736592Z backend keycloak has no server available!
+2026-12-14T14:55:15.637759611Z [WARNING]  (8) : Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1000ms. 0 active and 0 backup servers left. 349 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:15.637767236Z [ALERT]    (8) : backend 'keycloak' has no server available!
+2026-12-14T14:55:18.642702762Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 1ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:18.642739797Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 1ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:22.647167183Z [WARNING]  (8) : Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 325 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:22.647182473Z [ALERT]    (8) : backend 'keycloak' has no server available!
+2026-12-14T14:55:22.647196345Z Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 325 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:22.647202337Z backend keycloak has no server available!
+2026-12-14T14:55:25.653315829Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 2ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:25.653358712Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 2ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:29.658134058Z Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 335 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:29.658170659Z backend keycloak has no server available!
+2026-12-14T14:55:29.658191018Z [WARNING]  (8) : Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 335 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:29.658198612Z [ALERT]    (8) : backend 'keycloak' has no server available!
+2026-12-14T14:55:32.662626827Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 1ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:32.662665616Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 1ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:36.667266792Z Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 317 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:36.667304275Z backend keycloak has no server available!
+2026-12-14T14:55:36.667266866Z [WARNING]  (8) : Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 317 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:36.667315246Z [ALERT]    (8) : backend 'keycloak' has no server available!
+2026-12-14T14:55:38.603436443Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 934ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:38.603390269Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 934ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:42.608804921Z Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 321 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:42.608810642Z backend keycloak has no server available!
+2026-12-14T14:55:42.608838800Z [WARNING]  (8) : Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 321 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:42.608846184Z [ALERT]    (8) : backend 'keycloak' has no server available!
+2026-12-14T14:55:44.014082967Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 403ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:44.014086174Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 403ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:48.018350973Z Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 279 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:48.018398445Z backend keycloak has no server available!
+2026-12-14T14:55:48.018361284Z [WARNING]  (8) : Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 279 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:48.018411901Z [ALERT]    (8) : backend 'keycloak' has no server available!
+2026-12-14T14:55:49.222303298Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 202ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:49.222346035Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 202ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:53.226758560Z [WARNING]  (8) : Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 278 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:53.226784450Z [ALERT]    (8) : backend 'keycloak' has no server available!
+2026-12-14T14:55:53.226777747Z Server keycloak/kc1 is DOWN, reason: Layer7 timeout, check duration: 1001ms. 0 active and 0 backup servers left. 278 sessions active, 0 requeued, 0 remaining in queue.
+2026-12-14T14:55:53.226791544Z backend keycloak has no server available!
+2026-12-14T14:55:54.814748170Z Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 586ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+2026-12-14T14:55:54.814828220Z [WARNING]  (8) : Server keycloak/kc1 is UP, reason: Layer7 check passed, code: 200, check duration: 586ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+--- peticiones por código HTTP (incluye base/verificar.js y el calentamiento)
+   7097 200
+      1 400
+   4431 503

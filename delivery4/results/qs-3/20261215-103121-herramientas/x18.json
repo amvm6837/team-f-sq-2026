@@ -1,0 +1,26 @@
+{
+ "preparacion": "organización x18-96149b87 habilitada=False; x18-gestionado-96149b87 miembro MANAGED",
+ "observado": {
+  "inexistente": {
+   "codigo": 200,
+   "pide_contrasena": true,
+   "revela_deshabilitada": false,
+   "texto_visible": "Sign in to Team F - Delivery 4 if (typeof history.replaceState === 'function') { history.replaceState({}, \"some title\", \"http://localhost:28080/realms/team-f/login-actions/authenticate?execution=075ab40f-cdda-4930-8546-2a8393eddd63&client_id=account-console&tab_id=zTyajUHRP_Q&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6MjgwODAvcmVhbG1zL3RlYW0tZi9hY2NvdW50LyIsInJ0IjoiY29kZSJ9\"); } Team F - Delivery",
+   "usuario": "no-existe-96149b87"
+  },
+  "habilitado": {
+   "codigo": 200,
+   "pide_contrasena": true,
+   "revela_deshabilitada": false,
+   "texto_visible": "Sign in to Team F - Delivery 4 if (typeof history.replaceState === 'function') { history.replaceState({}, \"some title\", \"http://localhost:28080/realms/team-f/login-actions/authenticate?execution=075ab40f-cdda-4930-8546-2a8393eddd63&client_id=account-console&tab_id=zZ1F76BPkP8&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6MjgwODAvcmVhbG1zL3RlYW0tZi9hY2NvdW50LyIsInJ0IjoiY29kZSJ9\"); } Team F - Delivery",
+   "usuario": "miembro-00200"
+  },
+  "gestionado_org_deshabilitada": {
+   "codigo": 400,
+   "pide_contrasena": false,
+   "revela_deshabilitada": true,
+   "texto_visible": "Sign in to Team F - Delivery 4 if (typeof history.replaceState === 'function') { history.replaceState({}, \"some title\", \"http://localhost:28080/realms/team-f/login-actions/authenticate?execution=709d4e08-51f0-43b4-bce6-9edfc157b331&client_id=account-console&tab_id=5VKLfFlO2BM&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6MjgwODAvcmVhbG1zL3RlYW0tZi9hY2NvdW50LyIsInJ0IjoiY29kZSJ9\"); } Team F - Delivery",
+   "usuario": "x18-gestionado-96149b87"
+  }
+ }
+}

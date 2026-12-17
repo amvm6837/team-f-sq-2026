@@ -1,0 +1,62 @@
+ Container team-f-delivery4-k6-run-717a7d6f5543 Creating 
+ Container team-f-delivery4-k6-run-717a7d6f5543 Created 
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: base/verificar.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 1 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 12      19.569628/s
+    checks_succeeded...: 100.00% 12 out of 12
+    checks_failed......: 0.00%   0 out of 12
+
+    ✓ el admin inicia sesión
+    ✓ hay exactamente 1000 usuarios
+    ✓ hay exactamente 100 organizaciones
+    ✓ org-001 tiene 10 miembros
+    ✓ org-001 tiene plan=premium
+    ✓ fuerza bruta sin proteger (valor por defecto, QS-3)
+    ✓ un miembro inicia sesión
+    ✓ el emisor es el punto de entrada
+    ✓ el token trae su organización
+    ✓ userinfo responde
+    ✓ el token se renueva
+    ✓ una contraseña mala se rechaza
+
+    HTTP
+    http_req_duration..............: avg=55.4ms  min=8.91ms  med=22.21ms max=297.96ms p(90)=97.85ms  p(95)=197.9ms 
+      { expected_response:true }...: avg=58.28ms min=8.91ms  med=19.06ms max=297.96ms p(90)=117.86ms p(95)=207.91ms
+    http_req_failed................: 9.09%  1 out of 11
+    http_reqs......................: 11     17.938826/s
+
+    EXECUTION
+    iteration_duration.............: avg=612.8ms min=612.8ms med=612.8ms max=612.8ms  p(90)=612.8ms  p(95)=612.8ms 
+    iterations.....................: 1      1.630802/s
+
+    NETWORK
+    data_received..................: 17 kB  28 kB/s
+    data_sent......................: 9.0 kB 15 kB/s
+
+
+
+
+running (00m00.6s), 0/1 VUs, 1 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.6s/10m0s  1/1 shared iters

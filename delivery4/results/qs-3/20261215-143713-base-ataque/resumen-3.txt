@@ -1,0 +1,9 @@
+results/qs-3/20261215-143713-base-ataque/1/resumen.txt:el intento con la contraseña correcta: #50 -> 200 con access_token
+results/qs-3/20261215-143713-base-ataque/1/resumen.txt:logins exitosos del atacante: 1 (umbral 0) en los intentos [50]
+results/qs-3/20261215-143713-base-ataque/1/resumen.txt:QS-3: FAIL
+results/qs-3/20261215-143713-base-ataque/2/resumen.txt:el intento con la contraseña correcta: #50 -> 200 con access_token
+results/qs-3/20261215-143713-base-ataque/2/resumen.txt:logins exitosos del atacante: 1 (umbral 0) en los intentos [50]
+results/qs-3/20261215-143713-base-ataque/2/resumen.txt:QS-3: FAIL
+results/qs-3/20261215-143713-base-ataque/3/resumen.txt:el intento con la contraseña correcta: #50 -> 200 con access_token
+results/qs-3/20261215-143713-base-ataque/3/resumen.txt:logins exitosos del atacante: 1 (umbral 0) en los intentos [50]
+results/qs-3/20261215-143713-base-ataque/3/resumen.txt:QS-3: FAIL

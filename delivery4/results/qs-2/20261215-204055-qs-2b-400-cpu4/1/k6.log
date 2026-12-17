@@ -1,0 +1,27 @@
+ Container team-f-delivery4-k6 Creating 
+ Container team-f-delivery4-k6 Created 
+{
+  "usuarios_virtuales": 400,
+  "calentamiento_s": 30,
+  "duracion_s": 60,
+  "umbral_p95_ms": 250,
+  "p95_ms": 19.123137749999998,
+  "mediana_ms": 4.213874000000001,
+  "errores_servidor": 0,
+  "respuestas_incorrectas": 0,
+  "peticiones": 23836,
+  "operaciones": {
+    "login": {
+      "p95_ms": 23.675368549999995,
+      "peticiones": 4768
+    },
+    "renovacion": {
+      "p95_ms": 6.088961499999997,
+      "peticiones": 14300
+    },
+    "userinfo": {
+      "p95_ms": 1.6128106,
+      "peticiones": 4768
+    }
+  }
+}

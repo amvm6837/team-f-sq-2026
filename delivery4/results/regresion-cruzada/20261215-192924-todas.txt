@@ -1,0 +1,4 @@
+fila=todas overlays=deploy/overlays/qs-2-cpu4.yml deploy/overlays/qs-3-bloqueo.yml deploy/overlays/qs-4-replicas.yml
+qs-1 | PASS | results/qs-1/20261215-192924-cruzada-todas
+qs-2 | PASS | results/qs-2/20261215-193744-cruzada-todas
+suite | PASS | results/regresion/20261215-194658

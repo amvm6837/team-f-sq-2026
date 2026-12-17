@@ -1,0 +1,12 @@
+{
+  "fijado": "2026-12-12, antes de integrar",
+  "aplicacion": "facturacion",
+  "token": "ID token, pidiendo los scopes openid organization",
+  "nota": "Segunda aplicación: otro claim (empresa) y otro dato (dominio en vez de plan).",
+  "claim": "empresa",
+  "datos": {
+    "alias": "empresa.{alias}",
+    "id": "empresa.{alias}.id",
+    "domain": "empresa.{alias}.domain"
+  }
+}

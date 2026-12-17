@@ -1,0 +1,6 @@
+aplicación: portal-b2b; forma de integrar: propio; scope que pide: organization; tiempo de las llamadas: 0.03 s
+datos del contrato: 0 de 3 {'alias': False, 'id': False, 'plan': False}
+misma imagen y sin reinicios: sí
+objetos creados o modificados: 2 (umbral 3) ['cliente portal-b2b', 'mapper organizacion-portal-b2b (cliente portal-b2b)']
+cambios en el token de sq-login: 0 (umbral 0)
+QS-5: FAIL

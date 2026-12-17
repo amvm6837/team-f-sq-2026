@@ -1,0 +1,3 @@
+/team-f-delivery4-keycloak-1
+  /metrics: HTTP/1.1 200 OK
+  último registro: 2026-12-15 15:17:23,490 WARN  [org.keycloak.protocol.oidc.en

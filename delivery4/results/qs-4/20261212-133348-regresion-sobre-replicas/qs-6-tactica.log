@@ -1,0 +1,40 @@
+ Container team-f-delivery4-k6-run-f182f7f6ce01 Creating 
+ Container team-f-delivery4-k6-run-f182f7f6ce01 Created 
+time="2026-12-12T18:33:54Z" level=info msg="crear: 201 " source=console
+time="2026-12-12T18:33:54Z" level=info msg="editar: 204 " source=console
+time="2026-12-12T18:33:54Z" level=info msg="editar con 256: 400 {\"errorMessage\":\"Attribute value must not exceed 255 characters\"}" source=console
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4       16.895118/s
+    checks_succeeded...: 100.00% 4 out of 4
+    checks_failed......: 0.00%   0 out of 4
+
+    ✓ crear con el dato: 201
+    ✓ leer devuelve lo creado
+    ✓ editar el dato: 204 y guardado
+    ✓ 256 caracteres: 400 con mensaje y sin cambios
+
+    HTTP
+    http_req_duration..............: avg=29.14ms  min=8.71ms   med=25.62ms  max=70.65ms  p(90)=52.11ms  p(95)=61.38ms 
+      { expected_response:true }...: avg=30.17ms  min=8.71ms   med=29.26ms  max=70.65ms  p(90)=54.76ms  p(95)=62.7ms  
+    http_req_failed................: 12.50% 1 out of 8
+    http_reqs......................: 8      33.790236/s
+
+    EXECUTION
+    iteration_duration.............: avg=236.63ms min=236.63ms med=236.63ms max=236.63ms p(90)=236.63ms p(95)=236.63ms
+    iterations.....................: 1      4.223779/s
+
+    NETWORK
+    data_received..................: 4.4 kB 18 kB/s
+    data_sent......................: 7.9 kB 34 kB/s
+
+
+

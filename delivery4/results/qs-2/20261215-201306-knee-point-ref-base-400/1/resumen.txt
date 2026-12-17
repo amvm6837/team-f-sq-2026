@@ -1,0 +1,18 @@
+veredicto=FAIL
+usuarios_virtuales=400
+p95_ms=1107.7 (umbral < 250)
+errores_servidor=0.000 % (umbral < 0.1 %)
+respuestas_incorrectas=0
+peticiones=18560 (309.3/s), logins/s=61.8
+por operación:
+  login: p95 1397.4 ms, 3707 peticiones
+  renovacion: p95 426.5 ms, 11136 peticiones
+  userinfo: p95 412.0 ms, 3717 peticiones
+consumo en la ventana medida:
+  team-f-delivery4-k6: CPU media 19 %, máxima 29 % (100 % = 1 CPU); memoria 157.6MiB / 43.62GiB; 19 muestras
+  team-f-delivery4-kc-db-1: CPU media 23 %, máxima 28 % (100 % = 1 CPU); memoria 175MiB / 1GiB; 19 muestras
+  team-f-delivery4-keycloak-1: CPU media 196 %, máxima 208 % (100 % = 1 CPU); memoria 650MiB / 2GiB; 19 muestras
+  team-f-delivery4-lb-1: CPU media 8 %, máxima 10 % (100 % = 1 CPU); memoria 25.05MiB / 43.62GiB; 19 muestras
+  team-f-delivery4-mailpit-1: CPU media 0 %, máxima 3 % (100 % = 1 CPU); memoria 8.688MiB / 43.62GiB; 19 muestras
+  team-f-delivery4-kc-db-1: frenado por su límite de CPU en 0 % de los periodos
+  team-f-delivery4-keycloak-1: frenado por su límite de CPU en 100 % de los periodos

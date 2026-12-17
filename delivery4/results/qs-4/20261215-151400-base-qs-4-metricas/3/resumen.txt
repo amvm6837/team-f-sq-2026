@@ -1,0 +1,7 @@
+logins: 77; fallidos antes del cambio: 0
+logins fallidos desde el cambio: 29 (umbral 0) {'503': 29}
+ventana con fallos: 14.5 s
+login más lento: 4.05 s
+duración del despliegue: 18.4 s (umbral 300 s); exit del despliegue: 0
+la sesión abierta antes del cambio se renueva después: sí
+QS-4: FAIL

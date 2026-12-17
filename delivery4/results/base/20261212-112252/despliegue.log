@@ -1,0 +1,40 @@
+ Network team-f-delivery4_default Creating 
+ Network team-f-delivery4_default Creating 
+ Volume team-f-delivery4_kc-db-data Creating 
+ Volume team-f-delivery4_kc-db-data Creating 
+ Volume team-f-delivery4_kc-db-data Created 
+ Volume team-f-delivery4_kc-db-data Created 
+ Network team-f-delivery4_default Created 
+ Network team-f-delivery4_default Created 
+ Container team-f-delivery4-kc-db-1 Creating 
+ Container team-f-delivery4-mailpit-1 Creating 
+ Container team-f-delivery4-mailpit-1 Created 
+ Container team-f-delivery4-kc-db-1 Created 
+ Container team-f-delivery4-keycloak-1 Creating 
+ Container team-f-delivery4-keycloak-1 Created 
+ Container team-f-delivery4-lb-1 Creating 
+ Container team-f-delivery4-lb-1 Created 
+ Container team-f-delivery4-kc-db-1 Starting 
+ Container team-f-delivery4-mailpit-1 Starting 
+ Container team-f-delivery4-kc-db-1 Started 
+ Container team-f-delivery4-mailpit-1 Started 
+ Container team-f-delivery4-kc-db-1 Waiting 
+ Container team-f-delivery4-kc-db-1 Healthy 
+ Container team-f-delivery4-keycloak-1 Starting 
+ Container team-f-delivery4-keycloak-1 Started 
+ Container team-f-delivery4-keycloak-1 Waiting 
+ Container team-f-delivery4-keycloak-1 Healthy 
+ Container team-f-delivery4-lb-1 Starting 
+ Container team-f-delivery4-lb-1 Started 
+ Container team-f-delivery4-keycloak-1 Waiting 
+ Container team-f-delivery4-lb-1 Waiting 
+ Container team-f-delivery4-kc-db-1 Waiting 
+ Container team-f-delivery4-mailpit-1 Waiting 
+ Container team-f-delivery4-kc-db-1 Healthy 
+ Container team-f-delivery4-keycloak-1 Healthy 
+ Container team-f-delivery4-mailpit-1 Healthy 
+ Container team-f-delivery4-lb-1 Healthy 
+
+real	0m48.939s
+user	0m0.091s
+sys	0m0.000s

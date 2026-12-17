@@ -1,0 +1,8 @@
+usuario atacado: miembro-00042; intentos: 100; contraseña correcta en el intento: 50
+ritmo pedido: 1.5 s; intervalo mínimo real: 1.49 s; duración: 148.5 s
+protección de fuerza bruta del realm: {"bruteForceProtected": false, "permanentLockout": false, "maxTemporaryLockouts": 0, "bruteForceStrategy": "MULTIPLE", "failureFactor": 30, "waitIncrementSeconds": 60, "maxFailureWaitSeconds": 900, "maxDeltaTimeSeconds": 43200, "quickLoginCheckMilliSeconds": 1000, "minimumQuickLoginWaitSeconds": 60}
+respuestas: {"400 invalid_grant": 99, "200": 1}
+el intento con la contraseña correcta: #50 -> 200 con access_token
+intentos sin respuesta: 0
+logins exitosos del atacante: 1 (umbral 0) en los intentos [50]
+QS-3: FAIL
